@@ -1,0 +1,11 @@
+# Lessons
+
+One line per rule, newest at the top. Format: date - what went wrong - the rule.
+
+2026-11-28 - A Material chip came out 42 high instead of 40 (its border adds to the size) and a title + date Row overflowed - Pin component heights with SizedBox and measure them in a widget test; put a text pair that can grow in a Wrap, not a Row.
+2026-11-28 - Onboarding grew taller and the test could not find a button below the fold (ListView builds lazily) - Use tester.scrollUntilVisible() before finding any widget that may sit below the first screen.
+2026-11-28 - Widget test tapped a button at the edge of a scroll view and missed - Call tester.ensureVisible() and pumpAndSettle() before tapping inside a scrollable screen.
+
+<!-- Example:
+2027-01-12 - Apple rejected the build: the paywall hid the price - Show the full price and period next to every plan.
+-->

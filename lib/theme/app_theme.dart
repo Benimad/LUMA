@@ -1,0 +1,547 @@
+// LUMA design tokens and theme. Source of truth: design/DESIGN.md.
+// If a value is not in this file, do not invent it in a screen. Ask the designer.
+//
+// FONTS (decision): no google_fonts dependency is needed. The styles below
+// use the family names 'Manrope' (headings) and 'Inter' (body). Until the TTF
+// files are bundled under `flutter: fonts:` in pubspec.yaml, the platform
+// font shows instead (the app still compiles and runs). Bundling the files
+// is preferred over google_fonts: it works offline and never contacts a
+// font server, which matters for a privacy-first health app.
+//
+// This file does not import lib/theme.dart. Do not import both files in one
+// screen: migrate a screen fully, then drop its old import.
+
+import 'package:flutter/material.dart';
+
+import '../cycle_engine.dart';
+
+// ---------------------------------------------------------------------------
+// Colour
+// ---------------------------------------------------------------------------
+
+abstract final class AppColors {
+  // Core palette (design/BRIEF.md)
+  static const cream = Color(0xFFFFFFFF); // scaffold
+  static const peach = Color(
+    0xFFFCE7EF,
+  ); // tonal fill, selected nav pill, time chip
+  static const blush = Color(0xFFF5B8B5); // predicted period, wash
+  static const coral = Color(
+    0xFFBD185C,
+  ); // primary action fill only, never text
+  static const lavender = Color(0xFFA987B8); // secondary graphics, never text
+  static const plum = Color(0xFF302830); // main text and icons
+
+  // Derived (contrast and states)
+  static const plumInk = Color(0xFF2E2530); // text on coral / lavender
+  static const plumMuted = Color(
+    0xFF7A6B78,
+  ); // secondary text on cream or white ONLY
+  static const plumSoft = Color(0xFF5E505C); // secondary text on glass / wash
+  static const iris = Color(0xFF6E4F80); // links, focus, switch on, ovulation
+  static const surface = Color(0xFFFFFFFF); // cards, dialogs
+  static const hairline = Color(
+    0xFFEADCD6,
+  ); // card borders, dividers (decorative)
+  static const outline = Color(0xFFB9A6AE); // input borders, unselected chips
+  static const success = Color(0xFF3F6B4E);
+  static const error = Color(0xFFA63A3A);
+
+  // Phase fills (pair each with its on-fill colour below)
+  static const phaseMenstruation = Color(0xFFB4485F); // Rosehip
+  static const phasePredicted = Color(0xFFF5B8B5); // Blush
+  static const phaseFollicular = Color(0xFFF6C9A0); // Apricot
+  static const phaseFertile = Color(0xFFD9C6E3); // Lilac
+  static const phaseOvulation = Color(0xFF6E4F80); // Iris
+  static const phaseLuteal = Color(0xFFC9D8C5); // Sage
+
+  static const onStrongFill = Color(0xFFFFFFFF); // on Rosehip and Iris
+  static const onPastelFill = plum; // on Blush, Apricot, Lilac, Sage
+}
+
+// plumSoft (#5E505C): secondary text for anything that sits on a glass layer
+// or directly on the background wash, where plumMuted can fall under 4.5:1.
+// Contrast: 4.9:1 on the worst glass case, 5.6:1 on the strongest wash
+// colour, 6.8:1 on plain white.
+
+/// Fill + on-fill text colour (+ optional dashed outline) for one phase or
+/// calendar day type. Phase names and insight copy live in phase_copy.dart.
+class PhaseStyle {
+  const PhaseStyle({
+    required this.fill,
+    required this.onFill,
+    this.dashedOutline,
+  });
+
+  final Color fill;
+  final Color onFill;
+  final Color? dashedOutline;
+}
+
+abstract final class AppPhase {
+  static const _menstruation = PhaseStyle(
+    fill: AppColors.phaseMenstruation,
+    onFill: AppColors.onStrongFill,
+  );
+  static const _predicted = PhaseStyle(
+    fill: AppColors.phasePredicted,
+    onFill: AppColors.onPastelFill,
+    dashedOutline: AppColors.phaseMenstruation,
+  );
+  static const _follicular = PhaseStyle(
+    fill: AppColors.phaseFollicular,
+    onFill: AppColors.onPastelFill,
+  );
+  static const _fertile = PhaseStyle(
+    fill: AppColors.phaseFertile,
+    onFill: AppColors.onPastelFill,
+  );
+  static const _ovulation = PhaseStyle(
+    fill: AppColors.phaseOvulation,
+    onFill: AppColors.onStrongFill,
+  );
+  static const _luteal = PhaseStyle(
+    fill: AppColors.phaseLuteal,
+    onFill: AppColors.onPastelFill,
+  );
+
+  static PhaseStyle of(Phase p) => switch (p) {
+    Phase.menstruation => _menstruation,
+    Phase.follicular => _follicular,
+    Phase.fertile => _fertile,
+    Phase.ovulation => _ovulation,
+    Phase.luteal => _luteal,
+  };
+
+  /// Calendar day style. Null = no fill (plain day).
+  static PhaseStyle? forDay(DayType t) => switch (t) {
+    DayType.period => _menstruation,
+    DayType.predictedPeriod => _predicted,
+    DayType.ovulation => _ovulation,
+    DayType.fertile => _fertile,
+    DayType.none => null,
+  };
+}
+
+/// Function forms of [AppPhase] (screens already use these names).
+Color phaseFill(Phase p) => AppPhase.of(p).fill;
+
+Color phaseOnFill(Phase p) => AppPhase.of(p).onFill;
+
+/// Short phase name for badges. Same strings as phaseLabel in phase_copy.dart.
+String phaseName(Phase p) => switch (p) {
+  Phase.menstruation => 'Period',
+  Phase.follicular => 'Follicular phase',
+  Phase.fertile => 'Fertile window (estimate)',
+  Phase.ovulation => 'Ovulation (estimate)',
+  Phase.luteal => 'Luteal phase',
+};
+
+/// Pastel associated with each cycle phase.
+Color washTint(Phase? p) => switch (p) {
+  null || Phase.menstruation => AppColors.phasePredicted,
+  Phase.follicular => AppColors.phaseFollicular,
+  Phase.fertile || Phase.ovulation => AppColors.phaseFertile,
+  Phase.luteal => AppColors.phaseLuteal,
+};
+
+// ---------------------------------------------------------------------------
+// Type
+// ---------------------------------------------------------------------------
+
+abstract final class AppFonts {
+  static const heading = 'Manrope';
+  static const body = 'Inter';
+}
+
+const _tabular = [FontFeature.tabularFigures()];
+
+abstract final class AppText {
+  static const display = TextStyle(
+    fontFamily: AppFonts.heading,
+    fontSize: 56,
+    height: 60 / 56,
+    fontWeight: FontWeight.w700,
+    letterSpacing: -1.0,
+    fontFeatures: _tabular,
+    color: AppColors.plum,
+  );
+  static const headline = TextStyle(
+    fontFamily: AppFonts.heading,
+    fontSize: 28,
+    height: 34 / 28,
+    fontWeight: FontWeight.w700,
+    letterSpacing: -0.4,
+    color: AppColors.plum,
+  );
+  static const title = TextStyle(
+    fontFamily: AppFonts.heading,
+    fontSize: 22,
+    height: 28 / 22,
+    fontWeight: FontWeight.w700,
+    letterSpacing: -0.2,
+    color: AppColors.plum,
+  );
+  static const titleSmall = TextStyle(
+    fontFamily: AppFonts.heading,
+    fontSize: 17,
+    height: 22 / 17,
+    fontWeight: FontWeight.w600,
+    color: AppColors.plum,
+  );
+  static const stat = TextStyle(
+    fontFamily: AppFonts.heading,
+    fontSize: 32,
+    height: 36 / 32,
+    fontWeight: FontWeight.w700,
+    fontFeatures: _tabular,
+    color: AppColors.plum,
+  );
+  static const body = TextStyle(
+    fontFamily: AppFonts.body,
+    fontSize: 16,
+    height: 24 / 16,
+    fontWeight: FontWeight.w400,
+    color: AppColors.plum,
+  );
+  static const bodySmall = TextStyle(
+    fontFamily: AppFonts.body,
+    fontSize: 14,
+    height: 20 / 14,
+    fontWeight: FontWeight.w400,
+    color: AppColors.plumMuted,
+  );
+  static const label = TextStyle(
+    fontFamily: AppFonts.body,
+    fontSize: 16,
+    height: 20 / 16,
+    fontWeight: FontWeight.w600,
+    color: AppColors.plum,
+  );
+  static const labelSmall = TextStyle(
+    fontFamily: AppFonts.body,
+    fontSize: 14,
+    height: 18 / 14,
+    fontWeight: FontWeight.w500,
+    fontFeatures: _tabular,
+    color: AppColors.plum,
+  );
+  static const caption = TextStyle(
+    fontFamily: AppFonts.body,
+    fontSize: 12,
+    height: 16 / 12,
+    fontWeight: FontWeight.w500,
+    color: AppColors.plumMuted,
+  );
+  static const calendarDay = TextStyle(
+    fontFamily: AppFonts.body,
+    fontSize: 15,
+    height: 20 / 15,
+    fontWeight: FontWeight.w600,
+    fontFeatures: _tabular,
+    color: AppColors.plum,
+  );
+
+  /// Same style, but safe on glass or on the wash (plumSoft, not plumMuted).
+  static TextStyle onGlass(TextStyle s) =>
+      s.copyWith(color: AppColors.plumSoft);
+}
+
+// ---------------------------------------------------------------------------
+// Shape
+// ---------------------------------------------------------------------------
+
+abstract final class AppSpacing {
+  static const xs = 4.0;
+  static const sm = 8.0;
+  static const md = 12.0;
+  static const lg = 16.0;
+  static const xl = 24.0;
+  static const xxl = 32.0;
+  static const xxxl = 48.0;
+  static const screen = 20.0; // side padding
+  static const section = 32.0; // between sections
+  static const cardPadding = 20.0; // inside a card
+  static const calendarCell = 44.0; // calendar day circle
+
+  // Alias kept because screens already use this name.
+  static const card = cardPadding;
+}
+
+abstract final class AppRadii {
+  static const sheet = 32.0; // sheets (top corners), glass panels
+  static const card = 24.0; // top-level cards
+  static const popover = 20.0; // glass popovers (floating, below a sheet)
+  static const tile = 16.0; // nested in a card, notification preview
+  static const button = 16.0;
+  static const input = 14.0;
+  static const tag = 8.0;
+  static const pill = 999.0; // chips, nav pill, dock, time chip, week cells
+
+  static const sheetBorder = BorderRadius.vertical(top: Radius.circular(sheet));
+  static const cardBorder = BorderRadius.all(Radius.circular(card));
+  static const popoverBorder = BorderRadius.all(Radius.circular(popover));
+  static const tileBorder = BorderRadius.all(Radius.circular(tile));
+  static const tagBorder = BorderRadius.all(Radius.circular(tag));
+  static const pillBorder = BorderRadius.all(Radius.circular(pill));
+
+  // Aliases kept because screens already use these names. Prefer the
+  // *Border names above in new code.
+  static const sheetTop = sheetBorder;
+  static const cardAll = cardBorder;
+  static const popoverAll = popoverBorder;
+  static const pillAll = pillBorder;
+}
+
+/// Fixed sizes. Layout numbers the coder should not guess.
+abstract final class AppDims {
+  static const buttonHeight = 56.0;
+  static const chipHeight = 40.0;
+  static const timeChipHeight = 36.0;
+  static const listRowHeight = 56.0;
+
+  // Floating chrome (glass). Content must reserve this much at the bottom.
+  static const navHeight = 64.0;
+  static const navSideMargin = 20.0;
+  static const navBottomMargin = 12.0; // plus the safe-area inset
+  static const dockHeight = 52.0; // Today only
+  static const dockGap = 8.0;
+
+  // Calendar grid circle. Aliases kept because calendar_screen uses them.
+  static const dayCellMaxWidth = AppSpacing.calendarCell;
+  static const dayCellHeight = AppSpacing.calendarCell + AppSpacing.sm;
+
+  // Today week strip: tall pill cell (weekday letter over the date number).
+  static const weekCellWidth = 44.0;
+  static const weekCellHeight = 64.0;
+
+  /// Bottom padding for scrollables so nothing hides under floating chrome.
+  static double bottomReserve(BuildContext context, {bool dock = false}) =>
+      MediaQuery.paddingOf(context).bottom +
+      navBottomMargin +
+      navHeight +
+      AppSpacing.lg +
+      (dock ? dockHeight + dockGap : 0);
+}
+
+abstract final class AppShadows {
+  /// The one shadow. Means "this floats above content". Plum 8%, blur 24, y 8.
+  static const float = [
+    BoxShadow(color: Color(0x14493D48), blurRadius: 24, offset: Offset(0, 8)),
+  ];
+}
+
+abstract final class AppMotion {
+  static const crossfade = Duration(milliseconds: 150); // state changes
+  static const petalStagger = Duration(milliseconds: 18);
+  static const petalGrow = Duration(milliseconds: 240);
+  static const petalBloomCap = Duration(milliseconds: 900);
+}
+
+// ---------------------------------------------------------------------------
+// ThemeData
+// ---------------------------------------------------------------------------
+
+ThemeData buildAppTheme() {
+  const scheme = ColorScheme(
+    brightness: Brightness.light,
+    primary: AppColors.coral,
+    onPrimary: Colors.white,
+    primaryContainer: AppColors.peach,
+    onPrimaryContainer: AppColors.plum,
+    secondary: AppColors.peach,
+    onSecondary: AppColors.plum,
+    secondaryContainer: AppColors.peach,
+    onSecondaryContainer: AppColors.plum,
+    tertiary: AppColors.lavender,
+    onTertiary: AppColors.plumInk,
+    error: AppColors.error,
+    onError: Colors.white,
+    surface: AppColors.surface,
+    onSurface: AppColors.plum,
+    onSurfaceVariant: AppColors.plumMuted,
+    outline: AppColors.outline,
+    outlineVariant: AppColors.hairline,
+    surfaceTint: Colors.transparent,
+    shadow: AppColors.plum,
+  );
+
+  const textTheme = TextTheme(
+    displayLarge: AppText.display,
+    headlineLarge: AppText.headline,
+    headlineMedium: AppText.headline,
+    headlineSmall: AppText.headline,
+    titleLarge: AppText.title,
+    titleMedium: AppText.titleSmall,
+    titleSmall: AppText.label,
+    bodyLarge: AppText.body,
+    bodyMedium: AppText.body,
+    bodySmall: AppText.bodySmall,
+    labelLarge: AppText.label,
+    labelMedium: AppText.labelSmall,
+    labelSmall: AppText.caption,
+  );
+
+  const buttonShape = RoundedRectangleBorder(
+    borderRadius: BorderRadius.all(Radius.circular(AppRadii.button)),
+  );
+
+  return ThemeData(
+    useMaterial3: true,
+    colorScheme: scheme,
+    scaffoldBackgroundColor: AppColors.cream,
+    textTheme: textTheme,
+    fontFamily: AppFonts.body,
+    dividerTheme: const DividerThemeData(
+      color: AppColors.hairline,
+      thickness: 1,
+      space: 1,
+    ),
+    appBarTheme: const AppBarTheme(
+      backgroundColor: AppColors.cream,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      centerTitle: false,
+      titleTextStyle: AppText.title,
+      iconTheme: IconThemeData(color: AppColors.plum),
+    ),
+    cardTheme: const CardThemeData(
+      color: AppColors.surface,
+      elevation: 0,
+      margin: EdgeInsets.zero,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(
+        borderRadius: AppRadii.cardAll,
+        side: BorderSide(color: AppColors.hairline),
+      ),
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        minimumSize: const Size.fromHeight(AppDims.buttonHeight),
+        backgroundColor: AppColors.coral,
+        foregroundColor: Colors.white,
+        disabledBackgroundColor: AppColors.hairline,
+        disabledForegroundColor: AppColors.plumSoft,
+        textStyle: AppText.label,
+        shape: buttonShape,
+        elevation: 0,
+      ),
+    ),
+    // Secondary button = tonal peach, no border. Destructive: see
+    // [AppButtons.destructive].
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        minimumSize: const Size.fromHeight(AppDims.buttonHeight),
+        backgroundColor: AppColors.peach,
+        foregroundColor: AppColors.plum,
+        side: BorderSide.none,
+        textStyle: AppText.label,
+        shape: buttonShape,
+      ),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        foregroundColor: AppColors.iris,
+        textStyle: AppText.labelSmall.copyWith(fontWeight: FontWeight.w600),
+      ),
+    ),
+    chipTheme: ChipThemeData(
+      backgroundColor: AppColors.surface,
+      selectedColor: AppColors.phaseFertile,
+      checkmarkColor: AppColors.iris,
+      labelStyle: AppText.labelSmall,
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+      shape: const StadiumBorder(side: BorderSide(color: AppColors.outline)),
+      side: const BorderSide(color: AppColors.outline),
+      showCheckmark: true,
+    ),
+    switchTheme: SwitchThemeData(
+      thumbColor: const WidgetStatePropertyAll(Colors.white),
+      trackColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected)
+            ? AppColors.iris
+            : AppColors.outline,
+      ),
+      trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
+    ),
+    sliderTheme: SliderThemeData(
+      activeTrackColor: AppColors.coral,
+      inactiveTrackColor: AppColors.hairline,
+      thumbColor: AppColors.coral,
+      overlayColor: AppColors.coral.withValues(alpha: .16),
+      valueIndicatorColor: AppColors.plum,
+      valueIndicatorTextStyle: AppText.caption.copyWith(color: AppColors.cream),
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: AppColors.surface,
+      hintStyle: AppText.bodySmall,
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(AppRadii.input),
+        borderSide: const BorderSide(color: AppColors.outline),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(AppRadii.input),
+        borderSide: const BorderSide(color: AppColors.outline),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(AppRadii.input),
+        borderSide: const BorderSide(color: AppColors.iris, width: 2),
+      ),
+    ),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: Colors.white,
+      modalBackgroundColor: Colors.white,
+      surfaceTintColor: Colors.transparent,
+      shape: const RoundedRectangleBorder(borderRadius: AppRadii.sheetTop),
+      clipBehavior: Clip.antiAlias,
+      elevation: 0,
+      modalBarrierColor: AppColors.plum.withValues(alpha: .32),
+    ),
+    dialogTheme: const DialogThemeData(
+      backgroundColor: AppColors.surface,
+      surfaceTintColor: Colors.transparent,
+      elevation: 6,
+      shadowColor: AppColors.plum,
+      titleTextStyle: AppText.title,
+      contentTextStyle: AppText.body,
+      shape: RoundedRectangleBorder(borderRadius: AppRadii.cardAll),
+    ),
+    snackBarTheme: SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      backgroundColor: AppColors.plum,
+      contentTextStyle: AppText.body.copyWith(color: AppColors.cream),
+      actionTextColor: AppColors.phaseFertile,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadii.input),
+      ),
+    ),
+    listTileTheme: const ListTileThemeData(
+      iconColor: AppColors.plum,
+      textColor: AppColors.plum,
+      minTileHeight: AppDims.listRowHeight,
+      contentPadding: EdgeInsets.symmetric(horizontal: AppSpacing.card),
+    ),
+  );
+}
+
+/// Button styles that the theme cannot express as a default.
+abstract final class AppButtonStyles {
+  static final destructive = AppButtons.destructive;
+}
+
+abstract final class AppButtons {
+  /// Destructive: error label on white, 1.5px error border. Settings and
+  /// confirm dialogs only.
+  static final destructive = OutlinedButton.styleFrom(
+    minimumSize: const Size.fromHeight(AppDims.buttonHeight),
+    backgroundColor: AppColors.surface,
+    foregroundColor: AppColors.error,
+    side: const BorderSide(color: AppColors.error, width: 1.5),
+    textStyle: AppText.label,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.all(Radius.circular(AppRadii.button)),
+    ),
+  );
+}

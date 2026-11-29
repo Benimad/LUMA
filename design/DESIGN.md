@@ -1,0 +1,451 @@
+# LUMA: design system
+
+Source of truth for every screen. Tokens live in `lib/theme/app_theme.dart`. If a value is not in that file, don't make one up. Ask the designer first.
+Product rules (scope, AI safety, privacy) live in `design/BRIEF.md`. This file covers only how the app looks, moves and talks.
+
+---
+
+## 1. Subject
+
+- **World.** Pressed flowers and a paper diary, not a hospital chart. A cycle is a slow loop that comes back around, like a flower opening and closing. The visual language uses petals, soft botanical tints (rose hip, apricot, lilac, sage) and handwritten-diary calm. No lab blue, no clinical icons.
+- **Audience.** Women aged about 18 to 40 who want to know what's coming ("when is my period, why do I feel like this") without a medical tone and without being treated like a child.
+- **The one job.** Open the app and know where you are in your cycle within 2 seconds, then log how today feels in 3 taps.
+- **Tone.** Warm, calm, adult. Predictions are always estimates, and the visuals must never look more certain than the data is.
+
+---
+
+## 2. Color
+
+### Core palette (from the brief)
+
+| Token | Hex | Role |
+|---|---|---|
+| `cream` | #FFF8F3 | App background (scaffold) |
+| `peach` | #F9DCD8 | Tonal surface: secondary button fill, selected nav pill, user chat bubble, highlighted card |
+| `blush` | #F5B8B5 | Predicted period (calendar, ring), soft illustration fills |
+| `coral` | #E88F91 | **Primary action fill only** (primary button, slider, progress). Never used for text. |
+| `lavender` | #A987B8 | Secondary graphics: AI assistant mark, chart lines, focus accents. Never used for text. |
+| `plum` | #493D48 | Main text and icons |
+
+### Derived tokens (added for contrast and states)
+
+| Token | Hex | Role | Why it exists |
+|---|---|---|---|
+| `plumInk` | #2E2530 | Text on `coral` and `lavender` fills | Deep Plum on Coral is only 4.4:1. Plum Ink reaches 6.3:1. |
+| `plumMuted` | #7A6B78 | Secondary text (dates, hints, captions) | 4.7:1 on cream, 5.0:1 on white. **Don't use it on peach** (3.9:1). |
+| `plumSoft` | #5E505C | Secondary text **on glass, on the wash, on peach or hairline fills** (disabled labels, time chips) | `plumMuted` drops to 3.3-4.2:1 there. Plum Soft is 4.9:1 on the worst glass, 5.6:1 on the strongest wash colour, 5.7:1 on hairline. Added 2026-11-28. |
+| `iris` | #6E4F80 | Links, text buttons, focus rings, switch-on track, ovulation fill | Lavender fails as text (2.9:1). Iris is 6.5:1 on cream. |
+| `surface` | #FFFFFF | Cards, sheets, dialogs, nav bar | |
+| `hairline` | #EADCD6 | Card borders, dividers | Decorative only |
+| `outline` | #B9A6AE | Input borders, unselected chip borders | |
+| `success` | #3F6B4E (Moss) | "Saved", positive confirmations | 5.8:1 on cream |
+| `error` | #A63A3A (Clay red) | Errors and destructive actions | 6.1:1 on cream. Clearly different from period Rosehip. |
+
+### Phase colors
+
+Each phase has a **fill** and a fixed **on-fill text color**. All pairs pass WCAG AA (4.5:1) for 15px day numbers.
+
+| Phase | Token | Fill | Text on fill | Contrast |
+|---|---|---|---|---|
+| Menstruation (logged) | `phaseMenstruation` "Rosehip" | #B4485F | white | 5.2:1 |
+| Predicted period | `phasePredicted` "Blush" | #F5B8B5 | plum | 6.1:1 |
+| Follicular | `phaseFollicular` "Apricot" | #F6C9A0 | plum | 6.7:1 |
+| Fertile window (estimate) | `phaseFertile` "Lilac" | #D9C6E3 | plum | 6.4:1 |
+| Ovulation (estimate) | `phaseOvulation` "Iris" | #6E4F80 | white | 6.8:1 |
+| Luteal | `phaseLuteal` "Sage" | #C9D8C5 | plum | 6.9:1 |
+
+Rules:
+- Logged period and ovulation estimate are the two **strong** fills (white text). Everything else is a pastel with plum text. This gives the calendar a clear order: what happened, then the peak estimate, then background phases.
+- Never show information by color alone. Logged period is a solid circle. Predicted period is a dashed Rosehip outline on a Blush tint. Fertile days are a Lilac tint. The ovulation estimate is a solid Iris circle with a small petal mark. Every view with phase colors has a text legend.
+- Pastel petals on cream are below 3:1, so the ring is never the only carrier of information. The same facts always appear as text next to it.
+
+---
+
+## 3. Type
+
+Fonts are referenced by family name ('Manrope', 'Inter') in `AppText`; the TTF files are bundled as assets (section 10), no `google_fonts` package. Headings use **Manrope**: rounded terminals, friendly without looking childish, and good tabular numerals. Body and UI text use **Inter** for small-size legibility (the brief requires it). Inter never appears in headings, so the pair reads as two voices.
+
+| Token | Font | Size / line | Weight | Use |
+|---|---|---|---|---|
+| `display` | Manrope | 56 / 60 | 700, tabular, -1.0 tracking | Cycle day number in the ring |
+| `headline` | Manrope | 28 / 34 | 700, -0.4 | Screen titles, onboarding questions |
+| `title` | Manrope | 22 / 28 | 700, -0.2 | Home status line ("Period in 6 days"), sheet titles |
+| `titleSmall` | Manrope | 17 / 22 | 600 | Card titles, section headers |
+| `stat` | Manrope | 32 / 36 | 700, tabular | Insights numbers (29 days) |
+| `body` | Inter | 16 / 24 | 400 | Paragraphs, chat |
+| `bodySmall` | Inter | 14 / 20 | 400 | Hints, secondary lines (plumMuted) |
+| `label` | Inter | 16 / 20 | 600 | Buttons |
+| `labelSmall` | Inter | 14 / 18 | 500 | Chips, list trailing values |
+| `caption` | Inter | 12 / 16 | 500 | Nav labels, legend, disclaimers |
+
+- Sentence case everywhere. No ALL-CAPS labels or eyebrows.
+- All numbers that change (day counts, dates in stats, cycle lengths) use tabular figures so they don't jitter.
+- Release builds bundle the font files (see the dependencies note at the end) so text never waits on the network.
+
+---
+
+## 4. Shape
+
+### Spacing (`AppSpacing`)
+`xs 4 · sm 8 · md 12 · lg 16 · xl 24 · xxl 32 · xxxl 48`. Screen side padding = `screen` 20. Space between sections = 32. Space inside a card = 20.
+
+### Radius changes with hierarchy (`AppRadii`)
+
+| Token | Value | Used for |
+|---|---|---|
+| `sheet` | 32 | Bottom sheets (top corners), onboarding question panel |
+| `card` | 24 | Top-level cards on a screen |
+| `popover` | 20 | Glass popovers (floating, smaller than a sheet) |
+| `tile` | 16 | Elements nested inside a card (stat tiles, chat bubbles, notification preview) |
+| `button` | 16 | Primary and secondary buttons (per the brief) |
+| `input` | 14 | Text fields, note box |
+| `tag` | 8 | Small badges ("Estimate") |
+| `pill` | 999 | Chips, nav indicator, segmented controls |
+
+Rule: an element inside another uses the next smaller radius. A 24 card holds 16 tiles, never 24 inside 24.
+
+### Elevation, shadow and glass (changed 2026-11-28, see section 9)
+- Content cards on the page have **no shadow**. They are flat white with a 1px `hairline` border. They stay opaque so numbers and legends are always readable.
+- Elements that **float above content** are **glass** (section 4.1) and get the one shadow, `AppShadows.float` (plum-tinted, 8% opacity, blur 24, y 8): the bottom nav pill, the Today dock, bottom sheets, popovers and the reminder time picker. Glass + shadow both mean "this sits on top".
+- Gradients: allowed in exactly one place, the static background wash (section 4.1) that the glass blurs. Nowhere else: not on buttons, cards, the ring or charts.
+
+### 4.1 Glass system
+
+**Rule: glass only on layers that float over content. Never on a card in the page flow, never on a full screen, never two glass layers stacked on each other** (the Today dock and the nav pill are separate pills with a gap, not overlapping).
+
+| Tier | Used for | Blur sigma | Fill | Radius |
+|---|---|---|---|---|
+| `bar` | Nav pill, Today dock, popovers | 20 | white 72% (`#B8FFFFFF`) | pill (999); popover 20 |
+| `panel` | Bottom sheets (day sheet), reminder time picker | 28 | white 88% (`#E0FFFFFF`) | 32 top corners |
+
+Shared tokens (`AppGlass` in app_theme.dart):
+- **Outer edge:** 1px plum 8% (`#14493D48`). On a light screen a white glass edge disappears, so the edge is dark and faint.
+- **Inner highlight:** 1px white 65% (`#A6FFFFFF`) just inside the edge, the "light on the rim" that makes it read as glass.
+- **Shadow:** `AppShadows.float` (plum 8%, blur 24, y 8).
+- **Selected item inside glass:** solid `peach` pill (not transparent), so selection never depends on the blur behind it.
+- **Text on glass:** `plum` for primary, **`plumSoft` (#5E505C) for secondary. Never `plumMuted` on glass or on the wash.** Icons plum.
+
+Contrast, checked (WCAG 2.x) over the worst case, a fully saturated Iris `#6E4F80` cell directly behind the glass (the darkest thing the calendar can put under the nav pill):
+
+| Text | On `bar` over Iris | On `panel` over Iris | On `bar` over plain white |
+|---|---|---|---|
+| `plum` #493D48 | 6.7:1 | 9.0:1 | 9.3:1 |
+| `plumSoft` #5E505C | 4.9:1 | 6.4:1 | 6.8:1 |
+| `plumMuted` #7A6B78 | 3.3:1 (fails) | 4.2:1 (fails) | 5.0:1 |
+
+Both tiers keep plum and plumSoft at 4.5:1 or better. The sheet barrier (plum 28%) darkens the backdrop a little more; the numbers above still hold within 0.3.
+
+**The wash (what the glass blurs).** `GlassWash`: cream base plus three static radial blobs, painted once and cached, never animated.
+1. Top right, 440px: the phase pastel (`washTint(phase)`: Blush on period or unknown, Apricot follicular, Lilac fertile/ovulation, Sage luteal), peak alpha 0.55.
+2. Left middle, 400px: Lilac, peak alpha 0.45.
+3. Bottom right, 440px: Apricot, peak alpha 0.40.
+It sits behind every tab root (3 today, 5 planned; one wash in the Shell, so the nav pill always has something to blur). Pushed screens (Settings, Reminders) and onboarding use plain cream. Text printed straight on the wash (greeting, status line, date) uses `plumSoft`: worst case 5.6:1 on the strongest blob. The wash is why gradients are allowed here: without colour behind it, glass is just a white bar. It follows the phase so it carries a little meaning instead of being decoration, and it is pastel only, so it never looks more certain than the estimate.
+
+**Fallback (one rule, three triggers).** Glass is replaced by a solid layer (`solidBar` white, `solidPanel` #FFFBF8, 1px `hairline` edge, same shadow, no BackdropFilter) when:
+1. `MediaQuery.highContrast` is true (iOS Increase Contrast, Android high-contrast text). In high contrast the edge becomes `outline` (#B9A6AE).
+2. The user turns on **Reduce transparency** in Settings (a switch we add, carried by `GlassScope`). Flutter does not expose iOS "Reduce Transparency" directly, so this switch is the honest fix. It is also the escape hatch for slow Android phones.
+3. Optional later: auto-switch when frame times are slow on a device. Not in v1.
+
+The wash stays in every case (it is only colour). Only the blur and the translucency go away. The solid fallback has the same size, radius and layout, so no screen needs a second layout.
+
+**Flutter implementation notes** (all inside `GlassSurface` in app_theme.dart, so screens never write a BackdropFilter):
+- Order: `RepaintBoundary` > `DecoratedBox` (shadow) > `ClipRRect` > `BackdropFilter(ImageFilter.blur)` > `Container` (fill + edge). The ClipRRect is required, otherwise the blur covers the whole screen.
+- The Container with the fill goes **inside** the BackdropFilter. A blur with no translucent fill looks like fog.
+- Keep blurred areas small: nav pill about 350x64, dock about 350x52, sheet only as tall as its content. Cost grows with area and sigma; on Android a full-screen BackdropFilter over a scrolling list drops frames. Never blur a whole screen or a list item.
+- Use at most 2 BackdropFilters on screen at once (nav + dock), 3 while a sheet is open (the sheet replaces the dock's visibility under the barrier, so it is still 2 in practice).
+- Wrap the wash in `RepaintBoundary` (it does not change while scrolling) and give scrollables `AppDims.bottomReserve(context, dock: true)` bottom padding so the last card clears the floating chrome.
+- Shadows in Flutter also paint under translucent fills (no inner clip), which tints the glass about 2-3% greyer. Accepted at 8% plum. If it ever shows, switch to a `ClipPath` with an even-odd hole; not needed now.
+- Chrome/web: BackdropFilter works with CanvasKit, so `flutter run -d chrome` shows the real glass. Test the fallback by setting `highContrast` in Chrome DevTools or via the Settings switch.
+- Light theme only. No dark mode yet.
+
+### Icons
+Rounded Material icons (`Icons.*_rounded` / `*_outlined`), 24px, `plum`. No emoji anywhere: no mood faces, no 👋. Mood and symptoms use words on chips.
+
+---
+
+## 5. Components
+
+**Card (`LumaCard`).** White, radius 24, hairline border, padding 20, no shadow. Highlighted variant (today's insight only): `peach` fill, no border. At most one highlighted card per screen.
+
+**Primary button.** `coral` fill, `plumInk` label (Inter 16/600), height 56, radius 16, full width. Pressed: overlay plumInk 8%. Disabled: `hairline` fill, `plumSoft` label (plumMuted on hairline is only 3.8:1). Loading: label swapped for an 18px plumInk spinner, width kept. One per screen.
+
+**Secondary button.** Tonal: `peach` fill, `plum` label, height 56, radius 16, no border.
+
+**Text button.** `iris` label, no fill. Used for "Skip", "Edit", "See all".
+
+**Destructive button.** `error` label on white with a 1.5px `error` border. Only in Profile and confirm dialogs.
+
+Flutter mapping: primary = `FilledButton`. Secondary = `OutlinedButton`, which the theme styles as tonal peach. Text = `TextButton`. Destructive = `OutlinedButton(style: AppButtonStyles.destructive)`. Don't use `FilledButton.tonal`, because it inherits the coral theme.
+
+**Chip (log choices).** Pill, height 40, horizontal padding 16. Unselected: white, 1px `outline`, plum label. Selected: `lilac` fill, 1.5px `iris` border, plum label, leading check icon. Multi-select for symptoms, single-select for mood, flow and energy. Flow chips also show 1 to 4 small drops before the label, so the levels don't rely on color.
+
+**Petal ring (`PetalRing`).** The signature visual. See section 6.
+
+**Phase badge.** Pill, phase fill, phase on-fill text, caption type: "Luteal phase". Predictions carry a small `tag`-radius "Estimate" badge (white, hairline border, plumMuted caption).
+
+**Bottom nav (glass, `bar` tier).** A floating pill, not a full-width bar: 20 from each side, 12 above the safe area, height 64, radius 999, `GlassSurface`. Indicator: solid `peach` pill (48 high) behind the active tab. Icons plum (outlined when inactive, filled when active). Labels: caption in `plumSoft`, active label in plum; always visible. Scrolling content passes under it; scrollables reserve `AppDims.bottomReserve(context)`.
+Tabs today: **Today · Calendar · Insights** (what the app has). Planned: **Today · Calendar · Log · Ask · Profile** (brief: Home, Calendar, Log, AI, Profile). "Today" and "Ask" say what you do there. "AI" names the technology, not the action.
+
+**Today dock (glass, `bar` tier).** Today only. A pill 52 high, 8 above the nav pill, same side margins. Left: the words "Log how today feels" (label, plum). Right: a 40px round coral button with a plumInk plus icon. The whole pill opens the day sheet for today. It replaces the old outlined "Log symptoms & mood" button, so Today gains no element.
+
+**Bottom sheet (glass, `panel` tier).** Top radius 32, drag handle 36x4 in `outline`, `GlassSurface` with `floatShadow`, barrier plum 28%. Content padding 20. The sheet is only as tall as its content (keeps the blurred area small). Fallback: solid #FFFBF8.
+
+**Time chip.** Pill, height 36, horizontal padding 14, `peach` fill, plum tabular label ("9:00 AM"). When its row is off: `hairline` fill, `plumSoft` label. Tapping opens the time picker (8.8).
+
+**Week cell.** Today's week strip. Tall pill 44x64, radius 999. Weekday letter (caption) over the date number (`calendarDay`), phase style from section 2 as the fill (same solid/dashed/tint rules as the Calendar), today = 2px plum ring, logged = 4px dot under the number. Selected is not a separate state: tapping opens the day sheet.
+
+**Snackbar.** Floating, `plum` background, `cream` text, radius 14. Copy says what happened: "Saved for Tue 12 Nov."
+
+**States (every screen):**
+- *Loading.* Local data is fast, so no spinner under 300ms. After that, show the layout with `peach` placeholder blocks (static, no shimmer). Network (AI only): three lavender dots that pulse at 1.2s. That's the only looping animation in the app.
+- *Empty.* One line explaining what's missing plus one button that fixes it. No illustration bigger than 96px.
+- *Error.* What went wrong, what to do, one "Try again" button. Text in `plum`, a 20px `error` icon. Never a full red screen.
+
+---
+
+## 6. Signature moment: the petal ring blooms
+
+**The cycle is drawn as a ring of petals, one per day. When you open Today, the petals open one by one up to today's petal, which lifts out with a light haptic.**
+
+Geometry (`PetalRing`, CustomPainter, Home size 280x280):
+- Petal count = the user's average cycle length (clamped 21 to 45). Day 1 sits at 12 o'clock and the petals run clockwise.
+- Each petal is a teardrop path from inner radius 0.58R to outer radius 0.92R, 2px gap between petals.
+- **Past days:** solid phase fill. Logged period days use Rosehip.
+- **Future days:** phase fill at 40% opacity, so the future looks fainter and less certain. Predicted period petals use Blush with a dashed Rosehip outline.
+- **Today:** reaches out to 1.0R, full phase fill, 2px `plum` outline.
+- **Centre:** "Day" (bodySmall, plumMuted), the number (`display`, plum), then the phase name (titleSmall).
+- Days with a saved log get a 3px plum dot at the petal's inner tip. The ring doubles as a log history.
+- The ring sits on a flat white `surface` disc (diameter 296, 1px `hairline`), so the pastel wash never muddies the petals. Until `PetalRing` exists, the current arc ring gets the same disc.
+
+Motion (the only orchestrated animation in the app):
+1. Plays on the first Today view of each calendar day, after "Log period start", and at the end of onboarding (the user's own ring is revealed).
+2. Future petals appear at once in their faint state.
+3. Past petals scale from 0 to 1 from their inner tip, clockwise, staggered 18ms, each 240ms easeOutCubic. Total length is capped at 900ms (the stagger shrinks for long cycles).
+4. Today's petal then grows to 1.0R (220ms, easeOutBack) and fires `HapticFeedback.lightImpact()`. After "Log period start", fire `HapticFeedback.mediumImpact()` instead.
+5. If `MediaQuery.disableAnimations` is true, draw the final state and still fire the haptic.
+
+It's built in code, not Rive or Lottie, because the petals must match the user's real data (cycle length, logged days, phases), which a pre-made file can't do. Nothing else in the app has entrance animations. Screens appear without fade or slide-in, and state changes use 150ms crossfades.
+
+---
+
+## 7. Copy voice
+
+- Plain, second person, short. "Your period may start in 6 days," not "Get ready, queen!"
+- Every prediction says it's an estimate: "Estimated," "may," "likely." Never "You are ovulating."
+- Buttons name the action: "Log period start", "Save today", "Ask a question", "Export my data". Never "Continue", "Get started" or "Submit".
+- Errors: what happened + what to do. "Couldn't save. Your phone may be out of storage. Free some space and try again."
+- Fertility estimates always come with: "Not a method of contraception."
+- No emoji in UI copy.
+
+---
+
+## 8. Screens
+
+Shared layout: cream scaffold (tab roots draw the `GlassWash` on top of it, see 4.1), side padding 20, no default AppBar on tab roots, bottom padding `AppDims.bottomReserve` so content clears the floating glass nav. The title is a `headline` in the scroll content, top padding 16. Pushed screens use the themed AppBar (cream, left title, rounded back icon).
+
+### 8.1 Onboarding (7 steps, one question per screen)
+
+Layout per step: top row with a 7-dot progress row (active dot is a coral 20x8 pill, others 8x8 hairline circles) and a "Back" text button. Below it, a `headline` question, a `bodySmall` hint, and the input. The primary button is pinned to the bottom (safe area + 16).
+
+| # | Headline | Hint | Input | Button |
+|---|---|---|---|---|
+| 1 | "Know where you are in your cycle" | "LUMA draws your cycle as a ring of petals and estimates what comes next. Your entries stay on this phone." | A **sample petal ring** (day 12 of 28, follicular) blooms once, with the caption under it: "Day 12 · Period in about 16 days". This is the hook: action, then result. | "Set up my cycle" |
+| 2 | "When did your last period start?" | "An approximate date is fine." | Inline month calendar (themed table_calendar), today and the past 120 days selectable | "Next: cycle length" |
+| 3 | "How long is your cycle, usually?" | "From the first day of one period to the first day of the next. Many people are between 24 and 35 days." | Horizontal number wheel 21 to 45, value in `stat` type + "days". Text button: "I'm not sure" sets 28 | "Next: period length" |
+| 4 | "How many days does your period last?" | "Count the days with any bleeding." | Wheel 2 to 10 | "Next: regularity" |
+| 5 | "Is your cycle regular?" | "This changes how much we trust the estimates." | 3 single-select chips: "Yes, about the same each time" / "It varies by a few days" / "I don't know" | "Next: your goals" |
+| 6 | "What do you want LUMA for?" | "Pick any." | Multi chips: "Know when my period comes" / "Understand my moods" / "Track symptoms" / "Learn about my cycle" / "Trying to conceive" | "Next: privacy" |
+| 7 | "Your data, your phone" | (none) | Card with 3 short lines and rounded icons: "Your entries are saved only on this phone." / "Nothing is shared unless you ask the assistant a question, and we'll ask you first." / "You can export or delete everything in Profile." Required checkbox: "I understand predictions are estimates, not medical advice or contraception." | "Draw my cycle" (disabled until checked) |
+
+After step 7: full-screen cream, the user's **real** petal ring blooms (signature moment) with "Day {n}" and the status line under it, then the primary button "Go to Today". Paywall slot goes here later.
+States: saving, the button shows a spinner. Save error: snackbar "Couldn't save your answers. Try again." and stay on step 7.
+
+### 8.2 Today (Home)
+
+Chrome (glass restyle, 2026-11-28): the Shell draws `GlassWash` behind the page, the glass nav pill floats at the bottom, and the glass dock floats 8 above it. The scroll area reserves `AppDims.bottomReserve(context, dock: true)`.
+
+Top to bottom:
+1. Row: greeting `title` "Good morning" / "Good afternoon" / "Good evening" (no name, since we don't collect one) and date in bodySmall, colour `plumSoft` (it sits on the wash) ("Thursday, 28 November"). Right side: a 44px round settings icon button (rounded Material icon, plum) opening Settings, until the Profile tab exists, then the right side is empty. Changed: today the date is `titleMedium` with a stock gear.
+2. **Week strip**: 7 week cells (Monday first, the current week), spaced evenly across the width, 16 above the ring. Tap = day sheet for that day (future days: the section 8.3 snackbar). Shows at a glance which days were period / predicted / fertile this week. (Pill-cell pattern borrowed from Bevel; the content and shape rules are ours.)
+2b. **Petal ring**, 280px, centred, 24 above and below, on its white disc (section 6).
+3. Status line in `title`, centred: "Period may start in 6 days" / "Period may start tomorrow" / "Period expected today" / "Period is 3 days later than estimated" / on period: "Period day 2". Under it in bodySmall plumSoft: the date ("Estimated for Wed 4 Dec") + "Estimate" badge.
+4. Primary button, contextual: not on period: "Log period start". On period: "Log period end".
+5. **Today's insight**, the highlighted peach card: phase badge + 2 lines. Examples: luteal: "Energy often dips in the days before a period. Earlier nights can help." Follicular: "Many people feel more energy now as estrogen rises." Text button "Ask about this" opens Ask with the question prefilled.
+6. **Quick log** = the glass dock (section 5), "Log how today feels". It opens the day sheet, whose first block is the mood chips (Calm, Happy, Low, Irritable, Anxious), then symptom chips. Changed: the quick-log card with chip rows is gone from the page; the same chips live one tap away in the sheet. Saved: snackbar "Saved for today."
+7. Row of 2 stat tiles inside one card (radius 16 tiles, one hairline between them, not two separate cards): "Fertile window (est.)" "Nov 29 – Dec 5", "Ovulation (est.)" "Dec 4". Under it in caption: "Estimates only. Not a method of contraception." Today the code shows two separate Cards with a coloured dot and the title "Ovulation" / "Fertile window": add "(est.)".
+8. Row link "Cycle history" with a chevron, which opens Insights.
+
+Removed from the current code: the outlined "Log symptoms & mood" button (the dock does it), the `Colors.black54` text, the stock `ListTile` phase card (replaced by the peach highlighted `LumaCard` with a phase badge and `phaseHint`), and the "Chances of getting pregnant are higher" / "Peak fertility today" copy (breaks section 7; use `phase_copy.dart`).
+
+States: **Empty** (no period yet): ring drawn with all petals in `peach` outline, centre "Day –". Status "Add your last period to see your cycle", button "Log period start" (opens the date picker). Insight and stat tiles hidden. **Error** (prefs unreadable): card "Couldn't load your entries. They are still saved on this phone." + "Try again".
+
+### 8.3 Calendar
+
+1. `headline` "Calendar" + right-aligned text button "Today" (jumps to the current month).
+2. Month header: Manrope titleSmall "November 2026", rounded chevron buttons. Weekday row in caption plumMuted (M T W T F S S, Monday first).
+3. Grid cells 44x44, number `calendarDay` (Inter 15/600), styles as in section 2 (solid / dashed / tint / Iris). Today: 2px plum ring outside whatever fill. Logged day: 4px dot under the number. Future days beyond the prediction: plum at 100%, no fill. Days outside the month: 35% opacity. **The month header, weekday row, grid and legend sit together in ONE flat white `LumaCard`** (changed: they used to sit straight on the background). Reason: the wash is coloured, and the pastel cells (Blush, Lilac) would lose their edge on a Blush or Lilac blob. White behind the cells keeps the phase colours exact.
+4. Legend: four rows with a cell sample + caption inside the same card, under a hairline: "Period", "Predicted period", "Fertile window (estimate)", "Ovulation (estimate)".
+5. Caption: "Tap a day to edit it. Future days can't be logged yet."
+
+Tapping a past day or today opens the day sheet (glass `panel`, section 5): title "Thursday, 14 November" (`title`). Order: mood chips (when opened from the dock), the switch "Period started this day", flow chips (None, Light, Medium, Heavy: the app stores 0 to 3), symptom chips, note field, then the primary "Save day". Changes from the current sheet: emoji removed from mood chips (words only; `moods` in app_state.dart must drop its emoji values), `SegmentedButton` replaced by chips, stock `SwitchListTile` replaced by the themed switch (iris track), default drag handle replaced by the 36x4 handle on the glass. Tapping a future day shows the snackbar "You can log today or earlier days."
+States: no data, legend still shown, caption above the grid: "Log your last period to see predictions." with the text button "Log period start".
+
+### 8.4 Log (today, full)
+
+1. `headline` "Today's log", date in bodySmall plumMuted, and a text button "Change day" (date picker, past only).
+2. Sections, each a card with a titleSmall header, in this order: **Flow** (None, Spotting, Light, Medium, Heavy), **Mood** (Calm, Happy, Low, Irritable, Anxious, Sensitive), **Energy** (Low, Steady, High), **Sleep** (stepper "7 h", 0 to 14 in 0.5 steps, `stat` type), **Pain** (Cramps, Headache, Back pain, Breast tenderness), **Skin** (Clear, Oily, Dry, Breakout), **Discharge** (None, Sticky, Creamy, Egg-white, Watery), **Activity** (Rest, Walk, Workout, Yoga), **Notes** (multiline field, placeholder "Anything else about today?").
+3. Pinned primary button: "Save today" (for another day: "Save Thu 14 Nov").
+
+States: unsaved changes + back shows a dialog "Leave without saving?" with "Keep editing" / "Discard". Saved: snackbar "Saved for today." Error: snackbar "Couldn't save. Try again."
+
+### 8.5 Ask (AI assistant)
+
+**Consent gate** (first open, and after consent is withdrawn): centred card. Headline "Ask about your cycle". Body: "To answer, LUMA sends your question and, if you allow it, a summary of your recent logs to our AI service. It isn't stored with your name. Answers are general health information, not a diagnosis." Toggle: "Include my cycle summary". Primary "Allow and ask", text button "Not now".
+
+Chat layout:
+1. Pushed-style header: `title` "Ask", text button "Clear".
+2. Pinned top note (caption, plumMuted, hairline bottom border): "General information only. For pain, heavy bleeding or anything urgent, contact a doctor."
+3. Empty chat: bodySmall "Try asking:" + 4 suggestion chips: "Why am I tired before my period?" / "What happens in the luteal phase?" / "Is a 35-day cycle normal?" / "What do my mood logs show?"
+4. Messages: user message right-aligned in a `peach` bubble (radius 16, bottom-right 4), plum text. Assistant reply has **no bubble**: plain body text on cream, led by a 16px lavender petal mark. Long answers read like a page, not a chat toy.
+5. Input bar (white, float shadow): field "Ask a question" + round coral send button with a plumInk arrow (48px).
+6. **Urgent symptoms reply** (decided on the server): a card with `error` 1.5px border, title "This could need care now", the body from the server, and the primary button "Find emergency numbers" (opens the local emergency info). No other card uses a red border.
+
+States: thinking, three pulsing lavender dots in the reply position. Offline: inline "You're offline. Connect to the internet to ask a question." Server error: "Couldn't get an answer. Try again." with a text button "Try again" under the failed message.
+
+### 8.6 Insights (from Today › Cycle history, and Profile)
+
+While Insights is a tab (today): `headline` "Insights" in the scroll content, no AppBar. When it becomes a pushed screen from Today, the AppBar title is "Your cycles". Glass chrome (wash, nav pill) is the same as Today; cards are flat white.
+1. Title as described above.
+2. **One** stat card with a 2x2 grid of tiles separated by hairlines (changed: four identical separate cards today): "Average cycle" **29** days, "Average period" **5** days, "Cycles logged" **6**, "Regularity" Fairly regular. Value in `stat` (the sentence-length regularity value in `title`), label in bodySmall, tabular.
+3. Card "Your cycles" (replaces the "Last cycles" bar chart): one row per cycle, newest first, borrowed from the WHOOP history-row pattern. Row = `titleSmall` "29 days" + bodySmall date range "26 Oct – 23 Nov" on the left, and under them a strip with **one 6px-tall rounded dash per day** (width fills the card, same dash width in every row so a longer cycle is a longer strip). Period days are Rosehip, all other days `hairline`; the current cycle ends in a Blush dashed outline dash for "today". Caption under the card: "Each dash is one day. Dark pink dashes are period days." Fewer than 6 rows show; "See all" text button after 6. The average is stated in the stat card, not drawn as a line. This removes the separate bar chart (same information, one element less).
+4. Card "Period length" (only when 2 or more periods have logged flow): a single row, "Your periods last 5 days on average", with the same dash style for the last 3 periods. If measured data is missing, the stat card says "Period length (setting)" as today.
+5. Card "Mood and symptoms by phase": rows = top 4 logged items, columns = 4 phases (with phase badges as headers), cells = circles sized by how often each item was logged. Caption under it: "Based on {n} logged days."
+
+States: fewer than 2 cycles: empty card "Log 2 periods to see your cycle length." with "Open calendar". No mood logs: "Log your mood for a few days to see patterns."
+
+### 8.7a Settings (exists today, pushed from the Today header gear)
+
+Pushed screen, plain cream, themed AppBar title "Settings". No glass here except sheets. List-row pattern from 8.7 (row height 56, hairline dividers, trailing value in labelSmall plumSoft, rounded chevron), in grouped flat cards, 16 apart:
+1. **Cycle** card: "Default cycle length" with the value in `stat`-sized text on the right ("28 days") and the coral slider under it (21 to 45); then "Period length" the same way (2 to 10). Caption: "Used until you have logged 2 or more cycles. Then your real average is used." Changed: bare sliders with `titleMedium` labels today.
+2. **Notifications** card: one row "Reminders" with the trailing value "2 on" / "Off" / "Blocked" (plumSoft) and a chevron, opening 8.8.
+3. **Appearance** card: one switch row "Reduce transparency" with sub-line "Turns off the frosted look. Helps on older phones." Drives `GlassScope`. (Also automatic when the phone's high contrast is on.)
+4. **Privacy** card: lock icon row "Your data stays on this phone" / "Nothing is uploaded or shared."
+5. Separate card with the destructive button "Delete all my data" (`AppButtonStyles.destructive`). Dialog as in 8.7.
+6. Footer caption: "LUMA 1.0.0 · Your entries are stored on this device."
+Changes versus the code: AppBar and sliders stay, but everything is grouped in cards, text styles come from `AppText`, the delete button uses the destructive style (stock red outline today), and the dialog uses the themed AlertDialog with "Cancel" / "Delete everything" (error colour).
+
+### 8.7 Profile
+
+`headline` "Profile", then grouped cards with list rows (row height 56, hairline dividers, trailing value in labelSmall plumMuted, rounded chevron):
+1. **Cycle**: "Cycle length" 28 days · "Period length" 5 days · "Regularity" It varies.
+1b. **Notifications**: "Reminders" (opens 8.8) · "Reduce transparency" (switch).
+2. **Premium**: placeholder row "LUMA Premium" (hidden until prices are set).
+3. **Privacy**: "AI assistant access" (switch, mirrors consent) · "Export my data" (shares a JSON file, snackbar "Export ready.") · "Privacy policy" · "Terms of use".
+4. **Danger zone**, no header word, just a separate card: destructive button "Delete all data". Dialog: title "Delete everything?", body "This removes all periods, logs and settings from this phone. It can't be undone.", buttons "Cancel" / "Delete everything" (error colour).
+5. Footer caption: "LUMA 1.0.0 · Your entries are stored on this device."
+
+### 8.8 Reminders
+
+**Purpose.** Let her choose which nudges LUMA sends, when, and how much they reveal on a lock screen. **Reached from** Settings › Notifications › "Reminders" (today) and Profile › Notifications (later). Pushed screen, plain cream, themed AppBar title "Reminders". No glass except the time picker sheet. Notifications are local: scheduled on the phone, no server, nothing leaves the device.
+
+**Layout, top to bottom** (side padding 20, 16 between cards):
+1. **Permission banner** (only when notifications are not allowed, see states below).
+2. **Reminders card**, one flat white `LumaCard`, 4 rows with hairline dividers (the row pattern, time chip + switch in one card, is borrowed from Cal AI's reminders list). Each row, min height 56: left, title (`label`) + sub-line (bodySmall, plumMuted on white); right, **time chip** then **switch**, 12 apart.
+   - Row 1 "Period coming soon", sub "Before your estimated start". When on, a second line inside the row shows a single-select group of 3 pill chips: "1 day", "2 days", "3 days" (default 2) with the label "Remind me" in bodySmall before them. Default: ON, 9:00 AM.
+   - Row 2 "Period expected today", sub "Plus one check if it's late". Default: ON, 9:00 AM.
+   - Row 3 "Daily log", sub "A nudge to log how you feel". Default: OFF, 9:00 PM. (A daily nudge is the easiest one to resent, so it is opt-in.)
+   - Row 4 "Fertile window (estimate)", sub "Estimate only. Not a method of contraception." Default: **OFF**, 9:00 AM.
+   Turning a row off dims its chip (hairline fill, plumSoft label) and hides row 1's day chips.
+3. **Discreet card**, flat white `LumaCard`: row "Discreet notifications" with switch, default **ON**; sub-line "The lock screen shows only “LUMA” and a neutral line. No health words." Below, 12 down: caption "Preview" and a **notification preview tile** (radius 16, cream fill, 1px hairline, padding 12): top line "LUMA" (caption, plumSoft) + "now" right-aligned; then title (label) and body (bodySmall) in the current mode, using the first enabled reminder (row 1 if none are on). Switching the mode crossfades the tile in 150ms. Pattern (a notification preview next to the time) borrowed from stoic.; our tile is flat, not a phone mock-up.
+4. Text button "Send a test notification" (only when allowed). Fires in 5 seconds using the current mode and the first enabled reminder's copy. Snackbar: "Test sent. Lock your phone to see it."
+5. Caption (plumMuted): "Reminders are scheduled on this phone. Dates move when you log a period. Estimates only."
+
+**Time picker (glass `panel` sheet).** Opens from any time chip. Drag handle, title "Remind me at" (`title`), two wheels (hours, minutes) 192 high, 12 or 24 hour to match the phone. The centre row sits on a solid `peach` band (radius 16); centre text `title` in plum, other rows plumSoft (they are on glass). Each wheel tick: `HapticFeedback.selectionClick()`. Primary "Save time", text button "Cancel". After save: snackbar "Reminder set for 9:00 AM." Fallback: solid panel.
+
+**Permission states** (checked on open and on every app resume):
+
+| State | What shows |
+|---|---|
+| Checking (over 300ms) | A static `peach` block, 72 high, where the banner goes. Rows in the disabled look. |
+| Not asked yet | Banner = the screen's one highlighted `peach` card: title "Allow notifications to get reminders", body "LUMA sends reminders from this phone. Nothing leaves it.", primary button "Allow notifications" (opens the system prompt). Rows are shown in the disabled look (outline switch track, hairline chips). Tapping any row also opens the prompt; if she allows, that row's change applies. Nothing is scheduled before she allows. We never ask on launch or in onboarding. |
+| Allowed | No banner. Rows are live. On the first allow, rows 1 and 2 turn on with their defaults and the snackbar says "Reminders are on." |
+| Denied | Banner (white card, 20px `error` icon, plum text): title "Notifications are blocked for LUMA", body "Turn them on in your phone's settings to get reminders.", secondary button "Open phone settings". Rows in the disabled look. On return to the app the status is re-checked and the banner disappears if she allowed it. |
+
+**Other states.**
+- *Empty* (no period logged yet): rows 1, 2 and 4 are disabled, with an inline note under the card: "Add your last period to turn on period reminders." and a text button "Log period start". Rows 3 and the discreet switch still work.
+- *Error* (scheduling failed): the switch snaps back and the snackbar says "Couldn't set this reminder. Check that notifications are allowed for LUMA, then try again." Same message for a failed time change.
+- *Loading*: see "Checking" above. The screen otherwise opens at once, since the settings are stored on the phone.
+
+**Notification copy.** All estimates, "may", no emoji, never "you are ovulating". Fertility copy never claims contraception and carries the disclaimer. Dates use the phone's short date format ("Wed 4 Dec"); `{n}` is 2 or 3 (1 reads "tomorrow").
+
+| Type | Normal title | Normal body |
+|---|---|---|
+| Period coming soon | "Period may start in {n} days" / "Period may start tomorrow" | "Estimated for {date}. Cycles vary by a few days." |
+| Period expected today | "Period may start today" | "This is an estimate. Tap to log it when it starts." |
+| Late check (once, 2 days after the estimate, only if no period is logged by then) | "Period may be running late" | "No period logged yet. Cycles often shift by a few days. Tap to log it when it starts." |
+| Daily log | "How was today?" | "Take a minute to log your mood and symptoms." |
+| Fertile window | "Fertile window may start soon" | "Estimated to start around {date}. This is an estimate, not a method of contraception." |
+
+**Discreet mode** (default ON). Title is always "LUMA". No health word anywhere on the lock screen: no period, cycle, fertile, ovulation, pregnant, flow, symptoms, and no date.
+
+| Type | Discreet body |
+|---|---|
+| Period coming soon | "Your week ahead is ready." |
+| Period expected today | "Today's note is ready." |
+| Late check | "You have an update in LUMA." |
+| Daily log | "Take a minute for your daily note." |
+| Fertile window | "You have an update in LUMA." |
+
+Discreet rules for the build: the notification channel is named "Reminders" (that name shows in Android settings); the small icon is the plain app mark, not a drop or flower; on Android the lock-screen visibility is `private` with the same generic text as the public version; no badge count; tapping any notification opens Today (never a health screen). The in-app screen may use health words because the app itself is behind the phone's own lock.
+
+**Scheduling rules** (what the coder must make true; the logic is the coder's):
+- Notification ids are fixed per type, so a change replaces the old one.
+- Everything is rescheduled when a toggle, time or "days before" changes, when a period start is added or removed, when cycle settings change, and on app start. Dates in the past are never scheduled.
+- Daily log: schedule the next 14 days one by one; cancel today's once today is logged.
+- The late check is cancelled the moment a period start is logged.
+- Android: inexact scheduling is enough (daily resolution); do not request the exact-alarm permission.
+- Needs packages that are not in pubspec yet: `flutter_local_notifications` and `timezone` (+ `flutter_timezone`), plus a way to open system settings (`app_settings` or `permission_handler`). Ask the user before adding them.
+- French and Arabic copy will follow; keep every string in one `ReminderCopy` class so discreet mode stays a one-line switch per language.
+
+---
+
+## 9. Defaults we checked and changed
+
+| Default | What we did | Why |
+|---|---|---|
+| Identical rounded cards with a soft grey shadow | Cards are flat with a hairline. Only floating layers get a plum-tinted shadow. Radius goes down by nesting level (32/24/16). | Shadow should mean "on top", and grey shadows turn muddy on cream. |
+| Gradient washes (**changed 2026-11-28**: was "no gradients anywhere") | One static background wash of three radial pastel blobs, behind the tab roots only (3 today, 5 planned). Its top blob follows the phase. Still no gradients on buttons, cards, the ring or charts. | The user asked for a frosted-glass look, and glass needs colour behind it to blur; over flat cream it is just a white bar. The wash is functional (it is what the glass blurs), static, pastel-only (it can't look more certain than the estimate) and kept out of every data surface. Ring and calendar cells sit on white so phase colours stay exact. |
+| Flat cards, shadow only on floating layers (**changed 2026-11-28**: was "no glass, cards flat") | Glass is allowed, but only on layers that float over content: nav pill, Today dock, sheets, popovers, time picker. Content cards stay flat white with a hairline. | Glass everywhere would put text and numbers on moving, coloured backgrounds. Limiting it to floating chrome keeps the app readable and calm, and the blurred areas small (Android performance). |
+| Frosted-glass cliché (white blur bar on a gradient) | Glass tokens have a contrast budget (plumSoft on glass, never plumMuted), a dark 8% outer edge so it reads on a light screen, a solid fallback, and a Reduce transparency switch. | Glass trends fail accessibility first. The numbers are in 4.1. |
+| Emoji as icons (mood faces, the old "Welcome 👋") | Word chips + rounded line icons. | Emoji render differently per OS and read as childish. The brief says "never childish". |
+| ALL-CAPS eyebrows | Sentence case everywhere. | |
+| One accent-coloured word in a headline | Headlines are all plum. | Coral is reserved for actions. |
+| Fade/slide on everything | Only the petal bloom moves. | One signature moment, the rest quiet. |
+| Cream + terracotta | The cream background is required by the brief. To keep it from feeling like the cliché: sans-serif only (Manrope/Inter), coral leans pink not brick, and the phase palette (apricot, lilac, sage, rosehip) brings the botanical world. | The brief is fixed. The difference comes from the type and the petal system. |
+| Stock Material | Custom ColorScheme, tonal secondary buttons, coral buttons with dark labels (not white), floating glass nav pill with a peach indicator (not `NavigationBar`), iris switches, no AppBar on tab roots. | The old theme was `ColorScheme.fromSeed` with stock components. |
+| Reminders as a stock settings list | Time chip + switch rows in one card, a live preview of the lock-screen text, and discreet mode ON by default. | In Morocco and the Gulf a visible "period" notification can out someone. Privacy is the product feature here, not a footnote. |
+
+### Mobbin references (patterns borrowed, never layouts, assets or copy)
+
+| Source | Pattern we took | What is ours |
+|---|---|---|
+| Bevel, cycle home (mobbin.com/screens/837cf9c8-00d6-422c-9394-a191efb41c36) | Week strip of tall pill day cells; soft pink/lavender wash behind content; floating glass nav + bar | Cell content and states (our phase styles), phase-tinted wash, the dock's purpose and copy, the petal ring |
+| Bevel, log past periods (mobbin.com/screens/4e7f7d11-be57-4657-83db-962cb8faf4b3) | Pill-shaped day cells and a rounded sheet for editing days | Day sheet content; calendar grid stays circles |
+| WHOOP, your cycles (mobbin.com/screens/2785564f-9ef2-4d18-a81d-96ae5d12142b) | History rows with one small dash per day | Light theme, only period days coloured, text legend |
+| WHOOP, cycle calendar (mobbin.com/screens/053a3980-d67a-4f93-a8f6-0ad18d6f66fb) | Translucent popover for day actions; phase legend | Popover is the glass `bar` tier, reserved for later; legend is inside the calendar card |
+| Alan (mobbin.com/screens/1d8e8577-abc5-4234-8d8e-ebdfd43eae92) | Frosted floating pill tab bar on a warm light screen | Tab set, peach indicator, edge and contrast tokens |
+| Breathwrk (mobbin.com/screens/6e621f11-8e81-4a8a-9379-ed1382943699) | Translucent calendar card, and a pill nav | We keep the calendar card opaque for legibility |
+| Cal AI, tracking reminders (mobbin.com/screens/6d5fa266-0c37-4046-8f09-5f66ba2ad8db) | Rows with time chip + toggle in one card | Four cycle-specific reminders, days-before chips, discreet preview |
+| stoic. (mobbin.com/screens/96c48da3-a75f-4fd7-a7a3-d312ea6b2222) | Time wheel with a notification preview | Glass sheet, flat preview tile |
+| Lifesum (mobbin.com/screens/8959f225-4794-4ac1-9d93-e1330194af09), TIDE (mobbin.com/screens/3a6e3571-22fe-4659-80ac-7249374e4947), Calm (mobbin.com/screens/be27f2a0-c79f-4e78-b917-0e7ed2e50db0) | Cited by the user, not opened by the designer (no local image); nothing is taken from them | n/a |
+| Stock period-tracker big-circle home | Discrete petals, one per day, with log dots. Not a smooth progress arc. | Recognisable and specific to LUMA. Doesn't copy another tracker. |
+| Generic copy ("Get started", "Continue") | Every button names its action ("Set up my cycle", "Draw my cycle", "Log period start"). | |
+
+---
+
+## 10. Dependencies
+
+- **Fonts: bundled, no `google_fonts` package** (changed 2026-11-28). Download the Manrope and Inter TTFs into `assets/fonts/` and declare both families under `flutter: fonts:` in pubspec.yaml (weights 400, 500, 600, 700). `AppText` already uses the family names 'Manrope' and 'Inter'. Why: it works offline, never contacts a font server (important for a privacy-first health app), and adds no dependency. Until the files are added, the phone's system font shows.
+- Reminders (not installed yet, ask the user first): `flutter_local_notifications`, `timezone`, `flutter_timezone`, and `app_settings` or `permission_handler` to open system settings.
+- Haptics come from `flutter/services.dart` (no package).
+- No Rive or Lottie: the signature animation is a CustomPainter + AnimationController.

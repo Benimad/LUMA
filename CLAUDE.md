@@ -1,0 +1,56 @@
+# LUMA (working name): project instructions
+
+Full product brief: `design/BRIEF.md`. Design system: `design/DESIGN.md`.
+
+## The app
+
+- Idea: a warm, premium cycle tracker with an AI assistant that explains your own logged patterns (education only, never diagnosis).
+- Audience: women 18-40 - Markets: global (start: US / France / Morocco)
+- The one feature: open the app -> see your cycle day, phase and next-period estimate at a glance, and ask the AI "why do I feel like this today?".
+- Price (decided 2026-11-28): monthly $7.99 and annual $39.99 with a 7-day free trial. Freemium: tracking is free; expanded AI, advanced insights and weekly AI reports are Premium.
+- "LUMA" is a working name until trademark / App Store checks are done.
+
+## Stack
+
+- Flutter (Dart). iOS + Android.
+- Supabase (auth, Postgres with RLS on every private table, Edge Functions). Decided 2026-11-28.
+- RevenueCat (`purchases_flutter`, `purchases_ui_flutter`) for subscriptions and the paywall.
+- AI calls go through a Supabase Edge Function in `supabase/functions/`. API keys never go in the app. AI provider: not chosen yet, so ask the user.
+- Never copy Flo or any other app's name, logo, assets or copy.
+- The developer is on Windows with no Mac. iOS builds run on Codemagic (a Mac in the cloud) and go to TestFlight; testing happens on a real iPhone.
+- Day-to-day UI work runs in Chrome or on an Android emulator.
+
+## Commands
+
+- Run in Chrome: `flutter run -d chrome` (or pick the Android emulator with `flutter devices`)
+- Checks after every change: `flutter analyze`, then `flutter test` when tests exist
+- Format: `dart format .`
+- Dependencies: `flutter pub get`
+- iOS build: push to the repository connected to Codemagic, which signs the app and uploads it to TestFlight
+
+## The team and the order
+
+Work in this order. Don't start a step while the step before it is failing.
+
+1. Design: the `ui-ux-designer` subagent writes or updates `design/DESIGN.md` and `lib/theme/app_theme.dart` before any new screen.
+2. Build: the `app-coder` subagent makes one small change at a time, following DESIGN.md.
+3. Test: the `qa-tester` subagent runs after every feature or fix. If it reports a failure, fix it before building anything new.
+4. Store check: the `app-review-guard` subagent audits the app and the metadata before every submission and after any rejection.
+
+## Decisions that belong to the user
+
+Stop and ask before you: change the idea or the one feature, name the app, set or change prices, add a paid service, submit anything to Apple, or delete files.
+
+## Rules
+
+- Keep changes small, and run `flutter analyze` after each one.
+- Before the first photo upload, explain in one sentence that the photo goes to [AI PROVIDER], and ask for permission.
+- `ios/Runner/Info.plist` has clear purpose strings for the camera and the photo library.
+- Restore purchases, the privacy policy and the terms are always reachable from the app.
+- No placeholder text or dead links in anything sent to Apple.
+- Every screen handles loading, error and empty states in plain words.
+- Reply to the user in their language (Darija, French or English). Keep code, commands and file names in English.
+
+## Lessons
+
+Read `LESSONS.md` at the start of every session. After any bug that reached the user, any failed test, or any App Store rejection, add one line to it: the rule that would have prevented it.
