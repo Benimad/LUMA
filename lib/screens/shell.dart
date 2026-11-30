@@ -1,3 +1,5 @@
+import 'package:phosphor_icons/phosphor_icons.dart';
+
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
@@ -73,23 +75,23 @@ class _ShellState extends State<Shell> {
                       onTap: _select,
                       items: const [
                         BottomNavigationBarItem(
-                          icon: Icon(Icons.today_outlined),
+                          icon: Icon(PhosphorIconsRegular.calendarCheck),
                           label: 'Today',
                         ),
                         BottomNavigationBarItem(
-                          icon: Icon(Icons.calendar_month_outlined),
+                          icon: Icon(PhosphorIconsRegular.calendarBlank),
                           label: 'Calendar',
                         ),
                         BottomNavigationBarItem(
-                          icon: Icon(Icons.insights_outlined),
+                          icon: Icon(PhosphorIconsRegular.chartLine),
                           label: 'Insights',
                         ),
                         BottomNavigationBarItem(
-                          icon: Icon(Icons.auto_stories_outlined),
+                          icon: Icon(PhosphorIconsRegular.bookOpenText),
                           label: 'Advice',
                         ),
                         BottomNavigationBarItem(
-                          icon: Icon(Icons.chat_bubble_outline_rounded),
+                          icon: Icon(PhosphorIconsRegular.chatCircleText),
                           label: 'Messages',
                         ),
                       ],

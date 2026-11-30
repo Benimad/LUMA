@@ -1,3 +1,4 @@
+import 'package:cycle_app/data/repositories/preferences_app_repository.dart';
 import 'package:cycle_app/app_state.dart';
 import 'package:cycle_app/widgets/daily_plan.dart';
 import 'package:flutter/material.dart';
@@ -9,7 +10,7 @@ void main() {
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({'foodStyle': 'Vegan'});
-    final state = await AppState.load();
+    final state = await AppState.load(await PreferencesAppRepository.create());
     final date = DateTime(2026, 11, 28);
     await tester.pumpWidget(
       MaterialApp(

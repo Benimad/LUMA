@@ -159,6 +159,7 @@ The wash stays in every case (it is only colour). Only the blur and the transluc
 - Light theme only. No dark mode yet.
 
 ### Icons
+Update 2026-11-30: use the regular weight from Phosphor Icons for app-authored UI icons, with existing sizing and semantic labels. `phosphor_icons` is used because the installed Flutter SDK requires the compatible package. System-provided control icons may remain platform defaults.
 Rounded Material icons (`Icons.*_rounded` / `*_outlined`), 24px, `plum`. No emoji anywhere: no mood faces, no 👋. Mood and symptoms use words on chips.
 
 ---
@@ -261,6 +262,10 @@ After step 7: full-screen cream, the user's **real** petal ring blooms (signatur
 States: saving, the button shows a spinner. Save error: snackbar "Couldn't save your answers. Try again." and stay on step 7.
 
 ### 8.2 Today (Home)
+
+Reference review, 2026-11-30: [Flo's Today screen](https://mobbin.com/screens/a9b24b05-811b-4a77-9cef-91beb6a51b84) and [calendar](https://mobbin.com/screens/bb8fe7ef-35a5-4235-8313-f266beea2659) were inspected on Mobbin as iOS screenshots. Their useful interaction patterns are an immediately visible cycle estimate, a week overview and quick logging actions. LUMA keeps its own type, phase colours, wording, navigation and illustrations. Put the estimate above the cycle-day disc so the primary answer is visible sooner; use a compact solid peach disc for the cycle day. These choices are LUMA adaptations, not extracted Flo tokens. The reference images do not establish Android layouts or interactions.
+
+Updated direction, 2026-11-30: the user requested closer visual fidelity to the Flo references. The Today week strip now places weekday labels above circular day markers, with a small dot below for logged days. Retain accessible text and the existing cycle data behaviour. The visible screenshots do not establish Flo's underlying algorithms or all application states.
 
 Chrome (glass restyle, 2026-11-28): the Shell draws `GlassWash` behind the page, the glass nav pill floats at the bottom, and the glass dock floats 8 above it. The scroll area reserves `AppDims.bottomReserve(context, dock: true)`.
 

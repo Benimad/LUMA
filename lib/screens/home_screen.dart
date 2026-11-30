@@ -1,3 +1,5 @@
+import 'package:phosphor_icons/phosphor_icons.dart';
+
 import 'dart:math' as math;
 import 'dart:ui' show PathMetric;
 
@@ -101,14 +103,6 @@ class HomeScreen extends StatelessWidget {
           if (state.goal == 'Follow my pregnancy')
             PregnancyOverview(state: state)
           else ...[
-            Center(
-              child: _RingDisc(
-                cycleDay: state.energyMode ? state.energyFor(today) : cd,
-                energyMode: state.energyMode,
-                phase: phase,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.xl),
             Text(status, style: AppText.title, textAlign: TextAlign.center),
             if (sub != null) ...[
               const SizedBox(height: AppSpacing.xs),
@@ -124,32 +118,40 @@ class HomeScreen extends StatelessWidget {
               ),
             ],
             const SizedBox(height: AppSpacing.lg),
+            Center(
+              child: _RingDisc(
+                cycleDay: state.energyMode ? state.energyFor(today) : cd,
+                energyMode: state.energyMode,
+                phase: phase,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.lg),
           ],
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (state.goal != 'Follow my pregnancy')
                 _Shortcut(
-                  icon: Icons.water_drop_outlined,
+                  icon: PhosphorIconsRegular.drop,
                   label: onPeriod ? 'Edit period' : 'Log period start',
                   action: () => onPeriod
                       ? showDaySheet(context, state, e.lastStart ?? today)
                       : pickPeriodStart(context, state),
                 ),
               _Shortcut(
-                icon: Icons.favorite_border_rounded,
+                icon: PhosphorIconsRegular.heart,
                 label: 'Log how today feels',
                 action: () =>
                     showDaySheet(context, state, today, moodFirst: true),
               ),
               _Shortcut(
-                icon: Icons.add_rounded,
+                icon: PhosphorIconsRegular.plus,
                 label: 'Symptoms',
                 action: () => showDaySheet(context, state, today),
               ),
               if (state.goal == 'Trying to conceive')
                 _Shortcut(
-                  icon: Icons.science_outlined,
+                  icon: PhosphorIconsRegular.testTube,
                   label: 'Log test',
                   action: () =>
                       showDaySheet(context, state, today, testFirst: true),
@@ -304,7 +306,7 @@ class _Header extends StatelessWidget {
           backgroundColor: const Color(0xfffff6f9),
           foregroundColor: const Color(0xffa42958),
           child: name.trim().isEmpty
-              ? const Icon(Icons.person_outline_rounded)
+              ? const Icon(PhosphorIconsRegular.user)
               : Text(name.trim().characters.first.toUpperCase()),
         ),
       ),
@@ -318,7 +320,7 @@ class _Header extends StatelessWidget {
       IconButton(
         tooltip: 'Open calendar',
         onPressed: onCalendar,
-        icon: const Icon(Icons.calendar_month_outlined),
+        icon: const Icon(PhosphorIconsRegular.calendarBlank),
       ),
     ],
   );
@@ -350,44 +352,45 @@ class _WeekStrip extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         for (var i = 0; i < 7; i++)
-          Builder(
-            builder: (context) {
-              final day = addDays(monday, i);
-              final type = state.energyMode
-                  ? (state.isPeriodStart(day) ||
-                            (state.logFor(day)?.flow ?? 0) > 0
-                        ? DayType.period
-                        : DayType.none)
-                  : engine.typeOf(day);
-              final isFuture = day.isAfter(today);
-              return _WeekCell(
-                day: day,
-                type: type,
-                isToday: diffDays(day, today) == 0,
-                hasLog: state.logFor(day) != null,
-                onTap: () {
-                  if (isFuture) {
-                    ScaffoldMessenger.of(context)
-                      ..hideCurrentSnackBar()
-                      ..showSnackBar(
-                        const SnackBar(
-                          content: Text('You can log today or earlier days.'),
-                        ),
-                      );
-                    return;
-                  }
-                  showDaySheet(context, state, day);
-                },
-              );
-            },
+          Expanded(
+            child: Builder(
+              builder: (context) {
+                final day = addDays(monday, i);
+                final type = state.energyMode
+                    ? (state.isPeriodStart(day) ||
+                              (state.logFor(day)?.flow ?? 0) > 0
+                          ? DayType.period
+                          : DayType.none)
+                    : engine.typeOf(day);
+                final isFuture = day.isAfter(today);
+                return _WeekCell(
+                  day: day,
+                  type: type,
+                  isToday: diffDays(day, today) == 0,
+                  hasLog: state.logFor(day) != null,
+                  onTap: () {
+                    if (isFuture) {
+                      ScaffoldMessenger.of(context)
+                        ..hideCurrentSnackBar()
+                        ..showSnackBar(
+                          const SnackBar(
+                            content: Text('You can log today or earlier days.'),
+                          ),
+                        );
+                      return;
+                    }
+                    showDaySheet(context, state, day);
+                  },
+                );
+              },
+            ),
           ),
       ],
     );
   }
 }
 
-/// Tall pill, 44x64. Same fill rules as the Calendar (solid / dashed / tint).
-/// Today = 2px plum ring outside the fill. Logged = 4px dot under the number.
+/// Weekday over a circular date marker, with a dot for logged days.
 class _WeekCell extends StatelessWidget {
   const _WeekCell({
     required this.day,
@@ -407,7 +410,6 @@ class _WeekCell extends StatelessWidget {
   Widget build(BuildContext context) {
     final style = AppPhase.forDay(type);
     final numberColor = style?.onFill ?? AppColors.plum;
-    final letterColor = style?.onFill ?? AppColors.plumSoft;
     final label =
         '${DateFormat('EEEE d MMMM').format(day)}${_dayTypeWords(type)}';
     return Semantics(
@@ -418,55 +420,46 @@ class _WeekCell extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Container(
+        child: SizedBox(
           width: AppDims.weekCellWidth,
-          height: AppDims.weekCellHeight,
-          padding: const EdgeInsets.all(3),
-          decoration: isToday
-              ? BoxDecoration(
-                  borderRadius: AppRadii.pillAll,
-                  border: Border.all(color: AppColors.plum, width: 2),
-                )
-              : null,
-          child: CustomPaint(
-            foregroundPainter: style?.dashedOutline == null
-                ? null
-                : _DashedPillPainter(style!.dashedOutline!),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: style?.fill,
-                borderRadius: AppRadii.pillAll,
+          height: 72,
+          child: Column(
+            children: [
+              Text(
+                DateFormat.E().format(day).substring(0, 1),
+                style: AppText.caption.copyWith(color: AppColors.plumSoft),
               ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    DateFormat.E().format(day).substring(0, 1),
-                    style: AppText.caption.copyWith(color: letterColor),
+              const SizedBox(height: 2),
+              SizedBox(
+                width: 36,
+                height: 36,
+                child: CustomPaint(
+                  foregroundPainter: style?.dashedOutline == null
+                      ? null
+                      : _DashedPillPainter(style!.dashedOutline!),
+                  child: Container(
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: style?.fill ?? (isToday ? Colors.white : null),
+                      border: isToday
+                          ? Border.all(color: AppColors.plum, width: 1.5)
+                          : null,
+                    ),
+                    child: Text(
+                      '${day.day}',
+                      style: AppText.calendarDay.copyWith(color: numberColor),
+                    ),
                   ),
-                  Text(
-                    '${day.day}',
-                    style: AppText.calendarDay.copyWith(color: numberColor),
-                  ),
-                  SizedBox(
-                    height: 8,
-                    child: hasLog
-                        ? Align(
-                            alignment: Alignment.topCenter,
-                            child: Container(
-                              width: 4,
-                              height: 4,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: numberColor,
-                              ),
-                            ),
-                          )
-                        : null,
-                  ),
-                ],
+                ),
               ),
-            ),
+              const SizedBox(height: 3),
+              if (hasLog)
+                const CircleAvatar(
+                  radius: 2,
+                  backgroundColor: AppColors.plumSoft,
+                ),
+            ],
           ),
         ),
       ),
@@ -522,16 +515,12 @@ class _RingDisc extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    width: 224,
-    height: 224,
+    width: AppDims.homeDayDisc,
+    height: AppDims.homeDayDisc,
     alignment: Alignment.center,
     decoration: const BoxDecoration(
       shape: BoxShape.circle,
-      gradient: LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [Color(0xffffc6da), Color(0xfff799bb), Color(0xfff188ad)],
-      ),
+      color: AppColors.peach,
     ),
     child: Column(
       mainAxisSize: MainAxisSize.min,
@@ -637,7 +626,7 @@ class _LinkRow extends StatelessWidget {
               children: [
                 Expanded(child: Text(label, style: AppText.label)),
                 const Icon(
-                  Icons.chevron_right_rounded,
+                  PhosphorIconsRegular.caretRight,
                   color: AppColors.plumSoft,
                 ),
               ],

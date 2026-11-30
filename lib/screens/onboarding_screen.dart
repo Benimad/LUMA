@@ -1,3 +1,5 @@
+import 'package:phosphor_icons/phosphor_icons.dart';
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../app_state.dart';
@@ -18,17 +20,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   String? goal;
   String? pattern;
   String tryingDuration = '';
+  String tryingFeeling = '';
+  String tryingTiming = '';
   static const tryingGoal = 'Trying to conceive';
   List<int> get pages => [
     0,
     1,
     2,
-    if (goal == tryingGoal) 3,
+    if (goal == tryingGoal) ...[9, 10, 3],
     if (goal == pregnancyGoal)
       8
     else ...[
       4,
-      if (pattern == null || pattern == 'Regular') 5,
+      if (pattern != 'No periods right now') 5,
     ],
     if (goal != pregnancyGoal) 6,
     7,
@@ -58,17 +62,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     if (saving) return;
     setState(() => saving = true);
     try {
-      final date = goal != pregnancyGoal && pattern == 'Regular' ? start : null;
+      final date = goal != pregnancyGoal && pattern != 'No periods right now'
+          ? start
+          : null;
       await widget.state.completeOnboarding(
         lastPeriod: date,
         dueDate: goal == pregnancyGoal ? dueDate : null,
         cycle: cycle,
         period: period,
-        energyMode: date == null,
+        energyMode: date == null || pattern != 'Regular',
         moveMinutes: minutes,
         foodStyle: diet,
         goal: goal!,
         tryingDuration: goal == tryingGoal ? tryingDuration : '',
+        tryingFeeling: goal == tryingGoal ? tryingFeeling : '',
+        tryingTiming: goal == tryingGoal ? tryingTiming : '',
         displayName: name.text.trim(),
       );
     } catch (_) {
@@ -96,7 +104,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       leading: Icon(icon, color: pink),
       title: Text(label, style: AppText.label),
       trailing: Icon(
-        selected ? Icons.check_circle : Icons.circle_outlined,
+        selected
+            ? PhosphorIconsRegular.checkCircle
+            : PhosphorIconsRegular.circle,
         color: selected ? pink : Colors.grey,
         size: 20,
       ),
@@ -140,13 +150,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ? 'Your plan is ready'
           : 'Your plan is ready, $firstName',
       'When is your due date?',
+      'How are you feeling about trying?',
+      'What is your timeline?',
     ];
     final icons = [
-      Icons.water_drop_outlined,
-      Icons.bolt_outlined,
-      Icons.spa_outlined,
-      Icons.favorite_border,
-      Icons.child_care,
+      PhosphorIconsRegular.drop,
+      PhosphorIconsRegular.lightning,
+      PhosphorIconsRegular.flowerLotus,
+      PhosphorIconsRegular.heart,
+      PhosphorIconsRegular.baby,
     ];
     final goals = [
       'Track my cycle',
@@ -177,7 +189,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         IconButton(
                           tooltip: 'Back',
                           onPressed: saving ? null : () => move(-1),
-                          icon: const Icon(Icons.arrow_back_ios_new, size: 20),
+                          icon: const Icon(
+                            PhosphorIconsRegular.caretLeft,
+                            size: 20,
+                          ),
                         )
                       else
                         Text(
@@ -197,13 +212,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         ),
                       ),
                       const SizedBox(width: 14),
-                      if (step == 1 || step == 3 || step == 5 || step == 8)
+                      if ([1, 3, 5, 8, 9, 10].contains(step))
                         TextButton(
                           onPressed: () {
                             if (step == 1) name.clear();
                             if (step == 8) dueDate = null;
                             if (step == 5) start = null;
                             if (step == 3) tryingDuration = '';
+                            if (step == 9) tryingFeeling = '';
+                            if (step == 10) tryingTiming = '';
                             move(1);
                           },
                           child: const Text('Skip'),
@@ -253,8 +270,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                     children: [
                                       Icon(
                                         step == 0
-                                            ? Icons.shield_outlined
-                                            : Icons.check_circle_outline,
+                                            ? PhosphorIconsRegular.shieldCheck
+                                            : PhosphorIconsRegular.checkCircle,
                                         color: step == 0 ? Colors.white : pink,
                                         size: 52,
                                       ),
@@ -283,14 +300,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       const SizedBox(height: 24),
                       if (step == 0) ...[
                         const ListTile(
-                          leading: Icon(Icons.lock_outline, color: pink),
+                          leading: Icon(PhosphorIconsRegular.lock, color: pink),
                           title: Text('Your entries stay on this device.'),
                           subtitle: Text(
                             'LUMA saves your cycle dates and check-ins locally.',
                           ),
                         ),
                         const ListTile(
-                          leading: Icon(Icons.tune, color: pink),
+                          leading: Icon(
+                            PhosphorIconsRegular.slidersHorizontal,
+                            color: pink,
+                          ),
                           title: Text('You decide what to share.'),
                           subtitle: Text(
                             'Skip your name or period dates. Delete your entries anytime in Settings.',
@@ -367,6 +387,30 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             );
                           },
                         ),
+                      if (step == 9)
+                        for (final value in [
+                          'Excited',
+                          'A little unsure',
+                          'Worried or stressed',
+                          'A mix of feelings',
+                        ])
+                          option(
+                            value,
+                            PhosphorIconsRegular.heart,
+                            tryingFeeling == value,
+                            () => setState(() => tryingFeeling = value),
+                          ),
+                      if (step == 10)
+                        for (final value in [
+                          'As soon as possible',
+                          'No rush, just learning',
+                        ])
+                          option(
+                            value,
+                            PhosphorIconsRegular.clock,
+                            tryingTiming == value,
+                            () => setState(() => tryingTiming = value),
+                          ),
                       if (step == 3)
                         for (final value in [
                           'Just starting',
@@ -377,7 +421,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         ])
                           option(
                             value,
-                            Icons.schedule_outlined,
+                            PhosphorIconsRegular.clock,
                             tryingDuration == value,
                             () => setState(() => tryingDuration = value),
                           ),
@@ -389,7 +433,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         ])
                           option(
                             v,
-                            Icons.calendar_today_outlined,
+                            PhosphorIconsRegular.calendarBlank,
                             pattern == v,
                             () => setState(() => pattern = v),
                           ),
@@ -460,7 +504,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       if (step == 7) ...[
                         ListTile(
                           leading: const Icon(
-                            Icons.favorite_border,
+                            PhosphorIconsRegular.heart,
                             color: pink,
                           ),
                           title: Text(goal!),
@@ -477,14 +521,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         if (goal != pregnancyGoal)
                           ListTile(
                             leading: const Icon(
-                              Icons.directions_walk,
+                              PhosphorIconsRegular.personSimpleWalk,
                               color: pink,
                             ),
                             title: Text('$minutes minutes to move'),
                           ),
                         if (goal != pregnancyGoal)
                           ListTile(
-                            leading: const Icon(Icons.restaurant, color: pink),
+                            leading: const Icon(
+                              PhosphorIconsRegular.forkKnife,
+                              color: pink,
+                            ),
                             title: const Text('Two meal ideas'),
                             subtitle: Text(diet),
                           ),

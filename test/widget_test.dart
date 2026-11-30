@@ -1,3 +1,4 @@
+import 'package:cycle_app/data/repositories/preferences_app_repository.dart';
 import 'dart:convert';
 
 import 'package:cycle_app/app_state.dart';
@@ -15,7 +16,7 @@ Future<AppState> pumpApp(WidgetTester tester, Map<String, Object> prefs) async {
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues(prefs);
-  final state = await AppState.load();
+  final state = await AppState.load(await PreferencesAppRepository.create());
   await tester.pumpWidget(CycleApp(state: state));
   await tester.pumpAndSettle();
   return state;
@@ -58,6 +59,7 @@ void main() {
         'Continue',
         'Irregular',
         'Continue',
+        'Skip',
         '10 min',
         'Vegan',
         'Continue',
@@ -70,7 +72,9 @@ void main() {
       expect(state.energyMode, isTrue);
       expect(state.moveMinutes, 10);
       expect(state.foodStyle, 'Vegan');
-      final restored = await AppState.load();
+      final restored = await AppState.load(
+        await PreferencesAppRepository.create(),
+      );
       expect(restored.goal, 'Understand my energy');
       expect(restored.displayName, 'Sam');
     });
@@ -83,6 +87,10 @@ void main() {
         'Get started',
         'Skip',
         'Trying to conceive',
+        'Continue',
+        'Excited',
+        'Continue',
+        'No rush, just learning',
         'Continue',
         '3 to 6 months',
         'Continue',
@@ -101,14 +109,19 @@ void main() {
         'Continue',
         'Irregular',
         'Continue',
+        'Skip',
         'Continue',
         'Open Today',
       ]) {
         await tapText(tester, label);
       }
-      final restored = await AppState.load();
+      final restored = await AppState.load(
+        await PreferencesAppRepository.create(),
+      );
       expect(restored.goal, 'Trying to conceive');
       expect(restored.tryingDuration, '3 to 6 months');
+      expect(restored.tryingFeeling, 'Excited');
+      expect(restored.tryingTiming, 'No rush, just learning');
     });
 
     testWidgets('back preserves selected goal', (tester) async {
@@ -134,6 +147,34 @@ void main() {
             .any((node) => node.properties.selected == true),
         isTrue,
       );
+    });
+
+    testWidgets('irregular periods can be recorded without predictions', (
+      tester,
+    ) async {
+      final state = await pumpApp(tester, {});
+      for (final label in [
+        'Get started',
+        'Skip',
+        'Track my cycle',
+        'Continue',
+        'Irregular',
+        'Continue',
+        'Use today',
+        'Continue',
+        'Continue',
+        'Open Today',
+      ]) {
+        await tapText(tester, label);
+      }
+      expect(state.periodStarts, [dateOnly(DateTime.now())]);
+      expect(state.energyMode, isTrue);
+      expect(state.engine.nextPeriod, isNull);
+      final restored = await AppState.load(
+        await PreferencesAppRepository.create(),
+      );
+      expect(restored.periodStarts, state.periodStarts);
+      expect(restored.engine.nextPeriod, isNull);
     });
 
     testWidgets('pregnancy setup can skip a due date', (tester) async {
@@ -466,7 +507,15 @@ void main() {
       await pumpApp(tester, {
         'onboarded': true,
         'starts': [s1, s2, s3].map(dateKey).toList(),
-        'logs': jsonEncode(logs.map((k, v) => MapEntry(k, v.toJson()))),
+        'logs': jsonEncode(
+          logs.map(
+            (k, v) => MapEntry(k, {
+              'flow': v.flow,
+              'mood': v.mood,
+              'symptoms': v.symptoms.toList(),
+            }),
+          ),
+        ),
       });
 
       await tester.tap(find.text('Insights'));
@@ -574,9 +623,12 @@ void main() {
       'onboarded': true,
       'reduceTransparency': true,
     });
-    final state = await AppState.load();
+    final state = await AppState.load(await PreferencesAppRepository.create());
     expect(state.onboarded, isTrue);
     await state.resetAll();
-    expect((await AppState.load()).onboarded, isFalse);
+    expect(
+      (await AppState.load(await PreferencesAppRepository.create())).onboarded,
+      isFalse,
+    );
   });
 }

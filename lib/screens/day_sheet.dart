@@ -1,3 +1,5 @@
+import 'package:phosphor_icons/phosphor_icons.dart';
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -332,7 +334,7 @@ class _LogChip extends StatelessWidget {
                   children: [
                     for (var i = 0; i < drops; i++)
                       const Icon(
-                        Icons.water_drop_rounded,
+                        PhosphorIconsRegular.drop,
                         size: 12,
                         color: AppColors.phaseMenstruation,
                       ),

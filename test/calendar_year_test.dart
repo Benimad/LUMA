@@ -1,3 +1,4 @@
+import 'package:cycle_app/data/repositories/preferences_app_repository.dart';
 import 'package:cycle_app/app_state.dart';
 import 'package:cycle_app/cycle_engine.dart';
 import 'package:cycle_app/screens/calendar_screen.dart';
@@ -17,7 +18,7 @@ void main() {
     SharedPreferences.setMockInitialValues({
       'starts': [dateKey(DateTime(year, 3, 10))],
     });
-    final state = await AppState.load();
+    final state = await AppState.load(await PreferencesAppRepository.create());
     await tester.pumpWidget(
       MaterialApp(
         theme: buildAppTheme(),

@@ -1,3 +1,5 @@
+import 'package:phosphor_icons/phosphor_icons.dart';
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -23,7 +25,7 @@ class MessagesScreen extends StatelessWidget {
     final hasEntry = state.logFor(today) != null;
     final entries = [
       (
-        Icons.edit_note_rounded,
+        PhosphorIconsRegular.notePencil,
         hasEntry ? 'Review your entry' : 'Your daily check-in',
         hasEntry
             ? 'Open the mood and symptoms you recorded today.'
@@ -32,14 +34,14 @@ class MessagesScreen extends StatelessWidget {
         onLog,
       ),
       (
-        Icons.calendar_month_outlined,
+        PhosphorIconsRegular.calendarBlank,
         'Your cycle calendar',
         'Browse previous days and edit an entry.',
         const Color(0xffe9edf9),
         onCalendar,
       ),
       (
-        Icons.auto_stories_outlined,
+        PhosphorIconsRegular.bookOpenText,
         'Guides for your day',
         'Read about your calendar, movement and meals.',
         const Color(0xffffebe0),
@@ -62,7 +64,7 @@ class MessagesScreen extends StatelessWidget {
             ),
             title: Text(entry.$2, style: AppText.titleSmall),
             subtitle: Text(entry.$3, style: AppText.bodySmall),
-            trailing: const Icon(Icons.chevron_right_rounded),
+            trailing: const Icon(PhosphorIconsRegular.caretRight),
             onTap: entry.$5,
           ),
       ],

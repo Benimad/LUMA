@@ -314,6 +314,7 @@ abstract final class AppDims {
   // Today week strip: tall pill cell (weekday letter over the date number).
   static const weekCellWidth = 44.0;
   static const weekCellHeight = 64.0;
+  static const homeDayDisc = 176.0;
 
   /// Bottom padding for scrollables so nothing hides under floating chrome.
   static double bottomReserve(BuildContext context, {bool dock = false}) =>

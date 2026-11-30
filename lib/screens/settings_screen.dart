@@ -1,3 +1,5 @@
+import 'package:phosphor_icons/phosphor_icons.dart';
+
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
@@ -188,7 +190,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _RowCard(
             children: [
               _SettingsRow(
-                icon: Icons.notifications_none_rounded,
+                icon: PhosphorIconsRegular.bell,
                 title: 'Reminders',
                 muted: true,
                 trailing: Text(
@@ -202,7 +204,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const _RowCard(
             children: [
               _SettingsRow(
-                icon: Icons.lock_outline_rounded,
+                icon: PhosphorIconsRegular.lock,
                 title: 'Your data stays on this phone',
                 subtitle: 'Nothing is uploaded or shared.',
               ),

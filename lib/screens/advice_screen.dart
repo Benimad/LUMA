@@ -1,3 +1,5 @@
+import 'package:phosphor_icons/phosphor_icons.dart';
+
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
@@ -61,7 +63,7 @@ class _AdviceScreenState extends State<AdviceScreen> {
         const SizedBox(height: 20),
         TextField(
           decoration: const InputDecoration(
-            prefixIcon: Icon(Icons.search),
+            prefixIcon: Icon(PhosphorIconsRegular.magnifyingGlass),
             hintText: 'Search advice',
           ),
           onChanged: (value) => setState(() => query = value),

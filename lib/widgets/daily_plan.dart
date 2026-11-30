@@ -1,3 +1,5 @@
+import 'package:phosphor_icons/phosphor_icons.dart';
+
 import 'package:flutter/material.dart';
 import '../app_state.dart';
 import '../cycle_engine.dart';
@@ -126,15 +128,15 @@ class DailyPlan extends StatelessWidget {
       (
         'move',
         'Move · ${state.moveMinutes} min',
-        Icons.directions_walk_rounded,
+        PhosphorIconsRegular.personSimpleWalk,
         moves[index('move', moves.length)],
       ),
-      ('meal1', 'Meal idea', Icons.restaurant_rounded, meals[first]),
-      ('meal2', 'Meal idea', Icons.restaurant_rounded, meals[second]),
+      ('meal1', 'Meal idea', PhosphorIconsRegular.forkKnife, meals[first]),
+      ('meal2', 'Meal idea', PhosphorIconsRegular.forkKnife, meals[second]),
       (
         'care',
         'Self-care',
-        Icons.spa_outlined,
+        PhosphorIconsRegular.flowerLotus,
         _care[index('care', _care.length)],
       ),
     ];
@@ -179,7 +181,7 @@ class DailyPlan extends StatelessWidget {
                 ListTile(
                   leading: Icon(
                     state.planDone(date, id)
-                        ? Icons.check_circle_rounded
+                        ? PhosphorIconsRegular.checkCircle
                         : icon,
                     color: state.planDone(date, id)
                         ? AppColors.success
@@ -189,7 +191,7 @@ class DailyPlan extends StatelessWidget {
                   subtitle: Text(label, style: AppText.bodySmall),
                   trailing: IconButton(
                     tooltip: 'Swap ${idea.title}',
-                    icon: const Icon(Icons.swap_horiz_rounded),
+                    icon: const Icon(PhosphorIconsRegular.arrowsHorizontal),
                     onPressed: () => state.swapPlan(date, id),
                   ),
                   onTap: () => showModalBottomSheet<void>(

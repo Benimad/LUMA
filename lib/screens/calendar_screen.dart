@@ -1,3 +1,5 @@
+import 'package:phosphor_icons/phosphor_icons.dart';
+
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -35,7 +37,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           children: [
             IconButton(
               tooltip: 'Previous year',
-              icon: const Icon(Icons.chevron_left),
+              icon: const Icon(PhosphorIconsRegular.caretLeft),
               onPressed: year > 2020
                   ? () => setState(() => _focused = DateTime(year - 1))
                   : null,
@@ -43,7 +45,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
             Text('$year', style: AppText.title),
             IconButton(
               tooltip: 'Next year',
-              icon: const Icon(Icons.chevron_right),
+              icon: const Icon(PhosphorIconsRegular.caretRight),
               onPressed: year < last.year
                   ? () => setState(() => _focused = DateTime(year + 1))
                   : null,
@@ -107,7 +109,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
         if (!_selected.isAfter(today))
           TextButton.icon(
             onPressed: () => showDaySheet(context, widget.state, _selected),
-            icon: const Icon(Icons.add_circle_outline),
+            icon: const Icon(PhosphorIconsRegular.plusCircle),
             label: Text(entries.isEmpty ? 'Log this day' : 'Edit this day'),
           ),
       ],
@@ -193,11 +195,11 @@ class _CalendarScreenState extends State<CalendarScreen> {
                     titleTextFormatter: (d, locale) =>
                         DateFormat('MMMM yyyy', locale).format(d),
                     leftChevronIcon: const Icon(
-                      Icons.chevron_left_rounded,
+                      PhosphorIconsRegular.caretLeft,
                       color: AppColors.plum,
                     ),
                     rightChevronIcon: const Icon(
-                      Icons.chevron_right_rounded,
+                      PhosphorIconsRegular.caretRight,
                       color: AppColors.plum,
                     ),
                   ),

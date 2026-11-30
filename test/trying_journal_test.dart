@@ -1,3 +1,4 @@
+import 'package:cycle_app/data/repositories/preferences_app_repository.dart';
 import 'package:cycle_app/app_state.dart';
 import 'package:cycle_app/main.dart';
 import 'package:flutter/material.dart';
@@ -15,7 +16,7 @@ void main() {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    final state = await AppState.load();
+    final state = await AppState.load(await PreferencesAppRepository.create());
     await tester.pumpWidget(CycleApp(state: state));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Log test'));
@@ -25,7 +26,9 @@ void main() {
     await tester.ensureVisible(find.text('Save day'));
     await tester.tap(find.text('Save day'));
     await tester.pumpAndSettle();
-    final restored = await AppState.load();
+    final restored = await AppState.load(
+      await PreferencesAppRepository.create(),
+    );
     expect(restored.logFor(DateTime.now())?.ovulationTest, 'Negative');
   });
 }
