@@ -671,3 +671,64 @@ The Advice tab is an offline library of short, original articles. The logic is b
 - Discreet text (on by default): the lock screen says "LUMA · A gentle reminder from LUMA." and never names periods, fertility or pills. A live lock-screen preview under the switch shows what will appear.
 - Logic: `planReminders` (pure, tested) → `ReminderSync` (listens to AppState, debounced, re-plans when a period is logged) → `LocalReminderScheduler` (flutter_local_notifications 22, local only, inexact alarms on Android: no exact-alarm permission).
 - Screen: blush page, glass back disc, grouped frosted sections (YOUR CYCLE / EVERY DAY / PRIVACY), rows with a rose icon disc and a GlassSwitch, time chips that open an iOS time wheel, a days-before stepper that slides in.
+
+## 21. Premium (2026-12-01, honest paywall)
+
+Logic from Flo's iOS paywalls on Mobbin, LUMA look. References inspected:
+[plan selection](https://mobbin.com/screens/517f6841-6396-424f-b9f0-d285e5d3736a),
+[trial selection sheet](https://mobbin.com/screens/fbc11554-9438-45f6-84b3-994350c4606b),
+[no-trial selection](https://mobbin.com/screens/7400674a-9772-48bc-a56c-471ce1fabc2e).
+These show full annual prices beside monthly equivalents, radio selection,
+restore access and a primary action below the plans. LUMA puts both plans
+and the trial terms on one page; no extra sheet is needed to find the price.
+The owner's onboarding mockup remains the visual reference.
+
+- Presentation: an explicit Premium entry opens a dismissible page over
+  `BlushBackground`. A fixed safe-area header keeps the glass close disc
+  visible while the body scrolls. No automatic onboarding interruption;
+  never block the daily log. Any automatic offer is limited to once per
+  app session. No countdowns, ratings, testimonials or popularity claims.
+- Layout: 20 px side gutters, readable centred column on tablets. A small
+  rose-soft sparkles disc, a wine Plus Jakarta headline, a short lead, then
+  three left-aligned benefits: more assistant questions, advanced insights,
+  weekly reports. Until these exist, describe them as planned Premium
+  features and keep purchasing unavailable. Do not sell unfinished access.
+- Plans: two stacked rounded frosted choice cards, annual then monthly,
+  with full-row tap targets. The annual card shows `$39.99/year` and
+  `approximately $3.33/month`; the monthly card shows `$7.99/month`.
+  Selected means a rose-soft fill, wine outline and checked radio, with
+  explicit selected semantics. Allow labels and prices to wrap at large
+  text sizes; do not fix card heights. Use localised store prices when
+  live offers exist. Static decided USD prices are preview information,
+  never a substitute for the store's purchase terms.
+- Terms: next to the action, for an eligible annual trial:
+  `7-day free trial, then $39.99/year. Cancel anytime in Settings.`
+  Use the actual offer's price and duration in production; do not promise
+  a trial to an ineligible customer. Monthly copy states its monthly price
+  and automatic renewal without claiming a trial unless one exists.
+- Action: wine-gradient `LumaButton`, 58 px, labelled for the selected
+  purchase (`Start 7-day free trial` or `Subscribe monthly`). Keep it and
+  the close control reachable on small phones. Let the page scroll as one
+  column when large text leaves insufficient space for a fixed footer.
+  Restore purchases, Terms and Privacy remain reachable with 44 px touch
+  areas. Missing legal URLs, store configuration or unfinished benefits
+  disable purchasing with a plain explanation; never install dummy links.
+- States: loading offers has a labelled progress indicator; unavailable
+  offers explain that subscriptions are not available yet; errors offer
+  retry without losing the chosen plan; a cancelled purchase returns to
+  the page without an error; restore reports restored access or no active
+  subscription. An active member sees their status and subscription
+  management instead of another acquisition prompt.
+- Settings: Premium status, Restore purchases and Manage subscription.
+  Store management opens the current platform's subscription management
+  page. Free tracking, predictions, logging, calendar, articles, reminders,
+  export and basic insights stay available regardless of entitlement.
+- Motion: reuse `LumaPressable`; radio feedback is 150–220 ms and respects
+  reduced motion. A selection haptic confirms a plan change. No looping
+  decoration. Reuse existing `AppColors`, `AppText`, `lumaFrost` and
+  `LumaIconButton`; no theme changes are needed for this screen.
+- Review gate: render real fonts at small phone and standard phone sizes,
+  large text, loading/unavailable, selected annual/monthly and active
+  membership states. Verify contrast, no overflow, complete price terms,
+  fixed close visibility and restoration feedback. Real glass, store
+  purchases and iOS accessibility still require a device pass.

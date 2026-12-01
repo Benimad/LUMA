@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/data/notifications/reminder_scheduler.dart';
 import 'package:cycle_app/domain/services/reminder_planner.dart';
+import 'package:cycle_app/domain/services/trial_reminder.dart';
 
 /// Keeps the phone's scheduled reminders in step with the settings and the
 /// estimates: logging a period moves "period soon" right away.
@@ -33,11 +34,18 @@ class ReminderSync {
             now: now ?? DateTime.now(),
           )
         : const <PlannedReminder>[];
-    final signature = plan.join('\n');
+    final trial = planTrialReminder(
+      trialEndsAt: state.isPremium ? state.billingStatus.trialEndsAt : null,
+      allowed: state.onboarded && state.reminders.anyOn,
+      discreet: state.reminders.discreet,
+      now: now ?? DateTime.now(),
+    );
+    final combined = [...plan, ?trial];
+    final signature = combined.join('\n');
     if (signature == _last) return;
     _last = signature;
     try {
-      await scheduler.apply(plan);
+      await scheduler.apply(combined);
     } catch (_) {
       _last = null; // try again on the next change
     }

@@ -8,6 +8,15 @@ still open, ask the question and continue with the next task.
 
 ## [ ] 1. Premium with RevenueCat (honest paywall)
 
+Progress 2026-12-01: billing interface, RevenueCat adapter, explicit test fake,
+entitlement state, honest coming-soon paywall, Settings actions and trial
+reminder implemented. Flutter 3.47.5 analysis clean; 126 permanent tests pass;
+three real-font renders reviewed (including small phone). Purchases disabled
+by default until paid features, real products and legal URLs are ready. Owner
+deferred D3/D5; do not ask again during development. Android native build in
+progress; iOS simulator build still requires macOS/Codemagic. Keep unchecked
+until all native validation and release configuration are complete.
+
 Why: monetization; Flo users hate aggressive paywalls and trial charges
 (`design/FLO_PAIN_POINTS.md` #1, #2).
 

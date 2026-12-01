@@ -4,10 +4,13 @@ import 'dart:convert';
 
 import 'package:flutter/cupertino.dart' show CupertinoPageRoute;
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:share_plus/share_plus.dart';
 
 import 'package:cycle_app/data/export/data_export.dart';
 import 'package:cycle_app/features/settings/presentation/reminders_screen.dart';
+import 'package:cycle_app/features/premium/presentation/premium_screen.dart';
+import 'package:cycle_app/core/config/env.dart';
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
@@ -108,6 +111,62 @@ class _SettingsScreenState extends State<SettingsScreen> {
           AppSpacing.xl + MediaQuery.paddingOf(context).bottom,
         ),
         children: [
+          ListenableBuilder(
+            listenable: widget.state,
+            builder: (context, _) => _RowCard(
+              children: [
+                _SettingsRow(
+                  icon: PhosphorIconsRegular.sparkle,
+                  title: 'LUMA Premium',
+                  subtitle: widget.state.isPremium
+                      ? 'Active'
+                      : 'Coming soon · Tracking stays free',
+                  onTap: () => openPremium(context, widget.state),
+                ),
+                _SettingsRow(
+                  icon: PhosphorIconsRegular.arrowCounterClockwise,
+                  title: 'Restore purchases',
+                  onTap: () async {
+                    if (widget.state.billingBusy) return;
+                    await widget.state.restorePurchases();
+                    if (!context.mounted) return;
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          widget.state.billingError ??
+                              (widget.state.isPremium
+                                  ? 'Purchases restored.'
+                                  : 'No active subscription found.'),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+                _SettingsRow(
+                  icon: PhosphorIconsRegular.creditCard,
+                  title: 'Manage subscription',
+                  onTap: () => openPremiumLink(
+                    context,
+                    widget.state.billingStatus.managementUrl ??
+                        (defaultTargetPlatform == TargetPlatform.android
+                            ? 'https://play.google.com/store/account/subscriptions'
+                            : 'https://apps.apple.com/account/subscriptions'),
+                  ),
+                ),
+                _SettingsRow(
+                  icon: PhosphorIconsRegular.shieldCheck,
+                  title: 'Privacy policy',
+                  onTap: () => openPremiumLink(context, Env.privacyUrl),
+                ),
+                _SettingsRow(
+                  icon: PhosphorIconsRegular.fileText,
+                  title: 'Terms of use',
+                  onTap: () => openPremiumLink(context, Env.termsUrl),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: AppSpacing.lg),
           LumaCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

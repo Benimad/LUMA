@@ -1,4 +1,9 @@
 {
   "SUPABASE_URL": "https://YOUR-PROJECT-REF.supabase.co",
-  "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_..."
+  "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_...",
+  "REVENUECAT_IOS_KEY": "",
+  "REVENUECAT_ANDROID_KEY": "",
+  "PRIVACY_POLICY_URL": "",
+  "TERMS_URL": "",
+  "PREMIUM_SALES_ENABLED": "false"
 }

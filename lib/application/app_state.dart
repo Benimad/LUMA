@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
+import 'package:cycle_app/data/billing/billing_service.dart';
 
 import 'package:cycle_app/domain/entities/app_data.dart';
 import 'package:cycle_app/domain/entities/day_log.dart';
@@ -8,9 +11,94 @@ import 'package:cycle_app/domain/services/cycle_engine.dart';
 
 /// App-wide state, persisted locally (all data stays on the device).
 class AppState extends ChangeNotifier {
-  AppState._(this._repository);
+  AppState._(this._repository, this._billing) {
+    _billingSubscription = _billing.changes.listen((status) {
+      if (_disposed) return;
+      _billingRevision++;
+      billingStatus = status;
+      notifyListeners();
+    });
+  }
 
   final AppRepository _repository;
+  final BillingService _billing;
+  late final StreamSubscription<BillingStatus> _billingSubscription;
+  BillingStatus billingStatus = const BillingStatus();
+  List<BillingPlan> billingPlans = const [];
+  bool billingBusy = false;
+  String? billingError;
+  bool _paywallShown = false;
+  bool _disposed = false;
+  int _billingRevision = 0;
+  bool get isPremium => billingStatus.isPremium;
+
+  /// Logging and other free features never call this gate.
+  bool claimPaywall() {
+    if (_paywallShown || isPremium) return false;
+    _paywallShown = true;
+    return true;
+  }
+
+  Future<void> refreshBilling() => _billingAction(() async {
+    // Refresh entitlement first: an offerings failure must not hide ownership.
+    final revision = _billingRevision;
+    final status = await _billing.status().timeout(const Duration(seconds: 7));
+    if (_disposed) return;
+    // A store listener may have delivered a newer purchase while this read
+    // was in flight. Never replace it with an older response.
+    if (revision == _billingRevision) billingStatus = status;
+    final plans = await _billing.plans().timeout(const Duration(seconds: 7));
+    if (_disposed) return;
+    billingPlans = List.unmodifiable(plans);
+  });
+
+  Future<void> purchasePremium(BillingPlan plan) => _billingAction(() async {
+    final status = await _billing.purchase(plan);
+    if (_disposed) return;
+    billingStatus = status;
+    if (!isPremium) {
+      billingError =
+          'Your purchase is still processing. Try restoring purchases shortly.';
+    }
+  });
+
+  Future<void> restorePurchases() => _billingAction(() async {
+    final status = await _billing.restore();
+    if (_disposed) return;
+    billingStatus = status;
+    if (!isPremium) {
+      billingError =
+          'No active Premium subscription was found for this store account.';
+    }
+  });
+
+  Future<void> _billingAction(Future<void> Function() action) async {
+    if (_disposed || billingBusy) return;
+    billingBusy = true;
+    billingError = null;
+    notifyListeners();
+    try {
+      await action();
+    } on BillingException catch (e) {
+      if (!_disposed && !e.cancelled) billingError = e.message;
+    } catch (_) {
+      if (!_disposed) {
+        billingError =
+            "Couldn't reach the store. Check your connection and try again.";
+      }
+    } finally {
+      billingBusy = false;
+      if (!_disposed) notifyListeners();
+    }
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    _billingSubscription.cancel();
+    _billing.dispose();
+    super.dispose();
+  }
 
   bool onboarded = false;
   String displayName = '';
@@ -66,8 +154,11 @@ class AppState extends ChangeNotifier {
   List<DateTime> periodStarts = [];
   Map<String, DayLog> logs = {};
 
-  static Future<AppState> load(AppRepository repository) async {
-    final s = AppState._(repository);
+  static Future<AppState> load(
+    AppRepository repository, {
+    BillingService billing = const UnavailableBillingService(),
+  }) async {
+    final s = AppState._(repository, billing);
     s._read(await repository.load());
     return s;
   }

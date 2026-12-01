@@ -1,0 +1,118 @@
+import 'package:cycle_app/application/app_state.dart';
+import 'package:cycle_app/core/design_system/design_system.dart';
+import 'package:cycle_app/data/repositories/preferences_app_repository.dart';
+import 'package:cycle_app/features/premium/presentation/premium_screen.dart';
+import 'package:cycle_app/app/app.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+void main() {
+  Future<AppState> state() async {
+    SharedPreferences.setMockInitialValues({});
+    return AppState.load(await PreferencesAppRepository.create());
+  }
+
+  testWidgets(
+    'Settings opens Premium once and closing returns to free tracking',
+    (tester) async {
+      tester.view.physicalSize = const Size(430, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      SharedPreferences.setMockInitialValues({'onboarded': true});
+      final s = await AppState.load(await PreferencesAppRepository.create());
+      addTearDown(s.dispose);
+      await tester.pumpWidget(CycleApp(state: s));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Settings'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('LUMA Premium'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.byType(PremiumScreen), findsOneWidget);
+      await tester.tap(find.bySemanticsLabel('Close Premium'));
+      await tester.pumpAndSettle();
+      expect(find.byType(PremiumScreen), findsNothing);
+      expect(find.text('Settings'), findsOneWidget);
+      await tester.tap(find.text('LUMA Premium'));
+      await tester.pumpAndSettle();
+      expect(find.byType(PremiumScreen), findsNothing);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.text('Today'), findsOneWidget);
+      expect(s.isPremium, isFalse);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'shows honest planned prices, free tracking and disabled purchase',
+    (tester) async {
+      final s = await state();
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: buildAppTheme(),
+          home: PremiumScreen(state: s),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Your cycle tracking stays free. Always.'),
+        findsOneWidget,
+      );
+      expect(find.text('\$39.99/year'), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('\$7.99/month'), 200);
+      expect(find.text('\$7.99/month'), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('Continue with Premium'), 200);
+      final button = tester.widget<LumaButton>(
+        find.widgetWithText(LumaButton, 'Continue with Premium'),
+      );
+      expect(button.onPressed, isNull);
+      expect(
+        find.textContaining('7-day free trial, then \$39.99/year'),
+        findsOneWidget,
+      );
+      expect(find.bySemanticsLabel('Close Premium'), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('Privacy'), 200);
+      expect(find.text('Terms'), findsOneWidget);
+      await tester.tap(find.text('Restore purchases'));
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('Purchases are not available on this device yet.'),
+        findsOneWidget,
+      );
+      expect(s.isPremium, isFalse);
+    },
+  );
+
+  testWidgets(
+    'small screens and large type keep close visible and content scrollable',
+    (tester) async {
+      tester.view.physicalSize = const Size(320, 568);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final s = await state();
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: buildAppTheme(),
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: const TextScaler.linear(2)),
+            child: child!,
+          ),
+          home: PremiumScreen(state: s),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      await tester.scrollUntilVisible(
+        find.text('Privacy'),
+        250,
+        maxScrolls: 30,
+      );
+      expect(find.bySemanticsLabel('Close Premium'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+}

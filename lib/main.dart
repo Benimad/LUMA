@@ -1,4 +1,7 @@
 import 'package:flutter/widgets.dart';
+import 'dart:async';
+import 'package:cycle_app/data/billing/billing_service.dart';
+import 'package:cycle_app/data/billing/revenuecat_billing_service.dart';
 
 import 'package:cycle_app/app/app.dart';
 import 'package:cycle_app/application/app_state.dart';
@@ -16,9 +19,19 @@ void main() {
     LaunchGate<AppState>(
       startup: () async {
         await initSupabase();
+        BillingService billing = const UnavailableBillingService();
+        try {
+          billing = await RevenueCatBillingService.create().timeout(
+            const Duration(seconds: 8),
+          );
+        } catch (_) {
+          // Store configuration/network failure never prevents local tracking.
+        }
         final state = await AppState.load(
           await PreferencesAppRepository.create(),
+          billing: billing,
         );
+        unawaited(state.refreshBilling());
         // Reminders: set up quietly (no permission prompt here), then kept
         // in step with the settings and the estimates.
         try {

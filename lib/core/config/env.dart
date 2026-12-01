@@ -5,6 +5,20 @@
 /// the app because every private table is protected by RLS. Secret keys,
 /// the service_role key and AI provider keys stay in Edge Functions.
 abstract final class Env {
+  static const revenueCatIosKey = String.fromEnvironment('REVENUECAT_IOS_KEY');
+  static const revenueCatAndroidKey = String.fromEnvironment(
+    'REVENUECAT_ANDROID_KEY',
+  );
+  static const privacyUrl = String.fromEnvironment('PRIVACY_POLICY_URL');
+  static const termsUrl = String.fromEnvironment('TERMS_URL');
+  // Enable only after the paid features and store/legal configuration ship.
+  static const premiumSalesEnabled = bool.fromEnvironment(
+    'PREMIUM_SALES_ENABLED',
+  );
+  static bool get hasLegalUrls => [privacyUrl, termsUrl].every((value) {
+    final uri = Uri.tryParse(value);
+    return uri != null && uri.scheme == 'https' && uri.host.isNotEmpty;
+  });
   static const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
   static const supabasePublishableKey = String.fromEnvironment(
     'SUPABASE_PUBLISHABLE_KEY',

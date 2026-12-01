@@ -2,6 +2,10 @@
 
 One line per rule, newest at the top. Format: date - what went wrong - the rule.
 
+2026-12-01 - Adding the Premium section pushed Reminders below the lazy Settings viewport and broke its test - Scroll to each Settings row before asserting or interacting with it.
+
+2026-12-01 - Windows had Flutter 3.41.4 and pub get failed the Dart SDK constraint - Verify the pinned Flutter version before resolving packages; use an isolated SDK rather than lowering project constraints.
+
 2026-12-01 - pumpAndSettle hung with a focused TextField under GlassHost (the caret repaints the glass every frame) - In tests, end text entry with testTextInput.receiveAction(TextInputAction.next) before settling.
 2026-12-01 - Onboarding tests timed out: an endlessly repeating float animation never lets pumpAndSettle finish - Decorative animations stop after a few rounds (repeat(count:)); only the AI thinking dots may loop forever.
 2026-12-01 - A test failed to compile: CupertinoActivityIndicator / CupertinoPageTransitionsBuilder are not exported by material.dart in Flutter 3.44 - Import package:flutter/cupertino.dart (with `show`) whenever a file uses a Cupertino class.

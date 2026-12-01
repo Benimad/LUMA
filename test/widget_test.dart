@@ -455,6 +455,7 @@ void main() {
 
       expect(find.text('Default cycle length'), findsOneWidget);
       expect(find.text('Period length'), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('Reminders'), 200);
       expect(find.text('Reminders'), findsOneWidget);
       expect(find.text('All off'), findsOneWidget); // nothing on by default
       expect(find.text('Reduce transparency'), findsNothing);

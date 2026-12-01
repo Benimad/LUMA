@@ -1,5 +1,20 @@
 # LUMA: state on 2026-12-01 (branch `codex-continue-work`, commit 9813702)
 
+## Continuation on Windows (2026-12-01)
+
+- Premium foundation and coming-soon screen implemented; purchase remains
+  disabled (`PREMIUM_SALES_ENABLED=false`) while paid features, products and
+  public legal URLs are pending. Owner explicitly deferred RevenueCat and URLs.
+- Uses `purchases_flutter` / `purchases_ui_flutter` 12.1.0; Android minSdk 24;
+  env template documents the public billing keys and legal configuration.
+- Flutter 3.47.5 installed separately at
+  `C:/Users/AdMin/.cache/luma-flutter-3.47.5/bin/flutter.bat`; system Flutter is
+  older, so use the explicit path on this PC.
+- Analyze clean; 126 permanent tests pass. Three real-font Premium renders
+  reviewed. Native Android build ongoing; iOS remains a macOS/Codemagic check.
+- Premium task remains unchecked for external setup/native validation.
+  Continue with calendar Edit period after the current validation.
+
 ## The product
 
 - A warm, premium cycle tracker. The one feature: open the app → cycle day,
