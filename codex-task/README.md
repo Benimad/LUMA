@@ -6,6 +6,9 @@ LUMA app exactly where we stopped on **2026-12-01**, branch
 
 ## How to use it (the owner)
 
+0. Once per computer: connect Mobbin in Codex (`~/.codex/config.toml`, see
+   [`06_TOOLS_AND_SKILLS.md`](06_TOOLS_AND_SKILLS.md)). Already done on the
+   office Mac.
 1. Open the `LUMA` repository in Codex, on branch `codex-continue-work`.
 2. Copy everything inside the box in [`00_START_PROMPT.md`](00_START_PROMPT.md)
    and send it as the first message.
@@ -28,6 +31,8 @@ LUMA app exactly where we stopped on **2026-12-01**, branch
 | `03_DESIGN_RULES.md` | How every screen must look and move (LUMA style) |
 | `04_IMAGE_PROMPTS.md` | Ready prompts for every illustration, avatar and the icon |
 | `05_OWNER_DECISIONS.md` | Decisions the agent must ask the owner about |
+| `06_TOOLS_AND_SKILLS.md` | Mobbin (how to connect and use it), the project skills, other MCPs, the visual standard |
+| `07_PRODUCT_SPEC.md` | All the logic agreed so far: onboarding branches, predictions, log, calendar, reminders, data, money |
 
 The long-form references stay where they are: `CLAUDE.md` (project rules),
 `design/DESIGN.md` (full design system, sections 1–20), `LESSONS.md`

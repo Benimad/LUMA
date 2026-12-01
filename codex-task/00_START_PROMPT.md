@@ -12,8 +12,10 @@ Before you write any code, read these files in this order:
 1. `AGENTS.md` and `CLAUDE.md`: the project rules. They override your defaults.
 2. `LESSONS.md`: mistakes that already happened. Do not repeat them.
 3. `codex-task/01_STATE.md`: what exists and where we stopped.
-4. `codex-task/03_DESIGN_RULES.md`: how every screen must look and move.
-5. `codex-task/02_NEXT_TASKS.md`: the ordered task list.
+4. `codex-task/07_PRODUCT_SPEC.md`: all the logic and rules we agreed on.
+5. `codex-task/03_DESIGN_RULES.md`: how every screen must look and move.
+6. `codex-task/06_TOOLS_AND_SKILLS.md`: Mobbin and the skills you must use.
+7. `codex-task/02_NEXT_TASKS.md`: the ordered task list.
 
 Then work like this:
 
@@ -21,6 +23,15 @@ Then work like this:
   needs a decision listed in `codex-task/05_OWNER_DECISIONS.md` that has no
   answer yet, stop and ask me that question in plain words (I read Darija,
   French or English), then move to the next task that does not need it.
+- Design like a senior product designer: before building a screen, study
+  real references with the **Mobbin** tools (connected as an MCP server; see
+  `06_TOOLS_AND_SKILLS.md`), take the logic and structure, never the text or
+  art, then design it in LUMA style with iOS buttons, glass, sheets, wheels
+  and haptics.
+- Use the project skills: open and follow `.claude/skills/<name>/SKILL.md`
+  for the topic (always `luma-visual-qa` for UI; `ui-ux-pro-max`,
+  `ios-hig-design`, `motion-principles`, `frontend-design` for design;
+  `flutter-*` for code and tests).
 - Make small changes. After each one run, with Flutter 3.47.5:
   `~/fvm/versions/3.47.5/bin/flutter analyze` (or `fvm flutter analyze`) and
   `flutter test`. Both must be clean before you go on. Add tests for new logic.

@@ -19,3 +19,6 @@ Essentials:
   `design/DESIGN.md`, reuse `lib/core/design_system/`, and check every UI
   change visually.
 - Add one line to `LESSONS.md` after any bug or failed test.
+- Study references with the Mobbin MCP before designing, and follow the
+  project skills in `.claude/skills/` (see `codex-task/06_TOOLS_AND_SKILLS.md`).
+  The agreed logic is in `codex-task/07_PRODUCT_SPEC.md`.
