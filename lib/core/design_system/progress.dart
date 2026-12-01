@@ -2,6 +2,43 @@ import 'package:flutter/widgets.dart';
 
 import 'package:cycle_app/core/theme/app_theme.dart';
 
+/// Page dots under the primary button (DESIGN.md 13): the current one is a
+/// short wine pill, the others small faded dots.
+class LumaPageDots extends StatelessWidget {
+  const LumaPageDots({super.key, required this.count, required this.index});
+
+  final int count;
+  final int index;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      label: 'Step ${index + 1} of $count',
+      child: ExcludeSemantics(
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (var i = 0; i < count; i++)
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 260),
+                curve: Curves.easeOutCubic,
+                margin: const EdgeInsets.symmetric(horizontal: 3.5),
+                width: i == index ? 18 : 7,
+                height: 7,
+                decoration: BoxDecoration(
+                  color: i == index
+                      ? AppColors.primary
+                      : AppColors.primary.withValues(alpha: 0.22),
+                  borderRadius: AppRadii.pillBorder,
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 /// One pill per section (design/DESIGN.md 11). Sections before [current] are
 /// full, the current one fills to [fraction], later ones are empty.
 class LumaSegmentedProgress extends StatelessWidget {

@@ -520,3 +520,39 @@ The user found v1 too plain. v2 borrows layout and craft from two Dribbble refer
 - Illustrations: the duotone badges stay for now. Character illustrations (as in the references) need an image-generation tool; see the note to the user. No stock or copied art.
 - **Today v2** (2026-12-01): an aurora top glow; header discs (avatar initial, calendar); the user's real `PetalRing` (248, logged days dotted) above the status line in hero type (26); round 58px quick actions (the first is the berry gradient disc, the rest white with a hairline); insight cards with duotone tiles in place of the PNG art; the phase insight as a primarySoft card with a sparkle tile. `LumaCard` everywhere now has continuous corners and a very soft shadow. Copy and behaviour are unchanged (section 8.2).
 - **Skills installed for this project** (`.claude/skills/`, reviewed before install): ui-ux-pro-max (original, MIT, local data), frontend-design (Anthropic), the official Flutter team skills (architecture, layout, responsive, widget tests, localization), motion-principles, mobile-principles and ios-hig-design.
+
+---
+
+## 12. Visual v3 (2026-12-01): warmer, Flo-like, fewer "AI tells"
+
+The user still found v2 plain and asked for new fonts, colourful illustrated icons and more of Flo's feel. Direction set with the `frontend-design` and `ui-ux-pro-max` skills. These rules override sections 3, 9 and 11 where they conflict.
+
+- **Type**: headings are **Fraunces** 600, a soft optical serif whose rounded, organic forms echo petals; it is used for questions and hero lines, centred. UI and body text are **Plus Jakarta Sans** 400–700. Both are bundled (SIL OFL), Latin with French accents. Manrope and Inter are no longer used.
+- **Background**: "petal white" `#FFFAFA` (no longer cream, which reads as a generated default) with the rose aurora at the top. Native splash matches.
+- **Illustrated icons**: Microsoft **Fluent Emoji 3D** (MIT, `assets/emoji/`, licence included) via `LumaEmoji`, for goals, feelings, regularity, symptoms and privacy. They are bundled PNGs, so they look the same on every platform (the old "no emoji" rule was about system emoji fonts). Line icons stay Phosphor.
+- **Answers (Flo pattern)**: soft blush-grey tiles (`tile` #F7F0F2), no border. A single-choice answer turns solid berry with white text and opens a short explanation. Multi-choice answers tint and show a check.
+- **Goal grid**: white cards with a big 3D emoji in a pastel disc and a centred label; selected cards get a 2px berry border and a check.
+- **Symptoms**: 3 columns of 76px pastel discs with a 3D emoji and the label underneath; selected discs get a berry ring and a check.
+- **Removed** (generated-design tells): capital-letter eyebrow labels (labels are now sentence case), the arrow on buttons, the gradient and glow on the primary button (it is now solid berry with no shadow), and the section label above each question.
+
+---
+
+## 13. Visual v4 (2026-12-01): the user's LUMA mockup
+
+The user supplied a six-screen LUMA onboarding mockup (blush backgrounds, wine buttons, centred wine titles, 3D pink illustrations, frosted fields, page dots, "You're all set!"). The user's reference wins over the generic-design cautions in section 12 (the arrow on buttons is back). This section overrides earlier ones where they conflict.
+
+- **Colour**: the primary is **wine** `#7A2E52` (buttons, slider, selected states; white text on it is about 8:1). Titles and big numbers use `wine` `#6A2045`. `primarySoft` is `#F9E4EC`. Onboarding sits on `BlushBackground` (a blush gradient with soft white petal-wave shapes).
+- **Type**: titles are Plus Jakarta Sans 700, 28, centred, in wine. Fraunces is kept for the LUMA wordmark and display numbers.
+- **Primary button**: a 58px wine pill with a soft vertical gradient (#8B3A62 to #6A2045), a white label with an arrow, and a soft wine shadow. **Page dots** sit under it: the current dot is an 18px pill, the others 7px faded dots, one per section.
+- **Illustrations**: Fluent 3D emoji via `LumaArt` (big, on a white glow, with an optional badge, e.g. calendar + drop). Blue or yellow objects (calendar, bell, shield) are recoloured to rose/wine with `pink: true`, which keeps their shading. `LumaFlowerBed` closes the flow.
+- **Fields**: frosted white surfaces (`lumaFrost`). The date is a pill (calendar icon, date, chevron) that opens a sheet with the month calendar and "Done". Lengths use `LumaSliderCard`: a big "28 days", a wine slider and its range labels. `LumaSwitchCard` is used for reminders.
+- **Flow**: Welcome ("LUMA" wordmark, "Know your body. Love your journey.", the sample ring among 3D flowers, "Get started") → privacy → name → "Nice to meet you" → goal → (trying / due date) → regularity → last period → period length → cycle length → feel → **reminders** (opt-in saved as `remindersOptIn`; the phone is asked later) → building % → **"You're all set!"** (check disc, welcome line, estimate cards, flower bed, "Go to my dashboard"). Buttons say "Continue".
+- **Not built from the mockup**: "Already have an account? Sign in" (no accounts yet, so it would be a dead link) and the illustrated woman (that needs an image generator such as OpenArt).
+- **Illustration motion** (`art_motion.dart`):
+  - Every `LumaArt` pops in (scale 0.82 to 1, easeOutBack, 560ms), then floats gently for 3 rounds.
+  - The bell swings, like it is ringing.
+  - The drop badge falls onto the calendar with a bounce.
+  - The "You're all set!" check pulses twice under a one-shot petal burst.
+  - The flower bed sways twice.
+
+  Every loop ends on its own, and with reduce motion everything is static.

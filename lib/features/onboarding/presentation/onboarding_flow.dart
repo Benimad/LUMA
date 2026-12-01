@@ -96,8 +96,8 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
 
   String get _primaryLabel => switch (_step) {
     OnboardingStep.privacy => 'I agree',
-    OnboardingStep.ready => 'Open Today',
-    _ => 'Next',
+    OnboardingStep.ready => 'Go to my dashboard',
+    _ => 'Continue',
   };
 
   Future<void> _finish() async {
@@ -122,6 +122,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
         energyMode: d.energyMode,
         cycle: d.cycleLength,
         period: d.periodLength,
+        remindersOptIn: d.remindersOptIn,
       );
     } catch (_) {
       if (!mounted) return;
@@ -158,7 +159,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
             detail:
                 'Lovely. We will show your fertile window estimates and '
                 'explain each phase as you go.',
-            icon: PhosphorIconsDuotone.smiley,
+            emoji: 'smiling',
             tint: AppColors.phaseFollicular,
           ),
           choice(
@@ -166,7 +167,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
             detail:
                 'That is very common. We will keep things simple and '
                 'explain what each day of your cycle means.',
-            icon: PhosphorIconsDuotone.smileyMeh,
+            emoji: 'thinking',
             tint: AppColors.phaseFertile,
           ),
           choice(
@@ -174,7 +175,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
             detail:
                 'You are not alone. Stress is common when trying. LUMA '
                 'keeps the focus on calm, clear information.',
-            icon: PhosphorIconsDuotone.cloudRain,
+            emoji: 'worried',
             tint: AppColors.peach,
           ),
           choice(
@@ -182,7 +183,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
             detail:
                 'All of it is valid. You can log how you feel each day '
                 'and see how it changes with your cycle.',
-            icon: PhosphorIconsDuotone.waveform,
+            emoji: 'mixed',
             tint: AppColors.phaseLuteal,
           ),
         ],
@@ -194,12 +195,12 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
         choices: [
           choice(
             'As soon as possible',
-            icon: PhosphorIconsDuotone.hourglassMedium,
+            emoji: 'hourglass',
             tint: AppColors.peach,
           ),
           choice(
             'No rush, just learning',
-            icon: PhosphorIconsDuotone.leaf,
+            emoji: 'herb',
             tint: AppColors.phaseLuteal,
           ),
         ],
@@ -235,7 +236,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
             detail:
                 'Great. We can estimate your next period from your '
                 'cycle length, and the estimate improves as you log.',
-            icon: PhosphorIconsDuotone.calendarCheck,
+            emoji: 'regular',
             tint: AppColors.phaseLuteal,
           ),
           choice(
@@ -244,7 +245,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
             detail:
                 'We will hold back on predictions at first and learn '
                 'your rhythm from the periods you log.',
-            icon: PhosphorIconsDuotone.waveform,
+            emoji: 'irregular',
             tint: AppColors.phaseFollicular,
           ),
           choice(
@@ -253,7 +254,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
             detail:
                 'No problem. You can still log how you feel, and add a '
                 'period whenever one comes.',
-            icon: PhosphorIconsDuotone.moon,
+            emoji: 'moon',
             tint: AppColors.phaseFertile,
           ),
         ],
@@ -264,7 +265,8 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
         onSelect: (v) => _update(() => d.lastPeriod = v),
       ),
       OnboardingStep.periodLength => LengthStep(
-        label: 'PERIOD LENGTH',
+        label: 'Period length',
+        art: const LumaArt('drop', size: 96),
         title: 'How many days does your period last?',
         hint: 'Count the days with any bleeding.',
         min: 2,
@@ -273,7 +275,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
         onChanged: (v) => _update(() => d.periodLength = v),
       ),
       OnboardingStep.cycleLength => LengthStep(
-        label: 'CYCLE LENGTH',
+        label: 'Cycle length',
         title: 'How long is your cycle, usually?',
         hint:
             'From the first day of one period to the first day of the next. '
@@ -294,6 +296,10 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
           d.symptoms.clear();
           _next();
         },
+      ),
+      OnboardingStep.notifications => NotificationsStep(
+        value: d.remindersOptIn,
+        onChanged: (v) => _update(() => d.remindersOptIn = v),
       ),
       OnboardingStep.ready => ReadyStep(draft: d),
     };
@@ -371,9 +377,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     return Stack(
       fit: StackFit.expand,
       children: [
-        AuroraBackground(
-          strength: isReady ? AuroraStrength.full : AuroraStrength.top,
-        ),
+        const BlushBackground(),
         _content(secondary, isReady, section),
       ],
     );
@@ -400,15 +404,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
                       semanticLabel: 'Back',
                       onPressed: _saving ? null : _back,
                     ),
-                    const SizedBox(width: AppSpacing.lg),
-                    Expanded(
-                      child: LumaSegmentedProgress(
-                        segments: OnboardingDraft.sections.length,
-                        current: section,
-                        fraction: _draft.fractionInSection(_step),
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.lg),
+                    const Spacer(),
                     SizedBox(
                       width: 72,
                       child: _canSkip
@@ -426,16 +422,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
                     AppSpacing.screen,
                     AppSpacing.xl,
                   ),
-                  children: [
-                    if (!isReady) ...[
-                      Text(
-                        OnboardingDraft.sections[section].toUpperCase(),
-                        style: AppText.eyebrow,
-                      ),
-                      const SizedBox(height: AppSpacing.sm),
-                    ],
-                    _body(),
-                  ],
+                  children: [_body()],
                 ),
               ),
               Padding(
@@ -458,7 +445,13 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
                     if (secondary != null) ...[
                       const SizedBox(height: AppSpacing.xs),
                       secondary,
-                    ],
+                    ] else
+                      const SizedBox(height: AppSpacing.md),
+                    const SizedBox(height: AppSpacing.sm),
+                    LumaPageDots(
+                      count: OnboardingDraft.sections.length,
+                      index: section,
+                    ),
                   ],
                 ),
               ),

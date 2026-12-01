@@ -190,7 +190,7 @@ class _PercentRing extends CustomPainter {
         ..strokeWidth = 12
         ..strokeCap = StrokeCap.round
         ..shader = const SweepGradient(
-          colors: [Color(0xFFD9C6E3), Color(0xFFC25670), Color(0xFFB4485F)],
+          colors: [Color(0xFFF7B6CA), Color(0xFFC0577F), Color(0xFF7A2E52)],
           transform: GradientRotation(-math.pi / 2),
         ).createShader(rect),
     );
@@ -207,210 +207,158 @@ class _Summary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final today = dateOnly(DateTime.now());
     final engine = draft.previewEngine();
-    final petals = engine.estimatesEnabled
-        ? RingPetal.fromEngine(engine, today)
-        : const <RingPetal>[];
-    final day = engine.cycleDay(today);
-    final todayIndex = day != null && day <= petals.length ? day - 1 : null;
+    final hasEstimates = engine.estimatesEnabled && engine.nextPeriod != null;
     final name = draft.name.trim();
     final fmt = DateFormat.MMMEd();
 
-    final String title;
-    final List<(IconData, String, String)> rows;
+    final List<(String, String, String)> rows;
     if (draft.isPregnancy) {
-      title = name.isEmpty
-          ? 'Your journal is ready'
-          : 'Your journal is ready, $name';
       rows = [
         if (draft.dueDate != null)
-          (
-            PhosphorIconsDuotone.baby,
-            'Due date',
-            DateFormat.yMMMMd().format(draft.dueDate!),
-          ),
+          ('baby', 'Due date', DateFormat.yMMMMd().format(draft.dueDate!)),
       ];
-    } else if (petals.isEmpty) {
-      title = name.isEmpty
-          ? "Let's learn your rhythm"
-          : "Let's learn your rhythm, $name";
-      rows = const [];
+    } else if (!hasEstimates) {
+      rows = const [
+        (
+          'drop',
+          "Let's learn your rhythm",
+          'Log your period when it starts and your estimates begin.',
+        ),
+      ];
     } else {
-      title = name.isEmpty
-          ? 'Your cycle is ready'
-          : 'Your cycle is ready, $name';
-      final next = engine.nextPeriod!;
       final ov = engine.nextOvulation!;
       rows = [
         (
-          PhosphorIconsDuotone.drop,
+          'drop',
           'Next period (estimate)',
-          'Around ${fmt.format(next)}',
+          'Around ${fmt.format(engine.nextPeriod!)}',
         ),
         (
-          PhosphorIconsDuotone.flowerLotus,
+          'blossom',
           'Fertile window (estimate)',
           '${fmt.format(addDays(ov, -5))} – ${fmt.format(addDays(ov, 1))}',
         ),
       ];
     }
 
-    final firstRow = petals.isEmpty && !draft.isPregnancy
-        ? (
-            'TODAY',
-            PhosphorIconsRegular.drop,
-            'Log your period when it starts',
-            'YOUR ESTIMATES BEGIN THEN',
-            true,
-          )
-        : (
-            'TODAY',
-            PhosphorIconsRegular.pencilSimple,
-            'Log how you feel',
-            'TAKES UNDER A MINUTE',
-            true,
-          );
-
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Center(
-          child: petals.isNotEmpty
-              ? PetalRing(
-                  petals: petals,
-                  todayIndex: todayIndex,
-                  size: 232,
-                  center: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text('Day', style: AppText.bodySmall),
-                      Text(
-                        '${day ?? '–'}',
-                        style: AppText.bigNumber.copyWith(fontSize: 48),
+        const SizedBox(height: AppSpacing.md),
+        SizedBox(
+          height: 150,
+          child: Stack(
+            clipBehavior: Clip.none,
+            alignment: Alignment.center,
+            children: [
+              const PetalBurst(petal: LumaEmoji('blossom', size: 22)),
+              AnimatedArt(
+                motion: ArtMotion.pulse,
+                rounds: 2,
+                child: Container(
+                  width: 128,
+                  height: 128,
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: RadialGradient(
+                      colors: [Color(0xFFFFFFFF), Color(0xFFF8D3E0)],
+                      stops: [0.1, 1],
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Color(0x267A2E52),
+                        blurRadius: 30,
+                        offset: Offset(0, 12),
                       ),
-                      if (engine.phase(today) case final p?)
-                        Text(
-                          phaseName(p).split(' (').first,
-                          style: AppText.labelSmall,
-                          textAlign: TextAlign.center,
-                        ),
                     ],
                   ),
-                )
-              : const LumaMark(size: 112),
-        ),
-        const SizedBox(height: AppSpacing.xl),
-        StaggerIn(
-          index: 2,
-          child: Semantics(
-            header: true,
-            child: Text(title, style: AppText.hero),
-          ),
-        ),
-        if (rows.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.lg),
-          StaggerIn(
-            index: 3,
-            child: IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (var i = 0; i < rows.length; i++) ...[
-                    if (i > 0) const SizedBox(width: AppSpacing.md),
-                    Expanded(child: _Stat(row: rows[i])),
-                  ],
-                ],
-              ),
-            ),
-          ),
-        ],
-        const SizedBox(height: AppSpacing.lg),
-        StaggerIn(
-          index: 4,
-          child: LumaPlanCard(
-            title: 'Your first week',
-            badge: 'WEEK 1',
-            rows: [
-              firstRow,
-              (
-                'DAY 2',
-                PhosphorIconsRegular.sparkle,
-                'Ask why you feel that way',
-                'LUMA EXPLAINS YOUR PHASE',
-                false,
-              ),
-              (
-                'DAY 4',
-                PhosphorIconsRegular.flowerLotus,
-                'Watch your ring fill in',
-                'ONE PETAL PER DAY',
-                false,
-              ),
-              (
-                'DAY 7',
-                PhosphorIconsRegular.chartLineUp,
-                'Spot your first patterns',
-                'CLEARER AFTER 2–3 CYCLES',
-                false,
+                  child: const Icon(
+                    PhosphorIconsBold.check,
+                    size: 58,
+                    color: AppColors.wine,
+                  ),
+                ),
               ),
             ],
           ),
         ),
-        const SizedBox(height: AppSpacing.md),
-        const StaggerIn(
-          index: 5,
-          child: LumaTipCard(
-            lead: 'Once a day is enough.',
-            text:
-                'A short log each day helps your estimates get sharper '
-                'over the next few cycles.',
+        const SizedBox(height: AppSpacing.xl),
+        StaggerIn(
+          child: Semantics(
+            header: true,
+            child: Text(
+              "You're all set!",
+              style: AppText.hero.copyWith(fontSize: 32),
+              textAlign: TextAlign.center,
+            ),
           ),
         ),
-        if (petals.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.md),
+        const SizedBox(height: AppSpacing.sm),
+        StaggerIn(
+          index: 1,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Flexible(
+                child: Text(
+                  name.isEmpty ? 'Welcome to LUMA' : 'Welcome to LUMA, $name',
+                  style: AppText.lead.copyWith(fontSize: 17),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+              const SizedBox(width: 6),
+              const LumaEmoji('party', size: 24),
+            ],
+          ),
+        ),
+        StaggerIn(
+          index: 1,
+          child: Text(
+            draft.isPregnancy
+                ? "Let's take care of you and your baby."
+                : "Let's take care of your health together.",
+            style: AppText.lead.copyWith(fontSize: 17),
+            textAlign: TextAlign.center,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.xl),
+        for (var i = 0; i < rows.length; i++)
+          StaggerIn(
+            index: 2 + i,
+            child: Container(
+              margin: const EdgeInsets.only(bottom: AppSpacing.md),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.lg,
+                vertical: 14,
+              ),
+              decoration: lumaFrost(),
+              child: Row(
+                children: [
+                  LumaEmoji(rows[i].$1, size: 36),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(rows[i].$2, style: AppText.bodySmall),
+                        const SizedBox(height: 2),
+                        Text(rows[i].$3, style: AppText.label),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        if (hasEstimates)
           Text(
             'Estimates only. Not a method of contraception.',
             style: AppText.caption,
             textAlign: TextAlign.center,
           ),
-        ],
+        const SizedBox(height: AppSpacing.xl),
+        const StaggerIn(index: 5, child: LumaFlowerBed()),
       ],
-    );
-  }
-}
-
-class _Stat extends StatelessWidget {
-  const _Stat({required this.row});
-
-  final (IconData, String, String) row;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: const ShapeDecoration(
-        color: AppColors.surface,
-        shape: RoundedSuperellipseBorder(
-          borderRadius: BorderRadius.all(Radius.circular(20)),
-          side: BorderSide(color: AppColors.hairline),
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          LumaIconBadge(
-            icon: row.$1,
-            tint: AppColors.primarySoft,
-            size: 36,
-            square: true,
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Text(row.$2, style: AppText.caption),
-          const SizedBox(height: 2),
-          Text(row.$3, style: AppText.label),
-        ],
-      ),
     );
   }
 }

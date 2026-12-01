@@ -49,7 +49,7 @@ class _GreetStepState extends State<GreetStep> {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          const AuroraBackground(),
+          const BlushBackground(),
           Center(
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.xxl),

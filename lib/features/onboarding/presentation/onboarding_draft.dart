@@ -30,6 +30,7 @@ enum OnboardingStep {
   periodLength,
   cycleLength,
   feel,
+  notifications,
   ready,
 }
 
@@ -47,6 +48,7 @@ class OnboardingDraft {
   int periodLength = 5;
   int cycleLength = 28;
   final Set<String> symptoms = {};
+  bool remindersOptIn = false;
 
   bool get isTrying => goal == Goals.trying;
   bool get isPregnancy => goal == Goals.pregnancy;
@@ -80,6 +82,7 @@ class OnboardingDraft {
       ],
     ],
     OnboardingStep.feel,
+    OnboardingStep.notifications,
     OnboardingStep.ready,
   ];
 
@@ -107,7 +110,9 @@ class OnboardingDraft {
     OnboardingStep.lastPeriod ||
     OnboardingStep.periodLength ||
     OnboardingStep.cycleLength => 2,
-    OnboardingStep.feel || OnboardingStep.ready => 3,
+    OnboardingStep.feel ||
+    OnboardingStep.notifications ||
+    OnboardingStep.ready => 3,
   };
 
   /// Progress inside [step]'s section, 0..1 (the step counts as begun).

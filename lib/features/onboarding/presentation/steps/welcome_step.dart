@@ -1,10 +1,9 @@
 import 'package:flutter/widgets.dart';
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/core/design_system/design_system.dart';
 
-/// First screen: a sample petal ring blooms on the wash, with two glass
-/// notes floating beside it. Shows the result before asking anything.
+/// First screen (DESIGN.md 13): the LUMA wordmark and promise on the blush
+/// backdrop, with a sample petal ring blooming among 3D flowers.
 class WelcomeStep extends StatelessWidget {
   const WelcomeStep({super.key, required this.onStart});
 
@@ -14,12 +13,12 @@ class WelcomeStep extends StatelessWidget {
   Widget build(BuildContext context) {
     final petals = RingPetal.sample();
     final width = MediaQuery.sizeOf(context).width;
-    final ring = (width - 2 * AppSpacing.screen - 40).clamp(200.0, 260.0);
+    final ring = (width - 2 * AppSpacing.screen - 70).clamp(190.0, 240.0);
 
     return Stack(
       fit: StackFit.expand,
       children: [
-        const AuroraBackground(drift: true),
+        const BlushBackground(),
         SafeArea(
           child: Center(
             child: ConstrainedBox(
@@ -30,114 +29,108 @@ class WelcomeStep extends StatelessWidget {
                 ),
                 child: Column(
                   children: [
-                    const SizedBox(height: AppSpacing.lg),
+                    const SizedBox(height: AppSpacing.xl),
+                    const StaggerIn(child: LumaMark(size: 44)),
+                    const SizedBox(height: AppSpacing.sm),
                     StaggerIn(
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const LumaMark(size: 28),
-                          const SizedBox(width: AppSpacing.sm),
-                          Text(
-                            'LUMA',
-                            style: AppText.titleSmall.copyWith(
-                              letterSpacing: 4,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Expanded(
-                      child: Center(
-                        child: SizedBox(
-                          width: ring + 40,
-                          height: ring + 70,
-                          child: Stack(
-                            clipBehavior: Clip.none,
-                            alignment: Alignment.center,
-                            children: [
-                              PetalRing(
-                                petals: petals,
-                                todayIndex: 11,
-                                size: ring,
-                                haptic: false,
-                                center: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text('Day', style: AppText.bodySmall),
-                                    Text(
-                                      '12',
-                                      style: AppText.display.copyWith(
-                                        fontSize: ring * 0.2,
-                                        height: 1.05,
-                                      ),
-                                    ),
-                                    Text(
-                                      'Follicular',
-                                      style: AppText.labelSmall,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              const Positioned(
-                                top: 0,
-                                right: -12,
-                                child: StaggerIn(
-                                  index: 6,
-                                  child: GentleFloat(
-                                    child: _GlassNote(
-                                      icon: PhosphorIconsDuotone.drop,
-                                      text: 'Period in ~16 days',
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              const Positioned(
-                                bottom: 0,
-                                left: -12,
-                                child: StaggerIn(
-                                  index: 8,
-                                  child: GentleFloat(
-                                    phase: 0.5,
-                                    child: _GlassNote(
-                                      icon: PhosphorIconsDuotone.sparkle,
-                                      text: 'Energy often rises now',
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                    StaggerIn(
-                      index: 3,
+                      index: 1,
                       child: Semantics(
                         header: true,
                         child: Text(
-                          'Know where you are in your cycle',
-                          style: AppText.hero,
-                          textAlign: TextAlign.center,
+                          'LUMA',
+                          style: AppText.display.copyWith(
+                            fontSize: 48,
+                            letterSpacing: 6,
+                            color: AppColors.wine,
+                          ),
                         ),
                       ),
                     ),
                     const SizedBox(height: AppSpacing.sm),
                     StaggerIn(
-                      index: 4,
+                      index: 2,
                       child: Text(
-                        'LUMA draws your cycle as a ring of petals, '
-                        'estimates what comes next, and explains how you '
-                        'feel. Sample shown.',
-                        style: AppText.onGlass(AppText.bodySmall),
+                        'Know your body.\nLove your journey.',
+                        style: AppText.lead.copyWith(fontSize: 18, height: 1.4),
                         textAlign: TextAlign.center,
                       ),
                     ),
-                    const SizedBox(height: AppSpacing.xl),
+                    Expanded(
+                      child: Center(
+                        child: LumaIllustrations.has('welcome_woman')
+                            ? LumaIllustrations.image(
+                                'welcome_woman',
+                                height: ring + 110,
+                              )
+                            : SizedBox(
+                                width: ring + 90,
+                                height: ring + 70,
+                                child: Stack(
+                                  clipBehavior: Clip.none,
+                                  alignment: Alignment.center,
+                                  children: [
+                                    PetalRing(
+                                      petals: petals,
+                                      todayIndex: 11,
+                                      size: ring,
+                                      haptic: false,
+                                      center: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Text('Day', style: AppText.bodySmall),
+                                          Text(
+                                            '12',
+                                            style: AppText.bigNumber.copyWith(
+                                              fontSize: ring * 0.2,
+                                            ),
+                                          ),
+                                          Text(
+                                            'Follicular',
+                                            style: AppText.labelSmall,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    const Positioned(
+                                      left: 0,
+                                      bottom: 0,
+                                      child: GentleFloat(
+                                        child: LumaEmoji('tulip', size: 64),
+                                      ),
+                                    ),
+                                    const Positioned(
+                                      right: 4,
+                                      top: 0,
+                                      child: GentleFloat(
+                                        phase: 0.4,
+                                        child: LumaEmoji('blossom', size: 52),
+                                      ),
+                                    ),
+                                    const Positioned(
+                                      right: -6,
+                                      bottom: 18,
+                                      child: GentleFloat(
+                                        phase: 0.7,
+                                        child: LumaEmoji('hibiscus', size: 44),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                      ),
+                    ),
                     StaggerIn(
-                      index: 5,
+                      index: 4,
                       child: LumaButton(
-                        label: 'Set up my cycle',
+                        label: 'Get started',
                         onPressed: onStart,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    Text(
+                      'Your entries stay on this phone.',
+                      style: AppText.caption.copyWith(
+                        color: AppColors.plumSoft,
                       ),
                     ),
                     const SizedBox(height: AppSpacing.lg),
@@ -148,31 +141,6 @@ class WelcomeStep extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _GlassNote extends StatelessWidget {
-  const _GlassNote({required this.icon, required this.text});
-
-  final IconData icon;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    // Panel tier: the denser fill hides the float shadow under the pill.
-    return GlassSurface(
-      tier: GlassTier.panel,
-      borderRadius: AppRadii.pillBorder,
-      padding: const EdgeInsets.fromLTRB(6, 6, 14, 6),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          LumaIconBadge(icon: icon, tint: AppColors.primarySoft, size: 28),
-          const SizedBox(width: AppSpacing.sm),
-          Text(text, style: AppText.labelSmall),
-        ],
-      ),
     );
   }
 }

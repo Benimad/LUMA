@@ -2,10 +2,14 @@
 // Tokens (colours, type, spacing) stay in lib/core/theme/app_theme.dart.
 
 export 'package:cycle_app/core/theme/app_theme.dart';
+export 'package:cycle_app/core/design_system/art_motion.dart';
 export 'package:cycle_app/core/design_system/aurora.dart';
+export 'package:cycle_app/core/design_system/blush_background.dart';
 export 'package:cycle_app/core/design_system/cards.dart';
 export 'package:cycle_app/core/design_system/controls.dart';
+export 'package:cycle_app/core/design_system/form_fields.dart';
 export 'package:cycle_app/core/design_system/glass.dart';
+export 'package:cycle_app/core/design_system/illustration.dart';
 export 'package:cycle_app/core/design_system/luma_button.dart';
 export 'package:cycle_app/core/design_system/luma_mark.dart';
 export 'package:cycle_app/core/design_system/month_calendar.dart';

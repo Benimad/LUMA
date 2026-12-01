@@ -21,6 +21,7 @@ class AppState extends ChangeNotifier {
   bool energyMode = false;
   int moveMinutes = 20;
   String foodStyle = 'Everything';
+  bool remindersOptIn = false;
   Map<String, dynamic> _plans = {};
 
   Map<String, dynamic> _plan(DateTime day) =>
@@ -90,6 +91,7 @@ class AppState extends ChangeNotifier {
     energyMode = data.energyMode;
     moveMinutes = data.moveMinutes;
     foodStyle = data.foodStyle;
+    remindersOptIn = data.remindersOptIn;
     _plans = data.plans.map(
       (key, value) => MapEntry(key, Map<String, dynamic>.from(value as Map)),
     );
@@ -111,6 +113,7 @@ class AppState extends ChangeNotifier {
       energyMode: energyMode,
       moveMinutes: moveMinutes,
       foodStyle: foodStyle,
+      remindersOptIn: remindersOptIn,
       plans: _plans.map(
         (key, value) => MapEntry(key, Map<String, dynamic>.from(value as Map)),
       ),
@@ -149,6 +152,7 @@ class AppState extends ChangeNotifier {
     bool energyMode = false,
     int moveMinutes = 20,
     String foodStyle = 'Everything',
+    bool remindersOptIn = false,
     required int cycle,
     required int period,
   }) {
@@ -163,6 +167,7 @@ class AppState extends ChangeNotifier {
     this.energyMode = energyMode || lastPeriod == null;
     this.moveMinutes = moveMinutes;
     this.foodStyle = foodStyle;
+    this.remindersOptIn = remindersOptIn;
     periodStarts = lastPeriod == null ? [] : [dateOnly(lastPeriod)];
     onboarded = true;
     return _commit();
@@ -230,6 +235,7 @@ class AppState extends ChangeNotifier {
     energyMode = false;
     moveMinutes = 20;
     foodStyle = 'Everything';
+    remindersOptIn = false;
     _plans = {};
     cycleLength = 28;
     periodLength = 5;

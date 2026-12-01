@@ -8,8 +8,8 @@ enum LumaButtonVariant { primary, secondary, text }
 
 /// The app's button (design/DESIGN.md 11).
 ///
-/// - primary: 58px berry gradient pill, white label, trailing arrow, soft
-///   berry glow. Disabled = same pill at 35% (stays on brand).
+/// - primary: 58px wine gradient pill, white label, trailing arrow, soft
+///   wine shadow (v4, DESIGN.md 13). Disabled = same pill at 35% (stays on brand).
 /// - secondary: white pill with a hairline.
 /// - text: no fill, iris label. "Skip", "I don't remember".
 ///
@@ -59,8 +59,6 @@ class LumaButton extends StatelessWidget {
   final bool arrow;
 
   static const height = 58.0;
-  static const _top = Color(0xFFC25670);
-  static const _bottom = Color(0xFFA63F57);
 
   bool get _enabled => onPressed != null && !loading;
 
@@ -105,19 +103,19 @@ class LumaButton extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [_top, _bottom],
+          colors: [Color(0xFF8B3A62), Color(0xFF6A2045)],
         ),
-        shape: const StadiumBorder(side: BorderSide(color: Color(0x33FFFFFF))),
         shadows: onPressed == null
             ? const []
             : const [
                 BoxShadow(
-                  color: Color(0x40B4485F),
-                  blurRadius: 22,
-                  spreadRadius: -8,
-                  offset: Offset(0, 12),
+                  color: Color(0x4D7A2E52),
+                  blurRadius: 18,
+                  spreadRadius: -6,
+                  offset: Offset(0, 10),
                 ),
               ],
+        shape: const StadiumBorder(side: BorderSide(color: Color(0x33FFFFFF))),
       ),
       LumaButtonVariant.secondary => const ShapeDecoration(
         color: AppColors.surface,

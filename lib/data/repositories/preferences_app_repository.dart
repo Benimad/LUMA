@@ -57,6 +57,7 @@ class PreferencesAppRepository implements AppRepository {
       energyMode: _preferences.getBool('energyMode') ?? false,
       moveMinutes: _preferences.getInt('moveMinutes') ?? 20,
       foodStyle: _preferences.getString('foodStyle') ?? 'Everything',
+      remindersOptIn: _preferences.getBool('remindersOptIn') ?? false,
       plans:
           jsonDecode(_preferences.getString('plans') ?? '{}')
               as Map<String, dynamic>,
@@ -82,6 +83,7 @@ class PreferencesAppRepository implements AppRepository {
     await _preferences.setBool('energyMode', data.energyMode);
     await _preferences.setInt('moveMinutes', data.moveMinutes);
     await _preferences.setString('foodStyle', data.foodStyle);
+    await _preferences.setBool('remindersOptIn', data.remindersOptIn);
     await _preferences.setString('plans', jsonEncode(data.plans));
     await _preferences.setBool('onboarded', data.onboarded);
     await _preferences.setInt('cycleLength', data.cycleLength);

@@ -2,7 +2,7 @@
 // If a value is not in this file, do not invent it in a screen. Ask the designer.
 //
 // FONTS (decision): no google_fonts dependency is needed. The styles below
-// use the family names 'Manrope' (headings) and 'Inter' (body). Until the TTF
+// use the family names 'Fraunces' (headings) and 'PlusJakartaSans' (body). The TTF
 // files are bundled under `flutter: fonts:` in pubspec.yaml, the platform
 // font shows instead (the app still compiles and runs). Bundling the files
 // is preferred over google_fonts: it works offline and never contacts a
@@ -22,7 +22,11 @@ import 'package:cycle_app/domain/services/cycle_engine.dart';
 
 abstract final class AppColors {
   // Core palette, "pressed flowers" (decided 2026-12-01, DESIGN.md 2).
-  static const cream = Color(0xFFFFF8F3); // scaffold, launch screen
+  /// "Petal white": near-white with a breath of rose (v3, DESIGN.md 12).
+  static const cream = Color(0xFFFFFAFA); // scaffold, launch screen
+
+  /// Fill of an unselected answer tile (Flo-like soft blush grey).
+  static const tile = Color(0xFFF7F0F2);
   static const peach = Color(
     0xFFF9DCD8,
   ); // tonal fill, selected nav pill, time chip
@@ -30,11 +34,17 @@ abstract final class AppColors {
 
   /// Berry-rose. Primary action fill (white label, 5.2:1). Never small text.
   /// The name stays "coral" because every screen already uses it.
-  static const coral = Color(0xFFB4485F);
+  static const coral = Color(0xFF7A2E52); // wine (v4, DESIGN.md 13)
   static const primary = coral;
 
   /// Selected-tile wash behind a berry border.
-  static const primarySoft = Color(0xFFFBE9EC);
+  static const primarySoft = Color(0xFFF9E4EC);
+
+  /// Titles and big numbers (v4).
+  static const wine = Color(0xFF6A2045);
+
+  /// Pink accent for illustration glows and slider tracks.
+  static const rose = Color(0xFFE88AA8);
   static const lavender = Color(0xFFA987B8); // secondary graphics, never text
   static const plum = Color(0xFF2E2530); // main text and icons
 
@@ -156,8 +166,9 @@ Color washTint(Phase? p) => switch (p) {
 // ---------------------------------------------------------------------------
 
 abstract final class AppFonts {
-  static const heading = 'Manrope';
-  static const body = 'Inter';
+  // v3 (2026-12-01): soft serif headings, warm geometric sans for UI.
+  static const heading = 'Fraunces';
+  static const body = 'PlusJakartaSans';
 }
 
 const _tabular = [FontFeature.tabularFigures()];
@@ -251,12 +262,12 @@ abstract final class AppText {
   // v2 (DESIGN.md 11)
   /// Onboarding and hero headlines: bigger, tighter, left aligned.
   static const hero = TextStyle(
-    fontFamily: AppFonts.heading,
-    fontSize: 32,
-    height: 36 / 32,
+    fontFamily: AppFonts.body,
+    fontSize: 28,
+    height: 34 / 28,
     fontWeight: FontWeight.w700,
-    letterSpacing: -0.8,
-    color: AppColors.plum,
+    letterSpacing: -0.5,
+    color: AppColors.wine,
   );
 
   /// Hint under a hero headline.
@@ -265,16 +276,16 @@ abstract final class AppText {
     fontSize: 15,
     height: 22 / 15,
     fontWeight: FontWeight.w400,
-    color: AppColors.plumMuted,
+    color: AppColors.plumSoft,
   );
 
-  /// Section and field labels. Write the text in capitals.
+  /// Small berry field labels, sentence case (no capitals, DESIGN.md 12).
   static const eyebrow = TextStyle(
     fontFamily: AppFonts.body,
-    fontSize: 12,
+    fontSize: 13,
     height: 16 / 12,
     fontWeight: FontWeight.w600,
-    letterSpacing: 1.2,
+    letterSpacing: 0.1,
     color: AppColors.primary,
   );
 
@@ -286,7 +297,7 @@ abstract final class AppText {
     fontWeight: FontWeight.w700,
     letterSpacing: -2,
     fontFeatures: _tabular,
-    color: AppColors.plum,
+    color: AppColors.wine,
   );
 
   /// Same style, but safe on glass or on the wash (plumSoft, not plumMuted).

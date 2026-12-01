@@ -67,7 +67,7 @@ class LumaTipCard extends StatelessWidget {
   }
 }
 
-/// White card with a list of rows: day label, icon tile, title, eyebrow
+/// White card with a list of rows: day label, icon tile, title, caption
 /// sub-line and a status dot (Ready screen "Your first week").
 class LumaPlanCard extends StatelessWidget {
   const LumaPlanCard({
@@ -141,13 +141,7 @@ class LumaPlanCard extends StatelessWidget {
                 children: [
                   SizedBox(
                     width: 44,
-                    child: Text(
-                      rows[i].$1,
-                      style: AppText.eyebrow.copyWith(
-                        color: AppColors.plumMuted,
-                        fontSize: 11,
-                      ),
-                    ),
+                    child: Text(rows[i].$1, style: AppText.caption),
                   ),
                   Container(
                     width: 40,
@@ -169,13 +163,7 @@ class LumaPlanCard extends StatelessWidget {
                       children: [
                         Text(rows[i].$3, style: AppText.label),
                         const SizedBox(height: 2),
-                        Text(
-                          rows[i].$4,
-                          style: AppText.eyebrow.copyWith(
-                            color: AppColors.plumMuted,
-                            fontSize: 10.5,
-                          ),
-                        ),
+                        Text(rows[i].$4, style: AppText.caption),
                       ],
                     ),
                   ),

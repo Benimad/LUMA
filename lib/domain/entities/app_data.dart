@@ -13,6 +13,7 @@ class AppData {
     this.energyMode = false,
     this.moveMinutes = 20,
     this.foodStyle = 'Everything',
+    this.remindersOptIn = false,
     this.cycleLength = 28,
     this.periodLength = 5,
     this.periodStarts = const [],
@@ -30,6 +31,9 @@ class AppData {
   final bool energyMode;
   final int moveMinutes;
   final String foodStyle;
+
+  /// Chosen in onboarding; the reminders feature asks the phone later.
+  final bool remindersOptIn;
   final int cycleLength;
   final int periodLength;
   final List<DateTime> periodStarts;
