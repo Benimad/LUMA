@@ -43,6 +43,10 @@ class PreferencesAppRepository implements AppRepository {
       cycleLength: _preferences.getInt('cycleLength') ?? 28,
       periodLength: _preferences.getInt('periodLength') ?? 5,
       periodStarts: starts,
+      periodDays: _preferences
+          .getStringList('periodDays')
+          ?.map(DateTime.parse)
+          .toList(),
       energyMode: _preferences.getBool('energyMode') ?? false,
       moveMinutes: _preferences.getInt('moveMinutes') ?? 20,
       foodStyle: _preferences.getString('foodStyle') ?? 'Everything',
@@ -56,9 +60,9 @@ class PreferencesAppRepository implements AppRepository {
         jsonDecode(_preferences.getString('reminders') ?? '{}')
             as Map<String, dynamic>,
       ),
-      plans:
-          jsonDecode(_preferences.getString('plans') ?? '{}')
-              as Map<String, dynamic>,
+      plans: jsonDecode(
+        _preferences.getString('plans') ?? '{}',
+      ) as Map<String, dynamic>,
       logs: decodedLogs.map(
         (key, value) =>
             MapEntry(key, _decodeLog(Map<String, dynamic>.from(value as Map))),
@@ -99,6 +103,14 @@ class PreferencesAppRepository implements AppRepository {
       'starts',
       data.periodStarts.map(dateKey).toList(),
     );
+    if (data.periodDays != null) {
+      await _preferences.setStringList(
+        'periodDays',
+        data.periodDays!.map(dateKey).toList(),
+      );
+    } else {
+      await _preferences.remove('periodDays');
+    }
     await _preferences.setString(
       'logs',
       jsonEncode(data.logs.map((key, log) => MapEntry(key, _encodeLog(log)))),

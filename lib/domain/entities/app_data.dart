@@ -24,6 +24,7 @@ class AppData {
     this.cycleLength = 28,
     this.periodLength = 5,
     this.periodStarts = const [],
+    this.periodDays,
     this.plans = const {},
     this.logs = const {},
   });
@@ -62,6 +63,9 @@ class AppData {
   final int cycleLength;
   final int periodLength;
   final List<DateTime> periodStarts;
+
+  /// Null on legacy installs: expand their saved starts using periodLength.
+  final List<DateTime>? periodDays;
   final Map<String, dynamic> plans;
   final Map<String, DayLog> logs;
 }

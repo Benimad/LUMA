@@ -732,3 +732,50 @@ The owner's onboarding mockup remains the visual reference.
   membership states. Verify contrast, no overflow, complete price terms,
   fixed close visibility and restoration feedback. Real glass, store
   purchases and iOS accessibility still require a device pass.
+
+## 22. Calendar: Edit period (2026-12-01)
+
+Logic from Flo's iOS [Logging a period flow](https://mobbin.com/flows/4fd3dc50-a056-4b32-bb5c-3f156759a645?tab=screens),
+including the inspected full-size [period editing grid](https://mobbin.com/screens/8cc6078f-35fe-4765-b4b9-4d4c9de9c57e):
+dates above round check controls, solid checks for recorded days and
+explicit save/cancel actions. LUMA keeps its own month card, palette,
+typography and glass controls. Future dates cannot be logged.
+
+- Entry: a wine-labelled `Edit period` pill inside the calendar card,
+  available in Month view, including when no period has been recorded.
+  Entering copies the recorded period days into a local draft. Nothing is
+  persisted by a tap. Period days from older start-plus-length data must
+  already appear selected, so saving unchanged dates preserves history.
+- Editing grid: keep the current month header, 52 px rows and full-cell
+  hit targets. Each date shows its number with an 18 px round check below:
+  rose fill and white check for a period day, outlined circle otherwise.
+  A date is the control, rather than a tiny independent checkbox. Expose
+  its full date and checked state to accessibility services. Keep the today
+  marker; suppress the normal selected wine disc, logged-data dot and
+  predicted/fertile/ovulation bands so estimates cannot look like saved
+  period days. Future dates are muted, disabled and announced unavailable.
+- Taps toggle the draft with a selection haptic. No automatic range fill:
+  the user chooses actual days, including gaps or one-day entries. Retain
+  flow strength when a day remains selected; adding a day uses a sensible
+  non-zero default, and removing one clears only period flow. Other logged
+  moods, symptoms, notes and measurements remain intact.
+- Context: replace the legend with `Tap the days you had your period.` and
+  a selected-day count. Hide the ordinary day card and stats while editing.
+  Keep previous/next month and Today navigation without clearing the draft;
+  hold Month view until editing ends. The month paging controls should not
+  navigate into future-only months while editing.
+- Actions: a primary `Done` pill below the grid and a reachable `Cancel`
+  text action, both inside the calendar card. Keep them in the page's
+  scroll flow to avoid covering rows at large text sizes. `Done` writes all
+  draft changes together, derives period starts from contiguous selected
+  days, exits editing and shows `Predictions updated`. Disable repeated
+  saves while writing. A failed save keeps the draft and explains how to
+  retry. `Cancel` discards the draft without updating predictions or data.
+- Styling: reuse existing calendar colors, `AppText`, `LumaPressable`,
+  `LumaButton` and frosted surfaces; no new theme tokens. Checked state is
+  expressed with a mark and semantics, never just rose color. Selections
+  use the existing short ease-out feedback and respect reduced motion.
+- Review gate: check empty history, migrated history, a range crossing
+  month boundaries, toggling a gap to merge ranges, removing the first day,
+  cancelling changes, saving and re-opening, disabled future days, small
+  phone and large text. Render the edit state with real bundled fonts.

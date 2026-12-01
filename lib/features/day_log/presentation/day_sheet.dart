@@ -82,6 +82,7 @@ class _DaySheetState extends State<DaySheet> {
     _day = day;
     _periodStart = _s.isPeriodStart(day);
     _log = _s.logFor(day)?.copy() ?? DayLog();
+    if (_s.isPeriodDay(day) && _log.flow == 0) _log.flow = 1;
     _note.text = _log.note;
   }
 
@@ -98,8 +99,8 @@ class _DaySheetState extends State<DaySheet> {
   Future<void> _write() async {
     _log.note = _note.text;
     final was = _s.isPeriodStart(_day);
-    if (_periodStart && !was) await _s.addPeriodStart(_day);
-    if (!_periodStart && was) await _s.removePeriodStart(_day);
+    if (_periodStart && !was && _log.flow == 0) _log.flow = 1;
+    if (!_periodStart && was) _log.flow = 0;
     await _s.saveLog(_day, _log);
   }
 

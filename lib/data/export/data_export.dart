@@ -8,8 +8,11 @@ import 'package:cycle_app/domain/services/cycle_engine.dart';
 
 /// One row per logged day (and per period start), oldest first.
 String buildLogsCsv(AppState s) {
-  final days = <String>{...s.logs.keys, ...s.periodStarts.map(dateKey)}.toList()
-    ..sort();
+  final days = <String>{
+    ...s.logs.keys,
+    ...s.periodStarts.map(dateKey),
+    ...s.periodDays.map(dateKey),
+  }.toList()..sort();
   String cell(Object? v) {
     final text = switch (v) {
       null => '',
@@ -37,6 +40,7 @@ String buildLogsCsv(AppState s) {
     'weight_kg',
     'temperature_c',
     'note',
+    'period_day',
   ];
   final starts = s.periodStarts.map(dateKey).toSet();
   final rows = [
@@ -61,6 +65,7 @@ String buildLogsCsv(AppState s) {
           l?.weightKg,
           l?.temperatureC,
           l?.note.trim().isEmpty ?? true ? null : l!.note,
+          s.isPeriodDay(DateTime.parse(d)) ? 'yes' : '',
         ].map(cell).join(',');
       }(),
   ];
@@ -71,7 +76,7 @@ String buildLogsCsv(AppState s) {
 String buildFullJson(AppState s, {DateTime? now}) {
   final data = {
     'app': 'LUMA',
-    'format': 1,
+    'format': 2,
     'exportedAt': (now ?? DateTime.now()).toUtc().toIso8601String(),
     'profile': {
       'displayName': s.displayName,
@@ -85,6 +90,7 @@ String buildFullJson(AppState s, {DateTime? now}) {
       'customPills': s.customPills,
     },
     'periodStarts': s.periodStarts.map(dateKey).toList(),
+    'periodDays': (s.periodDays.toList()..sort()).map(dateKey).toList(),
     'logs': {
       for (final e
           in (s.logs.entries.toList()..sort((a, b) => a.key.compareTo(b.key))))

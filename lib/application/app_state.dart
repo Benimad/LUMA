@@ -152,6 +152,16 @@ class AppState extends ChangeNotifier {
   int cycleLength = 28;
   int periodLength = 5;
   List<DateTime> periodStarts = [];
+  Set<DateTime> _periodDays = {};
+  Set<DateTime> get periodDays => Set.unmodifiable(_periodDays);
+  bool isPeriodDay(DateTime day) => _periodDays.contains(dateOnly(day));
+
+  void _derivePeriodStarts() {
+    periodStarts =
+        _periodDays.where((d) => !_periodDays.contains(addDays(d, -1))).toList()
+          ..sort();
+  }
+
   Map<String, DayLog> logs = {};
 
   static Future<AppState> load(
@@ -168,6 +178,7 @@ class AppState extends ChangeNotifier {
     estimatesEnabled: !energyMode && goal != 'Follow my pregnancy',
     cycleLength: cycleLength,
     periodLength: periodLength,
+    periodDays: _periodDays.toList(),
   );
 
   DayLog? logFor(DateTime d) => logs[dateKey(d)];
@@ -200,6 +211,17 @@ class AppState extends ChangeNotifier {
       (key, value) => MapEntry(key, Map<String, dynamic>.from(value as Map)),
     );
     logs = Map.of(data.logs);
+    final today = dateOnly(DateTime.now());
+    _periodDays =
+        data.periodDays?.map(dateOnly).toSet() ??
+        {
+          for (final start in data.periodStarts)
+            for (var i = 0; i < data.periodLength; i++)
+              if (!addDays(start, i).isAfter(today)) addDays(start, i),
+          for (final entry in logs.entries)
+            if (entry.value.flow > 0) dateOnly(DateTime.parse(entry.key)),
+        };
+    _derivePeriodStarts();
   }
 
   Future<void> _save() => _repository.save(
@@ -214,6 +236,7 @@ class AppState extends ChangeNotifier {
       cycleLength: cycleLength,
       periodLength: periodLength,
       periodStarts: List.of(periodStarts),
+      periodDays: _periodDays.toList()..sort(),
       energyMode: energyMode,
       moveMinutes: moveMinutes,
       foodStyle: foodStyle,
@@ -275,6 +298,16 @@ class AppState extends ChangeNotifier {
     }
     this.healthGoals = List.of(healthGoals);
     periodStarts = lastPeriod == null ? [] : [dateOnly(lastPeriod)];
+    _periodDays = {
+      if (lastPeriod != null)
+        for (var i = 0; i < period; i++)
+          if (!addDays(
+            dateOnly(lastPeriod),
+            i,
+          ).isAfter(dateOnly(DateTime.now())))
+            addDays(dateOnly(lastPeriod), i),
+    };
+    _derivePeriodStarts();
     onboarded = true;
     return _commit();
   }
@@ -310,24 +343,65 @@ class AppState extends ChangeNotifier {
 
   Future<void> addPeriodStart(DateTime d) {
     d = dateOnly(d);
-    if (!isPeriodStart(d)) {
-      periodStarts = [...periodStarts, d]..sort();
-    }
-    return _commit();
+    if (d.isAfter(dateOnly(DateTime.now()))) return Future.value();
+    final log = logFor(d)?.copy() ?? DayLog();
+    if (log.flow == 0) log.flow = 1;
+    return saveLog(d, log);
   }
 
   Future<void> removePeriodStart(DateTime d) {
-    periodStarts = periodStarts.where((s) => diffDays(s, d) != 0).toList();
-    return _commit();
+    final log = logFor(d)?.copy() ?? DayLog();
+    log.flow = 0;
+    return saveLog(d, log);
   }
 
   Future<void> saveLog(DateTime d, DayLog log) {
+    d = dateOnly(d);
+    if (d.isAfter(dateOnly(DateTime.now()))) return Future.value();
+    if (log.flow > 0) {
+      _periodDays.add(d);
+    } else {
+      _periodDays.remove(d);
+    }
+    _derivePeriodStarts();
     if (log.isEmpty) {
       logs.remove(dateKey(d));
     } else {
       logs[dateKey(d)] = log;
     }
     return _commit();
+  }
+
+  /// Saves an editing draft together. A rejected write restores the old view.
+  Future<void> replacePeriodDays(Set<DateTime> days) async {
+    final today = dateOnly(DateTime.now());
+    final next = days.map(dateOnly).toSet();
+    if (next.any((d) => d.isAfter(today))) {
+      throw ArgumentError('Future days cannot be logged.');
+    }
+    final oldDays = _periodDays;
+    final oldLogs = Map<String, DayLog>.of(logs);
+    for (final day in {...oldDays, ...next}) {
+      if (oldDays.contains(day) == next.contains(day)) continue;
+      final log = logFor(day)?.copy() ?? DayLog();
+      log.flow = next.contains(day) ? (log.flow > 0 ? log.flow : 1) : 0;
+      if (log.isEmpty) {
+        logs.remove(dateKey(day));
+      } else {
+        logs[dateKey(day)] = log;
+      }
+    }
+    _periodDays = next;
+    _derivePeriodStarts();
+    try {
+      await _commit();
+    } catch (_) {
+      _periodDays = oldDays;
+      logs = oldLogs;
+      _derivePeriodStarts();
+      notifyListeners();
+      rethrow;
+    }
   }
 
   Future<void> setReminders(ReminderSettings value) {
@@ -386,6 +460,7 @@ class AppState extends ChangeNotifier {
     cycleLength = 28;
     periodLength = 5;
     periodStarts = [];
+    _periodDays = {};
     logs = {};
     await _pendingSave;
     await _repository.clear();

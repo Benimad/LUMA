@@ -26,12 +26,15 @@ class CycleEngine {
     required this.cycleLength,
     required this.periodLength,
     this.estimatesEnabled = true,
-  }) : starts = ([...starts.map(dateOnly)]..sort());
+    List<DateTime>? periodDays,
+  }) : starts = ([...starts.map(dateOnly)]..sort()),
+       periodDays = periodDays?.map(dateKey).toSet();
 
   final List<DateTime> starts; // sorted, actual period start dates
   final int cycleLength; // user's default
   final int periodLength;
   final bool estimatesEnabled;
+  final Set<String>? periodDays;
 
   static const lutealLength = 14;
 
@@ -75,11 +78,13 @@ class CycleEngine {
 
   DayType typeOf(DateTime day) {
     day = dateOnly(day);
+    if (periodDays?.contains(dateKey(day)) == true) return DayType.period;
     final all = _allStarts();
     for (var i = 0; i < all.length; i++) {
       final off = diffDays(day, all[i]);
       if (off >= 0 && off < periodLength) {
-        return i < starts.length ? DayType.period : DayType.predictedPeriod;
+        if (i >= starts.length) return DayType.predictedPeriod;
+        if (periodDays == null) return DayType.period;
       }
       if (estimatesEnabled && i > 0) {
         final ov = addDays(all[i], -lutealLength);

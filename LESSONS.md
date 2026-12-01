@@ -2,6 +2,8 @@
 
 One line per rule, newest at the top. Format: date - what went wrong - the rule.
 
+2026-12-01 - Flutter on Windows rejects the iOS simulator build command - Validate iOS native plugins on macOS/Codemagic; Windows analysis and widget tests cannot replace that build.
+
 2026-12-01 - Adding the Premium section pushed Reminders below the lazy Settings viewport and broke its test - Scroll to each Settings row before asserting or interacting with it.
 
 2026-12-01 - Windows had Flutter 3.41.4 and pub get failed the Dart SDK constraint - Verify the pinned Flutter version before resolving packages; use an isolated SDK rather than lowering project constraints.

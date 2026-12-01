@@ -39,6 +39,35 @@ class _CalendarScreenState extends State<CalendarScreen> {
   DateTime _focused = DateTime.now();
   DateTime _selected = dateOnly(DateTime.now());
   bool _yearView = false;
+  Set<DateTime>? _periodDraft;
+  bool _savingPeriod = false;
+
+  void _editPeriod() => setState(() {
+    _periodDraft = Set.of(_s.periodDays);
+    _yearView = false;
+    final today = dateOnly(DateTime.now());
+    if (_focused.isAfter(today)) _focused = today;
+  });
+
+  Future<void> _savePeriod() async {
+    setState(() => _savingPeriod = true);
+    try {
+      await _s.replacePeriodDays(_periodDraft!);
+      if (!mounted) return;
+      setState(() => _periodDraft = null);
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Predictions updated')));
+    } catch (_) {
+      if (mounted)
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text("Couldn't save your period days. Try again."),
+          ),
+        );
+    } finally {
+      if (mounted) setState(() => _savingPeriod = false);
+    }
+  }
 
   AppState get _s => widget.state;
 
@@ -69,6 +98,17 @@ class _CalendarScreenState extends State<CalendarScreen> {
   }
 
   void _select(DateTime day, DateTime focused) {
+    if (_savingPeriod) return;
+    if (_periodDraft != null) {
+      day = dateOnly(day);
+      if (day.isAfter(dateOnly(DateTime.now()))) return;
+      HapticFeedback.selectionClick();
+      setState(() {
+        _focused = focused;
+        if (!_periodDraft!.remove(day)) _periodDraft!.add(day);
+      });
+      return;
+    }
     HapticFeedback.selectionClick();
     setState(() {
       _focused = focused;
@@ -138,9 +178,12 @@ class _CalendarScreenState extends State<CalendarScreen> {
           LumaIconButton(
             icon: PhosphorIconsRegular.caretLeft,
             semanticLabel: 'Previous month',
-            onPressed: () => setState(
-              () => _focused = DateTime(_focused.year, _focused.month - 1),
-            ),
+            onPressed: _focused.year == 2020 && _focused.month == 1
+                ? null
+                : () => setState(
+                    () =>
+                        _focused = DateTime(_focused.year, _focused.month - 1),
+                  ),
           ),
           Expanded(
             child: AnimatedSwitcher(
@@ -157,10 +200,11 @@ class _CalendarScreenState extends State<CalendarScreen> {
             icon: PhosphorIconsRegular.caretRight,
             semanticLabel: 'Next month',
             onPressed:
-                DateTime(
-                  _focused.year,
-                  _focused.month + 1,
-                ).isAfter(addDays(dateOnly(DateTime.now()), 365))
+                DateTime(_focused.year, _focused.month + 1).isAfter(
+                  _periodDraft != null
+                      ? dateOnly(DateTime.now())
+                      : addDays(dateOnly(DateTime.now()), 365),
+                )
                 ? null
                 : () => setState(
                     () =>
@@ -178,6 +222,60 @@ class _CalendarScreenState extends State<CalendarScreen> {
     final e = _s.engine;
     final w = _s.goal == 'Follow my pregnancy' ? null : e.nextWindow;
     Widget cell(DateTime day, {bool outside = false}) {
+      if (_periodDraft != null) {
+        final checked = _periodDraft!.contains(dateOnly(day));
+        final future = dateOnly(day).isAfter(today);
+        return Semantics(
+          key: ValueKey('period-edit-${dateKey(day)}'),
+          label:
+              '${DateFormat('EEEE d MMMM yyyy').format(day)}${future ? ', unavailable' : ''}',
+          checked: checked,
+          enabled: !future && !_savingPeriod,
+          button: true,
+          excludeSemantics: true,
+          child: Opacity(
+            opacity: future || outside ? 0.35 : 1,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  '${day.day}',
+                  style: AppText.label.copyWith(
+                    color: _title,
+                    fontWeight: isSameDay(day, today)
+                        ? FontWeight.w700
+                        : FontWeight.w500,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Container(
+                  width: 18,
+                  height: 18,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: checked ? _rose : null,
+                    border: Border.all(
+                      color: checked
+                          ? _rose
+                          : (isSameDay(day, today)
+                                ? _wine
+                                : const Color(0xFFB69BA8)),
+                      width: isSameDay(day, today) ? 2 : 1,
+                    ),
+                  ),
+                  child: checked
+                      ? const Icon(
+                          PhosphorIconsBold.check,
+                          color: Colors.white,
+                          size: 12,
+                        )
+                      : null,
+                ),
+              ],
+            ),
+          ),
+        );
+      }
       final band = _band(e, w, day);
       final col = day.weekday - 1; // Monday first
       final prev = col == 0 ? _Band.none : _band(e, w, addDays(day, -1));
@@ -201,6 +299,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
     return TableCalendar(
       firstDay: DateTime(2020),
       lastDay: addDays(today, 365),
+      enabledDayPredicate: (day) =>
+          _periodDraft == null || !dateOnly(day).isAfter(today),
       focusedDay: _focused,
       startingDayOfWeek: StartingDayOfWeek.monday,
       availableCalendarFormats: const {CalendarFormat.month: 'Month'},
@@ -651,8 +751,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
           ],
         ),
         const SizedBox(height: AppSpacing.md),
-        Center(child: _segmented()),
-        if (noData && !_s.energyMode) ...[
+        if (_periodDraft == null) Center(child: _segmented()),
+        if (_periodDraft == null && noData && !_s.energyMode) ...[
           const SizedBox(height: AppSpacing.md),
           Container(
             padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
@@ -691,6 +791,14 @@ class _CalendarScreenState extends State<CalendarScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              if (!_yearView && _periodDraft == null)
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: LumaButton.text(
+                    label: 'Edit period',
+                    onPressed: _editPeriod,
+                  ),
+                ),
               AnimatedSwitcher(
                 duration: const Duration(milliseconds: 260),
                 child: _yearView
@@ -703,7 +811,33 @@ class _CalendarScreenState extends State<CalendarScreen> {
                         children: [_monthHeader(), _month(today)],
                       ),
               ),
-              if (!_s.energyMode && !_yearView) ...[
+              if (_periodDraft != null) ...[
+                const SizedBox(height: 12),
+                Text(
+                  'Tap the days you had your period.',
+                  textAlign: TextAlign.center,
+                  style: AppText.bodySmall.copyWith(color: _body),
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  '${_periodDraft!.length} ${_periodDraft!.length == 1 ? 'day' : 'days'} selected',
+                  textAlign: TextAlign.center,
+                  style: AppText.caption.copyWith(color: _body),
+                ),
+                const SizedBox(height: 14),
+                LumaButton(
+                  label: _savingPeriod ? 'Saving…' : 'Done',
+                  arrow: false,
+                  onPressed: _savingPeriod ? null : _savePeriod,
+                ),
+                LumaButton.text(
+                  label: 'Cancel',
+                  onPressed: _savingPeriod
+                      ? null
+                      : () => setState(() => _periodDraft = null),
+                ),
+              ],
+              if (_periodDraft == null && !_s.energyMode && !_yearView) ...[
                 const SizedBox(height: 14),
                 Container(height: 1, color: const Color(0x14000000)),
                 const SizedBox(height: 14),
@@ -716,7 +850,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           ),
         ),
         const SizedBox(height: AppSpacing.md),
-        if (!_yearView) ...[
+        if (!_yearView && _periodDraft == null) ...[
           _dayCard(today),
           const SizedBox(height: AppSpacing.md),
           if (!noData) ...[
@@ -724,11 +858,12 @@ class _CalendarScreenState extends State<CalendarScreen> {
             const SizedBox(height: AppSpacing.md),
           ],
         ],
-        Text(
-          "Tap a day to edit it. Future days can't be logged yet.",
-          textAlign: TextAlign.center,
-          style: AppText.caption.copyWith(color: _body),
-        ),
+        if (_periodDraft == null)
+          Text(
+            "Tap a day to edit it. Future days can't be logged yet.",
+            textAlign: TextAlign.center,
+            style: AppText.caption.copyWith(color: _body),
+          ),
       ],
     );
   }
@@ -906,9 +1041,8 @@ class _BandPainter extends CustomPainter {
         c,
         18,
         Paint()
-          ..shader = const RadialGradient(
-            colors: [Color(0xFFB394DB), _iris],
-          ).createShader(Rect.fromCircle(center: c, radius: 18)),
+          ..shader = const RadialGradient(colors: [Color(0xFFB394DB), _iris])
+              .createShader(Rect.fromCircle(center: c, radius: 18)),
       );
       return;
     }
