@@ -1,3 +1,5 @@
+> **Outdated (2026-12-01).** Use `codex-task/04_IMAGE_PROMPTS.md` (images) and `codex-task/02_NEXT_TASKS.md` (tasks) instead. Kept for history.
+
 # LUMA illustration brief (OpenArt)
 
 Goal: replace the Fluent 3D emoji placeholders with one original, coherent illustration set that matches the user's LUMA mockup (pink calendar with a drop, pink bell, lotus, heart, open book, check badge, a woman with flowers, a bed of flowers).

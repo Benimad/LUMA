@@ -1,3 +1,5 @@
+> **Outdated (2026-12-01).** Use `codex-task/04_IMAGE_PROMPTS.md` (images) and `codex-task/02_NEXT_TASKS.md` (tasks) instead. Kept for history.
+
 # Codex tasks: LUMA image assets
 
 Paste one task at a time into Codex, opened in the `cycle_app` folder.
