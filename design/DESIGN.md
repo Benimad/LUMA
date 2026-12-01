@@ -560,3 +560,33 @@ The user supplied a six-screen LUMA onboarding mockup (blush backgrounds, wine b
   - The Shell draws `BlushBackground` behind every tab.
   - `LumaTabBar`, a frosted pill, replaces the Material `BottomNavigationBar`. The active tab sits on a primarySoft pill with a filled wine Phosphor icon, and labels are always shown.
   - Screen titles (`headline`, `title`, `titleSmall`) are Plus Jakarta Sans, with headline and title in wine. Fraunces stays only for the wordmark and display/stat numbers.
+
+---
+
+## 14. Liquid Glass (2026-12-01, from the nodo app)
+
+LUMA now uses real iOS 26-style Liquid Glass through **g1455** (PlugFox, MIT). It is the same stack as the team's nodo app, and it needs **Flutter 3.47.5** (`.fvmrc`).
+
+- There is one `GlassHost` above the navigator (`CycleApp.builder`, backdrop `#FCEAF0`, half-resolution capture, `regularLight` finish).
+- `LumaGlass` (renamed from our old `GlassSurface`, because g1455 has its own) uses g1455's `GlassSurface`, which refracts and blurs the live backdrop, with per-tier finishes:
+  - `bar` is 62% white.
+  - `panel` is 84%.
+  - `clear` is liquid, for round buttons.
+
+  On top sits `GlassRimPainter`, adapted from nodo's `GlassEdgePainter`: a white rim lit top-left and bottom-right, lifted for a light backdrop. A soft wine shadow sits under it. Without a host (splash, tests) or in high contrast, it falls back to the old blur or solid version.
+- Components:
+  - the tab bar is `GlassTabBar` (its selection lifts into a draggable glass drop)
+  - reminders use `GlassSwitch`
+  - lengths use `GlassSlider`
+  - the date picker opens in `showGlassSheet`
+  - back and header buttons are clear glass discs
+  - date, slider and switch cards are `LumaGlass` panels
+- The rules from 4.1 still hold: glass only floats (bars, buttons, sheets, field cards), never on long content lists.
+
+## 15. Onboarding v5 (reference: design/reference_onboarding_v5.png)
+
+- Eight screens: welcome, last period, cycle length (stepper + 21–45 slider), health goals (2x2 multi-select), reminders (switch off by default; no permission prompt until the user turns it on), focus (one choice), AI intro, all set.
+- Code: `lib/features/onboarding/presentation/steps/reference_kit.dart` (RefColors, RefText, RefArt, RefTopBar, RefDots, RefOptionCard, RefStepper, RefToggleCard, RefAskBubble, RefSkipLink) and `reference_screens.dart`.
+- Text: titles Plus Jakarta 29/700 #5A1F3D; body 16.5/400 #654A5A; cards white 70% with #F1D4DE hairline, selected #F9DCE5 + rose #E07A98 border and rose check badge.
+- Art: `assets/illustrations/ref_*.png` are cut from the reference (low resolution). RefArt fades each crop's edges so it melts into the blush page. Replace them with high-res art in the same style when an image generator is available; keep the file names.
+- "Already have an account? Sign In" is left out until accounts exist (no dead links).

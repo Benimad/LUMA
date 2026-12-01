@@ -1,0 +1,76 @@
+// Visual QA render harness (luma-visual-qa skill). Copy to
+// test/zz_shots_tmp_test.dart, fill __OUT__ / __PHOSPHOR__, edit `steps`,
+// run, then DELETE the copy. Never commit it.
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:cycle_app/application/app_state.dart';
+import 'package:cycle_app/data/repositories/preferences_app_repository.dart';
+import 'package:cycle_app/main.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+const out = '__OUT__';
+const phosphor = '__PHOSPHOR__';
+
+Future<void> _font(String family, List<String> files) async {
+  final l = FontLoader(family);
+  for (final f in files) {
+    l.addFont(File(f).readAsBytes().then((b) => ByteData.view(b.buffer)));
+  }
+  await l.load();
+}
+
+void main() {
+  testWidgets('shots', (tester) async {
+    await tester.runAsync(() async {
+      await _font('Fraunces', ['assets/fonts/Fraunces-SemiBold.ttf', 'assets/fonts/Fraunces-Bold.ttf']);
+      await _font('PlusJakartaSans', [
+        for (final w in ['Regular', 'Medium', 'SemiBold', 'Bold']) 'assets/fonts/PlusJakartaSans-$w.ttf',
+      ]);
+      for (final s in ['Regular', 'Bold', 'Fill', 'Duotone']) {
+        await _font('packages/phosphor_icons/Phosphor$s', ['$phosphor/Phosphor${s == 'Regular' ? '' : '-$s'}.ttf']);
+      }
+    });
+    tester.view.physicalSize = const Size(390 * 2, 844 * 2); // iPhone-sized
+    tester.view.devicePixelRatio = 2;
+    SharedPreferences.setMockInitialValues({}); // or seed data here
+    final state = await AppState.load(await PreferencesAppRepository.create());
+    await tester.pumpWidget(RepaintBoundary(child: CycleApp(state: state)));
+
+    Future<void> settle([int n = 12]) async {
+      for (var i = 0; i < n; i++) {
+        await tester.pump(const Duration(milliseconds: 250));
+      }
+    }
+
+    Future<void> shot(String name) async {
+      await settle();
+      await tester.runAsync(() async {
+        for (final e in find.byType(Image).evaluate()) {
+          await precacheImage((e.widget as Image).image, e);
+        }
+      });
+      await settle(2);
+      final b = tester.renderObject<RenderRepaintBoundary>(find.byType(RepaintBoundary).first);
+      await tester.runAsync(() async {
+        final img = await b.toImage(pixelRatio: 1.5);
+        final png = await img.toByteData(format: ui.ImageByteFormat.png);
+        File('$out/$name.png').writeAsBytesSync(png!.buffer.asUint8List());
+      });
+    }
+
+    Future<void> tap(String label) async {
+      await tester.tap(find.text(label).last);
+      await settle(3);
+    }
+
+    // ---- steps ----
+    await shot('01_first_screen');
+    await tap('Get started');
+    await shot('02_next');
+  });
+}

@@ -14,6 +14,7 @@ class AppData {
     this.moveMinutes = 20,
     this.foodStyle = 'Everything',
     this.remindersOptIn = false,
+    this.healthGoals = const [],
     this.cycleLength = 28,
     this.periodLength = 5,
     this.periodStarts = const [],
@@ -34,6 +35,9 @@ class AppData {
 
   /// Chosen in onboarding; the reminders feature asks the phone later.
   final bool remindersOptIn;
+
+  /// Health goals picked in onboarding (several allowed).
+  final List<String> healthGoals;
   final int cycleLength;
   final int periodLength;
   final List<DateTime> periodStarts;

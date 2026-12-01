@@ -22,6 +22,7 @@ Full product brief: `design/BRIEF.md`. Design system: `design/DESIGN.md`.
 
 ## Commands
 
+- Flutter version: **3.47.5** (`.fvmrc`; g1455 Liquid Glass needs it). Use `fvm flutter …` or `~/fvm/versions/3.47.5/bin/flutter`. Codemagic must build with 3.47.5 too.
 - Run in Chrome: `flutter run -d chrome` (or pick the Android emulator with `flutter devices`)
 - Checks after every change: `flutter analyze`, then `flutter test` when tests exist
 - Format: `dart format .`

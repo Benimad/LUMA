@@ -447,25 +447,24 @@ class _Header extends StatelessWidget {
       IconButton(
         tooltip: 'Settings',
         onPressed: onSettings,
-        icon: Container(
-          width: 42,
-          height: 42,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: AppColors.surface,
-            border: Border.all(color: AppColors.hairline),
+        icon: SizedBox.square(
+          dimension: 42,
+          child: LumaGlass(
+            tier: LumaGlassTier.clear,
+            borderRadius: AppRadii.pillBorder,
+            child: Center(
+              child: name.trim().isEmpty
+                  ? const Icon(
+                      PhosphorIconsRegular.user,
+                      size: 20,
+                      color: AppColors.plum,
+                    )
+                  : Text(
+                      name.trim().characters.first.toUpperCase(),
+                      style: AppText.label.copyWith(color: AppColors.primary),
+                    ),
+            ),
           ),
-          child: name.trim().isEmpty
-              ? const Icon(
-                  PhosphorIconsRegular.user,
-                  size: 20,
-                  color: AppColors.plum,
-                )
-              : Text(
-                  name.trim().characters.first.toUpperCase(),
-                  style: AppText.label.copyWith(color: AppColors.primary),
-                ),
         ),
       ),
       Expanded(
@@ -478,18 +477,18 @@ class _Header extends StatelessWidget {
       IconButton(
         tooltip: 'Open calendar',
         onPressed: onCalendar,
-        icon: Container(
-          width: 42,
-          height: 42,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: AppColors.surface,
-            border: Border.all(color: AppColors.hairline),
-          ),
-          child: const Icon(
-            PhosphorIconsRegular.calendarBlank,
-            size: 20,
-            color: AppColors.plum,
+        icon: SizedBox.square(
+          dimension: 42,
+          child: LumaGlass(
+            tier: LumaGlassTier.clear,
+            borderRadius: AppRadii.pillBorder,
+            child: Center(
+              child: const Icon(
+                PhosphorIconsRegular.calendarBlank,
+                size: 20,
+                color: AppColors.plum,
+              ),
+            ),
           ),
         ),
       ),

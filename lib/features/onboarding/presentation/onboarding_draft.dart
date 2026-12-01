@@ -1,7 +1,7 @@
 import 'package:cycle_app/domain/services/cycle_engine.dart';
 
-/// Goal values. They are stored as-is in AppState, and other screens compare
-/// against them, so the strings must not change.
+/// Goal values stored in AppState. Other screens compare against these
+/// strings, so they must not change.
 abstract final class Goals {
   static const track = 'Track my cycle';
   static const body = 'Understand my energy';
@@ -9,117 +9,72 @@ abstract final class Goals {
   static const pregnancy = 'Follow my pregnancy';
 }
 
-abstract final class Patterns {
-  static const regular = 'Regular';
-  static const irregular = 'Irregular';
-  static const none = 'No periods right now';
+/// Health goals (screen 4, several allowed). Reference: design/
+/// reference_onboarding_v5.png.
+abstract final class HealthGoals {
+  static const track = 'Track my cycle';
+  static const symptoms = 'Understand my symptoms';
+  static const learn = 'Learn about my health';
+  static const pregnancy = 'Pregnancy planning';
+  static const all = [track, symptoms, learn, pregnancy];
 }
 
+/// Focus (screen 6, one choice): decides the app's mode.
+abstract final class FocusArea {
+  static const cycle = 'Cycle Tracking';
+  static const symptoms = 'Symptom Insights';
+  static const pregnancy = 'Pregnancy Journey';
+  static const all = [cycle, symptoms, pregnancy];
+}
+
+/// The 8 screens of the reference, in order.
 enum OnboardingStep {
   welcome,
-  privacy,
-  name,
-  greet,
-  goal,
-  tryingFeeling,
-  tryingTiming,
-  tryingDuration,
-  dueDate,
-  regularity,
   lastPeriod,
-  periodLength,
   cycleLength,
-  feel,
-  notifications,
+  goals,
+  reminders,
+  focus,
+  assistant,
   ready,
 }
 
-/// Answers collected so far. Nothing is saved until the last step.
+/// Answers collected so far. Nothing is saved until "Go to My Dashboard".
 class OnboardingDraft {
-  bool agreed = false;
-  String name = '';
-  String? goal;
-  String tryingFeeling = '';
-  String tryingTiming = '';
-  String tryingDuration = '';
-  DateTime? dueDate;
-  String? pattern;
   DateTime? lastPeriod;
-  int periodLength = 5;
   int cycleLength = 28;
-  final Set<String> symptoms = {};
+  int periodLength = 5;
+  final Set<String> goals = {HealthGoals.track};
   bool remindersOptIn = false;
+  String focus = FocusArea.cycle;
 
-  bool get isTrying => goal == Goals.trying;
+  static const steps = OnboardingStep.values;
+
+  /// "1 / 8" counter of the reference (welcome and ready have none).
+  static int? counterOf(OnboardingStep s) => switch (s) {
+    OnboardingStep.welcome || OnboardingStep.ready => null,
+    _ => s.index,
+  };
+
+  /// The app mode stored in AppState.goal.
+  String get goal => switch (focus) {
+    FocusArea.pregnancy => Goals.pregnancy,
+    FocusArea.symptoms => Goals.body,
+    _ => goals.contains(HealthGoals.pregnancy) ? Goals.trying : Goals.track,
+  };
+
   bool get isPregnancy => goal == Goals.pregnancy;
-  bool get hasPeriods => !isPregnancy && pattern != Patterns.none;
 
-  /// The date that will be saved as the first period start.
-  DateTime? get savedStart => hasPeriods ? lastPeriod : null;
+  /// The first period start to save (none for a pregnancy journey).
+  DateTime? get savedStart => isPregnancy ? null : lastPeriod;
 
-  /// No estimates when we have no date or the cycle varies (energy mode).
-  bool get energyMode => savedStart == null || pattern != Patterns.regular;
+  /// No estimates until a period date exists.
+  bool get energyMode => savedStart == null;
 
-  List<OnboardingStep> get steps => [
-    OnboardingStep.welcome,
-    OnboardingStep.privacy,
-    OnboardingStep.name,
-    if (name.trim().isNotEmpty) OnboardingStep.greet,
-    OnboardingStep.goal,
-    if (isTrying) ...[
-      OnboardingStep.tryingFeeling,
-      OnboardingStep.tryingTiming,
-      OnboardingStep.tryingDuration,
-    ],
-    if (isPregnancy)
-      OnboardingStep.dueDate
-    else ...[
-      OnboardingStep.regularity,
-      if (pattern != Patterns.none) ...[
-        OnboardingStep.lastPeriod,
-        OnboardingStep.periodLength,
-        OnboardingStep.cycleLength,
-      ],
-    ],
-    OnboardingStep.feel,
-    OnboardingStep.notifications,
-    OnboardingStep.ready,
-  ];
-
-  /// What the ready screen previews, built exactly like AppState will.
   CycleEngine previewEngine() => CycleEngine(
     starts: [?savedStart],
     cycleLength: cycleLength,
     periodLength: periodLength,
     estimatesEnabled: !energyMode && !isPregnancy,
   );
-
-  /// Section names for the segmented progress (DESIGN.md 11).
-  static const sections = ['About you', 'Your goal', 'Your cycle', 'Today'];
-
-  /// Which section a step belongs to, or null for full-screen steps.
-  static int? sectionOf(OnboardingStep s) => switch (s) {
-    OnboardingStep.welcome || OnboardingStep.greet => null,
-    OnboardingStep.privacy || OnboardingStep.name => 0,
-    OnboardingStep.goal ||
-    OnboardingStep.tryingFeeling ||
-    OnboardingStep.tryingTiming ||
-    OnboardingStep.tryingDuration ||
-    OnboardingStep.dueDate => 1,
-    OnboardingStep.regularity ||
-    OnboardingStep.lastPeriod ||
-    OnboardingStep.periodLength ||
-    OnboardingStep.cycleLength => 2,
-    OnboardingStep.feel ||
-    OnboardingStep.notifications ||
-    OnboardingStep.ready => 3,
-  };
-
-  /// Progress inside [step]'s section, 0..1 (the step counts as begun).
-  double fractionInSection(OnboardingStep step) {
-    final section = sectionOf(step);
-    final inSection = steps.where((s) => sectionOf(s) == section).toList();
-    final i = inSection.indexOf(step);
-    return inSection.isEmpty ? 0 : (i + 1) / inSection.length;
-  }
 }

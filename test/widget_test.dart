@@ -427,7 +427,7 @@ void main() {
       await tester.tap(find.text('Delete everything'));
       await tester.pumpAndSettle();
       expect(state.onboarded, isFalse);
-      expect(find.text('Get started'), findsOneWidget);
+      expect(find.text('Get Started'), findsOneWidget);
     });
   });
 
