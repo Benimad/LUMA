@@ -6,11 +6,12 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
 
-import '../app_state.dart';
-import '../cycle_engine.dart';
-import '../theme/app_theme.dart';
-import '../widgets/luma_widgets.dart';
-import 'day_sheet.dart';
+import 'package:cycle_app/application/app_state.dart';
+import 'package:cycle_app/domain/entities/day_log.dart';
+import 'package:cycle_app/domain/services/cycle_engine.dart';
+import 'package:cycle_app/core/theme/app_theme.dart';
+import 'package:cycle_app/core/widgets/luma_widgets.dart';
+import 'package:cycle_app/features/day_log/presentation/day_sheet.dart';
 
 class CalendarScreen extends StatefulWidget {
   const CalendarScreen({super.key, required this.state});

@@ -16,16 +16,19 @@ Product rules (scope, AI safety, privacy) live in `design/BRIEF.md`. This file c
 
 ## 2. Color
 
-### Core palette (from the brief)
+### Core palette ("pressed flowers", decided with the user 2026-12-01)
+
+This replaces the white + hot-pink look that drifted toward Flo. LUMA needs its own identity, both for the brand and to avoid App Store guideline 4.3 ("copycat"). It is warm cream with berry-rose for actions and iris/lavender for the AI.
 
 | Token | Hex | Role |
 |---|---|---|
-| `cream` | #FFF8F3 | App background (scaffold) |
+| `cream` | #FFF8F3 | App background (scaffold), native launch screen |
 | `peach` | #F9DCD8 | Tonal surface: secondary button fill, selected nav pill, user chat bubble, highlighted card |
 | `blush` | #F5B8B5 | Predicted period (calendar, ring), soft illustration fills |
-| `coral` | #E88F91 | **Primary action fill only** (primary button, slider, progress). Never used for text. |
+| `coral` / `primary` | #B4485F "Berry-rose" | **Primary action fill** (primary button, progress, selected borders). White label 5.2:1. Not for small text. The token keeps the name `coral` in code. |
+| `primarySoft` | #FBE9EC | Fill of a selected choice tile (with a 1.5px berry border) |
 | `lavender` | #A987B8 | Secondary graphics: AI assistant mark, chart lines, focus accents. Never used for text. |
-| `plum` | #493D48 | Main text and icons |
+| `plum` | #2E2530 | Main text and icons |
 
 ### Derived tokens (added for contrast and states)
 
@@ -225,7 +228,21 @@ Motion (the only orchestrated animation in the app):
 4. Today's petal then grows to 1.0R (220ms, easeOutBack) and fires `HapticFeedback.lightImpact()`. After "Log period start", fire `HapticFeedback.mediumImpact()` instead.
 5. If `MediaQuery.disableAnimations` is true, draw the final state and still fire the haptic.
 
-It's built in code, not Rive or Lottie, because the petals must match the user's real data (cycle length, logged days, phases), which a pre-made file can't do. Nothing else in the app has entrance animations. Screens appear without fade or slide-in, and state changes use 150ms crossfades.
+It's built in code, not Rive or Lottie, because the petals must match the user's real data (cycle length, logged days, phases), which a pre-made file can't do. Nothing else in the app has entrance animations except the launch bloom (8.0), which uses the same petal language. Screens appear without fade or slide-in, and state changes use 150ms crossfades.
+
+---
+
+## 6b. iOS feel on every platform (added 2026-12-01)
+
+The user asked for an iOS-native feel everywhere, Android included. These rules live in the theme and the shared components, so screens never set them:
+- **No ink ripples.** `splashFactory: NoSplash`. Pressed feedback is `LumaPressable`: scale to 0.97 and opacity 0.85 over 120ms, back on release.
+- **Pages** slide in from the right with swipe-back (`CupertinoPageTransitionsBuilder` on all platforms).
+- **Scrolling** bounces (`LumaScrollBehavior`: `BouncingScrollPhysics`), mouse drag allowed on web.
+- **Continuous corners.** Buttons, glass and new cards use `RoundedSuperellipseBorder` / `ClipRSuperellipse` (Apple's squircle), same radius tokens.
+- **Spinners** are `CupertinoActivityIndicator`, never the Material circle.
+- **Buttons** are `LumaButton` (primary / secondary / text), built on `LumaPressable`. New screens use it instead of `FilledButton`; old screens move over when they are redone.
+- **Icons:** Phosphor regular, 24px, plum (see Icons). No Material icons in new code.
+- Shared design-system code lives in `lib/core/design_system/`; features live in `lib/features/<name>/presentation/`.
 
 ---
 
@@ -244,22 +261,51 @@ It's built in code, not Rive or Lottie, because the petals must match the user's
 
 Shared layout: cream scaffold (tab roots draw the `GlassWash` on top of it, see 4.1), side padding 20, no default AppBar on tab roots, bottom padding `AppDims.bottomReserve` so content clears the floating glass nav. The title is a `headline` in the scroll content, top padding 16. Pushed screens use the themed AppBar (cream, left title, rounded back icon).
 
-### 8.1 Onboarding (7 steps, one question per screen)
+### 8.0 Launch (splash), added 2026-12-01
 
-Layout per step: top row with a 7-dot progress row (active dot is a coral 20x8 pill, others 8x8 hairline circles) and a "Back" text button. Below it, a `headline` question, a `bodySmall` hint, and the input. The primary button is pinned to the bottom (safe area + 16).
+Pattern borrowed from the team's nodo app (the native screen is blank and the animated logo plays in Flutter while startup runs). The mark and the motion are LUMA's.
 
-| # | Headline | Hint | Input | Button |
-|---|---|---|---|---|
-| 1 | "Know where you are in your cycle" | "LUMA draws your cycle as a ring of petals and estimates what comes next. Your entries stay on this phone." | A **sample petal ring** (day 12 of 28, follicular) blooms once, with the caption under it: "Day 12 · Period in about 16 days". This is the hook: action, then result. | "Set up my cycle" |
-| 2 | "When did your last period start?" | "An approximate date is fine." | Inline month calendar (themed table_calendar), today and the past 120 days selectable | "Next: cycle length" |
-| 3 | "How long is your cycle, usually?" | "From the first day of one period to the first day of the next. Many people are between 24 and 35 days." | Horizontal number wheel 21 to 45, value in `stat` type + "days". Text button: "I'm not sure" sets 28 | "Next: period length" |
-| 4 | "How many days does your period last?" | "Count the days with any bleeding." | Wheel 2 to 10 | "Next: regularity" |
-| 5 | "Is your cycle regular?" | "This changes how much we trust the estimates." | 3 single-select chips: "Yes, about the same each time" / "It varies by a few days" / "I don't know" | "Next: your goals" |
-| 6 | "What do you want LUMA for?" | "Pick any." | Multi chips: "Know when my period comes" / "Understand my moods" / "Track symptoms" / "Learn about my cycle" / "Trying to conceive" | "Next: privacy" |
-| 7 | "Your data, your phone" | (none) | Card with 3 short lines and rounded icons: "Your entries are saved only on this phone." / "Nothing is shared unless you ask the assistant a question, and we'll ask you first." / "You can export or delete everything in Profile." Required checkbox: "I understand predictions are estimates, not medical advice or contraception." | "Draw my cycle" (disabled until checked) |
+- **Native launch screen:** a plain `cream` colour, no image (Android 12 gets a transparent icon). The Flutter overlay starts on the same colour, so there is no jump.
+- **Overlay** (`LaunchGate`): `GlassWash` fades in behind a centred **LUMA mark**: six teardrop petals drawn in code (`LumaMark`), with peach, coral and blush petals and one lavender petal that lifts with a soft shadow. Under it is the wordmark "LUMA" (Manrope 700, 32, tracking 6) and the tagline "Your cycle, explained." (bodySmall, plumSoft).
+- **Motion, 1.7s total:**
+  - The wash fades in over 0–700ms.
+  - The mark turns from -40° to 0° over 0–1000ms, easeOutCubic.
+  - The petals grow from the centre one by one: 90ms apart, 420ms each, easeOutBack.
+  - The lavender petal lifts over 950–1250ms.
+  - The wordmark fades and rises 14px over 700–1250ms while its tracking settles from 14 to 6.
+  - The tagline fades in over 900–1450ms.
+- **Hand-off:** local data loads while the bloom plays. When both are done, the app is already built underneath and the overlay fades out over 450ms.
+- **Reduce motion:** draw the final frame and hand off as soon as data is loaded.
+- **Error** (data could not be read, or startup took over 15s): a glass `panel` card under the mark says "Couldn't open LUMA" / "Your entries are still saved on this phone. Try again, and if it keeps happening, restart your phone." with the primary button "Try again".
+- The mark colours are illustration colours, private to `LumaMark`: peach #F7C3B6, lavender #B89AD6, coral #EE9B93, light blush #F6BDB4, deep rose #E07F84 and coral #F0A097.
 
-After step 7: full-screen cream, the user's **real** petal ring blooms (signature moment) with "Day {n}" and the status line under it, then the primary button "Go to Today". Paywall slot goes here later.
-States: saving, the button shows a spinner. Save error: snackbar "Couldn't save your answers. Try again." and stay on step 7.
+### 8.1 Onboarding (rebuilt 2026-12-01, `lib/features/onboarding/`)
+
+Decided with the user on 2026-12-01. It follows Flo's structure (goal first, then dates, first log, then a personal result) with LUMA's own look, words and art. It leaves out the things that risk App Store review or trust: fake-urgency offers, "#1 app" claims, testimonials without a source, ad tracking, and community features.
+
+**Layout.** Plain cream. Top row: a 44px round back button, a 6px progress bar in berry, and "Skip" (iris text) on optional steps. Then a `headline` question and a `bodySmall` hint, which rise in (`StaggerIn`, 70ms apart). The answers rise in after them. The primary `LumaButton` is pinned at the bottom, with an optional text button under it. A new page slides in 8% from the side it came from and fades (380ms). Android back goes to the previous step. Nothing is saved until "Open Today".
+
+| Step | Headline | Input | Button / notes |
+|---|---|---|---|
+| Welcome | "Know where you are in your cycle" | A sample `PetalRing` (day 12 of 28) blooms on the `GlassWash`. Two glass notes float beside it ("Period in ~16 days", "Energy often rises now") for 3 slow rounds, then rest. "Sample shown." | "Set up my cycle" |
+| Privacy | "Your data, your phone" | Shield badge. Three rows: stored on this phone; nothing shared unless you ask the assistant (we ask first); delete everything in Settings. A required check tile: "I understand. Predictions are estimates, not medical advice or a method of contraception." | "I agree", disabled until checked |
+| Name | "What should we call you?" | Text field (Manrope title size). Optional. | "Next" / Skip |
+| Goal | "What brings you to LUMA?" | 2x2 cards with duotone badges: Track my cycle · Understand my body (stored as `Understand my energy`) · Trying to conceive · Follow my pregnancy. | "Next", disabled until one is picked |
+| Trying only | "How do you feel about trying?" / "When would you like to conceive?" / "How long have you been trying?" | Choice tiles | All optional |
+| Pregnancy only | "When is your due date?" | `LumaMonthCalendar`, today-35 to today+310 | Optional |
+| Regularity | "Is your cycle regular?" | Regular / Irregular / No periods right now, each with a sub-line | "No periods right now" skips the date steps |
+| Last period | "When did your last period start?" | `LumaMonthCalendar`, past year. Picking a day also tints the next days blush, previewing the period ("We drew a 5-day period…"). | "Next" + "I don't remember" |
+| Period length | "How many days does your period last?" | `LumaNumberWheel` 2–10 | "Next" |
+| Cycle length | "How long is your cycle, usually?" | `LumaNumberWheel` 21–45 | "Next" + "I'm not sure" (sets 28) |
+| Feel | "{Name}, how do you feel today?" | 3-column grid of symptom cards (duotone badges), multi-select, plus "I feel good today" | "Next" / Skip. The picks become today's log |
+| Ready | "Building your cycle" for 1.9s: the mark turns, and 3 lines tick with a selection haptic. Then the user's real `PetalRing` blooms with a summary card ("Next period (estimate)", "Fertile window (estimate)") and the caption "Estimates only. Not a method of contraception." With no date or an irregular cycle: "Let's learn your rhythm". Pregnancy: "Your journal is ready". | "Open Today" (spinner while saving; error snackbar "Couldn't save your answers. Try again.") |
+
+Irregular cycles or no date start in "energy mode" (no estimates), as before. Reduce motion: no stagger, no float, no building pause.
+
+**Later steps, not built yet** (each needs a package or service first):
+- A soft notification ask (`flutter_local_notifications`).
+- The paywall (RevenueCat): dismissible, full price and period, Restore, Privacy and Terms.
+- An optional account to save and sync (Supabase). It must offer Sign in with Apple, and never be required to use the app.
 
 ### 8.2 Today (Home)
 
@@ -454,3 +500,23 @@ Discreet rules for the build: the notification channel is named "Reminders" (tha
 - Reminders (not installed yet, ask the user first): `flutter_local_notifications`, `timezone`, `flutter_timezone`, and `app_settings` or `permission_handler` to open system settings.
 - Haptics come from `flutter/services.dart` (no package).
 - No Rive or Lottie: the signature animation is a CustomPainter + AnimationController.
+
+---
+
+## 11. Visual v2 (2026-12-01): richer, editorial, less "template"
+
+The user found v1 too plain. v2 borrows layout and craft from two Dribbble references the user supplied (Alma onboarding by Raw UX, and a pregnancy-tracker splash by Sadekur Rahman Siam) and from the Flo video. Palette, words, mark and art stay LUMA's. These rules override older ones where they conflict.
+
+- **Aurora background** (`AuroraBackground`): cream base, 3–4 large soft blobs (blush, apricot, lilac, a little berry), plus a fine paper grain (static noise, about 3% plum). Full strength on Welcome and the Ready reveal. On question pages it shows only as a soft glow at the top that fades into cream. It never sits behind data cards. Drifts slowly for 2 rounds on Welcome, then holds still.
+- **Headlines**: Manrope 700, 32/36, -0.8 tracking, left aligned, plum. Hint under it: Inter 15/22, plumMuted.
+- **Eyebrow labels** (changed: small caps are now allowed here only): Inter 600, 12, +1.2 tracking, uppercase, berry. Used for the section name above a question ("YOUR CYCLE") and for field labels inside cards ("PERIOD LENGTH").
+- **Segmented progress**: one pill per section (About you · Your goal · Your cycle · Today). Done sections are berry, the current one fills in berry as you go, future ones are hairline. 5px high, 6px gaps.
+- **Primary button**: a 58px pill with a berry vertical gradient (#C25670 → #A63F57), a white label, a trailing arrow, and a soft berry glow shadow (30%, blur 20, y 8). Disabled is the same pill at 35% opacity (stays on brand, no grey). Secondary is a white pill with a hairline. Text buttons stay iris.
+- **Choice cards**: the icon sits in a 40px rounded-square tile with a pastel tint. A round check badge sits top right (empty hairline ring, or filled berry with a white tick). Selected cards get a primarySoft fill and a 1.5px berry border. **Single-choice answers can expand** to show a short educational line under the label (`AnimatedSize`, 220ms), as in the Flo video.
+- **Ruler picker** (`LumaRulerPicker`) replaces the wheel for lengths. A white card holds an eyebrow, a big Manrope number with its unit, and a horizontal ruler. Every 5th tick is tall and labelled. A berry centre needle shows the value, and each tick gives a selection haptic.
+- **Tip card** (`LumaTipCard`): a dark plum card with a sparkle tile and white text, at most one per screen, for an encouraging fact.
+- **Ready**: a % ring (0 to 100) "Building your cycle", then the reveal. That shows the petal ring, the summary rows, a "Your first week" plan card (a day label, an icon tile, a title and an eyebrow sub-line for each row), and a tip card.
+- **Greeting**: after a name is entered, a full-screen "Nice to meet you, {name}" on the aurora moves on by itself after 1.6s (tap to skip). Back skips over it.
+- Illustrations: the duotone badges stay for now. Character illustrations (as in the references) need an image-generation tool; see the note to the user. No stock or copied art.
+- **Today v2** (2026-12-01): an aurora top glow; header discs (avatar initial, calendar); the user's real `PetalRing` (248, logged days dotted) above the status line in hero type (26); round 58px quick actions (the first is the berry gradient disc, the rest white with a hairline); insight cards with duotone tiles in place of the PNG art; the phase insight as a primarySoft card with a sparkle tile. `LumaCard` everywhere now has continuous corners and a very soft shadow. Copy and behaviour are unchanged (section 8.2).
+- **Skills installed for this project** (`.claude/skills/`, reviewed before install): ui-ux-pro-max (original, MIT, local data), frontend-design (Anthropic), the official Flutter team skills (architecture, layout, responsive, widget tests, localization), motion-principles, mobile-principles and ios-hig-design.

@@ -1,8 +1,8 @@
 import 'package:cycle_app/data/repositories/preferences_app_repository.dart';
-import 'package:cycle_app/app_state.dart';
-import 'package:cycle_app/cycle_engine.dart';
-import 'package:cycle_app/screens/calendar_screen.dart';
-import 'package:cycle_app/theme/app_theme.dart';
+import 'package:cycle_app/application/app_state.dart';
+import 'package:cycle_app/domain/services/cycle_engine.dart';
+import 'package:cycle_app/features/calendar/presentation/calendar_screen.dart';
+import 'package:cycle_app/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';

@@ -2,13 +2,13 @@ import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:flutter/material.dart';
 
-import '../app_state.dart';
-import 'advice_screen.dart';
-import 'messages_screen.dart';
-import 'day_sheet.dart';
-import 'calendar_screen.dart';
-import 'home_screen.dart';
-import 'insights_screen.dart';
+import 'package:cycle_app/application/app_state.dart';
+import 'package:cycle_app/features/advice/presentation/advice_screen.dart';
+import 'package:cycle_app/features/messages/presentation/messages_screen.dart';
+import 'package:cycle_app/features/day_log/presentation/day_sheet.dart';
+import 'package:cycle_app/features/calendar/presentation/calendar_screen.dart';
+import 'package:cycle_app/features/today/presentation/home_screen.dart';
+import 'package:cycle_app/features/insights/presentation/insights_screen.dart';
 
 /// Main tab navigation.
 class Shell extends StatefulWidget {

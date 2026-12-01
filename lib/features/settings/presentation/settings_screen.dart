@@ -2,9 +2,9 @@ import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:flutter/material.dart';
 
-import '../app_state.dart';
-import '../theme/app_theme.dart';
-import '../widgets/luma_widgets.dart';
+import 'package:cycle_app/application/app_state.dart';
+import 'package:cycle_app/core/theme/app_theme.dart';
+import 'package:cycle_app/core/widgets/luma_widgets.dart';
 
 /// Pushed from the Today header. Grouped flat cards: design/DESIGN.md 8.7a.
 class SettingsScreen extends StatefulWidget {

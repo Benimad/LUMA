@@ -1,34 +1,19 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
-import 'app_state.dart';
-import 'data/repositories/preferences_app_repository.dart';
-import 'screens/onboarding_screen.dart';
-import 'screens/shell.dart';
-import 'theme/app_theme.dart';
+import 'package:cycle_app/app/app.dart';
+import 'package:cycle_app/application/app_state.dart';
+import 'package:cycle_app/data/repositories/preferences_app_repository.dart';
+import 'package:cycle_app/features/splash/presentation/launch_gate.dart';
 
-Future<void> main() async {
+export 'package:cycle_app/app/app.dart';
+
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  final state = await AppState.load(await PreferencesAppRepository.create());
-  runApp(CycleApp(state: state));
-}
-
-class CycleApp extends StatelessWidget {
-  const CycleApp({super.key, required this.state});
-
-  final AppState state;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: state,
-      builder: (context, _) => MaterialApp(
-        title: 'LUMA',
-        debugShowCheckedModeBanner: false,
-        theme: buildAppTheme(),
-        home: state.onboarded
-            ? Shell(state: state)
-            : OnboardingScreen(state: state),
-      ),
-    );
-  }
+  runApp(
+    LaunchGate<AppState>(
+      startup: () async =>
+          AppState.load(await PreferencesAppRepository.create()),
+      onReady: (state) => CycleApp(state: state),
+    ),
+  );
 }

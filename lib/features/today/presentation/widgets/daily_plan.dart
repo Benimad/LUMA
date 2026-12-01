@@ -1,10 +1,10 @@
 import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:flutter/material.dart';
-import '../app_state.dart';
-import '../cycle_engine.dart';
-import '../theme/app_theme.dart';
-import 'luma_widgets.dart';
+import 'package:cycle_app/application/app_state.dart';
+import 'package:cycle_app/domain/services/cycle_engine.dart';
+import 'package:cycle_app/core/theme/app_theme.dart';
+import 'package:cycle_app/core/widgets/luma_widgets.dart';
 
 typedef _Idea = ({String title, String steps});
 

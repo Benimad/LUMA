@@ -2,10 +2,10 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../domain/entities/app_data.dart';
-import '../../domain/entities/day_log.dart';
-import '../../domain/repositories/app_repository.dart';
-import '../../domain/services/cycle_engine.dart';
+import 'package:cycle_app/domain/entities/app_data.dart';
+import 'package:cycle_app/domain/entities/day_log.dart';
+import 'package:cycle_app/domain/repositories/app_repository.dart';
+import 'package:cycle_app/domain/services/cycle_engine.dart';
 
 DayLog _decodeLog(Map<String, dynamic> json) => DayLog(
   ovulationTest: json['ovulationTest'] as String?,

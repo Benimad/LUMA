@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import '../app_state.dart';
-import '../cycle_engine.dart';
-import '../theme/app_theme.dart';
+import 'package:cycle_app/application/app_state.dart';
+import 'package:cycle_app/domain/services/cycle_engine.dart';
+import 'package:cycle_app/core/theme/app_theme.dart';
 
 class PregnancyOverview extends StatelessWidget {
   const PregnancyOverview({super.key, required this.state});

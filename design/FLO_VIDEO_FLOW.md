@@ -49,3 +49,43 @@ Source: user-supplied screen recording, 4:43, iOS, Spanish interface. Timestamps
 - The visible claims, illustrations, testimonials, pricing and personalized data are Flo's; they are not verified claims or specifications for LUMA.
 - The recording has an audio track; this review describes visual evidence only and does not transcribe the audio.
 - Current LUMA onboarding already includes a privacy introduction, optional name, goal choice, conception duration, regularity, period date, cycle settings and pregnancy due date. It does not yet implement most of the shown questionnaire, account integration, community, partner sharing, Apple Health or subscription flow.
+
+## Frame review, 2026-12-01: UX patterns worth adapting in LUMA
+
+Source: 95 frames (one every 3s) taken from the same recording. These are interaction patterns only. LUMA keeps its own palette, type, words, mark and art. No personal data from the recording is kept here.
+
+**Onboarding rhythm**
+1. **A greeting before any question.** Two quiet text screens ("Hi" → "I'm …, a health tracker…") on plain white, then privacy. It feels like a person, not a form. LUMA version: "Hi" → "I'm LUMA. I help you understand your cycle."
+2. **Echo the answer back.** After the name: a full screen "Nice to meet you, {name}" with the mark, which moves on by itself after about 1.5s.
+3. **The answer explains itself.** When a single-choice answer is picked, its tile fills with the brand colour and **grows to show 2–3 lines of advice** about that answer, before "Next". This is the strongest pattern in the video: every answer gets something useful back. LUMA version: berry-soft fill and a short educational line, never medical advice.
+4. **Info pages between questions.** About every 3–4 questions there is an illustration page with one benefit line and a "Next" pill ("You will get…", "Calculating your fertile window…" with a stat). LUMA: use real, sourced facts or skip the stat; never unsourced numbers like "89% of people…".
+5. **A content warning before sensitive questions** ("The next question mentions pregnancy loss… you can answer or skip"). LUMA should do this before any loss or medical-history question.
+6. **The last-period calendar runs on to an adjustment.** Tap the start day, and the next screen says "We started with a 5-day period. Adjust it." with the 5 days pre-ticked. Then "Log more periods for better estimates" on the same calendar. Days are circles under the numbers, today is labelled, and predicted days are dashed.
+7. **Big wheels for numbers** (year, height, weight), with the value in a grey pill above them.
+8. **A progress ring "Creating your personal plan… 26% → 97%"**, then a summary with 3 ticked benefits.
+9. **Commitment moment.** "I, {name}, will use … to …" with a large round button that you **press and hold** (a ring fills and the label changes to "Keep holding"), then a full-screen brand-colour "Welcome" screen.
+10. Then the paywall, an offer, and sign-in (Apple, Google, email).
+
+**Home ("Today") structure**
+- Header: avatar on the left, the date in the middle, a calendar icon on the right.
+- A week strip with today circled; period days are filled, predicted days are dashed.
+- A large phase-tinted gradient wash behind the hero.
+- **Hero:** a small line above ("Best time to get pregnant is in" / "Period in"), a huge number ("6 days"), and a small line below ("Period: day 3 ⓘ").
+- **4 round quick actions** with labels: Edit period (filled brand colour), Symptoms (+), Sex, Test.
+- **A first-visit popover** over the actions: "Hi! Noticed any symptom today?", with a horizontal row of round symptom icons and "Apply". It is a quick first log without leaving Home.
+- While predictions update, the hero becomes a soft circle reading "Updating predictions…", then a check.
+- "My daily insights · today": a horizontal row of tall rounded cards (fertility gauge, pregnancy chance, cycle day, next period).
+- Below: topic shortcuts, articles "for your current cycle", and an empty state "No data to compare yet", with ticked rules ("Log at least 2 periods…") and a button "Log past cycles".
+- 5 tabs. Premium prompts appear in the middle of content.
+
+**Calendar** is a full-screen sheet with a Month/Year segmented control and a floating "Edit period dates" pill. Under it is a day panel: "Nov 28 · Cycle day 3", "Symptoms and activities" with a round "+" button, and insight cards.
+
+**Settings**: a profile card, a goal grid ("Your experience": track cycle / get pregnant / pregnancy / perimenopause), a list (Cycle & ovulation, App settings, Privacy, Reminders, Help), a "Your data is protected" card, and links to Privacy, Terms and Accessibility.
+
+**Not to copy** (store risk, trust, or not ours):
+- the 77% "forever" countdown offer
+- unsourced "#1 / millions" claims
+- the doctor testimonial page
+- "How did you find us"
+- the ad-tracking consent
+- the community and partner tabs

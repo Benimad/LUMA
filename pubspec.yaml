@@ -38,7 +38,6 @@ dependencies:
   table_calendar: ^3.3.0
   intl: ^0.20.3
   phosphor_icons: ^3.0.1
-
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -49,6 +48,7 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  flutter_native_splash: ^2.4.8
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -117,3 +117,18 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+# Native launch screen (design/DESIGN.md 8.0). Run
+# `dart run flutter_native_splash:create` after changing this.
+# It is a plain colour on purpose: the animated LUMA mark plays in Flutter
+# (lib/features/splash/), starting on the same colour, so there is no jump.
+# Android 12 always draws an icon, so it gets a fully transparent one.
+# The colour must match AppColors.cream (#FFF8F3) in lib/theme/app_theme.dart.
+flutter_native_splash:
+  color: "#FFF8F3"
+  android_12:
+    image: assets/splash/splash_empty.png
+    color: "#FFF8F3"
+  android: true
+  ios: true
+  web: false

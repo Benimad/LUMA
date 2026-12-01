@@ -11,26 +11,32 @@
 // This file does not import lib/theme.dart. Do not import both files in one
 // screen: migrate a screen fully, then drop its old import.
 
+import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/material.dart';
 
-import '../cycle_engine.dart';
+import 'package:cycle_app/domain/services/cycle_engine.dart';
 
 // ---------------------------------------------------------------------------
 // Colour
 // ---------------------------------------------------------------------------
 
 abstract final class AppColors {
-  // Core palette (design/BRIEF.md)
-  static const cream = Color(0xFFFFFFFF); // scaffold
+  // Core palette, "pressed flowers" (decided 2026-12-01, DESIGN.md 2).
+  static const cream = Color(0xFFFFF8F3); // scaffold, launch screen
   static const peach = Color(
-    0xFFFCE7EF,
+    0xFFF9DCD8,
   ); // tonal fill, selected nav pill, time chip
   static const blush = Color(0xFFF5B8B5); // predicted period, wash
-  static const coral = Color(
-    0xFFBD185C,
-  ); // primary action fill only, never text
+
+  /// Berry-rose. Primary action fill (white label, 5.2:1). Never small text.
+  /// The name stays "coral" because every screen already uses it.
+  static const coral = Color(0xFFB4485F);
+  static const primary = coral;
+
+  /// Selected-tile wash behind a berry border.
+  static const primarySoft = Color(0xFFFBE9EC);
   static const lavender = Color(0xFFA987B8); // secondary graphics, never text
-  static const plum = Color(0xFF302830); // main text and icons
+  static const plum = Color(0xFF2E2530); // main text and icons
 
   // Derived (contrast and states)
   static const plumInk = Color(0xFF2E2530); // text on coral / lavender
@@ -242,6 +248,47 @@ abstract final class AppText {
     color: AppColors.plum,
   );
 
+  // v2 (DESIGN.md 11)
+  /// Onboarding and hero headlines: bigger, tighter, left aligned.
+  static const hero = TextStyle(
+    fontFamily: AppFonts.heading,
+    fontSize: 32,
+    height: 36 / 32,
+    fontWeight: FontWeight.w700,
+    letterSpacing: -0.8,
+    color: AppColors.plum,
+  );
+
+  /// Hint under a hero headline.
+  static const lead = TextStyle(
+    fontFamily: AppFonts.body,
+    fontSize: 15,
+    height: 22 / 15,
+    fontWeight: FontWeight.w400,
+    color: AppColors.plumMuted,
+  );
+
+  /// Section and field labels. Write the text in capitals.
+  static const eyebrow = TextStyle(
+    fontFamily: AppFonts.body,
+    fontSize: 12,
+    height: 16 / 12,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 1.2,
+    color: AppColors.primary,
+  );
+
+  /// The value on a picker card.
+  static const bigNumber = TextStyle(
+    fontFamily: AppFonts.heading,
+    fontSize: 64,
+    height: 1,
+    fontWeight: FontWeight.w700,
+    letterSpacing: -2,
+    fontFeatures: _tabular,
+    color: AppColors.plum,
+  );
+
   /// Same style, but safe on glass or on the wash (plumSoft, not plumMuted).
   static TextStyle onGlass(TextStyle s) =>
       s.copyWith(color: AppColors.plumSoft);
@@ -393,6 +440,16 @@ ThemeData buildAppTheme() {
     scaffoldBackgroundColor: AppColors.cream,
     textTheme: textTheme,
     fontFamily: AppFonts.body,
+    // iOS feel on every platform (DESIGN.md 6b): no ink ripples, pages slide
+    // in from the right with swipe-back.
+    splashFactory: NoSplash.splashFactory,
+    highlightColor: Colors.transparent,
+    pageTransitionsTheme: PageTransitionsTheme(
+      builders: {
+        for (final p in TargetPlatform.values)
+          p: const CupertinoPageTransitionsBuilder(),
+      },
+    ),
     dividerTheme: const DividerThemeData(
       color: AppColors.hairline,
       thickness: 1,

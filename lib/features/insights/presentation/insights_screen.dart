@@ -3,10 +3,11 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import '../app_state.dart';
-import '../cycle_engine.dart';
-import '../theme/app_theme.dart';
-import '../widgets/luma_widgets.dart';
+import 'package:cycle_app/application/app_state.dart';
+import 'package:cycle_app/domain/entities/day_log.dart';
+import 'package:cycle_app/domain/services/cycle_engine.dart';
+import 'package:cycle_app/core/theme/app_theme.dart';
+import 'package:cycle_app/core/widgets/luma_widgets.dart';
 
 /// Logged period length (consecutive flow days from the start) for every
 /// start that has flow logged on its first day, oldest first.

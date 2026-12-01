@@ -2,7 +2,7 @@ import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:flutter/material.dart';
 
-import '../theme/app_theme.dart';
+import 'package:cycle_app/core/theme/app_theme.dart';
 
 const _guides = [
   (

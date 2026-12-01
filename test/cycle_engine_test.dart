@@ -1,4 +1,4 @@
-import 'package:cycle_app/cycle_engine.dart';
+import 'package:cycle_app/domain/services/cycle_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 CycleEngine engine(

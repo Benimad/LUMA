@@ -2,12 +2,13 @@
 
 import 'package:flutter/material.dart';
 
-import '../app_state.dart';
-import '../cycle_engine.dart';
-import '../theme/app_theme.dart';
+import 'package:cycle_app/application/app_state.dart';
+import 'package:cycle_app/domain/services/cycle_engine.dart';
+import 'package:cycle_app/core/theme/app_theme.dart';
 
-/// White card, radius 24, hairline border, padding 20, no shadow.
-/// [highlighted] = peach fill, no border (today's insight only).
+/// White card with continuous corners (24), hairline and a very soft shadow
+/// (DESIGN.md 11). [highlighted] = primarySoft fill, berry hairline
+/// (today's insight only). Stays a Material so InkWell rows inside work.
 class LumaCard extends StatelessWidget {
   const LumaCard({
     super.key,
@@ -22,13 +23,28 @@ class LumaCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      color: highlighted ? AppColors.peach : null,
-      shape: highlighted
-          ? const RoundedRectangleBorder(borderRadius: AppRadii.cardAll)
-          : null,
-      clipBehavior: Clip.antiAlias,
-      child: Padding(padding: padding, child: child),
+    return DecoratedBox(
+      decoration: const ShapeDecoration(
+        shape: RoundedSuperellipseBorder(borderRadius: AppRadii.cardBorder),
+        shadows: [
+          BoxShadow(
+            color: Color(0x0D2E2530),
+            blurRadius: 18,
+            offset: Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Material(
+        color: highlighted ? AppColors.primarySoft : AppColors.surface,
+        shape: RoundedSuperellipseBorder(
+          borderRadius: AppRadii.cardBorder,
+          side: BorderSide(
+            color: highlighted ? const Color(0x33B4485F) : AppColors.hairline,
+          ),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Padding(padding: padding, child: child),
+      ),
     );
   }
 }

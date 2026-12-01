@@ -2,6 +2,8 @@
 
 One line per rule, newest at the top. Format: date - what went wrong - the rule.
 
+2026-12-01 - Onboarding tests timed out: an endlessly repeating float animation never lets pumpAndSettle finish - Decorative animations stop after a few rounds (repeat(count:)); only the AI thinking dots may loop forever.
+2026-12-01 - A test failed to compile: CupertinoActivityIndicator / CupertinoPageTransitionsBuilder are not exported by material.dart in Flutter 3.44 - Import package:flutter/cupertino.dart (with `show`) whenever a file uses a Cupertino class.
 2026-11-28 - A Material chip came out 42 high instead of 40 (its border adds to the size) and a title + date Row overflowed - Pin component heights with SizedBox and measure them in a widget test; put a text pair that can grow in a Wrap, not a Row.
 2026-11-28 - Onboarding grew taller and the test could not find a button below the fold (ListView builds lazily) - Use tester.scrollUntilVisible() before finding any widget that may sit below the first screen.
 2026-11-28 - Widget test tapped a button at the edge of a scroll view and missed - Call tester.ensureVisible() and pumpAndSettle() before tapping inside a scrollable screen.

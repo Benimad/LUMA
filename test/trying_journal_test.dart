@@ -1,5 +1,5 @@
 import 'package:cycle_app/data/repositories/preferences_app_repository.dart';
-import 'package:cycle_app/app_state.dart';
+import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';

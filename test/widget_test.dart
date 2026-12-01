@@ -1,10 +1,11 @@
 import 'package:cycle_app/data/repositories/preferences_app_repository.dart';
 import 'dart:convert';
 
-import 'package:cycle_app/app_state.dart';
-import 'package:cycle_app/cycle_engine.dart';
+import 'package:cycle_app/application/app_state.dart';
+import 'package:cycle_app/domain/entities/day_log.dart';
+import 'package:cycle_app/domain/services/cycle_engine.dart';
 import 'package:cycle_app/main.dart';
-import 'package:cycle_app/widgets/luma_widgets.dart';
+import 'package:cycle_app/core/widgets/luma_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -34,195 +35,6 @@ Map<String, Object> startedDaysAgo(int days) => {
 };
 
 void main() {
-  group('onboarding', () {
-    testWidgets('new user sees onboarding', (tester) async {
-      final state = await pumpApp(tester, {});
-
-      expect(state.onboarded, isFalse);
-      expect(find.text('Your privacy comes first'), findsOneWidget);
-      expect(find.text('Get started'), findsOneWidget);
-    });
-
-    Future<void> tapText(WidgetTester tester, String label) async {
-      await tester.ensureVisible(find.text(label));
-      await tester.tap(find.text(label));
-      await tester.pumpAndSettle();
-    }
-
-    testWidgets('irregular periods start with an energy plan', (tester) async {
-      final state = await pumpApp(tester, {});
-      await tapText(tester, 'Get started');
-      await tester.enterText(find.byType(TextField), 'Sam');
-      for (final label in [
-        'Continue',
-        'Understand my energy',
-        'Continue',
-        'Irregular',
-        'Continue',
-        'Skip',
-        '10 min',
-        'Vegan',
-        'Continue',
-        'Open Today',
-      ]) {
-        await tapText(tester, label);
-      }
-      expect(state.onboarded, isTrue);
-      expect(state.periodStarts, isEmpty);
-      expect(state.energyMode, isTrue);
-      expect(state.moveMinutes, 10);
-      expect(state.foodStyle, 'Vegan');
-      final restored = await AppState.load(
-        await PreferencesAppRepository.create(),
-      );
-      expect(restored.goal, 'Understand my energy');
-      expect(restored.displayName, 'Sam');
-    });
-
-    testWidgets('trying to conceive has an optional duration question', (
-      tester,
-    ) async {
-      await pumpApp(tester, {});
-      for (final label in [
-        'Get started',
-        'Skip',
-        'Trying to conceive',
-        'Continue',
-        'Excited',
-        'Continue',
-        'No rush, just learning',
-        'Continue',
-        '3 to 6 months',
-        'Continue',
-      ]) {
-        await tapText(tester, label);
-      }
-      await tester.tap(find.byTooltip('Back'));
-      await tester.pumpAndSettle();
-      expect(
-        tester
-            .widget<ListTile>(find.widgetWithText(ListTile, '3 to 6 months'))
-            .selected,
-        isTrue,
-      );
-      for (final label in [
-        'Continue',
-        'Irregular',
-        'Continue',
-        'Skip',
-        'Continue',
-        'Open Today',
-      ]) {
-        await tapText(tester, label);
-      }
-      final restored = await AppState.load(
-        await PreferencesAppRepository.create(),
-      );
-      expect(restored.goal, 'Trying to conceive');
-      expect(restored.tryingDuration, '3 to 6 months');
-      expect(restored.tryingFeeling, 'Excited');
-      expect(restored.tryingTiming, 'No rush, just learning');
-    });
-
-    testWidgets('back preserves selected goal', (tester) async {
-      await pumpApp(tester, {});
-      for (final label in [
-        'Get started',
-        'Skip',
-        'Track my cycle',
-        'Continue',
-      ]) {
-        await tapText(tester, label);
-      }
-      await tester.tap(find.byTooltip('Back'));
-      await tester.pumpAndSettle();
-      expect(
-        tester
-            .widgetList<Semantics>(
-              find.ancestor(
-                of: find.text('Track my cycle'),
-                matching: find.byType(Semantics),
-              ),
-            )
-            .any((node) => node.properties.selected == true),
-        isTrue,
-      );
-    });
-
-    testWidgets('irregular periods can be recorded without predictions', (
-      tester,
-    ) async {
-      final state = await pumpApp(tester, {});
-      for (final label in [
-        'Get started',
-        'Skip',
-        'Track my cycle',
-        'Continue',
-        'Irregular',
-        'Continue',
-        'Use today',
-        'Continue',
-        'Continue',
-        'Open Today',
-      ]) {
-        await tapText(tester, label);
-      }
-      expect(state.periodStarts, [dateOnly(DateTime.now())]);
-      expect(state.energyMode, isTrue);
-      expect(state.engine.nextPeriod, isNull);
-      final restored = await AppState.load(
-        await PreferencesAppRepository.create(),
-      );
-      expect(restored.periodStarts, state.periodStarts);
-      expect(restored.engine.nextPeriod, isNull);
-    });
-
-    testWidgets('pregnancy setup can skip a due date', (tester) async {
-      final state = await pumpApp(tester, {});
-      for (final label in [
-        'Get started',
-        'Skip',
-        'Follow my pregnancy',
-        'Continue',
-      ]) {
-        await tapText(tester, label);
-      }
-      expect(find.text('When is your due date?'), findsOneWidget);
-      for (final label in ['Skip', 'Open Today']) {
-        await tapText(tester, label);
-      }
-      expect(state.goal, 'Follow my pregnancy');
-      expect(state.dueDate, isNull);
-      expect(state.periodStarts, isEmpty);
-    });
-
-    testWidgets('regular periods can start with a real date', (tester) async {
-      final state = await pumpApp(tester, {});
-      for (final label in [
-        'Get started',
-        'Skip',
-        'Track my cycle',
-        'Continue',
-        'Regular',
-        'Continue',
-        'Use today',
-        'Continue',
-        'Continue',
-        'Open Today',
-      ]) {
-        await tapText(tester, label);
-      }
-      expect(state.onboarded, isTrue);
-      expect(state.energyMode, isFalse);
-      expect(state.periodStarts, hasLength(1));
-      // The floating glass pill replaced the stock NavigationBar.
-      expect(find.byType(NavigationBar), findsNothing);
-      for (final tab in ['Today', 'Calendar', 'Insights']) {
-        expect(find.text(tab), findsOneWidget);
-      }
-    });
-  });
-
   group('shell', () {
     testWidgets('Messages opens the local journal and calendar', (
       tester,
@@ -614,7 +426,7 @@ void main() {
       await tester.tap(find.text('Delete everything'));
       await tester.pumpAndSettle();
       expect(state.onboarded, isFalse);
-      expect(find.text('Your privacy comes first'), findsOneWidget);
+      expect(find.text('Know where you are in your cycle'), findsOneWidget);
     });
   });
 

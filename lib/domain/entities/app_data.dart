@@ -1,4 +1,4 @@
-import 'day_log.dart';
+import 'package:cycle_app/domain/entities/day_log.dart';
 
 /// The application data stored on the device, independent of its storage format.
 class AppData {

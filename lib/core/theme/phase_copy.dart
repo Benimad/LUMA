@@ -1,7 +1,7 @@
 // Phase names and short insight copy. Voice rules: design/DESIGN.md section 7.
 // Colors for phases live in AppPhase (app_theme.dart), not here.
 
-import '../cycle_engine.dart';
+import 'package:cycle_app/domain/services/cycle_engine.dart';
 
 /// Short phase name for badges and the ring centre.
 String phaseLabel(Phase p) => switch (p) {
