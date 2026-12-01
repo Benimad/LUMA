@@ -4,7 +4,9 @@ import 'package:cycle_app/domain/services/cycle_engine.dart';
 import 'package:cycle_app/features/calendar/presentation/calendar_screen.dart';
 import 'package:cycle_app/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:cycle_app/features/day_log/presentation/log_widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:g1455/g1455.dart' show GlassHost;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:table_calendar/table_calendar.dart';
 
@@ -22,6 +24,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         theme: buildAppTheme(),
+        builder: (context, child) => GlassHost(child: child!),
         home: Scaffold(
           body: ListenableBuilder(
             listenable: state,
@@ -50,7 +53,7 @@ void main() {
     await tester.ensureVisible(find.text('Log this day'));
     await tester.tap(find.text('Log this day'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilterChip, 'Calm'));
+    await tester.tap(find.widgetWithText(LogChip, 'Calm'));
     await tester.ensureVisible(find.text('Save day'));
     await tester.tap(find.text('Save day'));
     await tester.pumpAndSettle();

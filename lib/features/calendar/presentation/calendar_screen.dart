@@ -1,17 +1,30 @@
-import 'package:phosphor_icons/phosphor_icons.dart';
-
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:flutter/services.dart';
+import 'package:intl/intl.dart' show DateFormat;
+import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 import 'package:cycle_app/application/app_state.dart';
+import 'package:cycle_app/core/design_system/design_system.dart';
+import 'package:cycle_app/core/widgets/luma_widgets.dart';
 import 'package:cycle_app/domain/entities/day_log.dart';
 import 'package:cycle_app/domain/services/cycle_engine.dart';
-import 'package:cycle_app/core/theme/app_theme.dart';
-import 'package:cycle_app/core/widgets/luma_widgets.dart';
 import 'package:cycle_app/features/day_log/presentation/day_sheet.dart';
+
+// Calendar v2 (DESIGN.md 19). Ranges are continuous capsules, ovulation a
+// lilac disc, today a wine ring, the chosen day a wine disc. Shapes differ
+// per type, so nothing relies on colour alone.
+
+const _wine = AppColors.primary;
+const _title = Color(0xFF5A1F3D);
+const _body = Color(0xFF654A5A);
+const _rose = Color(0xFFE07A98);
+const _roseSoft = Color(0xFFF9DCE5);
+const _lilac = Color(0xFFEDE3F7);
+const _iris = Color(0xFF8E6BB8);
+
+/// What a day shows, in drawing order of importance.
+enum _Band { period, predicted, possible, fertile, ovulation, none }
 
 class CalendarScreen extends StatefulWidget {
   const CalendarScreen({super.key, required this.state});
@@ -24,50 +37,312 @@ class CalendarScreen extends StatefulWidget {
 
 class _CalendarScreenState extends State<CalendarScreen> {
   DateTime _focused = DateTime.now();
-
   DateTime _selected = dateOnly(DateTime.now());
   bool _yearView = false;
+
+  AppState get _s => widget.state;
+
+  _Band _band(CycleEngine e, PeriodWindow? w, DateTime day) {
+    if (_s.energyMode) {
+      // No estimates in energy mode: only what was logged.
+      final logged =
+          e.typeOf(day) == DayType.period || (_s.logFor(day)?.flow ?? 0) > 0;
+      return logged ? _Band.period : _Band.none;
+    }
+    final t = e.typeOf(day);
+    final band = switch (t) {
+      DayType.period => _Band.period,
+      DayType.predictedPeriod => _Band.predicted,
+      DayType.ovulation => _Band.ovulation,
+      DayType.fertile => _Band.fertile,
+      DayType.none => _Band.none,
+    };
+    // A wide window (cycles vary): mark the other days it may start.
+    if (band == _Band.none &&
+        w != null &&
+        w.confidence.index <= Confidence.low.index &&
+        w.contains(day) &&
+        day.isAfter(dateOnly(DateTime.now()))) {
+      return _Band.possible;
+    }
+    return band;
+  }
+
+  void _select(DateTime day, DateTime focused) {
+    HapticFeedback.selectionClick();
+    setState(() {
+      _focused = focused;
+      _selected = dateOnly(day);
+    });
+  }
+
+  // Header ---------------------------------------------------------------
+
+  Widget _segmented() {
+    Widget seg(String label, bool year) {
+      final on = _yearView == year;
+      return Expanded(
+        child: Semantics(
+          button: true,
+          selected: on,
+          label: label,
+          excludeSemantics: true,
+          child: LumaPressable(
+            pressedScale: 0.96,
+            onPressed: () {
+              HapticFeedback.selectionClick();
+              setState(() => _yearView = year);
+            },
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeOutCubic,
+              height: 34,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: on ? Colors.white : const Color(0x00FFFFFF),
+                borderRadius: BorderRadius.circular(10),
+                boxShadow: on
+                    ? const [BoxShadow(color: Color(0x1A7A2E52), blurRadius: 8)]
+                    : null,
+              ),
+              child: Text(
+                label,
+                style: AppText.label.copyWith(
+                  color: _title,
+                  fontWeight: on ? FontWeight.w700 : FontWeight.w500,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      width: 180,
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        color: _roseSoft,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(children: [seg('Month', false), seg('Year', true)]),
+    );
+  }
+
+  Widget _monthHeader() {
+    final title = DateFormat('MMMM yyyy').format(_focused);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
+      child: Row(
+        children: [
+          LumaIconButton(
+            icon: PhosphorIconsRegular.caretLeft,
+            semanticLabel: 'Previous month',
+            onPressed: () => setState(
+              () => _focused = DateTime(_focused.year, _focused.month - 1),
+            ),
+          ),
+          Expanded(
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 220),
+              child: Text(
+                title,
+                key: ValueKey(title),
+                textAlign: TextAlign.center,
+                style: AppText.title.copyWith(color: _title),
+              ),
+            ),
+          ),
+          LumaIconButton(
+            icon: PhosphorIconsRegular.caretRight,
+            semanticLabel: 'Next month',
+            onPressed:
+                DateTime(
+                  _focused.year,
+                  _focused.month + 1,
+                ).isAfter(addDays(dateOnly(DateTime.now()), 365))
+                ? null
+                : () => setState(
+                    () =>
+                        _focused = DateTime(_focused.year, _focused.month + 1),
+                  ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Month grid -------------------------------------------------------------
+
+  Widget _month(DateTime today) {
+    final e = _s.engine;
+    final w = _s.goal == 'Follow my pregnancy' ? null : e.nextWindow;
+    Widget cell(DateTime day, {bool outside = false}) {
+      final band = _band(e, w, day);
+      final col = day.weekday - 1; // Monday first
+      final prev = col == 0 ? _Band.none : _band(e, w, addDays(day, -1));
+      final next = col == 6 ? _Band.none : _band(e, w, addDays(day, 1));
+      bool joins(_Band a, _Band b) =>
+          a == b ||
+          (a == _Band.fertile && b == _Band.ovulation) ||
+          (a == _Band.ovulation && b == _Band.fertile);
+      return _DayCell(
+        day: day,
+        band: band,
+        joinLeft: band != _Band.none && joins(band, prev),
+        joinRight: band != _Band.none && joins(band, next),
+        isToday: isSameDay(day, today),
+        isSelected: isSameDay(day, _selected),
+        hasLog: _s.logFor(day) != null,
+        outside: outside,
+      );
+    }
+
+    return TableCalendar(
+      firstDay: DateTime(2020),
+      lastDay: addDays(today, 365),
+      focusedDay: _focused,
+      startingDayOfWeek: StartingDayOfWeek.monday,
+      availableCalendarFormats: const {CalendarFormat.month: 'Month'},
+      headerVisible: false,
+      rowHeight: 52,
+      daysOfWeekHeight: 28,
+      daysOfWeekStyle: DaysOfWeekStyle(
+        weekdayStyle: AppText.caption.copyWith(
+          color: _body,
+          fontWeight: FontWeight.w600,
+        ),
+        weekendStyle: AppText.caption.copyWith(
+          color: _body,
+          fontWeight: FontWeight.w600,
+        ),
+        dowTextFormatter: (d, locale) =>
+            DateFormat.E(locale).format(d).substring(0, 1),
+      ),
+      calendarStyle: const CalendarStyle(cellMargin: EdgeInsets.zero),
+      onPageChanged: (d) => setState(() => _focused = d),
+      onDaySelected: _select,
+      selectedDayPredicate: (d) => isSameDay(d, _selected),
+      calendarBuilders: CalendarBuilders(
+        defaultBuilder: (c, day, _) => cell(day),
+        todayBuilder: (c, day, _) => cell(day),
+        selectedBuilder: (c, day, _) => cell(day),
+        outsideBuilder: (c, day, _) => cell(day, outside: true),
+        disabledBuilder: (c, day, _) => cell(day, outside: true),
+      ),
+    );
+  }
+
+  // Year grid ----------------------------------------------------------------
 
   Widget _yearGrid(DateTime today) {
     final last = addDays(today, 365);
     final year = _focused.year;
+    final e = _s.engine;
+    bool hasPeriod(int m) {
+      final first = DateTime(year, m);
+      for (var d = first; d.month == m; d = addDays(d, 1)) {
+        if (e.typeOf(d) == DayType.period) return true;
+      }
+      return false;
+    }
+
     return Column(
       children: [
         Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            IconButton(
-              tooltip: 'Previous year',
-              icon: const Icon(PhosphorIconsRegular.caretLeft),
-              onPressed: year > 2020
-                  ? () => setState(() => _focused = DateTime(year - 1))
-                  : null,
+            Tooltip(
+              message: 'Previous year',
+              child: LumaIconButton(
+                icon: PhosphorIconsRegular.caretLeft,
+                semanticLabel: 'Previous year',
+                onPressed: year > 2020
+                    ? () => setState(() => _focused = DateTime(year - 1))
+                    : null,
+              ),
             ),
-            Text('$year', style: AppText.title),
-            IconButton(
-              tooltip: 'Next year',
-              icon: const Icon(PhosphorIconsRegular.caretRight),
-              onPressed: year < last.year
-                  ? () => setState(() => _focused = DateTime(year + 1))
-                  : null,
+            Expanded(
+              child: Text(
+                '$year',
+                textAlign: TextAlign.center,
+                style: AppText.title.copyWith(color: _title),
+              ),
+            ),
+            Tooltip(
+              message: 'Next year',
+              child: LumaIconButton(
+                icon: PhosphorIconsRegular.caretRight,
+                semanticLabel: 'Next year',
+                onPressed: year < last.year
+                    ? () => setState(() => _focused = DateTime(year + 1))
+                    : null,
+              ),
             ),
           ],
         ),
+        const SizedBox(height: 12),
         GridView.count(
           crossAxisCount: 3,
-          childAspectRatio: 1.65,
+          childAspectRatio: 1.7,
+          mainAxisSpacing: 10,
+          crossAxisSpacing: 10,
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           children: [
-            for (int m = 1; m <= 12; m++)
-              TextButton(
-                onPressed: DateTime(year, m).isAfter(last)
-                    ? null
-                    : () => setState(() {
-                        _focused = DateTime(year, m);
-                        _yearView = false;
-                      }),
-                child: Text(DateFormat.MMM().format(DateTime(year, m))),
+            for (var m = 1; m <= 12; m++)
+              Builder(
+                builder: (context) {
+                  final date = DateTime(year, m);
+                  final enabled = !date.isAfter(last);
+                  final current = year == today.year && m == today.month;
+                  return Opacity(
+                    opacity: enabled ? 1 : 0.4,
+                    child: LumaPressable(
+                      semanticLabel: DateFormat('MMMM yyyy').format(date),
+                      pressedScale: 0.95,
+                      onPressed: enabled
+                          ? () => setState(() {
+                              HapticFeedback.selectionClick();
+                              _focused = date;
+                              _yearView = false;
+                            })
+                          : null,
+                      child: Container(
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: current ? _roseSoft : const Color(0xB3FFFFFF),
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: current ? _rose : const Color(0xFFEBD3DC),
+                          ),
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              DateFormat.MMM().format(date),
+                              style: AppText.label.copyWith(
+                                color: _title,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Container(
+                              width: 6,
+                              height: 6,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: hasPeriod(m)
+                                    ? _rose
+                                    : const Color(0x00FFFFFF),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                },
               ),
           ],
         ),
@@ -75,44 +350,250 @@ class _CalendarScreenState extends State<CalendarScreen> {
     );
   }
 
-  Widget _summary(DateTime today) {
-    final log = widget.state.logFor(_selected);
-    final starts = widget.state.periodStarts.where(
-      (s) => !s.isAfter(_selected),
+  // Legend ---------------------------------------------------------------
+
+  Widget _legend(bool showPossible) {
+    Widget item(_Band band, String label) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SizedBox(
+          width: 28,
+          height: 16,
+          child: CustomPaint(painter: _SwatchPainter(band)),
+        ),
+        const SizedBox(width: 8),
+        Flexible(
+          child: Text(label, style: AppText.caption.copyWith(color: _title)),
+        ),
+      ],
     );
-    final day = starts.isEmpty || widget.state.energyMode
+    final items = [
+      item(_Band.period, 'Period'),
+      item(_Band.predicted, 'Predicted period'),
+      item(_Band.fertile, 'Fertile window (estimate)'),
+      item(_Band.ovulation, 'Ovulation (estimate)'),
+      if (showPossible) item(_Band.possible, 'May start (wide window)'),
+    ];
+    return LayoutBuilder(
+      builder: (context, c) {
+        final half = (c.maxWidth - 12) / 2;
+        return Wrap(
+          spacing: 12,
+          runSpacing: 10,
+          children: [for (final i in items) SizedBox(width: half, child: i)],
+        );
+      },
+    );
+  }
+
+  // Selected day -----------------------------------------------------------
+
+  Widget _dayCard(DateTime today) {
+    final e = _s.engine;
+    final log = _s.logFor(_selected);
+    final starts = _s.periodStarts.where((s) => !s.isAfter(_selected));
+    final cycleDay = starts.isEmpty || _s.energyMode
         ? null
         : diffDays(_selected, starts.last) + 1;
-    final entries = [
-      if (widget.state.isPeriodStart(_selected)) 'Period started',
+    final future = _selected.isAfter(today);
+    final phase = _s.energyMode || future ? null : e.phase(_selected);
+    final type = _s.energyMode ? DayType.none : e.typeOf(_selected);
+    final estimateNote = switch (type) {
+      DayType.predictedPeriod => 'Predicted period (estimate)',
+      DayType.fertile => 'Fertile window (estimate)',
+      DayType.ovulation => 'Ovulation (estimate)',
+      _ => null,
+    };
+    final entries = <(IconData, String)>[
+      if (_s.isPeriodStart(_selected))
+        (PhosphorIconsFill.drop, 'Period started'),
       if ((log?.flow ?? 0) > 0)
-        'Flow: ${['', 'Light', 'Medium', 'Heavy'][log!.flow]}',
-      if (log?.mood != null) moodLabel(log!.mood!),
-      ...?log?.symptoms,
-      if (log?.ovulationTest != null) 'Ovulation test: ${log!.ovulationTest}',
-      if (log != null && log.note.isNotEmpty) log.note,
+        (PhosphorIconsRegular.drop, 'Flow: ${flowLabels[log!.flow]}'),
+      for (final m in log?.moods ?? const <String>{})
+        (PhosphorIconsRegular.smiley, moodLabel(m)),
+      for (final s in log?.symptoms ?? const <String>{})
+        (PhosphorIconsRegular.bandaids, s),
+      if (log?.ovulationTest != null)
+        (
+          PhosphorIconsRegular.testTube,
+          'Ovulation test: ${log!.ovulationTest}',
+        ),
+      if (log?.pregnancyTest != null)
+        (
+          PhosphorIconsRegular.testTube,
+          'Pregnancy test: ${log!.pregnancyTest}',
+        ),
+      if ((log?.water ?? 0) > 0)
+        (PhosphorIconsRegular.drop, '${log!.water} glasses of water'),
+      if (log?.weightKg != null)
+        (
+          PhosphorIconsRegular.scales,
+          _s.imperialUnits
+              ? '${kgToLb(log!.weightKg!).toStringAsFixed(1)} lb'
+              : '${log!.weightKg!.toStringAsFixed(1)} kg',
+        ),
     ];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    final note = log?.note.trim() ?? '';
+    final isToday = _selected == today;
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 240),
+      switchInCurve: Curves.easeOutCubic,
+      transitionBuilder: (c, a) => FadeTransition(
+        opacity: a,
+        child: SlideTransition(
+          position: Tween(
+            begin: const Offset(0, 0.04),
+            end: Offset.zero,
+          ).animate(a),
+          child: c,
+        ),
+      ),
+      child: Container(
+        key: ValueKey(_selected),
+        width: double.infinity,
+        padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+        decoration: lumaFrost(radius: 24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        isToday
+                            ? 'Today'
+                            : DateFormat('EEE, MMMM d').format(_selected),
+                        style: AppText.title.copyWith(color: _title),
+                      ),
+                      if (cycleDay != null || isToday)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 2),
+                          child: Text(
+                            [
+                              if (isToday)
+                                DateFormat('EEE d MMM').format(_selected),
+                              if (cycleDay != null) 'Cycle day $cycleDay',
+                            ].join(' · '),
+                            style: AppText.bodySmall.copyWith(color: _body),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                if (phase != null) PhaseBadge(phase: phase),
+              ],
+            ),
+            if (estimateNote != null && phase == null) ...[
+              const SizedBox(height: 10),
+              _Chip(
+                icon: PhosphorIconsRegular.sparkle,
+                label: estimateNote,
+                soft: true,
+              ),
+            ],
+            const SizedBox(height: 12),
+            if (entries.isEmpty && note.isEmpty)
+              Text(
+                future
+                    ? 'You can log this day when it comes.'
+                    : 'No symptoms or activities logged.',
+                style: AppText.bodySmall.copyWith(color: _body),
+              )
+            else ...[
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  for (final (icon, label) in entries)
+                    _Chip(icon: icon, label: label),
+                ],
+              ),
+              if (note.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(
+                  '“$note”',
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.bodySmall.copyWith(
+                    color: _title,
+                    fontStyle: FontStyle.italic,
+                  ),
+                ),
+              ],
+            ],
+            if (!future) ...[
+              const SizedBox(height: 14),
+              LumaButton(
+                label: entries.isEmpty && note.isEmpty
+                    ? 'Log this day'
+                    : 'Edit this day',
+                arrow: false,
+                onPressed: () => showDaySheet(context, _s, _selected),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  // Stats -----------------------------------------------------------------
+
+  Widget _stats(DateTime today) {
+    final e = _s.engine;
+    var periodDays = 0;
+    if (e.starts.isNotEmpty) {
+      for (var d = e.starts.first; !d.isAfter(today); d = addDays(d, 1)) {
+        if (e.typeOf(d) == DayType.period) periodDays++;
+      }
+    }
+    Widget tile(String label, String value, IconData icon) => Expanded(
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+        decoration: lumaFrost(radius: 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(icon, size: 14, color: _rose),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(
+                    label,
+                    style: AppText.caption.copyWith(color: _body),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(
+              value,
+              style: const TextStyle(
+                fontFamily: AppFonts.body,
+                fontSize: 26,
+                fontWeight: FontWeight.w700,
+                letterSpacing: -0.5,
+                color: _title,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    return Row(
       children: [
-        Text(
-          DateFormat('MMMM d').format(_selected) +
-              (day == null ? '' : ' \u00b7 Cycle day $day'),
-          style: AppText.title,
+        tile('Period days logged', '$periodDays', PhosphorIconsFill.drop),
+        const SizedBox(width: 12),
+        tile(
+          'Cycles tracked',
+          '${e.cycleLengths.length}',
+          PhosphorIconsRegular.arrowsClockwise,
         ),
-        const SizedBox(height: 8),
-        Text(
-          entries.isEmpty
-              ? 'No symptoms or activities logged.'
-              : entries.join(' \u00b7 '),
-          style: AppText.bodySmall,
-        ),
-        if (!_selected.isAfter(today))
-          TextButton.icon(
-            onPressed: () => showDaySheet(context, widget.state, _selected),
-            icon: const Icon(PhosphorIconsRegular.plusCircle),
-            label: Text(entries.isEmpty ? 'Log this day' : 'Edit this day'),
-          ),
       ],
     );
   }
@@ -120,7 +601,12 @@ class _CalendarScreenState extends State<CalendarScreen> {
   @override
   Widget build(BuildContext context) {
     final today = dateOnly(DateTime.now());
-    final noData = widget.state.periodStarts.isEmpty;
+    final noData = _s.periodStarts.isEmpty;
+    final w = _s.goal == 'Follow my pregnancy' ? null : _s.engine.nextWindow;
+    final showPossible =
+        !_s.energyMode &&
+        w != null &&
+        w.confidence.index <= Confidence.low.index;
     return ListView(
       padding: EdgeInsets.fromLTRB(
         AppSpacing.screen,
@@ -131,238 +617,262 @@ class _CalendarScreenState extends State<CalendarScreen> {
       children: [
         Row(
           children: [
-            Expanded(child: Text('Calendar', style: AppText.headline)),
-            TextButton(
+            Expanded(
+              child: Semantics(
+                header: true,
+                child: Text(
+                  'Calendar',
+                  style: AppText.headline.copyWith(color: _title),
+                ),
+              ),
+            ),
+            LumaPressable(
+              semanticLabel: 'Go to today',
               onPressed: () => setState(() {
+                HapticFeedback.selectionClick();
                 _focused = _selected = today;
                 _yearView = false;
               }),
-              child: const Text('Today'),
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 8,
+                ),
+                decoration: lumaFrost(radius: 20),
+                child: Text(
+                  'Today',
+                  style: AppText.label.copyWith(
+                    color: _wine,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
             ),
           ],
         ),
-        Center(
-          child: SegmentedButton<bool>(
-            showSelectedIcon: false,
-            segments: const [
-              ButtonSegment(value: false, label: Text('Month')),
-              ButtonSegment(value: true, label: Text('Year')),
-            ],
-            selected: {_yearView},
-            onSelectionChanged: (v) => setState(() => _yearView = v.first),
-          ),
-        ),
-        if (noData && !widget.state.energyMode) ...[
-          const SizedBox(height: AppSpacing.sm),
-          Text(
-            'Log your last period to see predictions.',
-            style: AppText.bodySmall,
-          ),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton(
-              onPressed: () => pickPeriodStart(context, widget.state),
-              child: const Text('Log period start'),
+        const SizedBox(height: AppSpacing.md),
+        Center(child: _segmented()),
+        if (noData && !_s.energyMode) ...[
+          const SizedBox(height: AppSpacing.md),
+          Container(
+            padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
+            decoration: lumaFrost(radius: 20),
+            child: Row(
+              children: [
+                const Icon(PhosphorIconsFill.drop, color: _rose, size: 20),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    'Log your last period to see predictions.',
+                    style: AppText.bodySmall.copyWith(color: _title),
+                  ),
+                ),
+                LumaPressable(
+                  semanticLabel: 'Log period start',
+                  onPressed: () => pickPeriodStart(context, _s),
+                  child: Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: Text(
+                      'Log period start',
+                      style: AppText.label.copyWith(
+                        color: _rose,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ],
-        const SizedBox(height: AppSpacing.sm),
+        const SizedBox(height: AppSpacing.md),
         LumaCard(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.md,
-            AppSpacing.lg,
-            AppSpacing.md,
-            AppSpacing.lg,
-          ),
+          padding: const EdgeInsets.fromLTRB(10, 14, 10, 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (_yearView)
-                _yearGrid(today)
-              else
-                TableCalendar(
-                  firstDay: DateTime(2020),
-                  lastDay: addDays(today, 365),
-                  focusedDay: _focused,
-                  startingDayOfWeek: StartingDayOfWeek.monday,
-                  availableCalendarFormats: const {
-                    CalendarFormat.month: 'Month',
-                  },
-                  rowHeight: AppDims.dayCellHeight,
-                  headerStyle: HeaderStyle(
-                    titleCentered: true,
-                    formatButtonVisible: false,
-                    titleTextStyle: AppText.titleSmall,
-                    titleTextFormatter: (d, locale) =>
-                        DateFormat('MMMM yyyy', locale).format(d),
-                    leftChevronIcon: const Icon(
-                      PhosphorIconsRegular.caretLeft,
-                      color: AppColors.plum,
-                    ),
-                    rightChevronIcon: const Icon(
-                      PhosphorIconsRegular.caretRight,
-                      color: AppColors.plum,
-                    ),
-                  ),
-                  daysOfWeekStyle: DaysOfWeekStyle(
-                    weekdayStyle: AppText.caption,
-                    weekendStyle: AppText.caption,
-                    dowTextFormatter: (d, locale) =>
-                        DateFormat.E(locale).format(d).substring(0, 1),
-                  ),
-                  onPageChanged: (d) => _focused = d,
-                  onDaySelected: (day, focused) {
-                    setState(() {
-                      _focused = focused;
-                      _selected = dateOnly(day);
-                    });
-                    if (dateOnly(day).isAfter(today)) {
-                      ScaffoldMessenger.of(context)
-                        ..hideCurrentSnackBar()
-                        ..showSnackBar(
-                          const SnackBar(
-                            content: Text('You can log today or earlier days.'),
-                          ),
-                        );
-                      return;
-                    }
-                  },
-                  selectedDayPredicate: (d) => isSameDay(d, _selected),
-                  calendarBuilders: CalendarBuilders(
-                    selectedBuilder: (c, day, _) => _DayCell(
-                      type: widget.state.engine.typeOf(day),
-                      day: day.day,
-                      hasLog: widget.state.logFor(day) != null,
-                      isToday: true,
-                    ),
-                    defaultBuilder: (c, day, _) => _DayCell(
-                      type: widget.state.engine.typeOf(day),
-                      day: day.day,
-                      hasLog: widget.state.logFor(day) != null,
-                    ),
-                    todayBuilder: (c, day, _) => _DayCell(
-                      type: widget.state.engine.typeOf(day),
-                      day: day.day,
-                      hasLog: widget.state.logFor(day) != null,
-                      isToday: true,
-                    ),
-                    outsideBuilder: (c, day, _) => Opacity(
-                      opacity: .35,
-                      child: _DayCell(
-                        type: widget.state.engine.typeOf(day),
-                        day: day.day,
-                        hasLog: widget.state.logFor(day) != null,
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 260),
+                child: _yearView
+                    ? KeyedSubtree(
+                        key: const ValueKey('year'),
+                        child: _yearGrid(today),
+                      )
+                    : Column(
+                        key: const ValueKey('month'),
+                        children: [_monthHeader(), _month(today)],
                       ),
-                    ),
-                  ),
+              ),
+              if (!_s.energyMode && !_yearView) ...[
+                const SizedBox(height: 14),
+                Container(height: 1, color: const Color(0x14000000)),
+                const SizedBox(height: 14),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  child: _legend(showPossible),
                 ),
-              const SizedBox(height: AppSpacing.md),
-              const Divider(),
-              const SizedBox(height: AppSpacing.sm),
-              if (!widget.state.energyMode && !_yearView)
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _LegendRow(type: DayType.period, label: 'Period'),
-                      _LegendRow(
-                        type: DayType.predictedPeriod,
-                        label: 'Predicted period',
-                      ),
-                      _LegendRow(
-                        type: DayType.fertile,
-                        label: 'Fertile window (estimate)',
-                      ),
-                      _LegendRow(
-                        type: DayType.ovulation,
-                        label: 'Ovulation (estimate)',
-                      ),
-                    ],
-                  ),
-                ),
+              ],
             ],
           ),
         ),
         const SizedBox(height: AppSpacing.md),
-        if (!_yearView) _summary(today),
+        if (!_yearView) ...[
+          _dayCard(today),
+          const SizedBox(height: AppSpacing.md),
+          if (!noData) ...[
+            _stats(today),
+            const SizedBox(height: AppSpacing.md),
+          ],
+        ],
         Text(
           "Tap a day to edit it. Future days can't be logged yet.",
-          style: AppText.caption,
+          textAlign: TextAlign.center,
+          style: AppText.caption.copyWith(color: _body),
         ),
       ],
     );
   }
 }
 
-/// One calendar day. Styles follow DESIGN.md section 2 and 8.3: logged period
-/// solid, predicted period dashed outline on a tint, fertile tint, ovulation
-/// solid. Today gets a 2px plum ring outside the fill.
-class _DayCell extends StatelessWidget {
-  const _DayCell({
-    required this.type,
-    required this.day,
-    this.hasLog = false,
-    this.isToday = false,
-    this.size = AppDims.dayCellMaxWidth,
-  });
+/// A small pill for what was logged on a day.
+class _Chip extends StatelessWidget {
+  const _Chip({required this.icon, required this.label, this.soft = false});
 
-  final DayType type;
-  final int day;
-  final bool hasLog;
-  final bool isToday;
-  final double size;
+  final IconData icon;
+  final String label;
+  final bool soft;
 
   @override
   Widget build(BuildContext context) {
-    final style = _styleFor(type);
-    final textColor = style?.onFill ?? AppColors.plum;
-    return LayoutBuilder(
-      builder: (context, c) {
-        // The card is narrower than 7 x 44, so shrink to the cell if needed.
-        final d = math.min(size, math.min(c.maxWidth, c.maxHeight));
-        return Center(child: _circle(d, style, textColor));
-      },
+    return Container(
+      padding: const EdgeInsets.fromLTRB(9, 5, 11, 5),
+      decoration: BoxDecoration(
+        color: soft ? _lilac : _roseSoft,
+        borderRadius: AppRadii.pillBorder,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 13, color: soft ? _iris : _wine),
+          const SizedBox(width: 5),
+          Text(
+            label,
+            style: AppText.caption.copyWith(
+              color: _title,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
     );
   }
+}
 
-  Widget _circle(double d, _CellStyle? style, Color textColor) {
-    return Container(
-      width: d,
-      height: d,
-      padding: const EdgeInsets.all(3),
-      decoration: isToday
-          ? BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(color: AppColors.plum, width: 2),
-            )
-          : null,
-      child: CustomPaint(
-        painter: style?.dashedOutline == null
-            ? null
-            : _DashedCirclePainter(style!.dashedOutline!),
-        child: Container(
-          decoration: BoxDecoration(shape: BoxShape.circle, color: style?.fill),
-          alignment: Alignment.center,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                '$day',
-                style: AppText.calendarDay.copyWith(color: textColor),
+/// One day: its band segment (joined to neighbours in the same week row),
+/// the number, a log dot, the today ring and the selected disc.
+class _DayCell extends StatelessWidget {
+  const _DayCell({
+    required this.day,
+    required this.band,
+    required this.joinLeft,
+    required this.joinRight,
+    required this.isToday,
+    required this.isSelected,
+    required this.hasLog,
+    required this.outside,
+  });
+
+  final DateTime day;
+  final _Band band;
+  final bool joinLeft;
+  final bool joinRight;
+  final bool isToday;
+  final bool isSelected;
+  final bool hasLog;
+  final bool outside;
+
+  @override
+  Widget build(BuildContext context) {
+    final onBand = switch (band) {
+      _Band.period => Colors.white,
+      _Band.ovulation => Colors.white,
+      _Band.fertile => _iris,
+      _ => _title,
+    };
+    final color = isSelected ? Colors.white : onBand;
+    final label = switch (band) {
+      _Band.period => ', logged period',
+      _Band.predicted => ', predicted period',
+      _Band.possible => ', period may start',
+      _Band.fertile => ', estimated fertile window',
+      _Band.ovulation => ', estimated ovulation',
+      _Band.none => '',
+    };
+    return Semantics(
+      button: true,
+      selected: isSelected,
+      label:
+          '${DateFormat('EEEE d MMMM').format(day)}$label'
+          '${isToday ? ', today' : ''}${hasLog ? ', has a log' : ''}',
+      excludeSemantics: true,
+      child: Opacity(
+        opacity: outside ? 0.35 : 1,
+        child: CustomPaint(
+          painter: _BandPainter(
+            band: band,
+            joinLeft: joinLeft,
+            joinRight: joinRight,
+          ),
+          child: Center(
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeOutBack,
+              width: isSelected ? 38 : 36,
+              height: isSelected ? 38 : 36,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: isSelected ? _wine : null,
+                border: isToday && !isSelected
+                    ? Border.all(color: _wine, width: 2)
+                    : null,
+                boxShadow: isSelected
+                    ? const [
+                        BoxShadow(
+                          color: Color(0x407A2E52),
+                          blurRadius: 10,
+                          offset: Offset(0, 4),
+                        ),
+                      ]
+                    : null,
               ),
-              if (hasLog) ...[
-                const SizedBox(height: 2),
-                Container(
-                  width: 4,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: textColor,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    '${day.day}',
+                    style: TextStyle(
+                      fontFamily: AppFonts.body,
+                      fontSize: 15,
+                      height: 1.1,
+                      fontWeight: band == _Band.none && !isToday
+                          ? FontWeight.w500
+                          : FontWeight.w700,
+                      color: color,
+                    ),
                   ),
-                ),
-              ],
-            ],
+                  if (hasLog)
+                    Container(
+                      margin: const EdgeInsets.only(top: 2),
+                      width: 4,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: color,
+                      ),
+                    ),
+                ],
+              ),
+            ),
           ),
         ),
       ),
@@ -370,75 +880,174 @@ class _DayCell extends StatelessWidget {
   }
 }
 
-/// Fill, on-fill text and optional dashed outline for a calendar day type.
-typedef _CellStyle = ({Color fill, Color onFill, Color? dashedOutline});
+/// Paints the band segment of one cell: capsules join across days.
+class _BandPainter extends CustomPainter {
+  const _BandPainter({
+    required this.band,
+    required this.joinLeft,
+    required this.joinRight,
+  });
 
-_CellStyle? _styleFor(DayType t) => switch (t) {
-  DayType.period => (
-    fill: AppColors.phaseMenstruation,
-    onFill: AppColors.onStrongFill,
-    dashedOutline: null,
-  ),
-  DayType.predictedPeriod => (
-    fill: AppColors.phasePredicted,
-    onFill: AppColors.onPastelFill,
-    dashedOutline: AppColors.phaseMenstruation,
-  ),
-  DayType.fertile => (
-    fill: AppColors.phaseFertile,
-    onFill: AppColors.onPastelFill,
-    dashedOutline: null,
-  ),
-  DayType.ovulation => (
-    fill: AppColors.phaseOvulation,
-    onFill: AppColors.onStrongFill,
-    dashedOutline: null,
-  ),
-  DayType.none => null,
-};
-
-class _DashedCirclePainter extends CustomPainter {
-  const _DashedCirclePainter(this.color);
-
-  final Color color;
+  final _Band band;
+  final bool joinLeft;
+  final bool joinRight;
 
   @override
   void paint(Canvas canvas, Size size) {
-    const dashes = 12;
-    const sweep = 2 * math.pi / dashes;
-    final rect = (Offset.zero & size).deflate(0.75);
-    final paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5;
-    for (var i = 0; i < dashes; i++) {
-      canvas.drawArc(rect, i * sweep, sweep * 0.6, false, paint);
+    if (band == _Band.none) return;
+    const h = 38.0;
+    final top = (size.height - h) / 2;
+    if (band == _Band.ovulation) {
+      // Fertile band behind, the ovulation disc on top.
+      _segment(canvas, size, top, h, Paint()..color = _lilac, null);
+      final c = Offset(size.width / 2, size.height / 2);
+      canvas.drawCircle(c, 21, Paint()..color = _iris.withValues(alpha: 0.18));
+      canvas.drawCircle(
+        c,
+        18,
+        Paint()
+          ..shader = const RadialGradient(
+            colors: [Color(0xFFB394DB), _iris],
+          ).createShader(Rect.fromCircle(center: c, radius: 18)),
+      );
+      return;
+    }
+    final (fill, stroke) = switch (band) {
+      _Band.period => (Paint()..color = _rose, null),
+      _Band.predicted => (
+        Paint()..color = const Color(0x66F9DCE5),
+        Paint()
+          ..color = _rose
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.4,
+      ),
+      _Band.possible => (
+        null,
+        Paint()
+          ..color = _rose.withValues(alpha: 0.55)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.2,
+      ),
+      _Band.fertile => (Paint()..color = _lilac, null),
+      _ => (null, null),
+    };
+    _segment(canvas, size, top, h, fill, stroke, dots: band == _Band.possible);
+  }
+
+  void _segment(
+    Canvas canvas,
+    Size size,
+    double top,
+    double h,
+    Paint? fill,
+    Paint? stroke, {
+    bool dots = false,
+  }) {
+    const inset = 3.0;
+    // Joined sides overlap by half a pixel: no seam between days.
+    final left = joinLeft ? -0.5 : inset;
+    final right = joinRight ? size.width + 0.5 : size.width - inset;
+    final r = const Radius.circular(19);
+    final rrect = RRect.fromLTRBAndCorners(
+      left,
+      top,
+      right,
+      top + h,
+      topLeft: joinLeft ? Radius.zero : r,
+      bottomLeft: joinLeft ? Radius.zero : r,
+      topRight: joinRight ? Radius.zero : r,
+      bottomRight: joinRight ? Radius.zero : r,
+    );
+    if (fill != null) canvas.drawRRect(rrect, fill);
+    if (stroke == null) return;
+    // Dashed outline: top and bottom edges, plus a rounded cap only on the
+    // ends of the capsule, so joined days read as one shape.
+    const e = 0.7;
+    final t = top + e;
+    final bt = top + h - e;
+    final rad = h / 2 - e;
+    final path = Path();
+    if (!joinLeft) {
+      path
+        ..moveTo(left + rad + e, bt)
+        ..arcToPoint(Offset(left + rad + e, t), radius: Radius.circular(rad));
+    } else {
+      path.moveTo(left, t);
+    }
+    path.lineTo(joinRight ? right : right - rad - e, t);
+    if (!joinRight) {
+      path.arcToPoint(
+        Offset(right - rad - e, bt),
+        radius: Radius.circular(rad),
+      );
+    } else {
+      path.moveTo(right, bt);
+    }
+    path.lineTo(joinLeft ? left : left + rad + e, bt);
+    final dash = dots ? 2.0 : 4.0;
+    final gap = dots ? 3.0 : 3.0;
+    for (final m in path.computeMetrics()) {
+      var d = 0.0;
+      while (d < m.length) {
+        canvas.drawPath(m.extractPath(d, d + dash), stroke);
+        d += dash + gap;
+      }
     }
   }
 
   @override
-  bool shouldRepaint(_DashedCirclePainter old) => old.color != color;
+  bool shouldRepaint(_BandPainter old) =>
+      old.band != band ||
+      old.joinLeft != joinLeft ||
+      old.joinRight != joinRight;
 }
 
-class _LegendRow extends StatelessWidget {
-  const _LegendRow({required this.type, required this.label});
+/// Legend swatch: a short horizontal capsule in the band's style.
+class _SwatchPainter extends CustomPainter {
+  const _SwatchPainter(this.band);
 
-  final DayType type;
-  final String label;
+  final _Band band;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-    child: Row(
-      children: [
-        SizedBox(
-          width: 28,
-          height: 28,
-          child: _DayCell(type: type, day: 8, size: 28),
-        ),
-        const SizedBox(width: AppSpacing.md),
-        Text(label, style: AppText.caption.copyWith(color: AppColors.plum)),
-      ],
-    ),
-  );
+  void paint(Canvas canvas, Size size) {
+    final c = Offset(size.width / 2, size.height / 2);
+    if (band == _Band.ovulation) {
+      canvas.drawCircle(c, size.height / 2, Paint()..color = _iris);
+      return;
+    }
+    final rr = RRect.fromRectAndRadius(
+      Rect.fromCenter(
+        center: c,
+        width: size.width - 2,
+        height: size.height - 4,
+      ),
+      Radius.circular(size.height / 2),
+    );
+    switch (band) {
+      case _Band.period:
+        canvas.drawRRect(rr, Paint()..color = _rose);
+      case _Band.fertile:
+        canvas.drawRRect(rr, Paint()..color = _lilac);
+      case _Band.predicted || _Band.possible:
+        if (band == _Band.predicted) {
+          canvas.drawRRect(rr, Paint()..color = const Color(0x66F9DCE5));
+        }
+        final stroke = Paint()
+          ..color = band == _Band.possible
+              ? _rose.withValues(alpha: 0.55)
+              : _rose
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.3;
+        final dash = band == _Band.possible ? 2.0 : 3.5;
+        for (final m in (Path()..addRRect(rr.deflate(0.6))).computeMetrics()) {
+          for (var d = 0.0; d < m.length; d += dash + 2.5) {
+            canvas.drawPath(m.extractPath(d, d + dash), stroke);
+          }
+        }
+      default:
+    }
+  }
+
+  @override
+  bool shouldRepaint(_SwatchPainter old) => old.band != band;
 }

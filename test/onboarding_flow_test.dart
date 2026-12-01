@@ -3,6 +3,7 @@ import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/data/repositories/preferences_app_repository.dart';
 import 'package:cycle_app/domain/services/cycle_engine.dart';
 import 'package:cycle_app/features/onboarding/presentation/onboarding_draft.dart';
+import 'package:cycle_app/features/onboarding/presentation/steps/question_screens.dart';
 import 'package:cycle_app/features/onboarding/presentation/steps/reference_kit.dart';
 import 'package:cycle_app/main.dart';
 import 'package:flutter/material.dart';
@@ -39,8 +40,16 @@ Finder _pressable(String label) => find.byWidgetPredicate(
   (w) => w is LumaPressable && w.semanticLabel == label,
 );
 
-Future<void> _pickDay(WidgetTester tester, DateTime day) async {
-  await _tap(tester, 'Choose a date');
+LumaButton _primary(WidgetTester tester, String label) => tester
+    .widgetList<LumaButton>(find.byType(LumaButton))
+    .lastWhere((b) => b.label == label);
+
+Future<void> _pickDay(
+  WidgetTester tester,
+  DateTime day, {
+  String field = 'Choose a date',
+}) async {
+  await _tap(tester, field);
   final key = ValueKey('day-${dateKey(day)}');
   if (find.byKey(key).evaluate().isEmpty) {
     await tester.tap(
@@ -55,9 +64,20 @@ Future<void> _pickDay(WidgetTester tester, DateTime day) async {
   await _tap(tester, 'Done');
 }
 
-LumaButton _primary(WidgetTester tester, String label) => tester
-    .widgetList<LumaButton>(find.byType(LumaButton))
-    .lastWhere((b) => b.label == label);
+/// Welcome, privacy and name, up to the focus question.
+Future<void> _toFocus(WidgetTester tester, {String name = ''}) async {
+  await _tapAll(tester, ['Get Started', 'Accept all', 'I agree']);
+  if (name.isEmpty) {
+    await _tap(tester, 'Skip for now');
+    return;
+  }
+  await tester.enterText(find.byType(TextField), name);
+  await tester.testTextInput.receiveAction(TextInputAction.next);
+  await tester.pump();
+  expect(find.text('Nice to meet you,\n$name!'), findsOneWidget);
+  await tester.pump(GreetScreen.hold);
+  await tester.pumpAndSettle();
+}
 
 void main() {
   testWidgets('welcome matches the reference copy', (tester) async {
@@ -68,97 +88,148 @@ void main() {
     expect(find.text('Get Started'), findsOneWidget);
   });
 
-  testWidgets('full flow saves date, length, goals, reminders and focus', (
-    tester,
-  ) async {
+  testWidgets('both privacy agreements are needed to go on', (tester) async {
+    await _start(tester);
+    await _tap(tester, 'Get Started');
+    expect(_primary(tester, 'I agree').onPressed, isNull);
+    await _tap(tester, PrivacyScreen.dataText);
+    expect(_primary(tester, 'I agree').onPressed, isNull);
+    await _tap(tester, PrivacyScreen.estimatesText);
+    expect(_primary(tester, 'I agree').onPressed, isNotNull);
+  });
+
+  testWidgets('cycle path saves every answer', (tester) async {
     final state = await _start(tester);
     final start = addDays(dateOnly(DateTime.now()), -9);
-    await _tap(tester, 'Get Started');
+    await _toFocus(tester, name: 'Sam');
 
-    expect(find.text('1 / 8'), findsOneWidget);
+    expect(find.text('What would you\nlike to focus on?'), findsOneWidget);
+    await _tap(tester, 'Continue');
+    await _tapAll(tester, ['Understand\nmy symptoms', 'Continue']);
+
+    expect(_primary(tester, 'Continue').onPressed, isNull); // regularity
+    await _tapAll(tester, [Patterns.regular, 'Continue']);
+
     expect(_primary(tester, 'Continue').onPressed, isNull); // no date yet
     await _pickDay(tester, start);
     await _tap(tester, 'Continue');
 
-    expect(find.text('2 / 8'), findsOneWidget);
     await tester.tap(_pressable('More days'));
     await tester.pumpAndSettle();
-    await tester.tap(_pressable('More days'));
-    await tester.pumpAndSettle();
+    expect(find.text('6'), findsOneWidget);
+    await _tap(tester, 'Continue');
+
+    for (var i = 0; i < 2; i++) {
+      await tester.tap(_pressable('More days'));
+      await tester.pumpAndSettle();
+    }
     expect(find.text('30'), findsOneWidget);
     await _tap(tester, 'Continue');
 
-    expect(find.text('What are your\nhealth goals?'), findsOneWidget);
-    await _tapAll(tester, ['Understand\nmy symptoms', 'Continue']);
+    expect(find.text('Sam, how do\nyou feel today?'), findsOneWidget);
+    await _tapAll(tester, ['Cramps', 'Continue']);
 
-    expect(find.text('Would you like\ngentle reminders?'), findsOneWidget);
     await tester.tap(find.byType(GlassSwitch));
     await tester.pumpAndSettle();
-    await _tapAll(tester, ['Continue', 'Continue']); // focus: default
-    expect(
-      find.text('Your health questions,\nanswered with care.'),
-      findsOneWidget,
-    );
-    await _tap(tester, 'Continue');
-
+    await _tapAll(tester, ['Continue', 'Continue']);
     expect(find.text('You’re all set!'), findsOneWidget);
     await _tap(tester, 'Go to My Dashboard');
 
     expect(state.onboarded, isTrue);
+    expect(state.displayName, 'Sam');
     expect(state.energyMode, isFalse);
     expect(state.periodStarts, [start]);
+    expect(state.periodLength, 6);
     expect(state.cycleLength, 30);
     expect(state.goal, Goals.track);
     expect(state.remindersOptIn, isTrue);
+    expect(state.logFor(DateTime.now())?.symptoms, {'Cramps'});
     final restored = await AppState.load(
       await PreferencesAppRepository.create(),
     );
     expect(restored.healthGoals, [HealthGoals.track, HealthGoals.symptoms]);
-    expect(restored.remindersOptIn, isTrue);
   });
 
-  testWidgets('skipping every step starts without estimates', (tester) async {
+  testWidgets('skipping everything starts without estimates', (tester) async {
     final state = await _start(tester);
-    await _tap(tester, 'Get Started');
-    for (var i = 0; i < 6; i++) {
-      await _tap(tester, 'Skip for now');
-    }
+    await _toFocus(tester);
+    await _tapAll(tester, ['Skip for now', 'Skip for now']); // focus, goals
+    await _tapAll(tester, [Patterns.irregular, 'Continue']);
+    await _tapAll(tester, [
+      "I don't remember",
+      'Skip for now',
+      "I'm not sure",
+      'I feel good today',
+      'Skip for now',
+      'Skip for now',
+    ]);
     await _tap(tester, 'Go to My Dashboard');
     expect(state.onboarded, isTrue);
+    expect(state.displayName, '');
     expect(state.periodStarts, isEmpty);
     expect(state.energyMode, isTrue);
     expect(state.remindersOptIn, isFalse);
+    expect(state.logFor(DateTime.now()), isNull);
   });
 
-  testWidgets('pregnancy journey focus switches the app mode', (tester) async {
-    final state = await _start(tester);
-    await _tap(tester, 'Get Started');
-    for (var i = 0; i < 4; i++) {
-      await _tap(tester, 'Skip for now');
-    }
-    await _tapAll(tester, ['Pregnancy\nJourney', 'Continue', 'Continue']);
-    await _tap(tester, 'Go to My Dashboard');
-    expect(state.goal, Goals.pregnancy);
-    expect(state.periodStarts, isEmpty);
-  });
-
-  testWidgets('pregnancy planning goal means trying to conceive', (
+  testWidgets('pregnancy asks the due date instead of the cycle', (
     tester,
   ) async {
     final state = await _start(tester);
-    await _tapAll(tester, ['Get Started', 'Skip for now', 'Skip for now']);
-    await _tapAll(tester, ['Pregnancy\nplanning', 'Continue']);
-    for (var i = 0; i < 3; i++) {
-      await _tap(tester, 'Skip for now');
-    }
+    final today = dateOnly(DateTime.now());
+    await _toFocus(tester);
+    await _tapAll(tester, ['Pregnancy\nJourney', 'Continue']);
+    expect(find.text('When is your\ndue date?'), findsOneWidget);
+    await _pickDay(tester, today, field: 'Choose your due date');
+    await _tap(tester, 'Continue');
+    expect(find.text('How do you\nfeel today?'), findsOneWidget);
+    await _tapAll(tester, ['I feel good today', 'Skip for now', 'Continue']);
     await _tap(tester, 'Go to My Dashboard');
-    expect(state.goal, Goals.trying);
+    expect(state.goal, Goals.pregnancy);
+    expect(state.dueDate, today);
+    expect(state.periodStarts, isEmpty);
   });
 
-  testWidgets('back keeps the chosen goals', (tester) async {
+  testWidgets('pregnancy planning asks the trying questions', (tester) async {
+    final state = await _start(tester);
+    await _toFocus(tester);
+    await _tap(tester, 'Continue');
+    await _tapAll(tester, ['Pregnancy\nplanning', 'Continue']);
+    await _tap(tester, 'Excited');
+    expect(find.textContaining('fertile window'), findsOneWidget);
+    await _tapAll(tester, [
+      'Continue',
+      'As soon as possible',
+      'Continue',
+      'Under 3 months',
+      'Continue',
+    ]);
+    expect(find.text('Is your cycle\nregular?'), findsOneWidget);
+    await _tapAll(tester, [Patterns.none, 'Continue']);
+    // No periods right now: straight to how you feel.
+    expect(find.text('How do you\nfeel today?'), findsOneWidget);
+    await _tapAll(tester, ['I feel good today', 'Skip for now', 'Continue']);
+    await _tap(tester, 'Go to My Dashboard');
+    expect(state.goal, Goals.trying);
+    expect(state.tryingFeeling, 'Excited');
+    expect(state.tryingTiming, 'As soon as possible');
+    expect(state.tryingDuration, 'Under 3 months');
+    expect(state.energyMode, isTrue);
+  });
+
+  testWidgets('back skips the greeting and keeps the goals', (tester) async {
     await _start(tester);
-    await _tapAll(tester, ['Get Started', 'Skip for now', 'Skip for now']);
-    await _tapAll(tester, ['Learn about\nmy health', 'Continue']);
+    await _toFocus(tester, name: 'Sam');
+    await tester.tap(_pressable('Back'));
+    await tester.pumpAndSettle();
+    expect(find.text('What should we\ncall you?'), findsOneWidget);
+
+    await tester.tap(find.text('Continue').last); // name kept: greets again
+    await tester.pump();
+    expect(find.text('Nice to meet you,\nSam!'), findsOneWidget);
+    await tester.pump(GreetScreen.hold);
+    await tester.pumpAndSettle();
+    await _tapAll(tester, ['Continue', 'Learn about\nmy health', 'Continue']);
     await tester.tap(_pressable('Back'));
     await tester.pumpAndSettle();
     final card = tester.widget<RefOptionCard>(
@@ -171,12 +242,12 @@ void main() {
     tester,
   ) async {
     await _start(tester);
-    await _tap(tester, 'Get Started');
-    await _pickDay(tester, dateOnly(DateTime.now()));
+    await _toFocus(tester);
+    await _tapAll(tester, ['Continue', 'Continue', Patterns.regular]);
     await _tap(tester, 'Continue');
-    for (var i = 0; i < 5; i++) {
-      await _tap(tester, 'Skip for now');
-    }
+    await _pickDay(tester, dateOnly(DateTime.now()));
+    await _tapAll(tester, ['Continue', 'Continue', 'Continue']);
+    await _tapAll(tester, ['Continue', 'Continue', 'Continue']);
     await _tap(tester, 'Go to My Dashboard');
     expect(find.byType(LumaTabBar), findsOneWidget);
     expect(find.text('Today'), findsWidgets);

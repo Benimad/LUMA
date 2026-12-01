@@ -590,3 +590,84 @@ LUMA now uses real iOS 26-style Liquid Glass through **g1455** (PlugFox, MIT). I
 - Text: titles Plus Jakarta 29/700 #5A1F3D; body 16.5/400 #654A5A; cards white 70% with #F1D4DE hairline, selected #F9DCE5 + rose #E07A98 border and rose check badge.
 - Art: `assets/illustrations/ref_*.png` are cut from the reference (low resolution). RefArt fades each crop's edges so it melts into the blush page. Replace them with high-res art in the same style when an image generator is available; keep the file names.
 - "Already have an account? Sign In" is left out until accounts exist (no dead links).
+
+### 15.1 Branching logic (v6, from the Flo onboarding studied on Mobbin)
+
+Order: welcome → privacy (two required agreements, "Accept all", button "I agree") → name (optional) → "Nice to meet you, {name}!" (only with a name, auto-advances after 1.6 s, skipped when going back) → focus → goals (not for pregnancy) → trying questions ×3 (only when goals include "Pregnancy planning") → due date (pregnancy) or regularity → last period, period length, cycle length (not when "No periods right now") → how you feel today (first log) → reminders → AI intro → all set.
+- Logic lives in `OnboardingDraft.steps`; the counter "n / total" counts the current path, so the total changes when an answer opens or closes a branch. Dots show the 4 sections (About you, Goal, Cycle, Today).
+- Quiet link labels: "I don't remember" (last period), "I'm not sure" (cycle length, keeps 28), "I feel good today" (feel), else "Skip for now". No link on privacy and regularity (an answer is needed).
+- Screens without reference art use `RefEmojiArt` (Fluent 3D emoji on a rose halo) until matching illustrations exist.
+- Left out on purpose: ranking or doctor claims (we can't prove them), partner code (no partner feature), year of birth (nothing uses it yet; collect only what we use), ad-tracking consent (no ad SDKs).
+
+## 17. Daily log (logic from Flo's "Logging symptoms" flow on Mobbin, LUMA look)
+
+- Glass sheet, 90% of the screen: header "‹ Today / Cycle day N ›" (› is disabled on today; changing day saves the edits of the current day first), a search field that filters every chip ("Nothing matches … Try another word." when empty), category cards, and a fixed "Save day" button.
+- Cards, in order: Period (flow chips with drops + "Period started this day" GlassSwitch), Mood (several), Symptoms (16; "Everything is fine" is exclusive), Vaginal discharge (one), Sex and sex drive ("Didn't have sex" exclusive), Physical activity ("Didn't exercise" exclusive), Tests (ovulation + pregnancy), Birth control pill, Water (− / + glasses of 250 ml, goal 8, progress bar), Weight and Basal temperature (iOS CupertinoPicker wheels in a glass sheet; stored metric, the card also shows lb / °F), Notes. `moodFirst` / `testFirst` move those cards to the top.
+- Chips (`LogChip`): 40 high pill, white 80%, hairline #EBD3DC; selected = #F9DCE5 fill, 1.5 rose border and a rose check badge that pops in (easeOutBack); press scale 0.94 + selection haptic. Cards: `lumaFrost(radius: 22)` with a rose disc icon.
+- Data: `DayLog` gained moods (set), discharge, sex, activity, pill, pregnancyTest, water, weightKg, temperatureC. Old saved logs (one `mood`) still load; `mood` is still written for older versions.
+- "Categories · Edit" opens a glass sheet: drag handles to reorder, a GlassSwitch per category to hide it ("Period" is always on). Saved in `logOrder` / `logHidden`; new categories are appended (`resolveLogOrder`). The Today shortcuts (mood, tests) still put their card first.
+- Pills card: birth control (one choice) + "Other pills": the user's own pills as chips (`customPills`), managed in an "Other pills" sheet (add by name, remove).
+- Units: the weight / temperature wheels have an iOS segmented control (kg | lb, °C | °F); the choice is remembered (`imperialUnits`, also in Settings → Units). Values are always stored metric.
+- Supabase: `day_logs` and `profiles` have the v2 columns (migration `day_log_v2`).
+
+## 16. Articles library (2026-12-01, Advice tab)
+
+The Advice tab is an offline library of short, original articles. The logic is borrowed from content libraries such as Flo's (categories, a featured read, a reader, related reads, search, reading time). The words, art and layout are LUMA's own.
+
+- **Code**: `lib/features/advice/`
+  - `data/article.dart`: the `Article` model and `ArticleCategory` (label, Fluent 3D emoji, pastel tint).
+  - `data/articles.dart`: the content.
+  - `data/saved_articles.dart`: bookmarks in shared_preferences, under the key `advice_saved_articles`.
+  - `presentation/`: the library, the reader and the shared cards.
+- **Library** (tab root, on `BlushBackground`):
+  - "Daily advice" headline, with a one-line lead under it.
+  - A frosted pill search field (`lumaFrost`) with a clear button.
+  - A row of 40px pill chips: All, Saved, then each category with its emoji. Selected chips are solid wine with white text; unselected ones are white at 80% with a hairline.
+  - The default view shows the featured card (a blush gradient card with the art floating for 3 rounds and a small wine "Read" pill), then "Getting started" (the app guides), then one horizontal row of 188x212 cards per category, each with "See all".
+  - A category, Saved or a search switches to a list of full-width rows (72px art tile, title, 2-line summary, reading time) under a count line ("Periods · 4 articles").
+- **Search** looks at the title, the summary and the category name, ignoring case.
+- **Empty states** use plain words, a 72px emoji and at most one action:
+  - No search results: `No articles match "x".` with "Clear search".
+  - Nothing saved yet: a hint that points to the bookmark.
+- **Reader** (pushed with a `CupertinoPageRoute`, so swipe-back works; plain cream background):
+  - Clear-glass back and bookmark discs at the top.
+  - A 188px tinted hero with the art.
+  - The category eyebrow, the reading time, the title (headline) and the summary (lead).
+  - Sections with 19px wine headings, body text at 1.6 line height, and rose dot bullets.
+  - A primarySoft "When to see a doctor" callout with a stethoscope tile.
+  - A "Sources" card that names the organisation and the page title, with no URLs, so there are no dead links.
+  - The "Education only, not medical advice" note.
+  - A "Keep reading" row.
+- Card and chip rows run to the screen edges (their own 20px inset), so cards stay tappable while scrolling. Other blocks keep the 20px screen padding.
+- **Motion**: `StaggerIn` on the first blocks and on list rows, and `GentleFloat` (3 rounds) on the featured and hero art. Everything ends, and with reduce motion nothing moves.
+- **Reading time** is the word count divided by 200, rounded up, with a minimum of 1.
+- **Content rules**:
+  - Education only. No diagnosis, no dosing, and no invented experts or claims.
+  - Every health article ends with a doctor note and 1 to 3 named sources.
+  - Fertility text repeats that estimates are not contraception.
+
+## 18. Next period as a window (answer to Flo pain point #6)
+
+- Engine: `CycleEngine.nextWindow` → `PeriodWindow` (likely, earliest, latest, confidence, cycles, shortest/longest). Last 6 cycles; spread = their standard deviation, at least ± 3 days with fewer than 3 cycles, capped at ± 7. Confidence: Learning (no full cycle), Low (1–2 cycles or SD > 4), Good (SD ≤ 4), High (SD ≤ 2). `varies` = cycles more than 9 days apart.
+- Today: a "Next period" card under the shortcuts: range in Plus Jakarta 28/700, "Most likely …", an animated timeline (the window grows from the likely day; the likely day is a white dot with a wine ring; today a wine tick), one sentence on why, and "How we estimate" (glass sheet, plain words, "Estimates only"). Confidence is a pill with 4 signal bars + a word: never colour alone. Shown in energy mode too (with a note), never in pregnancy mode.
+- Headline: cycles that vary → "Period may start in 7–21 days"; past the likely day but inside the window → "Period may start any day now"; past the window → "Period is N days later than estimated" + a calm note about stress, travel, illness or a pregnancy test.
+- "Log period start" uses the glass month calendar (no Material date picker) and then says how far the period was from the estimate: "Saved. It came 2 days earlier than estimated. Predictions updated."
+
+## 19. Calendar v2 (references: SimpleInnovation, Luna Flow, Applighter, two Dribbble shots; LUMA theme)
+
+- Header: "Calendar" + a glass "Today" pill; an iOS segmented control Month | Year (white thumb on #F9DCE5).
+- Month card (`LumaCard`): glass ‹ month year › discs, single-letter weekdays, 52 px rows, swipe between months.
+- Days are drawn as bands that join across the week row into one capsule (`_BandPainter`): logged period = rose #E07A98 fill, white bold number; predicted period = blush fill with a dashed rose outline (top, bottom and the rounded ends only); fertile window = lilac #EDE3F7, iris number; ovulation = iris disc (radial gradient) with a soft halo over the fertile band; "May start" = dotted outline on the other days of a wide window (low confidence, future days only). Today = 2 px wine ring; the chosen day = wine disc, grows 36 → 38 with easeOutBack and a soft shadow. A dot under the number = the day has a log. Outside days at 35%.
+- Legend: two columns of small capsule swatches with the same shapes, so it never relies on colour alone.
+- Day card (glass): "Today" or "Tue, December 30", date · cycle day, the phase badge, logged entries as chips (flow, moods, symptoms, tests, water, weight in the chosen unit), the note in italics, and "Log this day" / "Edit this day" (LumaButton). Future days: the estimate chip and "You can log this day when it comes." It cross-fades and slides 4% when the day changes.
+- Stats: "Period days logged" and "Cycles tracked" tiles.
+- Year view: 3 × 4 frosted month tiles, a rose dot on months with a logged period, the current month highlighted.
+- Not yet: Flo's "Edit period" mode (tap days to mark the period on the grid). Today it goes through the day sheet and "Log period start".
+
+## 20. Reminders (answer to Flo pain point #7)
+
+- Everything is off by default. The phone is asked for permission only when the user turns a reminder on (Settings → Reminders, or "Enable Notifications" in onboarding, asked when onboarding finishes). If the phone says no, nothing turns on and a plain notice explains where to allow it.
+- Types: Period coming soon (1–5 days before; before the first day of a wide window), Did your period start? (likely day), Fertile window (not in energy mode), Daily check-in, Pill reminder. Cycle reminders share one time; daily ones have their own. Pregnancy pauses cycle reminders.
+- Discreet text (on by default): the lock screen says "LUMA · A gentle reminder from LUMA." and never names periods, fertility or pills. A live lock-screen preview under the switch shows what will appear.
+- Logic: `planReminders` (pure, tested) → `ReminderSync` (listens to AppState, debounced, re-plans when a period is logged) → `LocalReminderScheduler` (flutter_local_notifications 22, local only, inexact alarms on Android: no exact-alarm permission).
+- Screen: blush page, glass back disc, grouped frosted sections (YOUR CYCLE / EVERY DAY / PRIVACY), rows with a rose icon disc and a GlassSwitch, time chips that open an iOS time wheel, a days-before stepper that slides in.

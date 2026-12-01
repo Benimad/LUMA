@@ -22,7 +22,7 @@ void main() {
     await tester.ensureVisible(find.text('Log test'));
     await tester.tap(find.text('Log test'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Negative'));
+    await tester.tap(find.text('Negative').first); // ovulation row comes first
     await tester.ensureVisible(find.text('Save day'));
     await tester.tap(find.text('Save day'));
     await tester.pumpAndSettle();

@@ -1,9 +1,16 @@
 import 'package:phosphor_icons/phosphor_icons.dart';
 
+import 'dart:convert';
+
+import 'package:flutter/cupertino.dart' show CupertinoPageRoute;
 import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
+
+import 'package:cycle_app/data/export/data_export.dart';
+import 'package:cycle_app/features/settings/presentation/reminders_screen.dart';
 
 import 'package:cycle_app/application/app_state.dart';
-import 'package:cycle_app/core/theme/app_theme.dart';
+import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/core/widgets/luma_widgets.dart';
 
 /// Pushed from the Today header. Grouped flat cards: design/DESIGN.md 8.7a.
@@ -51,6 +58,43 @@ class _SettingsScreenState extends State<SettingsScreen> {
     cycle: _cycle.round(),
     period: _period.round(),
   );
+
+  Future<void> _export(BuildContext rowContext) async {
+    final box = rowContext.findRenderObject() as RenderBox?;
+    final messenger = ScaffoldMessenger.of(context);
+    final s = widget.state;
+    if (s.logs.isEmpty && s.periodStarts.isEmpty) {
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text('Nothing to export yet. Log a day first.'),
+        ),
+      );
+      return;
+    }
+    try {
+      await SharePlus.instance.share(
+        ShareParams(
+          subject: 'My LUMA data',
+          files: [
+            XFile.fromData(utf8.encode(buildLogsCsv(s)), mimeType: 'text/csv'),
+            XFile.fromData(
+              utf8.encode(buildFullJson(s)),
+              mimeType: 'application/json',
+            ),
+          ],
+          fileNameOverrides: const ['luma-logs.csv', 'luma-backup.json'],
+          // iPad needs an anchor for the share popover.
+          sharePositionOrigin: box == null
+              ? null
+              : box.localToGlobal(Offset.zero) & box.size,
+        ),
+      );
+    } catch (_) {
+      messenger.showSnackBar(
+        const SnackBar(content: Text("Couldn't open sharing. Try again.")),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -186,27 +230,68 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ),
           const SizedBox(height: AppSpacing.lg),
-          // Reminders are a later step: the row is present but not tappable.
+          _RowCard(
+            children: [
+              Builder(
+                builder: (context) {
+                  final on = [
+                    widget.state.reminders.periodSoon,
+                    widget.state.reminders.periodStart,
+                    widget.state.reminders.fertile,
+                    widget.state.reminders.dailyLog,
+                    widget.state.reminders.pill,
+                  ].where((v) => v).length;
+                  return _SettingsRow(
+                    icon: PhosphorIconsRegular.bell,
+                    title: 'Reminders',
+                    subtitle: on == 0 ? 'All off' : '$on on',
+                    onTap: () async {
+                      await Navigator.of(context).push(
+                        CupertinoPageRoute<void>(
+                          builder: (_) => RemindersScreen(state: widget.state),
+                        ),
+                      );
+                      if (mounted) setState(() {});
+                    },
+                  );
+                },
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.lg),
           _RowCard(
             children: [
               _SettingsRow(
-                icon: PhosphorIconsRegular.bell,
-                title: 'Reminders',
-                muted: true,
-                trailing: Text(
-                  'Coming soon',
-                  style: AppText.onGlass(AppText.labelSmall),
+                icon: PhosphorIconsRegular.ruler,
+                title: 'Units',
+                subtitle: widget.state.imperialUnits
+                    ? 'lb and °F'
+                    : 'kg and °C',
+                trailing: Switch(
+                  value: widget.state.imperialUnits,
+                  onChanged: (v) async {
+                    await widget.state.setImperialUnits(v);
+                    if (mounted) setState(() {});
+                  },
                 ),
               ),
             ],
           ),
           const SizedBox(height: AppSpacing.lg),
-          const _RowCard(
+          _RowCard(
             children: [
-              _SettingsRow(
+              const _SettingsRow(
                 icon: PhosphorIconsRegular.lock,
                 title: 'Your data stays on this phone',
                 subtitle: 'Nothing is uploaded or shared.',
+              ),
+              Builder(
+                builder: (context) => _SettingsRow(
+                  icon: PhosphorIconsRegular.export,
+                  title: 'Export my data',
+                  subtitle: 'A spreadsheet (CSV) and a full copy (JSON).',
+                  onTap: () => _export(context),
+                ),
               ),
             ],
           ),
@@ -284,21 +369,21 @@ class _SettingsRow extends StatelessWidget {
     required this.title,
     this.subtitle,
     this.trailing,
-    this.muted = false,
+    this.onTap,
   });
+
+  /// Makes the row a button with a chevron.
+  final VoidCallback? onTap;
 
   final IconData icon;
   final String title;
   final String? subtitle;
   final Widget? trailing;
 
-  /// Disabled look: title and icon in plumSoft.
-  final bool muted;
-
   @override
   Widget build(BuildContext context) {
-    final color = muted ? AppColors.plumSoft : AppColors.plum;
-    return ConstrainedBox(
+    const color = AppColors.plum;
+    final row = ConstrainedBox(
       constraints: const BoxConstraints(minHeight: AppDims.listRowHeight),
       child: Padding(
         padding: const EdgeInsets.symmetric(
@@ -322,10 +407,18 @@ class _SettingsRow extends StatelessWidget {
             if (trailing != null) ...[
               const SizedBox(width: AppSpacing.md),
               trailing!,
+            ] else if (onTap != null) ...[
+              const SizedBox(width: AppSpacing.md),
+              Icon(PhosphorIconsRegular.caretRight, color: color, size: 18),
             ],
           ],
         ),
       ),
+    );
+    if (onTap == null) return row;
+    return Semantics(
+      button: true,
+      child: LumaPressable(onPressed: onTap, pressedScale: 0.98, child: row),
     );
   }
 }

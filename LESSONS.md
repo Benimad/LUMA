@@ -12,3 +12,5 @@ One line per rule, newest at the top. Format: date - what went wrong - the rule.
 <!-- Example:
 2027-01-12 - Apple rejected the build: the paywall hid the price - Show the full price and period next to every plan.
 -->
+- Run the Supabase CLI with `</dev/null` and never pipe `supabase migration new`: it hangs waiting for input (cost 14 min). macOS has no `timeout` command.
+- Check a new plugin's Android needs (compileSdk, AGP) before adding it: flutter_local_notifications 23 needs AGP 9.1 + SDK 37, so we pinned 22. Run `flutter build apk --debug` and `flutter build ios --simulator` after adding any plugin; analyze and tests don't catch native build failures.

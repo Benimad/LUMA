@@ -108,10 +108,10 @@ class InsightsScreen extends StatelessWidget {
         ? 'Fairly regular'
         : 'Irregular';
 
-    final topSymptoms = _ranked(state.logs.values.expand((l) => l.symptoms));
-    final topMoods = _ranked(
-      state.logs.values.map((l) => l.mood).whereType<String>(),
+    final topSymptoms = _ranked(
+      state.logs.values.expand((l) => l.symptoms).where((s) => s != noSymptoms),
     );
+    final topMoods = _ranked(state.logs.values.expand((l) => l.moods));
     final periods = measuredPeriods(state);
     final measuredPeriod = measuredPeriodLength(state);
     final rows = _cycleRows(today, e.periodLength);

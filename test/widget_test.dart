@@ -8,6 +8,7 @@ import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/main.dart';
 import 'package:cycle_app/core/widgets/luma_widgets.dart';
 import 'package:flutter/material.dart';
+import 'package:cycle_app/features/day_log/presentation/log_widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:table_calendar/table_calendar.dart';
@@ -146,11 +147,73 @@ void main() {
       expect(find.text('Log period start'), findsNothing);
     });
 
-    testWidgets('late period says so in plain words', (tester) async {
+    testWidgets('a bit late but inside the window: any day now', (
+      tester,
+    ) async {
       await pumpApp(tester, startedDaysAgo(30));
 
+      expect(find.text('Period may start any day now'), findsOneWidget);
+      expect(find.textContaining('2 days past the estimate'), findsOneWidget);
+    });
+
+    testWidgets('late period past the window says so in plain words', (
+      tester,
+    ) async {
+      await pumpApp(tester, startedDaysAgo(33));
+
       expect(
-        find.text('Period is 2 days later than estimated'),
+        find.text('Period is 5 days later than estimated'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('next period card shows the window and how sure it is', (
+      tester,
+    ) async {
+      await pumpApp(tester, startedDaysAgo(5));
+      await tester.scrollUntilVisible(
+        find.text('Next period'),
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text('Learning'), findsOneWidget);
+      expect(find.textContaining('Most likely'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('How we estimate'),
+        120,
+        scrollable: find.byType(Scrollable).first,
+      );
+      // Centre the link, clear of the floating tab bar.
+      await Scrollable.ensureVisible(
+        tester.element(find.text('How we estimate')),
+        alignment: 0.5,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('How we estimate'));
+      await tester.pumpAndSettle();
+      expect(find.text('A window, not one day'), findsOneWidget);
+      await tester.tap(find.text('Got it'));
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('logging a start says how far it was from the estimate', (
+      tester,
+    ) async {
+      await pumpApp(tester, startedDaysAgo(26)); // estimate: in 2 days
+      await tester.scrollUntilVisible(
+        find.text('Log period start'),
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(find.text('Log period start'));
+      await tester.pumpAndSettle();
+      expect(find.text('When did your period start?'), findsOneWidget);
+      await tester.tap(find.text('Save')); // today is selected
+      await tester.pumpAndSettle();
+      expect(
+        find.text(
+          'Saved. It came 2 days earlier than estimated. Predictions updated.',
+        ),
         findsOneWidget,
       );
     });
@@ -189,7 +252,7 @@ void main() {
       final period = tester.getTopLeft(find.text('Period started this day')).dy;
       expect(mood, lessThan(period));
       expect(find.text('Calm'), findsOneWidget);
-      expect(find.widgetWithText(FilterChip, 'Low'), findsOneWidget);
+      expect(find.widgetWithText(LogChip, 'Low'), findsOneWidget);
     });
   });
 
@@ -200,7 +263,7 @@ void main() {
       await tester.tap(find.text('Log how today feels'));
       await tester.pumpAndSettle();
 
-      final chip = find.widgetWithText(FilterChip, 'Calm');
+      final chip = find.widgetWithText(LogChip, 'Calm');
       expect(tester.getSize(chip).height, 40);
       await tester.tap(chip);
       await tester.pumpAndSettle();
@@ -248,6 +311,16 @@ void main() {
           reason: label,
         );
       }
+      // The hint sits under the day card now: scroll the page (not the
+      // month pager inside the card).
+      final page = find.byWidget(
+        tester.widget<Scrollable>(
+          find.ancestor(of: card, matching: find.byType(Scrollable)).first,
+        ),
+      );
+      final position = tester.state<ScrollableState>(page).position;
+      position.jumpTo(position.maxScrollExtent);
+      await tester.pumpAndSettle();
       expect(
         find.text("Tap a day to edit it. Future days can't be logged yet."),
         findsOneWidget,
@@ -375,7 +448,7 @@ void main() {
       return state;
     }
 
-    testWidgets('grouped cards, Reminders is present but disabled', (
+    testWidgets('grouped cards, Reminders opens its own screen', (
       tester,
     ) async {
       await openSettings(tester);
@@ -383,21 +456,13 @@ void main() {
       expect(find.text('Default cycle length'), findsOneWidget);
       expect(find.text('Period length'), findsOneWidget);
       expect(find.text('Reminders'), findsOneWidget);
-      expect(find.text('Coming soon'), findsOneWidget);
+      expect(find.text('All off'), findsOneWidget); // nothing on by default
       expect(find.text('Reduce transparency'), findsNothing);
       await tester.scrollUntilVisible(
         find.text('Your data stays on this phone'),
         200,
       );
       expect(find.text('Your data stays on this phone'), findsOneWidget);
-      // Nothing to open: the Reminders row has no tap target.
-      expect(
-        find.ancestor(
-          of: find.text('Reminders'),
-          matching: find.byType(InkWell),
-        ),
-        findsNothing,
-      );
       await tester.scrollUntilVisible(find.text('Delete all my data'), 200);
       expect(find.text('Delete all my data'), findsOneWidget);
       await scrollToEnd(tester);

@@ -1,4 +1,5 @@
 import 'package:cycle_app/domain/entities/day_log.dart';
+import 'package:cycle_app/domain/entities/reminder_settings.dart';
 
 /// The application data stored on the device, independent of its storage format.
 class AppData {
@@ -15,6 +16,11 @@ class AppData {
     this.foodStyle = 'Everything',
     this.remindersOptIn = false,
     this.healthGoals = const [],
+    this.imperialUnits = false,
+    this.logOrder = const [],
+    this.logHidden = const [],
+    this.customPills = const [],
+    this.reminders = const ReminderSettings(),
     this.cycleLength = 28,
     this.periodLength = 5,
     this.periodStarts = const [],
@@ -38,6 +44,21 @@ class AppData {
 
   /// Health goals picked in onboarding (several allowed).
   final List<String> healthGoals;
+
+  /// lb and °F in the daily log (stored values stay kg and °C).
+  final bool imperialUnits;
+
+  /// Daily log category ids in the user's order (empty = default order).
+  final List<String> logOrder;
+
+  /// Daily log categories the user hid.
+  final List<String> logHidden;
+
+  /// Pills the user added to the log ("Other pills").
+  final List<String> customPills;
+
+  /// Reminders the user turned on (all off by default).
+  final ReminderSettings reminders;
   final int cycleLength;
   final int periodLength;
   final List<DateTime> periodStarts;

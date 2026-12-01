@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import 'package:cycle_app/domain/entities/app_data.dart';
 import 'package:cycle_app/domain/entities/day_log.dart';
+import 'package:cycle_app/domain/entities/reminder_settings.dart';
 import 'package:cycle_app/domain/repositories/app_repository.dart';
 import 'package:cycle_app/domain/services/cycle_engine.dart';
 
@@ -23,6 +24,11 @@ class AppState extends ChangeNotifier {
   String foodStyle = 'Everything';
   bool remindersOptIn = false;
   List<String> healthGoals = [];
+  bool imperialUnits = false;
+  List<String> logOrder = [];
+  List<String> logHidden = [];
+  List<String> customPills = [];
+  ReminderSettings reminders = const ReminderSettings();
   Map<String, dynamic> _plans = {};
 
   Map<String, dynamic> _plan(DateTime day) =>
@@ -94,6 +100,11 @@ class AppState extends ChangeNotifier {
     foodStyle = data.foodStyle;
     remindersOptIn = data.remindersOptIn;
     healthGoals = List.of(data.healthGoals);
+    imperialUnits = data.imperialUnits;
+    logOrder = List.of(data.logOrder);
+    logHidden = List.of(data.logHidden);
+    customPills = List.of(data.customPills);
+    reminders = data.reminders;
     _plans = data.plans.map(
       (key, value) => MapEntry(key, Map<String, dynamic>.from(value as Map)),
     );
@@ -117,21 +128,15 @@ class AppState extends ChangeNotifier {
       foodStyle: foodStyle,
       remindersOptIn: remindersOptIn,
       healthGoals: List.of(healthGoals),
+      imperialUnits: imperialUnits,
+      logOrder: List.of(logOrder),
+      logHidden: List.of(logHidden),
+      customPills: List.of(customPills),
+      reminders: reminders,
       plans: _plans.map(
         (key, value) => MapEntry(key, Map<String, dynamic>.from(value as Map)),
       ),
-      logs: logs.map(
-        (key, log) => MapEntry(
-          key,
-          DayLog(
-            flow: log.flow,
-            mood: log.mood,
-            ovulationTest: log.ovulationTest,
-            symptoms: Set.of(log.symptoms),
-            note: log.note,
-          ),
-        ),
-      ),
+      logs: logs.map((key, log) => MapEntry(key, log.copy())),
     ),
   );
 
@@ -172,6 +177,11 @@ class AppState extends ChangeNotifier {
     this.moveMinutes = moveMinutes;
     this.foodStyle = foodStyle;
     this.remindersOptIn = remindersOptIn;
+    // "Enable Notifications" in onboarding turns on the cycle reminders;
+    // the phone asks for permission when the flow finishes.
+    if (remindersOptIn && !reminders.anyOn) {
+      reminders = reminders.copyWith(periodSoon: true, periodStart: true);
+    }
     this.healthGoals = List.of(healthGoals);
     periodStarts = lastPeriod == null ? [] : [dateOnly(lastPeriod)];
     onboarded = true;
@@ -229,6 +239,40 @@ class AppState extends ChangeNotifier {
     return _commit();
   }
 
+  Future<void> setReminders(ReminderSettings value) {
+    if (value == reminders) return Future.value();
+    reminders = value;
+    return _commit();
+  }
+
+  Future<void> setImperialUnits(bool value) {
+    imperialUnits = value;
+    return _commit();
+  }
+
+  /// Saves the daily log layout chosen in "Edit categories".
+  Future<void> setLogLayout(List<String> order, Set<String> hidden) {
+    logOrder = List.of(order);
+    logHidden = hidden.toList();
+    return _commit();
+  }
+
+  /// Adds a pill to "Other pills" (trimmed, no duplicates, max 30 chars).
+  Future<void> addCustomPill(String name) {
+    final n = name.trim();
+    if (n.isEmpty || n.length > 30 || customPills.contains(n)) {
+      return Future.value();
+    }
+    customPills = [...customPills, n];
+    return _commit();
+  }
+
+  /// Removes a pill from the list; past logs keep their history.
+  Future<void> removeCustomPill(String name) {
+    customPills = customPills.where((p) => p != name).toList();
+    return _commit();
+  }
+
   Future<void> resetAll() async {
     onboarded = false;
     displayName = '';
@@ -242,6 +286,11 @@ class AppState extends ChangeNotifier {
     foodStyle = 'Everything';
     remindersOptIn = false;
     healthGoals = [];
+    imperialUnits = false;
+    logOrder = [];
+    logHidden = [];
+    customPills = [];
+    reminders = const ReminderSettings();
     _plans = {};
     cycleLength = 28;
     periodLength = 5;

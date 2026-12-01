@@ -149,12 +149,16 @@ class RefHeader extends StatelessWidget {
 
 /// "‹  ━━━━──────  1 / 8"
 class RefTopBar extends StatelessWidget {
-  const RefTopBar({super.key, required this.step, required this.onBack});
+  const RefTopBar({
+    super.key,
+    required this.step,
+    required this.total,
+    required this.onBack,
+  });
 
   final int step;
+  final int total;
   final VoidCallback onBack;
-
-  static const total = 8;
 
   @override
   Widget build(BuildContext context) {
@@ -281,7 +285,8 @@ class RefOptionCard extends StatelessWidget {
   const RefOptionCard({
     super.key,
     required this.label,
-    required this.art,
+    this.art = '',
+    this.icon,
     required this.selected,
     required this.onTap,
     this.artSize = 56,
@@ -290,6 +295,9 @@ class RefOptionCard extends StatelessWidget {
 
   final String label;
   final String art;
+
+  /// Replaces the illustration [art] (for example a [LumaEmoji]).
+  final Widget? icon;
   final bool selected;
   final VoidCallback onTap;
   final double artSize;
@@ -323,12 +331,14 @@ class RefOptionCard extends StatelessWidget {
                     scale: selected ? 1.08 : 1,
                     duration: const Duration(milliseconds: 220),
                     curve: Curves.easeOutBack,
-                    child: Image.asset(
-                      'assets/illustrations/$art.png',
-                      height: artSize,
-                      filterQuality: FilterQuality.high,
-                      excludeFromSemantics: true,
-                    ),
+                    child:
+                        icon ??
+                        Image.asset(
+                          'assets/illustrations/$art.png',
+                          height: artSize,
+                          filterQuality: FilterQuality.high,
+                          excludeFromSemantics: true,
+                        ),
                   ),
                   const SizedBox(height: 10),
                   Text(
@@ -635,6 +645,278 @@ class RefSkipLink extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
         child: ExcludeSemantics(
           child: Text(label, style: RefText.body.copyWith(fontSize: 15.5)),
+        ),
+      ),
+    );
+  }
+}
+
+/// A 3D emoji on a soft rose halo, for screens the reference does not draw.
+class RefEmojiArt extends StatelessWidget {
+  const RefEmojiArt(
+    this.name, {
+    super.key,
+    this.size = 150,
+    this.motion = ArtMotion.float,
+    this.pink = false,
+  });
+
+  final String name;
+  final double size;
+  final ArtMotion motion;
+  final bool pink;
+
+  @override
+  Widget build(BuildContext context) {
+    return ExcludeSemantics(
+      child: AnimatedArt(
+        motion: motion,
+        child: Container(
+          width: size,
+          height: size,
+          alignment: Alignment.center,
+          decoration: const BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: RadialGradient(
+              colors: [Color(0xFFFFFFFF), Color(0x66F9DCE5), Color(0x00F9DCE5)],
+              stops: [0, 0.6, 1],
+            ),
+          ),
+          child: LumaEmoji(name, size: size * 0.6, pink: pink),
+        ),
+      ),
+    );
+  }
+}
+
+/// One answer in a vertical list: emoji, label, hint, a round marker, and a
+/// short note that opens under it once chosen.
+class RefChoiceTile extends StatelessWidget {
+  const RefChoiceTile({
+    super.key,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    this.subtitle,
+    this.detail,
+    this.emoji,
+    this.multi = false,
+  });
+
+  final String label;
+  final String? subtitle;
+  final String? detail;
+  final String? emoji;
+  final bool selected;
+  final bool multi;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      selected: selected,
+      button: true,
+      child: LumaPressable(
+        pressedScale: 0.98,
+        onPressed: () {
+          HapticFeedback.selectionClick();
+          onTap();
+        },
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          curve: Curves.easeOut,
+          width: double.infinity,
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+          decoration: refCard(selected: selected),
+          child: AnimatedSize(
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.topCenter,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    if (emoji != null) ...[
+                      LumaEmoji(emoji!, size: 34),
+                      const SizedBox(width: 14),
+                    ],
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            label,
+                            style: RefText.label.copyWith(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          if (subtitle != null) ...[
+                            const SizedBox(height: 2),
+                            Text(
+                              subtitle!,
+                              style: RefText.body.copyWith(fontSize: 13.5),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    RefMarker(selected: selected, square: multi),
+                  ],
+                ),
+                if (selected && detail != null) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    detail!,
+                    style: RefText.body.copyWith(
+                      fontSize: 14,
+                      color: RefColors.title,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Round (or rounded-square) marker: empty ring, or rose with a white check.
+class RefMarker extends StatelessWidget {
+  const RefMarker({super.key, required this.selected, this.square = false});
+
+  final bool selected;
+  final bool square;
+
+  @override
+  Widget build(BuildContext context) {
+    final radius = square ? BorderRadius.circular(7) : null;
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 180),
+      width: 24,
+      height: 24,
+      decoration: BoxDecoration(
+        shape: square ? BoxShape.rectangle : BoxShape.circle,
+        borderRadius: radius,
+        color: selected ? RefColors.rose : const Color(0x00FFFFFF),
+        border: Border.all(
+          color: selected ? RefColors.rose : const Color(0xFFD9B3C2),
+          width: 1.6,
+        ),
+      ),
+      child: AnimatedScale(
+        scale: selected ? 1 : 0,
+        duration: const Duration(milliseconds: 180),
+        curve: Curves.easeOutBack,
+        child: const Icon(
+          PhosphorIconsBold.check,
+          size: 13,
+          color: Colors.white,
+        ),
+      ),
+    );
+  }
+}
+
+/// A consent line with a check box: the whole row is tappable.
+class RefConsentRow extends StatelessWidget {
+  const RefConsentRow({
+    super.key,
+    required this.text,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final String text;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      checked: value,
+      label: text,
+      child: ExcludeSemantics(
+        child: LumaPressable(
+          pressedScale: 0.98,
+          onPressed: () {
+            HapticFeedback.selectionClick();
+            onChanged(!value);
+          },
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 1),
+                  child: RefMarker(selected: value, square: true),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    text,
+                    style: RefText.body.copyWith(
+                      fontSize: 15,
+                      color: RefColors.title,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The frosted pill text field of the name screen.
+class RefTextField extends StatelessWidget {
+  const RefTextField({
+    super.key,
+    required this.controller,
+    required this.hint,
+    this.onSubmitted,
+  });
+
+  final TextEditingController controller;
+  final String hint;
+  final VoidCallback? onSubmitted;
+
+  @override
+  Widget build(BuildContext context) {
+    OutlineInputBorder border(Color c, [double w = 1]) => OutlineInputBorder(
+      borderRadius: BorderRadius.circular(20),
+      borderSide: BorderSide(color: c, width: w),
+    );
+    return DecoratedBox(
+      decoration: refCard(radius: 20),
+      child: TextField(
+        controller: controller,
+        maxLength: 40,
+        textAlign: TextAlign.center,
+        textCapitalization: TextCapitalization.words,
+        textInputAction: TextInputAction.next,
+        onSubmitted: (_) => onSubmitted?.call(),
+        style: RefText.title.copyWith(fontSize: 22),
+        cursorColor: RefColors.rose,
+        decoration: InputDecoration(
+          hintText: hint,
+          hintStyle: RefText.body.copyWith(color: const Color(0xFFB596A6)),
+          counterText: '',
+          filled: false,
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 20,
+            vertical: 20,
+          ),
+          border: border(const Color(0x00000000)),
+          enabledBorder: border(const Color(0x00000000)),
+          focusedBorder: border(RefColors.rose, 1.5),
         ),
       ),
     );

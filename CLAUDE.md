@@ -23,11 +23,12 @@ Full product brief: `design/BRIEF.md`. Design system: `design/DESIGN.md`.
 ## Commands
 
 - Flutter version: **3.47.5** (`.fvmrc`; g1455 Liquid Glass needs it). Use `fvm flutter …` or `~/fvm/versions/3.47.5/bin/flutter`. Codemagic must build with 3.47.5 too.
-- Run in Chrome: `flutter run -d chrome` (or pick the Android emulator with `flutter devices`)
+- Run in Chrome: `flutter run -d chrome --dart-define-from-file=env/dev.json` (or pick the Android emulator with `flutter devices`). Without the env file the app runs offline (no Supabase).
+- Env: `env/dev.json` (gitignored; template `env/example.json`) holds only `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. The secret key and the database password never go in the app or the repo. Supabase project ref: `xndkmsfyknpvqnwprxev` ("luma").
 - Checks after every change: `flutter analyze`, then `flutter test` when tests exist
 - Format: `dart format .`
 - Dependencies: `flutter pub get`
-- iOS build: push to the repository connected to Codemagic, which signs the app and uploads it to TestFlight
+- iOS build: push to the repository connected to Codemagic, which signs the app and uploads it to TestFlight. Codemagic needs `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` as environment variables, written to `env/dev.json` in a pre-build script, and the build passes `--dart-define-from-file=env/dev.json`.
 
 ## The team and the order
 

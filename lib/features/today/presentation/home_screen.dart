@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/domain/services/cycle_engine.dart';
+import 'package:cycle_app/features/today/presentation/widgets/next_period_card.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/core/theme/phase_copy.dart';
 import 'package:cycle_app/core/widgets/luma_widgets.dart';
@@ -44,6 +45,7 @@ class HomeScreen extends StatelessWidget {
     final onPeriod = phase == Phase.menstruation;
     final next = e.nextPeriod;
     final ovulation = state.energyMode ? null : e.nextOvulation;
+    final window = state.goal == 'Follow my pregnancy' ? null : e.nextWindow;
 
     final String status;
     String? sub;
@@ -54,6 +56,16 @@ class HomeScreen extends StatelessWidget {
       status = 'Add your last period to see your cycle';
     } else if (onPeriod) {
       status = 'Period day $cd';
+    } else if (until > 1 &&
+        window != null &&
+        window.varies &&
+        diffDays(window.earliest, today) > 0) {
+      // Cycles vary a lot: one number would sound surer than it is.
+      final from = diffDays(window.earliest, today);
+      final to = diffDays(window.latest, today);
+      status = 'Period may start in $from–$to days';
+      sub = 'Your cycles vary, so this is a window, not a date.';
+      showEstimate = true;
     } else if (until > 1) {
       status = 'Period may start in $until days';
       sub = 'Estimated for ${DateFormat('EEE d MMM').format(next)}';
@@ -65,11 +77,20 @@ class HomeScreen extends StatelessWidget {
     } else if (until == 0) {
       status = 'Period expected today';
       sub = 'This is an estimate. Log it when it starts.';
+    } else if (window != null && window.contains(today)) {
+      // Past the most likely day but still inside the usual window.
+      final late = -until;
+      status = 'Period may start any day now';
+      sub =
+          '$late ${late == 1 ? 'day' : 'days'} past the estimate, '
+          'still within your usual window.';
     } else {
       final late = -until;
       status =
           'Period is $late ${late == 1 ? 'day' : 'days'} later than estimated';
-      sub = 'Cycles vary by a few days. Log it when it starts.';
+      sub =
+          'Stress, travel or illness can delay a period. If you could be '
+          'pregnant, a test can tell you.';
     }
 
     final petals = state.energyMode
@@ -221,6 +242,18 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppSpacing.xl),
+            if (window != null) ...[
+              StaggerIn(
+                index: 2,
+                child: NextPeriodCard(
+                  window: window,
+                  today: today,
+                  cycleSetting: state.cycleLength,
+                  energyMode: state.energyMode,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.xl),
+            ],
             if (state.goal.isNotEmpty && state.goal != 'Follow my pregnancy')
               Padding(
                 padding: const EdgeInsets.only(bottom: 6),

@@ -43,3 +43,13 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Environment (copy env/example.json to env/dev.json). Only the Supabase
+# publishable key goes here: never the secret / service_role key or the
+# database password.
+env/*.json
+!env/example.json
+.env
+.env.*
+supabase/.temp/
+supabase/.branches/

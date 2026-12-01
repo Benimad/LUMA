@@ -1,147 +1,322 @@
+import 'package:flutter/cupertino.dart' show CupertinoPageRoute;
+import 'package:flutter/material.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
 
-import 'package:flutter/material.dart';
+import 'package:cycle_app/core/design_system/design_system.dart';
+import 'package:cycle_app/features/advice/data/article.dart';
+import 'package:cycle_app/features/advice/data/articles.dart';
+import 'package:cycle_app/features/advice/data/saved_articles.dart';
+import 'package:cycle_app/features/advice/presentation/advice_widgets.dart';
+import 'package:cycle_app/features/advice/presentation/article_screen.dart';
 
-import 'package:cycle_app/core/theme/app_theme.dart';
+/// The filter chosen with the chips: everything, one category, or saved.
+sealed class _Filter {
+  const _Filter();
+}
 
-const _guides = [
-  (
-    topic: 'Cycle journal',
-    title: 'Read your cycle calendar',
-    image: 'empty_calendar',
-    color: Color(0xfffce6ec),
-    text:
-        'Open Calendar and choose a day. The date you record as a period start anchors your cycle history. The legend distinguishes logged periods from estimated dates.\n\nUse the year view to jump to an earlier month. Select a past day to update its entry.',
-  ),
-  (
-    topic: 'Daily routine',
-    title: 'Make a plan for a low-energy day',
-    image: 'empty_chat',
-    color: Color(0xffffebdf),
-    text:
-        'On Today, select the energy level that feels right for you. Open the movement idea to see the steps, or swap it for another option.\n\nChoose your movement time in Settings. A ten-minute plan is an option even on days when you usually choose thirty.',
-  ),
-  (
-    topic: 'Your patterns',
-    title: 'Start a symptom journal',
-    image: 'empty_insights',
-    color: Color(0xffeee8f4),
-    text:
-        'Choose a day in Calendar. Record the mood and symptoms you remember, and add a note if something needs more context.\n\nOpen Insights to review your entries together. Recording the same detail on different days makes it easier to look back on your experience.',
-  ),
-  (
-    topic: 'Food ideas',
-    title: 'Pick meals that fit your day',
-    image: 'onboarding_ready',
-    color: Color(0xfff8eadf),
-    text:
-        'Today offers two meal ideas. Tap one to read the preparation steps, or swap it if you have different ingredients.\n\nIn Settings, choose Everything, Vegetarian or Vegan to change which ideas appear.',
-  ),
-];
+class _All extends _Filter {
+  const _All();
+}
 
+class _Saved extends _Filter {
+  const _Saved();
+}
+
+class _Category extends _Filter {
+  const _Category(this.category);
+  final ArticleCategory category;
+
+  @override
+  bool operator ==(Object other) =>
+      other is _Category && other.category == category;
+
+  @override
+  int get hashCode => category.hashCode;
+}
+
+/// Opens [article] in the reader with an iOS slide and swipe-back.
+void openArticle(BuildContext context, Article article, SavedArticles saved) {
+  Navigator.of(context).push(
+    CupertinoPageRoute<void>(
+      builder: (_) => ArticleScreen(article: article, saved: saved),
+    ),
+  );
+}
+
+/// The Advice tab: an offline library of short articles (DESIGN.md 16).
 class AdviceScreen extends StatefulWidget {
-  const AdviceScreen({super.key});
+  const AdviceScreen({super.key, this.saved});
+
+  /// Bookmark store. Defaults to the app-wide one; tests pass their own.
+  final SavedArticles? saved;
 
   @override
   State<AdviceScreen> createState() => _AdviceScreenState();
 }
 
 class _AdviceScreenState extends State<AdviceScreen> {
-  String query = '';
+  final _search = TextEditingController();
+  late final SavedArticles _saved = widget.saved ?? SavedArticles.shared;
+  _Filter _filter = const _All();
+
+  String get _query => _search.text.trim();
+
+  @override
+  void initState() {
+    super.initState();
+    _saved.load();
+  }
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  void _open(Article a) => openArticle(context, a, _saved);
+
+  void _select(_Filter f) => setState(() => _filter = f);
+
+  void _clearSearch() {
+    _search.clear();
+    FocusScope.of(context).unfocus();
+    setState(() {});
+  }
+
+  /// Articles for the current filter, before search.
+  List<Article> _pool() => switch (_filter) {
+    _All() => articles,
+    _Saved() => [for (final id in _saved.ids) ?articleById(id)],
+    _Category(:final category) => articlesIn(category),
+  };
+
   @override
   Widget build(BuildContext context) {
-    final matches = _guides.where(
-      (guide) => '${guide.topic} ${guide.title} ${guide.text}'
-          .toLowerCase()
-          .contains(query.trim().toLowerCase()),
-    );
-
-    return ListView(
-      padding: EdgeInsets.fromLTRB(20, 24, 20, AppDims.bottomReserve(context)),
-      children: [
-        Text('Daily advice', style: AppText.headline),
-        const SizedBox(height: 20),
-        TextField(
-          decoration: const InputDecoration(
-            prefixIcon: Icon(PhosphorIconsRegular.magnifyingGlass),
-            hintText: 'Search advice',
+    return ListenableBuilder(
+      listenable: _saved,
+      builder: (context, _) {
+        final browsing = _query.isEmpty && _filter is _All;
+        return ListView(
+          // No side padding here: chip and card rows run to the screen
+          // edges (and stay tappable there); everything else uses _pad.
+          padding: EdgeInsets.only(
+            top: AppSpacing.lg,
+            bottom: AppDims.bottomReserve(context),
           ),
-          onChanged: (value) => setState(() => query = value),
-        ),
-        const SizedBox(height: 16),
-        if (matches.isEmpty)
-          const Text('No matching guides. Try a different word.'),
-        for (final guide in matches)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: Material(
-              color: guide.color,
-              borderRadius: BorderRadius.circular(18),
-              clipBehavior: Clip.antiAlias,
-              child: InkWell(
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute<void>(
-                    builder: (context) => Scaffold(
-                      backgroundColor: AppColors.cream,
-                      appBar: AppBar(title: Text(guide.topic)),
-                      body: Center(
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 560),
-                          child: ListView(
-                            padding: const EdgeInsets.all(24),
-                            children: [
-                              Container(
-                                height: 200,
-                                decoration: BoxDecoration(
-                                  color: guide.color,
-                                  borderRadius: BorderRadius.circular(20),
-                                ),
-                                child: Image.asset(
-                                  'assets/images/${guide.image}.png',
-                                ),
-                              ),
-                              const SizedBox(height: 24),
-                              Text(guide.title, style: AppText.headline),
-                              const SizedBox(height: 18),
-                              Text(
-                                guide.text,
-                                style: AppText.body.copyWith(height: 1.65),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(guide.topic, style: AppText.caption),
-                            const SizedBox(height: 8),
-                            Text(guide.title, style: AppText.titleSmall),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Image.asset(
-                        'assets/images/${guide.image}.png',
-                        height: 88,
-                        width: 78,
-                      ),
-                    ],
-                  ),
-                ),
+          children: [
+            _pad(StaggerIn(child: _header())),
+            const SizedBox(height: AppSpacing.lg),
+            _pad(StaggerIn(index: 1, child: _searchField())),
+            const SizedBox(height: AppSpacing.md),
+            StaggerIn(index: 2, child: _chips()),
+            const SizedBox(height: AppSpacing.xl - 4),
+            if (browsing) ..._browse() else ..._list().map(_pad),
+            const SizedBox(height: AppSpacing.lg),
+            _pad(const EducationNote()),
+          ],
+        );
+      },
+    );
+  }
+
+  static Widget _pad(Widget child) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screen),
+    child: child,
+  );
+
+  Widget _header() => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text('Daily advice', style: AppText.headline),
+      const SizedBox(height: AppSpacing.xs),
+      Text(
+        'Short, plain reads about your cycle and your body.',
+        style: AppText.onGlass(AppText.bodySmall),
+      ),
+    ],
+  );
+
+  Widget _searchField() {
+    return Container(
+      height: 50,
+      decoration: lumaFrost(radius: 999),
+      padding: const EdgeInsets.only(left: 16, right: 6),
+      child: Row(
+        children: [
+          const Icon(
+            PhosphorIconsRegular.magnifyingGlass,
+            size: 20,
+            color: AppColors.plumSoft,
+          ),
+          const SizedBox(width: AppSpacing.sm + 2),
+          Expanded(
+            child: TextField(
+              controller: _search,
+              onChanged: (_) => setState(() {}),
+              textInputAction: TextInputAction.search,
+              onSubmitted: (_) => FocusScope.of(context).unfocus(),
+              style: AppText.body,
+              cursorColor: AppColors.primary,
+              decoration: InputDecoration(
+                hintText: 'Search articles',
+                hintStyle: AppText.body.copyWith(color: AppColors.plumSoft),
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                filled: false,
+                isDense: true,
+                contentPadding: EdgeInsets.zero,
               ),
             ),
           ),
+          if (_search.text.isNotEmpty)
+            LumaPressable(
+              onPressed: _clearSearch,
+              semanticLabel: 'Clear search',
+              child: const SizedBox.square(
+                dimension: 40,
+                child: Icon(
+                  PhosphorIconsFill.xCircle,
+                  size: 20,
+                  color: AppColors.plumSoft,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _chips() {
+    final chips = <Widget>[
+      AdviceChip(
+        label: 'All',
+        selected: _filter is _All,
+        onTap: () => _select(const _All()),
+      ),
+      AdviceChip(
+        label: 'Saved',
+        icon: _filter is _Saved
+            ? PhosphorIconsFill.bookmarkSimple
+            : PhosphorIconsRegular.bookmarkSimple,
+        selected: _filter is _Saved,
+        onTap: () => _select(const _Saved()),
+      ),
+      for (final c in ArticleCategory.values)
+        AdviceChip(
+          label: c.label,
+          emoji: c.emoji,
+          selected: _filter == _Category(c),
+          onTap: () => _select(_Category(c)),
+        ),
+    ];
+    return SizedBox(
+      height: AppDims.chipHeight,
+      child: ListView.separated(
+        key: const ValueKey('advice-chips'),
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screen),
+        itemCount: chips.length,
+        separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.sm),
+        itemBuilder: (_, i) => chips[i],
+      ),
+    );
+  }
+
+  /// Default view: featured, getting started, then one row per category.
+  List<Widget> _browse() {
+    final featured = articleById(featuredArticleId)!;
+    return [
+      _pad(
+        StaggerIn(
+          index: 3,
+          child: FeaturedArticleCard(
+            article: featured,
+            onOpen: () => _open(featured),
+          ),
+        ),
+      ),
+      const SizedBox(height: AppSpacing.xl + 4),
+      StaggerIn(
+        index: 4,
+        child: _section(ArticleCategory.app, title: 'Getting started'),
+      ),
+      for (final c in ArticleCategory.values)
+        if (c != ArticleCategory.app) _section(c),
+    ];
+  }
+
+  Widget _section(ArticleCategory c, {String? title}) {
+    final items = articlesIn(c)
+        .where((a) => a.id != featuredArticleId)
+        .toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _pad(
+          AdviceSectionHeader(
+            title: title ?? c.label,
+            onSeeAll: () => _select(_Category(c)),
+          ),
+        ),
+        ArticleCarousel(articles: items, onOpen: _open),
+        const SizedBox(height: AppSpacing.sm),
       ],
     );
+  }
+
+  /// Filtered view: a category, saved articles, or search results.
+  List<Widget> _list() {
+    final pool = _pool();
+    final results = pool.where((a) => a.matches(_query)).toList();
+
+    if (results.isEmpty) {
+      if (_query.isNotEmpty) {
+        return [
+          AdviceEmptyState(
+            emoji: 'thinking',
+            title: 'No articles match "$_query".',
+            hint: 'Try another word, like cramps, sleep or ovulation.',
+            actionLabel: 'Clear search',
+            onAction: _clearSearch,
+          ),
+        ];
+      }
+      if (_filter is _Saved) {
+        return const [
+          AdviceEmptyState(
+            emoji: 'book',
+            title: 'Nothing saved yet.',
+            hint:
+                'Tap the bookmark at the top of any article to keep it '
+                'here for later.',
+          ),
+        ];
+      }
+    }
+
+    final heading = switch (_filter) {
+      _All() => null,
+      _Saved() => 'Saved',
+      _Category(:final category) => category.label,
+    };
+    final count =
+        '${results.length} ${results.length == 1 ? 'article' : 'articles'}';
+    return [
+      Text(
+        heading == null ? count : '$heading · $count',
+        style: AppText.onGlass(AppText.bodySmall),
+      ),
+      const SizedBox(height: AppSpacing.md),
+      for (final (i, a) in results.indexed)
+        Padding(
+          padding: const EdgeInsets.only(bottom: AppSpacing.md),
+          child: StaggerIn(
+            key: ValueKey('${_filter.hashCode}-$_query-${a.id}'),
+            index: i < 6 ? i : 6,
+            child: ArticleRow(article: a, onOpen: () => _open(a)),
+          ),
+        ),
+    ];
   }
 }

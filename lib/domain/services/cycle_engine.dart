@@ -1,5 +1,7 @@
 // Pure prediction logic (no Flutter, easy to unit test).
 
+import 'dart:math' as math;
+
 DateTime dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);
 
 DateTime addDays(DateTime d, int n) => DateTime(d.year, d.month, d.day + n);
@@ -129,5 +131,101 @@ class CycleEngine {
       g = (g + x / g) / 2;
     }
     return g;
+  }
+}
+
+/// How sure the next-period estimate is.
+enum Confidence {
+  /// No full cycle logged yet: based on the cycle length setting.
+  learning,
+
+  /// 1–2 cycles logged, or cycles that vary a lot.
+  low,
+
+  /// 3+ cycles that vary by up to about 4 days.
+  medium,
+
+  /// 3+ cycles that vary by up to about 2 days.
+  high,
+}
+
+/// The next period as a window instead of one day (Flo pain point: wrong
+/// single dates for irregular cycles, design/FLO_PAIN_POINTS.md #6).
+class PeriodWindow {
+  const PeriodWindow({
+    required this.likely,
+    required this.earliest,
+    required this.latest,
+    required this.confidence,
+    required this.cycles,
+    this.shortest,
+    this.longest,
+  });
+
+  final DateTime likely;
+  final DateTime earliest;
+  final DateTime latest;
+  final Confidence confidence;
+
+  /// Logged cycles the estimate uses (the last 6 at most).
+  final int cycles;
+  final int? shortest;
+  final int? longest;
+
+  /// Cycles differ by more than 9 days.
+  bool get varies =>
+      shortest != null && longest != null && longest! - shortest! > 9;
+
+  bool contains(DateTime day) =>
+      !dateOnly(day).isBefore(earliest) && !dateOnly(day).isAfter(latest);
+}
+
+extension PeriodWindowEstimate on CycleEngine {
+  /// The window for the next period, from the last logged start. Works
+  /// whether or not single-date estimates are on (energy mode shows it too).
+  PeriodWindow? get nextWindow {
+    final last = lastStart;
+    if (last == null) return null;
+    final all = cycleLengths;
+    final recent = all.length > 6 ? all.sublist(all.length - 6) : all;
+    final n = recent.length;
+    final likely = addDays(last, avgCycle);
+    double sd = 0;
+    if (n > 1) {
+      final mean = recent.reduce((a, b) => a + b) / n;
+      var v = 0.0;
+      for (final x in recent) {
+        v += (x - mean) * (x - mean);
+      }
+      sd = math.sqrt(v / n);
+    }
+    final Confidence confidence;
+    int spread;
+    if (n == 0) {
+      confidence = Confidence.learning;
+      spread = 3;
+    } else if (n < 3) {
+      confidence = Confidence.low;
+      spread = sd.ceil() < 3 ? 3 : sd.ceil();
+    } else if (sd <= 2) {
+      confidence = Confidence.high;
+      spread = sd.ceil() < 1 ? 1 : sd.ceil();
+    } else if (sd <= 4) {
+      confidence = Confidence.medium;
+      spread = sd.ceil();
+    } else {
+      confidence = Confidence.low;
+      spread = sd.ceil();
+    }
+    spread = spread.clamp(1, 7);
+    return PeriodWindow(
+      likely: likely,
+      earliest: addDays(likely, -spread),
+      latest: addDays(likely, spread),
+      confidence: confidence,
+      cycles: n,
+      shortest: n == 0 ? null : recent.reduce((a, b) => a < b ? a : b),
+      longest: n == 0 ? null : recent.reduce((a, b) => a > b ? a : b),
+    );
   }
 }

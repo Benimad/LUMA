@@ -1,10 +1,12 @@
 // Small shared components from design/DESIGN.md section 5.
 
 import 'package:flutter/material.dart';
+import 'package:g1455/g1455.dart' as g;
+
+import 'package:cycle_app/core/design_system/design_system.dart';
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/domain/services/cycle_engine.dart';
-import 'package:cycle_app/core/theme/app_theme.dart';
 
 /// White card with continuous corners (24), hairline and a very soft shadow
 /// (DESIGN.md 11). [highlighted] = primarySoft fill, berry hairline
@@ -99,16 +101,44 @@ class EstimateBadge extends StatelessWidget {
 /// saves it and confirms with a snackbar.
 Future<void> pickPeriodStart(BuildContext context, AppState state) async {
   final today = dateOnly(DateTime.now());
-  final picked = await showDatePicker(
+  DateTime? picked = today;
+  final confirmed = await g.showGlassSheet<bool>(
     context: context,
-    initialDate: today,
-    firstDate: addDays(today, -120),
-    lastDate: today,
-    helpText: 'When did your period start?',
-    confirmText: 'Save',
+    builder: (context) => StatefulBuilder(
+      builder: (context, setSheet) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'When did your period start?',
+                style: AppText.hero.copyWith(fontSize: 22),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              LumaMonthCalendar(
+                firstDate: addDays(today, -120),
+                lastDate: today,
+                selected: picked,
+                rangeLength: state.periodLength,
+                onSelected: (d) => setSheet(() => picked = d),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              LumaButton(
+                label: 'Save',
+                arrow: false,
+                onPressed: picked == null
+                    ? null
+                    : () => Navigator.of(context).pop(true),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
   );
-  if (picked == null || !context.mounted) return;
-  await savePeriodStart(context, state, picked);
+  if (confirmed != true || picked == null || !context.mounted) return;
+  await savePeriodStart(context, state, picked!);
 }
 
 /// Saves a period start and shows what happened.
@@ -122,11 +152,26 @@ Future<void> savePeriodStart(
   final when = diffDays(day, today) == 0
       ? 'today'
       : MaterialLocalizations.of(context).formatMediumDate(day);
+  // Compare with the estimate before it changes (Flo's "Predictions
+  // updated", in plain words).
+  final before = state.engine;
+  final estimate = before.nextWindow?.likely;
+  final isNewest = before.lastStart == null || day.isAfter(before.lastStart!);
   try {
     await state.addPeriodStart(day);
+    var text = 'Period start saved for $when.';
+    if (estimate != null && isNewest && !state.energyMode) {
+      final off = diffDays(day, estimate);
+      final n = off.abs();
+      final days = '$n ${n == 1 ? 'day' : 'days'}';
+      text = off == 0
+          ? 'Saved. Right on the estimated day. Predictions updated.'
+          : 'Saved. It came $days ${off < 0 ? 'earlier' : 'later'} than '
+                'estimated. Predictions updated.';
+    }
     messenger
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text('Period start saved for $when.')));
+      ..showSnackBar(SnackBar(content: Text(text)));
   } catch (_) {
     messenger
       ..hideCurrentSnackBar()
