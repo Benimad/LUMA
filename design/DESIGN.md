@@ -556,3 +556,7 @@ The user supplied a six-screen LUMA onboarding mockup (blush backgrounds, wine b
   - The flower bed sways twice.
 
   Every loop ends on its own, and with reduce motion everything is static.
+- **Whole app on v4** (2026-12-01):
+  - The Shell draws `BlushBackground` behind every tab.
+  - `LumaTabBar`, a frosted pill, replaces the Material `BottomNavigationBar`. The active tab sits on a primarySoft pill with a filled wine Phosphor icon, and labels are always shown.
+  - Screen titles (`headline`, `title`, `titleSmall`) are Plus Jakarta Sans, with headline and title in wine. Fraunces stays only for the wordmark and display/stat numbers.

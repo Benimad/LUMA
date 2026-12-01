@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/domain/entities/day_log.dart';
 import 'package:cycle_app/domain/services/cycle_engine.dart';
+import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/main.dart';
 import 'package:cycle_app/core/widgets/luma_widgets.dart';
 import 'package:flutter/material.dart';
@@ -73,7 +74,7 @@ void main() {
       await pumpApp(tester, startedDaysAgo(5));
       await scrollToEnd(tester);
 
-      final navTop = tester.getTopLeft(find.byType(BottomNavigationBar)).dy;
+      final navTop = tester.getTopLeft(find.byType(LumaTabBar)).dy;
       final lastRow = tester.getBottomLeft(find.text('Cycle history')).dy;
       expect(lastRow, lessThan(navTop));
     });

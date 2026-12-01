@@ -19,7 +19,8 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.11.1
+  # g1455 (Liquid Glass) needs Dart 3.13.1+, i.e. Flutter 3.47.5 (.fvmrc).
+  sdk: '>=3.13.1 <4.0.0'
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -38,6 +39,7 @@ dependencies:
   table_calendar: ^3.3.0
   intl: ^0.20.3
   phosphor_icons: ^3.0.1
+  g1455: ^0.1.4
 dev_dependencies:
   flutter_test:
     sdk: flutter

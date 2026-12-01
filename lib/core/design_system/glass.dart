@@ -7,18 +7,24 @@
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/widgets.dart';
+import 'package:g1455/g1455.dart' as g;
 
 import 'package:cycle_app/domain/services/cycle_engine.dart';
+import 'package:cycle_app/core/design_system/glass_rim.dart';
 import 'package:cycle_app/core/theme/app_theme.dart';
 
-enum GlassTier {
+enum LumaGlassTier {
   /// Nav pill, Today dock, popovers. Blur 20, white 72%.
   bar(sigma: 20, fill: Color(0xB8FFFFFF), solidFill: Color(0xFFFFFFFF)),
 
   /// Bottom sheets, time picker, launch error card. Blur 28, white 88%.
-  panel(sigma: 28, fill: Color(0xE0FFFFFF), solidFill: Color(0xFFFFFBF8));
+  panel(sigma: 28, fill: Color(0xE0FFFFFF), solidFill: Color(0xFFFFFBF8)),
 
-  const GlassTier({
+  /// Round buttons and small chips: clear liquid glass that bends what is
+  /// under it (DESIGN.md 14).
+  clear(sigma: 6, fill: Color(0x73FFFFFF), solidFill: Color(0xFFFFFFFF));
+
+  const LumaGlassTier({
     required this.sigma,
     required this.fill,
     required this.solidFill,
@@ -42,26 +48,72 @@ abstract final class AppGlass {
 /// Falls back to a solid fill with the same size and shape when the phone's
 /// high-contrast setting is on, or when [solid] is true (the future
 /// "Reduce transparency" switch).
-class GlassSurface extends StatelessWidget {
-  const GlassSurface({
+class LumaGlass extends StatelessWidget {
+  const LumaGlass({
     super.key,
     required this.child,
-    this.tier = GlassTier.bar,
+    this.tier = LumaGlassTier.bar,
     this.borderRadius = AppRadii.popoverBorder,
     this.padding = EdgeInsets.zero,
     this.solid = false,
   });
 
   final Widget child;
-  final GlassTier tier;
+  final LumaGlassTier tier;
   final BorderRadius borderRadius;
   final EdgeInsetsGeometry padding;
   final bool solid;
+
+  /// Liquid Glass finishes (g1455) per tier, tuned for the blush backdrop.
+  static final _finishes = {
+    LumaGlassTier.bar: g.GlassFinish.regularLight.copyWith(
+      tint: const Color.fromRGBO(255, 251, 252, 0.62),
+    ),
+    LumaGlassTier.panel: g.GlassFinish.regularLight.copyWith(
+      tint: const Color.fromRGBO(255, 251, 252, 0.84),
+    ),
+    LumaGlassTier.clear: g.GlassFinish.clear.copyWith(
+      blurSigmaLogical: 1.5,
+      tint: const Color.fromRGBO(255, 255, 255, 0.38),
+      rim: const Color(0x00000000),
+    ),
+  };
 
   @override
   Widget build(BuildContext context) {
     final highContrast = MediaQuery.highContrastOf(context);
     final useSolid = solid || highContrast;
+    final hasHost =
+        context.findAncestorWidgetOfExactType<g.GlassHost>() != null;
+
+    if (!useSolid && hasHost) {
+      // Real Liquid Glass: refraction + blur of the live backdrop, then the
+      // lit rim on top (adapted from the nodo app).
+      return DecoratedBox(
+        decoration: ShapeDecoration(
+          shape: RoundedSuperellipseBorder(borderRadius: borderRadius),
+          shadows: const [
+            BoxShadow(
+              color: Color(0x1A7A2E52),
+              blurRadius: 24,
+              offset: Offset(0, 10),
+            ),
+          ],
+        ),
+        child: g.GlassSurface(
+          borderRadius: borderRadius,
+          labelled: false,
+          finish: _finishes[tier],
+          child: CustomPaint(
+            foregroundPainter: GlassRimPainter(
+              radius: borderRadius.topLeft.x,
+              width: 1,
+            ),
+            child: Padding(padding: padding, child: child),
+          ),
+        ),
+      );
+    }
 
     final rim = Container(
       decoration: ShapeDecoration(

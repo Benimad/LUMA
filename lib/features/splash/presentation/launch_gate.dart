@@ -187,8 +187,8 @@ class _LaunchErrorCard extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screen),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 420),
-        child: GlassSurface(
-          tier: GlassTier.panel,
+        child: LumaGlass(
+          tier: LumaGlassTier.panel,
           borderRadius: AppRadii.cardBorder,
           padding: const EdgeInsets.all(AppSpacing.cardPadding),
           child: Column(

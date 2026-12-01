@@ -6,6 +6,7 @@ import 'package:cycle_app/features/onboarding/presentation/steps/greet_step.dart
 import 'package:cycle_app/features/onboarding/presentation/steps/ready_step.dart';
 import 'package:cycle_app/main.dart';
 import 'package:flutter/material.dart';
+import 'package:g1455/g1455.dart' show GlassSwitch;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -100,7 +101,10 @@ void main() {
     final start = addDays(dateOnly(DateTime.now()), -9);
     await _tapAll(tester, ['Get started', 'I understand', 'I agree']);
     await tester.enterText(find.byType(TextField), 'Sara');
-    await _tap(tester, 'Continue');
+    // The keyboard's "next" key moves on, like a real user would.
+    await tester.testTextInput.receiveAction(TextInputAction.next);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
     // "Nice to meet you, Sara" moves on by itself.
     expect(find.text('Nice to meet you,\nSara'), findsOneWidget);
     await tester.pump(GreetStep.hold);
@@ -120,7 +124,7 @@ void main() {
     await _tapAll(tester, ['Cramps', 'Fatigue', 'Continue']);
 
     expect(find.text('Would you like reminders?'), findsOneWidget);
-    await tester.tap(find.byType(Switch));
+    await tester.tap(find.byType(GlassSwitch));
     await tester.pumpAndSettle();
     await _tap(tester, 'Continue');
 

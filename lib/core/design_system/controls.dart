@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 
 import 'package:cycle_app/core/theme/app_theme.dart';
+import 'package:cycle_app/core/design_system/glass.dart';
 import 'package:cycle_app/core/design_system/pressable.dart';
 
 /// Thin rounded progress bar that glides between values.
@@ -47,7 +48,7 @@ class LumaProgressBar extends StatelessWidget {
   }
 }
 
-/// 44px round icon button (back, close). White disc with a hairline.
+/// 44px round icon button (back, close): a clear Liquid Glass disc.
 class LumaIconButton extends StatelessWidget {
   const LumaIconButton({
     super.key,
@@ -66,15 +67,13 @@ class LumaIconButton extends StatelessWidget {
       onPressed: onPressed,
       pressedScale: 0.92,
       semanticLabel: semanticLabel,
-      child: Container(
-        width: 44,
-        height: 44,
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          shape: BoxShape.circle,
-          border: Border.all(color: AppColors.hairline),
+      child: SizedBox.square(
+        dimension: 44,
+        child: LumaGlass(
+          tier: LumaGlassTier.clear,
+          borderRadius: AppRadii.pillBorder,
+          child: Center(child: Icon(icon, size: 20, color: AppColors.wine)),
         ),
-        child: Icon(icon, size: 20, color: AppColors.plum),
       ),
     );
   }

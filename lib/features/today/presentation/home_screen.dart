@@ -84,7 +84,6 @@ class HomeScreen extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        const AuroraBackground(strength: AuroraStrength.top),
         ListView(
           padding: EdgeInsets.fromLTRB(
             AppSpacing.screen,
@@ -302,7 +301,7 @@ class _Shortcut extends StatelessWidget {
                   ? const LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      colors: [Color(0xFFC25670), Color(0xFFA63F57)],
+                      colors: [Color(0xFF8B3A62), Color(0xFF6A2045)],
                     )
                   : null,
               color: primary ? null : AppColors.surface,
@@ -310,7 +309,7 @@ class _Shortcut extends StatelessWidget {
               boxShadow: [
                 BoxShadow(
                   color: primary
-                      ? const Color(0x40B4485F)
+                      ? const Color(0x407A2E52)
                       : const Color(0x0F2E2530),
                   blurRadius: 16,
                   spreadRadius: -4,

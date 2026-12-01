@@ -2,6 +2,8 @@ import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:flutter/material.dart';
 
+import 'package:cycle_app/core/design_system/design_system.dart';
+
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/features/advice/presentation/advice_screen.dart';
 import 'package:cycle_app/features/messages/presentation/messages_screen.dart';
@@ -54,52 +56,56 @@ class _ShellState extends State<Shell> {
           ),
         ];
         return Scaffold(
-          backgroundColor: Colors.white,
-          body: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 600),
-              child: SafeArea(
-                child: Column(
-                  children: [
-                    Expanded(child: pages[_index]),
-                    const Divider(height: 1),
-                    BottomNavigationBar(
-                      type: BottomNavigationBarType.fixed,
-                      backgroundColor: Colors.white,
-                      elevation: 0,
-                      currentIndex: _index,
-                      selectedItemColor: const Color(0xffb72561),
-                      unselectedItemColor: const Color(0xff665e65),
-                      selectedFontSize: 12,
-                      unselectedFontSize: 11,
-                      onTap: _select,
-                      items: const [
-                        BottomNavigationBarItem(
-                          icon: Icon(PhosphorIconsRegular.calendarCheck),
-                          label: 'Today',
-                        ),
-                        BottomNavigationBarItem(
-                          icon: Icon(PhosphorIconsRegular.calendarBlank),
-                          label: 'Calendar',
-                        ),
-                        BottomNavigationBarItem(
-                          icon: Icon(PhosphorIconsRegular.chartLine),
-                          label: 'Insights',
-                        ),
-                        BottomNavigationBarItem(
-                          icon: Icon(PhosphorIconsRegular.bookOpenText),
-                          label: 'Advice',
-                        ),
-                        BottomNavigationBarItem(
-                          icon: Icon(PhosphorIconsRegular.chatCircleText),
-                          label: 'Messages',
+          backgroundColor: AppColors.cream,
+          body: Stack(
+            fit: StackFit.expand,
+            children: [
+              const BlushBackground(),
+              Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 600),
+                  child: SafeArea(
+                    bottom: false,
+                    child: Column(
+                      children: [
+                        Expanded(child: pages[_index]),
+                        LumaTabBar(
+                          index: _index,
+                          onSelect: _select,
+                          tabs: const [
+                            (
+                              icon: PhosphorIconsRegular.calendarCheck,
+                              activeIcon: PhosphorIconsFill.calendarCheck,
+                              label: 'Today',
+                            ),
+                            (
+                              icon: PhosphorIconsRegular.calendarBlank,
+                              activeIcon: PhosphorIconsFill.calendarBlank,
+                              label: 'Calendar',
+                            ),
+                            (
+                              icon: PhosphorIconsRegular.chartLine,
+                              activeIcon: PhosphorIconsFill.chartLine,
+                              label: 'Insights',
+                            ),
+                            (
+                              icon: PhosphorIconsRegular.bookOpenText,
+                              activeIcon: PhosphorIconsFill.bookOpenText,
+                              label: 'Advice',
+                            ),
+                            (
+                              icon: PhosphorIconsRegular.chatCircleText,
+                              activeIcon: PhosphorIconsFill.chatCircleText,
+                              label: 'Messages',
+                            ),
+                          ],
                         ),
                       ],
                     ),
-                  ],
+                  ),
                 ),
               ),
-            ),
+            ],
           ),
         );
       },

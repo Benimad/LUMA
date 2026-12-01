@@ -83,7 +83,7 @@ class _AdviceScreenState extends State<AdviceScreen> {
                   context,
                   MaterialPageRoute<void>(
                     builder: (context) => Scaffold(
-                      backgroundColor: Colors.white,
+                      backgroundColor: AppColors.cream,
                       appBar: AppBar(title: Text(guide.topic)),
                       body: Center(
                         child: ConstrainedBox(

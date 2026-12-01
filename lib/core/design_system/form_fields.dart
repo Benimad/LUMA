@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
+import 'package:g1455/g1455.dart' as g;
 import 'package:phosphor_icons/phosphor_icons.dart';
 
+import 'package:cycle_app/core/design_system/glass.dart';
 import 'package:cycle_app/core/design_system/luma_button.dart';
 import 'package:cycle_app/core/design_system/month_calendar.dart';
 import 'package:cycle_app/core/design_system/pressable.dart';
@@ -45,13 +48,8 @@ class LumaDateField extends StatelessWidget {
 
   Future<void> _open(BuildContext context) async {
     DateTime? picked = value;
-    await showModalBottomSheet<void>(
+    await g.showGlassSheet<void>(
       context: context,
-      isScrollControlled: true,
-      backgroundColor: AppColors.surface,
-      shape: const RoundedSuperellipseBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
-      ),
       builder: (context) => StatefulBuilder(
         builder: (context, setSheet) => SafeArea(
           child: Padding(
@@ -59,15 +57,6 @@ class LumaDateField extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Container(
-                  width: 36,
-                  height: 4,
-                  decoration: const BoxDecoration(
-                    color: AppColors.outline,
-                    borderRadius: AppRadii.pillBorder,
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.lg),
                 Text(sheetTitle, style: AppText.hero.copyWith(fontSize: 22)),
                 const SizedBox(height: AppSpacing.lg),
                 LumaMonthCalendar(
@@ -102,33 +91,35 @@ class LumaDateField extends StatelessWidget {
     return LumaPressable(
       onPressed: () => _open(context),
       semanticLabel: value == null ? placeholder : 'Date, $text. Change',
-      child: Container(
-        height: 60,
+      child: LumaGlass(
+        borderRadius: AppRadii.pillBorder,
         padding: const EdgeInsets.symmetric(horizontal: 20),
-        decoration: lumaFrost(radius: 30),
-        child: Row(
-          children: [
-            const Icon(
-              PhosphorIconsRegular.calendarBlank,
-              size: 22,
-              color: AppColors.wine,
-            ),
-            const SizedBox(width: AppSpacing.md),
-            Expanded(
-              child: Text(
-                text,
-                style: AppText.label.copyWith(
-                  fontSize: 17,
-                  color: value == null ? AppColors.plumMuted : AppColors.plum,
+        child: SizedBox(
+          height: 58,
+          child: Row(
+            children: [
+              const Icon(
+                PhosphorIconsRegular.calendarBlank,
+                size: 22,
+                color: AppColors.wine,
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Text(
+                  text,
+                  style: AppText.label.copyWith(
+                    fontSize: 17,
+                    color: value == null ? AppColors.plumMuted : AppColors.plum,
+                  ),
                 ),
               ),
-            ),
-            const Icon(
-              PhosphorIconsRegular.caretRight,
-              size: 18,
-              color: AppColors.plumSoft,
-            ),
-          ],
+              const Icon(
+                PhosphorIconsRegular.caretRight,
+                size: 18,
+                color: AppColors.plumSoft,
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -157,9 +148,9 @@ class LumaSliderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return LumaGlass(
+      borderRadius: const BorderRadius.all(Radius.circular(26)),
       padding: const EdgeInsets.fromLTRB(20, 24, 20, 18),
-      decoration: lumaFrost(radius: 26),
       child: Column(
         children: [
           ExcludeSemantics(
@@ -175,29 +166,22 @@ class LumaSliderCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.sm),
-          SliderTheme(
-            data: SliderTheme.of(context).copyWith(
-              trackHeight: 6,
-              activeTrackColor: AppColors.primary,
-              inactiveTrackColor: const Color(0xFFF2D3DE),
-              thumbColor: AppColors.primary,
-              overlayColor: AppColors.primary.withValues(alpha: 0.12),
-              thumbShape: const RoundSliderThumbShape(
-                enabledThumbRadius: 13,
-                elevation: 3,
-              ),
-              showValueIndicator: ShowValueIndicator.never,
-            ),
-            child: Slider(
-              value: value.toDouble(),
-              min: min.toDouble(),
-              max: max.toDouble(),
-              divisions: max - min,
-              semanticFormatterCallback: (v) => '${v.round()} $unit',
-              label: semanticLabel,
-              onChanged: (v) => onChanged(v.round()),
-            ),
+          const SizedBox(height: AppSpacing.md),
+          g.GlassSlider(
+            value: (value - min) / (max - min),
+            activeColor: AppColors.primary,
+            trackColor: const Color(0x337A2E52),
+            semanticLabel: semanticLabel,
+            semanticStep: 1 / (max - min),
+            onChanged: (v) {
+              final next = (min + v * (max - min)).round();
+              if (next != value) {
+                HapticFeedback.selectionClick();
+                onChanged(next);
+              }
+            },
           ),
+          const SizedBox(height: AppSpacing.sm),
           ExcludeSemantics(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -232,19 +216,25 @@ class LumaSwitchCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MergeSemantics(
-      child: Container(
-        height: 68,
+      child: LumaGlass(
+        borderRadius: const BorderRadius.all(Radius.circular(24)),
         padding: const EdgeInsets.only(left: 20, right: 14),
-        decoration: lumaFrost(),
-        child: Row(
-          children: [
-            Expanded(child: Text(label, style: AppText.label)),
-            Switch.adaptive(
-              value: value,
-              activeTrackColor: AppColors.primary,
-              onChanged: onChanged,
-            ),
-          ],
+        child: SizedBox(
+          height: 68,
+          child: Row(
+            children: [
+              Expanded(child: Text(label, style: AppText.label)),
+              g.GlassSwitch(
+                value: value,
+                activeColor: AppColors.primary,
+                semanticLabel: label,
+                onChanged: (v) {
+                  HapticFeedback.selectionClick();
+                  onChanged(v);
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );

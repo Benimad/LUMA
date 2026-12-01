@@ -166,7 +166,8 @@ Color washTint(Phase? p) => switch (p) {
 // ---------------------------------------------------------------------------
 
 abstract final class AppFonts {
-  // v3 (2026-12-01): soft serif headings, warm geometric sans for UI.
+  // v4: titles are Plus Jakarta Sans (wine); Fraunces stays for the
+  // wordmark and display numbers (DESIGN.md 13).
   static const heading = 'Fraunces';
   static const body = 'PlusJakartaSans';
 }
@@ -184,23 +185,23 @@ abstract final class AppText {
     color: AppColors.plum,
   );
   static const headline = TextStyle(
-    fontFamily: AppFonts.heading,
+    fontFamily: AppFonts.body,
     fontSize: 28,
     height: 34 / 28,
     fontWeight: FontWeight.w700,
     letterSpacing: -0.4,
-    color: AppColors.plum,
+    color: AppColors.wine,
   );
   static const title = TextStyle(
-    fontFamily: AppFonts.heading,
+    fontFamily: AppFonts.body,
     fontSize: 22,
     height: 28 / 22,
     fontWeight: FontWeight.w700,
     letterSpacing: -0.2,
-    color: AppColors.plum,
+    color: AppColors.wine,
   );
   static const titleSmall = TextStyle(
-    fontFamily: AppFonts.heading,
+    fontFamily: AppFonts.body,
     fontSize: 17,
     height: 22 / 17,
     fontWeight: FontWeight.w600,

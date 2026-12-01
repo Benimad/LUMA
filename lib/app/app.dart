@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:g1455/g1455.dart';
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
@@ -21,6 +22,14 @@ class CycleApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         theme: buildAppTheme(),
         scrollBehavior: const LumaScrollBehavior(),
+        // One Liquid Glass host above the navigator (pattern from the nodo
+        // app), so every screen, sheet and dialog can use real glass.
+        builder: (context, navigator) => GlassHost(
+          backdrop: const Color(0xFFFCEAF0),
+          finish: GlassFinish.regularLight,
+          resolution: const ProxyResolution.half(),
+          child: navigator!,
+        ),
         home: state.onboarded
             ? Shell(state: state)
             : OnboardingFlow(state: state),
