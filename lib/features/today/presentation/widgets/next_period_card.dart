@@ -4,7 +4,9 @@ import 'package:intl/intl.dart' show DateFormat;
 import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/core/design_system/design_system.dart';
+import 'package:cycle_app/core/theme/phase_copy.dart' show l10nOf;
 import 'package:cycle_app/domain/services/cycle_engine.dart';
+import 'package:cycle_app/l10n/l10n.dart' show AppLocalizations;
 
 const _title = Color(0xFF5A1F3D);
 const _body = Color(0xFF654A5A);
@@ -12,12 +14,29 @@ const _rose = Color(0xFFE07A98);
 const _roseSoft = Color(0xFFF9DCE5);
 const _track = Color(0xFFF3D3DE);
 
-String confidenceLabel(Confidence c) => switch (c) {
-  Confidence.learning => 'Learning',
-  Confidence.low => 'Low confidence',
-  Confidence.medium => 'Good confidence',
-  Confidence.high => 'High confidence',
+String confidenceLabel(AppLocalizations l, Confidence c) => switch (c) {
+  Confidence.learning => l.todayConfLearning,
+  Confidence.low => l.todayConfLow,
+  Confidence.medium => l.todayConfGood,
+  Confidence.high => l.todayConfHigh,
 };
+
+/// "14 – 18 Dec" in the app language: the month once when both days share
+/// it (the day number in the locale's month-day format becomes the range).
+String periodRange(DateTime a, DateTime b) {
+  final f = DateFormat.MMMd();
+  if (a.year == b.year && a.month == b.month && a.day != b.day) {
+    final day = DateFormat.d();
+    final whole = f.format(b);
+    final bDay = day.format(b);
+    final i = whole.indexOf(bDay);
+    if (i >= 0) {
+      return whole.replaceRange(i, i + bDay.length, '${day.format(a)} – $bDay');
+    }
+  }
+  if (a == b) return f.format(a);
+  return '${f.format(a)} – ${f.format(b)}';
+}
 
 /// "Next period · 14 – 18 Dec": the estimate as a window with how sure it is
 /// (DESIGN.md 18, design/FLO_PAIN_POINTS.md #6).
@@ -35,47 +54,35 @@ class NextPeriodCard extends StatelessWidget {
   final int cycleSetting;
   final bool energyMode;
 
-  String get _range {
-    final a = window.earliest;
-    final b = window.latest;
-    if (a.month == b.month) {
-      return '${a.day} – ${DateFormat('d MMM').format(b)}';
-    }
-    return '${DateFormat('d MMM').format(a)} – ${DateFormat('d MMM').format(b)}';
-  }
-
-  String get _why {
+  String _why(AppLocalizations l) {
     final w = window;
     final n = w.cycles;
     if (w.confidence == Confidence.learning) {
-      return 'Based on your cycle length setting ($cycleSetting days). '
-          'Log your next period and LUMA starts learning your rhythm.';
+      return l.todayWhyLearning(cycleSetting);
     }
-    final span = w.shortest == w.longest
-        ? '${w.shortest} days'
-        : '${w.shortest}–${w.longest} days';
-    if (w.varies) {
-      return 'Your last $n cycles were $span, so the window is wider. '
-          'That is common, and it gets sharper as you log.';
-    }
+    // Past "learning" there is at least one cycle, so both are set.
+    final lo = w.shortest ?? cycleSetting;
+    final hi = w.longest ?? cycleSetting;
+    final span = lo == hi ? l.todayDayCount(lo) : l.todaySpanRange(lo, hi);
+    if (w.varies) return l.todayWhyVaries(n, span);
     if (n < 3) {
-      final more = 3 - n;
-      return 'Based on $n logged ${n == 1 ? 'cycle' : 'cycles'} ($span). '
-          'Log $more more to sharpen it.';
+      return '${l.todayWhyFewBased(n, span)} ${l.todayWhyFewMore(3 - n)}';
     }
-    return 'Based on your last $n cycles ($span).';
+    return l.todayWhySteady(n, span);
   }
 
   @override
   Widget build(BuildContext context) {
-    final likely = DateFormat('EEE d MMM').format(window.likely);
+    final l = l10nOf(context);
+    final likely = DateFormat.MMMEd().format(window.likely);
     return Semantics(
       container: true,
-      label:
-          'Next period likely between '
-          '${DateFormat('d MMMM').format(window.earliest)} and '
-          '${DateFormat('d MMMM').format(window.latest)}, most likely $likely. '
-          '${confidenceLabel(window.confidence)}.',
+      label: l.todayNextSem(
+        DateFormat.MMMMd().format(window.earliest),
+        DateFormat.MMMMd().format(window.latest),
+        likely,
+        confidenceLabel(l, window.confidence),
+      ),
       child: Container(
         padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
         decoration: lumaFrost(radius: 24),
@@ -101,16 +108,22 @@ class NextPeriodCard extends StatelessWidget {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      'Next period',
+                      l.todayNextPeriod,
                       style: AppText.titleSmall.copyWith(color: _title),
                     ),
                   ),
-                  ConfidencePill(confidence: window.confidence),
+                  const SizedBox(width: 8),
+                  // Room for "Gute Sicherheit"; a longer label ellipsizes
+                  // instead of overflowing.
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 180),
+                    child: ConfidencePill(confidence: window.confidence),
+                  ),
                 ],
               ),
               const SizedBox(height: 12),
               Text(
-                _range,
+                periodRange(window.earliest, window.latest),
                 style: const TextStyle(
                   fontFamily: AppFonts.body,
                   fontSize: 28,
@@ -122,36 +135,38 @@ class NextPeriodCard extends StatelessWidget {
               ),
               const SizedBox(height: 2),
               Text(
-                'Most likely $likely',
+                l.todayMostLikely(likely),
                 style: AppText.bodySmall.copyWith(color: _body),
               ),
               const SizedBox(height: 14),
               WindowTimeline(window: window, today: today),
               const SizedBox(height: 12),
-              Text(_why, style: AppText.bodySmall.copyWith(color: _body)),
+              Text(_why(l), style: AppText.bodySmall.copyWith(color: _body)),
               if (energyMode) ...[
                 const SizedBox(height: 6),
                 Text(
-                  'Energy mode is on, so Today shows no single date.',
+                  l.todayEnergyModeNote,
                   style: AppText.caption.copyWith(color: _body),
                 ),
               ],
               const SizedBox(height: 4),
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: LumaPressable(
-                  semanticLabel: 'How LUMA estimates',
+                  semanticLabel: l.todayHowLumaEstimates,
                   onPressed: () => showEstimateExplainer(context),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 8),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(
-                          'How we estimate',
-                          style: AppText.label.copyWith(
-                            color: _rose,
-                            fontWeight: FontWeight.w700,
+                        Flexible(
+                          child: Text(
+                            l.todayHowEstimate,
+                            style: AppText.label.copyWith(
+                              color: _rose,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                         ),
                         const SizedBox(width: 4),
@@ -189,7 +204,7 @@ class ConfidencePill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(9, 5, 11, 5),
+      padding: const EdgeInsetsDirectional.fromSTEB(9, 5, 11, 5),
       decoration: BoxDecoration(
         color: _roseSoft,
         borderRadius: AppRadii.pillBorder,
@@ -200,7 +215,7 @@ class ConfidencePill extends StatelessWidget {
         children: [
           for (var i = 0; i < 4; i++)
             Padding(
-              padding: const EdgeInsets.only(right: 2),
+              padding: const EdgeInsetsDirectional.only(end: 2),
               child: TweenAnimationBuilder<double>(
                 tween: Tween(end: i < _level ? 1 : 0),
                 duration: Duration(milliseconds: 260 + 90 * i),
@@ -216,11 +231,15 @@ class ConfidencePill extends StatelessWidget {
               ),
             ),
           const SizedBox(width: 5),
-          Text(
-            confidenceLabel(confidence),
-            style: AppText.caption.copyWith(
-              color: _title,
-              fontWeight: FontWeight.w600,
+          Flexible(
+            child: Text(
+              confidenceLabel(l10nOf(context), confidence),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppText.caption.copyWith(
+                color: _title,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],
@@ -252,6 +271,8 @@ class WindowTimeline extends StatelessWidget {
             window: window,
             today: dateOnly(today),
             t: t,
+            todayLabel: l10nOf(context).commonToday,
+            textDirection: Directionality.of(context),
             labelStyle: AppText.caption.copyWith(color: _body, fontSize: 11),
           ),
         ),
@@ -266,12 +287,18 @@ class _TimelinePainter extends CustomPainter {
     required this.today,
     required this.t,
     required this.labelStyle,
+    required this.todayLabel,
+    required this.textDirection,
   });
 
   final PeriodWindow window;
   final DateTime today;
   final double t;
   final TextStyle labelStyle;
+  final String todayLabel;
+
+  /// In right-to-left languages time runs from right to left.
+  final TextDirection textDirection;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -281,6 +308,16 @@ class _TimelinePainter extends CustomPainter {
     final step = size.width / days;
     double x(DateTime d) => diffDays(d, from) * step;
     const y = 12.0;
+    final rtl = textDirection == TextDirection.rtl;
+    // Shapes are drawn left to right, then mirrored for RTL; labels are
+    // placed at the mirrored x so their text is not flipped.
+    double mirror(double cx) => rtl ? size.width - cx : cx;
+    canvas.save();
+    if (rtl) {
+      canvas
+        ..translate(size.width, 0)
+        ..scale(-1, 1);
+    }
 
     // Track and day ticks.
     final track = Paint()..color = _track;
@@ -315,8 +352,9 @@ class _TimelinePainter extends CustomPainter {
 
     // Today, if it falls on the strip.
     final ti = diffDays(today, from);
-    if (ti >= 0 && ti <= days) {
-      final tx = x(today) + step / 2;
+    final onStrip = ti >= 0 && ti <= days;
+    final tx = x(today) + step / 2;
+    if (onStrip) {
       canvas.drawRRect(
         RRect.fromLTRBR(
           tx - 1.5,
@@ -327,16 +365,24 @@ class _TimelinePainter extends CustomPainter {
         ),
         Paint()..color = _title,
       );
-      _label(canvas, 'Today', tx, size);
+    }
+    canvas.restore();
+    if (onStrip) {
+      _label(canvas, todayLabel, mirror(tx), size);
     } else {
-      _label(canvas, DateFormat('d MMM').format(window.likely), mid, size);
+      _label(
+        canvas,
+        DateFormat.MMMd().format(window.likely),
+        mirror(mid),
+        size,
+      );
     }
   }
 
   void _label(Canvas canvas, String text, double cx, Size size) {
     final tp = TextPainter(
       text: TextSpan(text: text, style: labelStyle),
-      textDirection: TextDirection.ltr,
+      textDirection: textDirection,
     )..layout();
     final dx = (cx - tp.width / 2).clamp(0.0, size.width - tp.width);
     tp.paint(canvas, Offset(dx, 26));
@@ -344,11 +390,16 @@ class _TimelinePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_TimelinePainter old) =>
-      old.t != t || old.window != window || old.today != today;
+      old.t != t ||
+      old.window != window ||
+      old.today != today ||
+      old.todayLabel != todayLabel ||
+      old.textDirection != textDirection;
 }
 
 /// "How LUMA estimates", in plain words.
 Future<void> showEstimateExplainer(BuildContext context) {
+  final l = l10nOf(context);
   Widget point(IconData icon, String title, String text) => Padding(
     padding: const EdgeInsets.only(bottom: 14),
     child: Row(
@@ -388,43 +439,40 @@ Future<void> showEstimateExplainer(BuildContext context) {
           children: [
             Center(
               child: Text(
-                'How we estimate',
+                l.todayHowEstimate,
+                textAlign: TextAlign.center,
                 style: AppText.hero.copyWith(fontSize: 22),
               ),
             ),
             const SizedBox(height: 16),
             point(
               PhosphorIconsRegular.calendarBlank,
-              'From your own periods',
-              'We average your last 6 cycles. Before that, we use the cycle '
-                  'length you chose.',
+              l.todayExpOwnTitle,
+              l.todayExpOwnBody,
             ),
             point(
               PhosphorIconsRegular.arrowsHorizontal,
-              'A window, not one day',
-              'Cycles move by a few days, so we show the days your period is '
-                  'likely to start. The more your cycles vary, the wider it is.',
+              l.todayExpWindowTitle,
+              l.todayExpWindowBody,
             ),
             point(
               PhosphorIconsRegular.chartBar,
-              'How sure we are',
-              'Learning: no full cycle yet. Low: 1–2 cycles or cycles that '
-                  'vary a lot. Good and High: 3 or more steady cycles.',
+              l.todayExpSureTitle,
+              l.todayExpSureBody,
             ),
             point(
               PhosphorIconsRegular.arrowsClockwise,
-              'It learns as you log',
-              'Each period you log updates the window right away.',
+              l.todayExpLearnTitle,
+              l.todayExpLearnBody,
             ),
             const SizedBox(height: 4),
             Text(
-              'Estimates only, not medical advice or a method of '
-              'contraception.',
+              l.todayExpDisclaimer,
               style: AppText.caption.copyWith(color: _body),
             ),
             const SizedBox(height: 14),
             LumaButton(
-              label: 'Got it',
+              label: l.commonGotIt,
               arrow: false,
               onPressed: () => Navigator.of(context).pop(),
             ),

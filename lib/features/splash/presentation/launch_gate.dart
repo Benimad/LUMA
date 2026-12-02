@@ -6,6 +6,7 @@ import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/features/splash/presentation/splash_bloom.dart';
+import 'package:cycle_app/l10n/l10n.dart';
 
 /// The first thing the app draws (design/DESIGN.md 8.0). Pattern adapted from
 /// the team's nodo app.
@@ -118,8 +119,15 @@ class _LaunchGateState<T> extends State<LaunchGate<T>>
     super.dispose();
   }
 
+  /// The launch layer sits above MaterialApp (no Localizations yet), so it
+  /// follows the phone's language directly.
+  AppLocalizations get _l10n => lookupAppLocalizations(
+    resolveAppLocale(WidgetsBinding.instance.platformDispatcher.locales),
+  );
+
   @override
   Widget build(BuildContext context) {
+    final l10n = _l10n;
     return Stack(
       textDirection: TextDirection.ltr,
       fit: StackFit.expand,
@@ -133,7 +141,9 @@ class _LaunchGateState<T> extends State<LaunchGate<T>>
             child: FadeTransition(
               opacity: CurvedAnimation(parent: _fade, curve: Curves.easeOut),
               child: Directionality(
-                textDirection: TextDirection.ltr,
+                textDirection: l10n.localeName == 'ar'
+                    ? TextDirection.rtl
+                    : TextDirection.ltr,
                 child: DefaultTextStyle(
                   style: AppText.body,
                   child: ColoredBox(
@@ -142,6 +152,7 @@ class _LaunchGateState<T> extends State<LaunchGate<T>>
                       fit: StackFit.expand,
                       children: [
                         SplashBloom(
+                          l10n: l10n,
                           onCompleted: () {
                             _bloomDone = true;
                             _maybeReveal();
@@ -151,6 +162,7 @@ class _LaunchGateState<T> extends State<LaunchGate<T>>
                           Align(
                             alignment: const Alignment(0, 0.82),
                             child: _LaunchErrorCard(
+                              l10n: l10n,
                               error: _error!,
                               retrying: _retrying,
                               onRetry: _retry,
@@ -172,11 +184,13 @@ class _LaunchGateState<T> extends State<LaunchGate<T>>
 /// plain widgets and the design-system components.
 class _LaunchErrorCard extends StatelessWidget {
   const _LaunchErrorCard({
+    required this.l10n,
     required this.error,
     required this.retrying,
     required this.onRetry,
   });
 
+  final AppLocalizations l10n;
   final Object error;
   final bool retrying;
   final VoidCallback onRetry;
@@ -205,7 +219,7 @@ class _LaunchErrorCard extends StatelessWidget {
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(
                     child: Text(
-                      "Couldn't open LUMA",
+                      l10n.onbSplashErrorTitle,
                       style: AppText.titleSmall,
                     ),
                   ),
@@ -213,8 +227,7 @@ class _LaunchErrorCard extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.sm),
               Text(
-                'Your entries are still saved on this phone. Try again, and '
-                'if it keeps happening, restart your phone.',
+                l10n.onbSplashErrorBody,
                 style: AppText.onGlass(AppText.bodySmall),
               ),
               // The real error helps during development only.
@@ -229,7 +242,7 @@ class _LaunchErrorCard extends StatelessWidget {
               ],
               const SizedBox(height: AppSpacing.lg),
               LumaButton(
-                label: 'Try again',
+                label: l10n.onbSplashTryAgain,
                 loading: retrying,
                 onPressed: onRetry,
               ),

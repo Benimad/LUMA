@@ -117,7 +117,7 @@ Decided: Apple + Google + email; phone first, backup optional. Needs D4
 - Update the privacy copy in onboarding and Settings ("Saved on your phone.
   Backed up to your account only if you sign in.").
 
-## [ ] 9. French and Arabic
+## [x] 9. Languages (done 2026-12-02: en, fr, es, de, it, nb, ar; see lib/l10n/GLOSSARY.md)
 
 - `flutter_localizations` + ARB files; Arabic RTL checked on every screen
   (capsules in the calendar must mirror correctly).

@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:g1455/g1455.dart' as g;
 import 'package:phosphor_icons/phosphor_icons.dart';
 
+import 'package:cycle_app/core/design_system/core_l10n.dart';
 import 'package:cycle_app/core/design_system/glass.dart';
 import 'package:cycle_app/core/design_system/luma_button.dart';
 import 'package:cycle_app/core/design_system/month_calendar.dart';
@@ -31,8 +32,8 @@ class LumaDateField extends StatelessWidget {
     required this.firstDate,
     required this.lastDate,
     required this.onChanged,
-    this.placeholder = 'Choose a date',
-    this.sheetTitle = 'Choose a date',
+    this.placeholder,
+    this.sheetTitle,
     this.rangeLength = 1,
   });
 
@@ -40,8 +41,10 @@ class LumaDateField extends StatelessWidget {
   final DateTime firstDate;
   final DateTime lastDate;
   final ValueChanged<DateTime> onChanged;
-  final String placeholder;
-  final String sheetTitle;
+
+  /// Defaults to "Choose a date" in the app language.
+  final String? placeholder;
+  final String? sheetTitle;
 
   /// Days tinted after the chosen one (period preview).
   final int rangeLength;
@@ -57,7 +60,11 @@ class LumaDateField extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(sheetTitle, style: AppText.hero.copyWith(fontSize: 22)),
+                Text(
+                  sheetTitle ?? coreL10n(context).coreChooseDate,
+                  textAlign: TextAlign.center,
+                  style: AppText.hero.copyWith(fontSize: 22),
+                ),
                 const SizedBox(height: AppSpacing.lg),
                 LumaMonthCalendar(
                   firstDate: firstDate,
@@ -68,7 +75,7 @@ class LumaDateField extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.lg),
                 LumaButton(
-                  label: 'Done',
+                  label: coreL10n(context).commonDone,
                   arrow: false,
                   onPressed: picked == null
                       ? null
@@ -85,12 +92,12 @@ class LumaDateField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final text = value == null
-        ? placeholder
-        : DateFormat.yMMMd().format(value!);
+    final l = coreL10n(context);
+    final hint = placeholder ?? l.coreChooseDate;
+    final text = value == null ? hint : DateFormat.yMMMd().format(value!);
     return LumaPressable(
       onPressed: () => _open(context),
-      semanticLabel: value == null ? placeholder : 'Date, $text. Change',
+      semanticLabel: value == null ? hint : l.coreDateChange(text),
       child: LumaGlass(
         borderRadius: AppRadii.pillBorder,
         padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -113,7 +120,7 @@ class LumaDateField extends StatelessWidget {
                   ),
                 ),
               ),
-              const Icon(
+              Icon(
                 PhosphorIconsRegular.caretRight,
                 size: 18,
                 color: AppColors.plumSoft,
@@ -136,13 +143,15 @@ class LumaSliderCard extends StatelessWidget {
     required this.max,
     required this.onChanged,
     required this.semanticLabel,
-    this.unit = 'days',
+    this.unit,
   });
 
   final int value;
   final int min;
   final int max;
-  final String unit;
+
+  /// Defaults to "days" (plural-aware) in the app language.
+  final String? unit;
   final String semanticLabel;
   final ValueChanged<int> onChanged;
 
@@ -161,7 +170,10 @@ class LumaSliderCard extends StatelessWidget {
               children: [
                 Text('$value', style: AppText.bigNumber.copyWith(fontSize: 34)),
                 const SizedBox(width: 6),
-                Text(unit, style: AppText.hero.copyWith(fontSize: 22)),
+                Text(
+                  unit ?? coreL10n(context).coreDaysUnit(value),
+                  style: AppText.hero.copyWith(fontSize: 22),
+                ),
               ],
             ),
           ),
@@ -218,7 +230,7 @@ class LumaSwitchCard extends StatelessWidget {
     return MergeSemantics(
       child: LumaGlass(
         borderRadius: const BorderRadius.all(Radius.circular(24)),
-        padding: const EdgeInsets.only(left: 20, right: 14),
+        padding: const EdgeInsetsDirectional.only(start: 20, end: 14),
         child: SizedBox(
           height: 68,
           child: Row(

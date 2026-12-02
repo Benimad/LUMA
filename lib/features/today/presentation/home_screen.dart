@@ -4,7 +4,7 @@ import 'dart:math' as math;
 import 'dart:ui' show PathMetric;
 
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' show DateFormat;
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/domain/services/cycle_engine.dart';
@@ -16,6 +16,7 @@ import 'package:cycle_app/features/today/presentation/widgets/daily_plan.dart';
 import 'package:cycle_app/features/today/presentation/widgets/pregnancy_overview.dart';
 import 'package:cycle_app/features/day_log/presentation/day_sheet.dart';
 import 'package:cycle_app/features/settings/presentation/settings_screen.dart';
+import 'package:cycle_app/l10n/l10n.dart' show AppLocalizations, goalLabel;
 
 /// Today tab. Layout and copy: design/DESIGN.md section 8.2.
 class HomeScreen extends StatelessWidget {
@@ -36,6 +37,7 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = l10nOf(context);
     final now = DateTime.now();
     final today = dateOnly(now);
     final e = state.engine;
@@ -51,11 +53,11 @@ class HomeScreen extends StatelessWidget {
     String? sub;
     var showEstimate = false;
     if (state.energyMode) {
-      status = 'Plan around your energy';
+      status = l.todayStatusEnergy;
     } else if (until == null || next == null) {
-      status = 'Add your last period to see your cycle';
+      status = l.todayStatusNoData;
     } else if (onPeriod) {
-      status = 'Period day $cd';
+      status = l.todayStatusPeriodDay(cd ?? 1);
     } else if (until > 1 &&
         window != null &&
         window.varies &&
@@ -63,34 +65,27 @@ class HomeScreen extends StatelessWidget {
       // Cycles vary a lot: one number would sound surer than it is.
       final from = diffDays(window.earliest, today);
       final to = diffDays(window.latest, today);
-      status = 'Period may start in $from–$to days';
-      sub = 'Your cycles vary, so this is a window, not a date.';
+      status = l.todayStatusRange(from, to);
+      sub = l.todaySubVaries;
       showEstimate = true;
     } else if (until > 1) {
-      status = 'Period may start in $until days';
-      sub = 'Estimated for ${DateFormat('EEE d MMM').format(next)}';
+      status = l.todayStatusInDays(until);
+      sub = l.todaySubEstimatedFor(DateFormat.MMMEd().format(next));
       showEstimate = true;
     } else if (until == 1) {
-      status = 'Period may start tomorrow';
-      sub = 'Estimated for ${DateFormat('EEE d MMM').format(next)}';
+      status = l.todayStatusTomorrow;
+      sub = l.todaySubEstimatedFor(DateFormat.MMMEd().format(next));
       showEstimate = true;
     } else if (until == 0) {
-      status = 'Period expected today';
-      sub = 'This is an estimate. Log it when it starts.';
+      status = l.todayStatusToday;
+      sub = l.todaySubExpectedToday;
     } else if (window != null && window.contains(today)) {
       // Past the most likely day but still inside the usual window.
-      final late = -until;
-      status = 'Period may start any day now';
-      sub =
-          '$late ${late == 1 ? 'day' : 'days'} past the estimate, '
-          'still within your usual window.';
+      status = l.todayStatusAnyDay;
+      sub = l.todaySubPastEstimate(-until);
     } else {
-      final late = -until;
-      status =
-          'Period is $late ${late == 1 ? 'day' : 'days'} later than estimated';
-      sub =
-          'Stress, travel or illness can delay a period. If you could be '
-          'pregnant, a test can tell you.';
+      status = l.todayStatusLate(-until);
+      sub = l.todaySubLate;
     }
 
     final petals = state.energyMode
@@ -116,7 +111,7 @@ class HomeScreen extends StatelessWidget {
             _Header(
               name: state.displayName,
               onCalendar: onOpenCalendar,
-              date: DateFormat('EEEE, d MMMM').format(today),
+              date: DateFormat.MMMMEEEEd().format(today),
               onSettings: () => Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => SettingsScreen(state: state)),
               ),
@@ -175,33 +170,33 @@ class HomeScreen extends StatelessWidget {
                   _Shortcut(
                     primary: true,
                     icon: PhosphorIconsRegular.drop,
-                    label: onPeriod ? 'Edit period' : 'Log period start',
+                    label: onPeriod ? l.todayEditPeriod : l.todayLogPeriodStart,
                     action: () => onPeriod
                         ? showDaySheet(context, state, e.lastStart ?? today)
                         : pickPeriodStart(context, state),
                   ),
                 _Shortcut(
                   icon: PhosphorIconsRegular.heart,
-                  label: 'Log how today feels',
+                  label: l.todayLogFeels,
                   action: () =>
                       showDaySheet(context, state, today, moodFirst: true),
                 ),
                 _Shortcut(
                   icon: PhosphorIconsRegular.plus,
-                  label: 'Symptoms',
+                  label: l.todaySymptoms,
                   action: () => showDaySheet(context, state, today),
                 ),
                 if (state.goal == 'Trying to conceive')
                   _Shortcut(
                     icon: PhosphorIconsRegular.testTube,
-                    label: 'Log test',
+                    label: l.todayLogTest,
                     action: () =>
                         showDaySheet(context, state, today, testFirst: true),
                   ),
               ],
             ),
             const SizedBox(height: AppSpacing.xl),
-            Text('My daily insights', style: AppText.titleSmall),
+            Text(l.todayDailyInsights, style: AppText.titleSmall),
             const SizedBox(height: 10),
             SizedBox(
               height: 132,
@@ -211,26 +206,28 @@ class HomeScreen extends StatelessWidget {
                 children: [
                   for (final card in [
                     (
-                      'Daily guides',
+                      l.todayDailyGuides,
                       PhosphorIconsDuotone.bookOpen,
                       AppColors.peach,
                       onOpenAdvice,
                     ),
                     (
-                      'My journal',
+                      l.todayJournal,
                       PhosphorIconsDuotone.notebook,
                       AppColors.phaseFertile,
                       onOpenCalendar,
                     ),
                     (
-                      'My patterns',
+                      l.todayPatterns,
                       PhosphorIconsDuotone.chartLineUp,
                       AppColors.phaseFollicular,
                       onOpenInsights,
                     ),
                   ])
                     Padding(
-                      padding: const EdgeInsets.only(right: AppSpacing.md),
+                      padding: const EdgeInsetsDirectional.only(
+                        end: AppSpacing.md,
+                      ),
                       child: _InsightCard(
                         label: card.$1,
                         icon: card.$2,
@@ -257,7 +254,7 @@ class HomeScreen extends StatelessWidget {
             if (state.goal.isNotEmpty && state.goal != 'Follow my pregnancy')
               Padding(
                 padding: const EdgeInsets.only(bottom: 6),
-                child: Text(state.goal, style: AppText.label),
+                child: Text(goalLabel(l, state.goal), style: AppText.label),
               ),
             if (state.goal != 'Follow my pregnancy')
               DailyPlan(state: state, date: today),
@@ -281,7 +278,7 @@ class HomeScreen extends StatelessWidget {
                         children: [
                           PhaseBadge(phase: phase),
                           const SizedBox(height: AppSpacing.sm),
-                          Text(phaseHint(phase), style: AppText.body),
+                          Text(phaseHintL10n(l, phase), style: AppText.body),
                         ],
                       ),
                     ),
@@ -294,7 +291,7 @@ class HomeScreen extends StatelessWidget {
               _EstimateCard(ovulation: ovulation),
             ],
             const SizedBox(height: AppSpacing.lg),
-            _LinkRow(label: 'Cycle history', onTap: onOpenInsights),
+            _LinkRow(label: l.todayCycleHistory, onTap: onOpenInsights),
           ],
         ),
       ],
@@ -418,7 +415,7 @@ class _InsightCard extends StatelessWidget {
             ),
             Expanded(
               child: Align(
-                alignment: Alignment.bottomLeft,
+                alignment: AlignmentDirectional.bottomStart,
                 child: Text(
                   label,
                   style: AppText.label,
@@ -444,14 +441,14 @@ class _RingCenter extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     mainAxisSize: MainAxisSize.min,
     children: [
-      Text('Day', style: AppText.bodySmall),
+      Text(l10nOf(context).todayRingDay, style: AppText.bodySmall),
       Text(
         cycleDay == null ? '?' : '$cycleDay',
         style: AppText.bigNumber.copyWith(fontSize: 52),
       ),
       if (phase != null)
         Text(
-          phaseLabel(phase!).split(' (').first,
+          phaseShortLabelL10n(l10nOf(context), phase!),
           style: AppText.labelSmall,
           textAlign: TextAlign.center,
         ),
@@ -478,7 +475,7 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     children: [
       IconButton(
-        tooltip: 'Settings',
+        tooltip: l10nOf(context).todaySettingsTooltip,
         onPressed: onSettings,
         icon: SizedBox.square(
           dimension: 42,
@@ -508,7 +505,7 @@ class _Header extends StatelessWidget {
         ),
       ),
       IconButton(
-        tooltip: 'Open calendar',
+        tooltip: l10nOf(context).todayOpenCalendar,
         onPressed: onCalendar,
         icon: SizedBox.square(
           dimension: 42,
@@ -533,12 +530,12 @@ class _Header extends StatelessWidget {
 // Week strip
 // ---------------------------------------------------------------------------
 
-String _dayTypeWords(DayType t) => switch (t) {
-  DayType.period => ', logged period',
-  DayType.predictedPeriod => ', estimated period',
-  DayType.fertile => ', estimated fertile window',
-  DayType.ovulation => ', estimated ovulation',
-  DayType.none => '',
+String? _dayTypeWords(AppLocalizations l, DayType t) => switch (t) {
+  DayType.period => l.calSemLogged,
+  DayType.predictedPeriod => l.calSemPredicted,
+  DayType.fertile => l.calSemFertile,
+  DayType.ovulation => l.calSemOvulation,
+  DayType.none => null,
 };
 
 class _WeekStrip extends StatelessWidget {
@@ -576,8 +573,8 @@ class _WeekStrip extends StatelessWidget {
                       ScaffoldMessenger.of(context)
                         ..hideCurrentSnackBar()
                         ..showSnackBar(
-                          const SnackBar(
-                            content: Text('You can log today or earlier days.'),
+                          SnackBar(
+                            content: Text(l10nOf(context).todayFutureSnack),
                           ),
                         );
                       return;
@@ -613,8 +610,11 @@ class _WeekCell extends StatelessWidget {
   Widget build(BuildContext context) {
     final style = AppPhase.forDay(type);
     final numberColor = style?.onFill ?? AppColors.plum;
-    final label =
-        '${DateFormat('EEEE d MMMM').format(day)}${_dayTypeWords(type)}';
+    final l = l10nOf(context);
+    final label = [
+      DateFormat.MMMMEEEEd().format(day),
+      ?_dayTypeWords(l, type),
+    ].join(l.calSemSeparator);
     return Semantics(
       button: true,
       label: label,
@@ -629,7 +629,7 @@ class _WeekCell extends StatelessWidget {
           child: Column(
             children: [
               Text(
-                DateFormat.E().format(day).substring(0, 1),
+                DateFormat('EEEEE').format(day),
                 style: AppText.caption.copyWith(color: AppColors.plumSoft),
               ),
               const SizedBox(height: 2),
@@ -736,9 +736,19 @@ class _RingDisc extends StatelessWidget {
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(energyMode ? 'Energy today' : 'Day', style: AppText.bodySmall),
+        Text(
+          energyMode
+              ? l10nOf(context).todayEnergyToday
+              : l10nOf(context).todayRingDay,
+          style: AppText.bodySmall,
+        ),
         Text(cycleDay == null ? '?' : '$cycleDay', style: AppText.bigNumber),
-        if (phase != null) Text(phaseLabel(phase!), style: AppText.titleSmall),
+        if (phase != null)
+          Text(
+            phaseLabelL10n(l10nOf(context), phase!),
+            style: AppText.titleSmall,
+            textAlign: TextAlign.center,
+          ),
       ],
     ),
   );
@@ -756,7 +766,8 @@ class _EstimateCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final f = DateFormat('MMM d');
+    final l = l10nOf(context);
+    final f = DateFormat.MMMd();
     return LumaCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -767,7 +778,7 @@ class _EstimateCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: _StatTile(
-                    label: 'Fertile window (est.)',
+                    label: l.todayFertileEst,
                     value:
                         '${f.format(addDays(ovulation, -5))} – '
                         '${f.format(addDays(ovulation, 1))}',
@@ -780,7 +791,7 @@ class _EstimateCard extends StatelessWidget {
                 ),
                 Expanded(
                   child: _StatTile(
-                    label: 'Ovulation (est.)',
+                    label: l.todayOvulationEst,
                     value: f.format(ovulation),
                   ),
                 ),
@@ -788,10 +799,7 @@ class _EstimateCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.md),
-          Text(
-            'Estimates only. Not a method of contraception.',
-            style: AppText.caption,
-          ),
+          Text(l.todayEstimatesOnly, style: AppText.caption),
         ],
       ),
     );

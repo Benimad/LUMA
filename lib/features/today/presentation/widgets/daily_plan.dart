@@ -4,96 +4,43 @@ import 'package:flutter/material.dart';
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/domain/services/cycle_engine.dart';
 import 'package:cycle_app/core/theme/app_theme.dart';
+import 'package:cycle_app/core/theme/phase_copy.dart' show l10nOf;
+import 'package:cycle_app/l10n/l10n.dart' show AppLocalizations;
 import 'package:cycle_app/core/widgets/luma_widgets.dart';
 
 typedef _Idea = ({String title, String steps});
 
-const List<List<_Idea>> _moves = [
+// Plan ideas, by energy level. Text: lib/l10n/parts/today.json
+// (`todayIdea…Title` / `todayIdea…Steps`).
+List<List<_Idea>> _moves(AppLocalizations l) => [
   [
-    (
-      title: 'An easy outdoor stroll',
-      steps:
-          'Choose a flat route. Walk at a relaxed pace, then ease back for the last few minutes.',
-    ),
-    (
-      title: 'Gentle chair mobility',
-      steps:
-          'Sit comfortably, roll your shoulders and circle your ankles. Alternate slow seated marches with breaks.',
-    ),
+    (title: l.todayIdeaMoveStrollTitle, steps: l.todayIdeaMoveStrollSteps),
+    (title: l.todayIdeaMoveChairTitle, steps: l.todayIdeaMoveChairSteps),
   ],
   [
-    (
-      title: 'Your neighborhood loop',
-      steps:
-          'Start with an easy walk. Pick up the pace until it feels comfortable, then finish slowly.',
-    ),
-    (
-      title: 'A standing stretch break',
-      steps:
-          'March gently in place. Alternate side reaches and gentle calf stretches, pausing between movements.',
-    ),
+    (title: l.todayIdeaMoveLoopTitle, steps: l.todayIdeaMoveLoopSteps),
+    (title: l.todayIdeaMoveStretchTitle, steps: l.todayIdeaMoveStretchSteps),
   ],
   [
-    (
-      title: 'Brisk walking intervals',
-      steps:
-          'Walk easily to warm up. Alternate a minute of brisk walking with a minute at an easy pace. Cool down slowly.',
-    ),
-    (
-      title: 'A living-room circuit',
-      steps:
-          'Warm up with easy marching. Alternate chair sit-to-stands, wall push-ups and side steps, resting between rounds.',
-    ),
+    (title: l.todayIdeaMoveBriskTitle, steps: l.todayIdeaMoveBriskSteps),
+    (title: l.todayIdeaMoveCircuitTitle, steps: l.todayIdeaMoveCircuitSteps),
   ],
 ];
-const _meals = [
-  (
-    title: 'Lemon chickpea bowl',
-    steps:
-        'Rinse chickpeas and slice cucumber. Toss with cooked rice, lemon juice and olive oil.',
-  ),
-  (
-    title: 'Peanut butter oats',
-    steps:
-        'Simmer rolled oats in water until soft. Stir in peanut butter and top with sliced banana.',
-  ),
-  (
-    title: 'Tomato lentil toast',
-    steps:
-        'Warm cooked lentils with chopped tomatoes. Spoon over toasted bread and add fresh herbs.',
-  ),
-  (
-    title: 'Avocado lime toast',
-    steps:
-        'Mash avocado with lime juice. Spread onto toast and top with sliced tomatoes.',
-  ),
-  (
-    title: 'Yogurt and berry bowl',
-    steps:
-        'Spoon plain yogurt into a bowl. Add berries, oats and a sprinkle of cinnamon.',
-  ),
-  (
-    title: 'Tuna and cucumber wrap',
-    steps:
-        'Mix canned tuna with lemon juice and olive oil. Add sliced cucumber and roll in a tortilla.',
-  ),
+
+/// Vegan meals first, then vegetarian, then the rest (see the `take` below).
+List<_Idea> _meals(AppLocalizations l) => [
+  (title: l.todayIdeaMealChickpeaTitle, steps: l.todayIdeaMealChickpeaSteps),
+  (title: l.todayIdeaMealOatsTitle, steps: l.todayIdeaMealOatsSteps),
+  (title: l.todayIdeaMealLentilTitle, steps: l.todayIdeaMealLentilSteps),
+  (title: l.todayIdeaMealAvocadoTitle, steps: l.todayIdeaMealAvocadoSteps),
+  (title: l.todayIdeaMealYogurtTitle, steps: l.todayIdeaMealYogurtSteps),
+  (title: l.todayIdeaMealTunaTitle, steps: l.todayIdeaMealTunaSteps),
 ];
-const _care = [
-  (
-    title: 'A quiet minute outside',
-    steps:
-        'Step outside or sit by a window. Notice three sounds around you and let your shoulders relax.',
-  ),
-  (
-    title: 'Set up a restful evening',
-    steps:
-        'Choose a wind-down time. Set aside something comforting to read and dim a nearby light.',
-  ),
-  (
-    title: 'Pause between tasks',
-    steps:
-        'Put your phone aside, take a comfortable seat and give yourself a minute before starting your next task.',
-  ),
+
+List<_Idea> _care(AppLocalizations l) => [
+  (title: l.todayIdeaCareOutsideTitle, steps: l.todayIdeaCareOutsideSteps),
+  (title: l.todayIdeaCareEveningTitle, steps: l.todayIdeaCareEveningSteps),
+  (title: l.todayIdeaCarePauseTitle, steps: l.todayIdeaCarePauseSteps),
 ];
 
 class DailyPlan extends StatelessWidget {
@@ -103,8 +50,10 @@ class DailyPlan extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = l10nOf(context);
     final energy = state.energyFor(date);
-    final meals = _meals.take(switch (state.foodStyle) {
+    final care = _care(l);
+    final meals = _meals(l).take(switch (state.foodStyle) {
       'Vegan' => 4,
       'Vegetarian' => 5,
       _ => 6,
@@ -123,42 +72,42 @@ class DailyPlan extends StatelessWidget {
       Phase.follicular || Phase.ovulation => 3,
       _ => 2,
     };
-    final moves = _moves[(energy ?? defaultEnergy) - 1];
+    final moves = _moves(l)[(energy ?? defaultEnergy) - 1];
     final rows = [
       (
         'move',
-        'Move · ${state.moveMinutes} min',
+        l.todayPlanMove(state.moveMinutes),
         PhosphorIconsRegular.personSimpleWalk,
         moves[index('move', moves.length)],
       ),
-      ('meal1', 'Meal idea', PhosphorIconsRegular.forkKnife, meals[first]),
-      ('meal2', 'Meal idea', PhosphorIconsRegular.forkKnife, meals[second]),
+      ('meal1', l.todayPlanMeal, PhosphorIconsRegular.forkKnife, meals[first]),
+      ('meal2', l.todayPlanMeal, PhosphorIconsRegular.forkKnife, meals[second]),
       (
         'care',
-        'Self-care',
+        l.todayPlanCare,
         PhosphorIconsRegular.flowerLotus,
-        _care[index('care', _care.length)],
+        care[index('care', care.length)],
       ),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Your daily plan', style: AppText.headline),
+        Text(l.todayPlanTitle, style: AppText.headline),
         const SizedBox(height: AppSpacing.md),
         LumaCard(
           highlighted: true,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('How is your energy?', style: AppText.titleSmall),
+              Text(l.todayPlanEnergyQ, style: AppText.titleSmall),
               const SizedBox(height: AppSpacing.sm),
               Wrap(
                 spacing: AppSpacing.sm,
                 children: [
                   for (final (id, label) in [
-                    (1, 'Low'),
-                    (2, 'Steady'),
-                    (3, 'High'),
+                    (1, l.todayPlanLow),
+                    (2, l.todayPlanSteady),
+                    (3, l.todayPlanHigh),
                   ])
                     ChoiceChip(
                       label: Text(label),
@@ -190,7 +139,7 @@ class DailyPlan extends StatelessWidget {
                   title: Text(idea.title, style: AppText.titleSmall),
                   subtitle: Text(label, style: AppText.bodySmall),
                   trailing: IconButton(
-                    tooltip: 'Swap ${idea.title}',
+                    tooltip: l.todayPlanSwap(idea.title),
                     icon: const Icon(PhosphorIconsRegular.arrowsHorizontal),
                     onPressed: () => state.swapPlan(date, id),
                   ),
@@ -212,10 +161,7 @@ class DailyPlan extends StatelessWidget {
                             Text(idea.steps, style: AppText.body),
                             if (id == 'move') ...[
                               const SizedBox(height: AppSpacing.md),
-                              Text(
-                                'Stop if anything hurts.',
-                                style: AppText.bodySmall,
-                              ),
+                              Text(l.todayPlanStop, style: AppText.bodySmall),
                             ],
                             const SizedBox(height: AppSpacing.xl),
                             FilledButton(
@@ -225,8 +171,8 @@ class DailyPlan extends StatelessWidget {
                               },
                               child: Text(
                                 state.planDone(date, id)
-                                    ? 'Mark as unfinished'
-                                    : 'Mark done',
+                                    ? l.todayPlanUndone
+                                    : l.todayPlanDone,
                               ),
                             ),
                           ],

@@ -10,6 +10,7 @@ import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/domain/entities/day_log.dart';
 import 'package:cycle_app/domain/services/cycle_engine.dart';
 import 'package:cycle_app/features/onboarding/presentation/steps/reference_kit.dart';
+import 'package:cycle_app/l10n/l10n.dart';
 
 /// Scrolls when the screen is short.
 class QuestionBody extends StatelessWidget {
@@ -43,15 +44,9 @@ class PrivacyScreen extends StatelessWidget {
   final ValueChanged<bool> onData;
   final ValueChanged<bool> onEstimates;
 
-  static const dataText =
-      'I agree that LUMA processes my health data (periods, symptoms and '
-      'notes) to run the app for me.';
-  static const estimatesText =
-      'I understand that predictions are estimates, not medical advice or '
-      'a method of contraception.';
-
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     Widget fact(String emoji, String text) => Padding(
       padding: const EdgeInsets.symmetric(vertical: 5),
       child: Row(
@@ -68,10 +63,7 @@ class PrivacyScreen extends StatelessWidget {
       children: [
         const RefEmojiArt('shield', size: 140, pink: true),
         const SizedBox(height: 8),
-        const RefHeader(
-          title: 'Your body.\nYour data.',
-          subtitle: 'LUMA is private by design.',
-        ),
+        RefHeader(title: l.onbPrivacyTitle, subtitle: l.onbPrivacySubtitle),
         const SizedBox(height: 18),
         StaggerIn(
           index: 3,
@@ -80,13 +72,9 @@ class PrivacyScreen extends StatelessWidget {
             decoration: refCard(),
             child: Column(
               children: [
-                fact('locked', 'Your entries are saved on this phone.'),
-                fact(
-                  'eyes',
-                  'Nothing is shared unless you ask the assistant, and we '
-                      'ask you first.',
-                ),
-                fact('wastebasket', 'Delete everything anytime in Settings.'),
+                fact('locked', l.onbPrivacyFactPhone),
+                fact('eyes', l.onbPrivacyFactShare),
+                fact('wastebasket', l.onbPrivacyFactDelete),
               ],
             ),
           ),
@@ -96,9 +84,13 @@ class PrivacyScreen extends StatelessWidget {
           index: 4,
           child: Column(
             children: [
-              RefConsentRow(text: dataText, value: data, onChanged: onData),
               RefConsentRow(
-                text: estimatesText,
+                text: l.onbPrivacyData,
+                value: data,
+                onChanged: onData,
+              ),
+              RefConsentRow(
+                text: l.onbPrivacyEstimates,
                 value: estimates,
                 onChanged: onEstimates,
               ),
@@ -107,7 +99,7 @@ class PrivacyScreen extends StatelessWidget {
         ),
         if (!(data && estimates))
           LumaPressable(
-            semanticLabel: 'Accept all',
+            semanticLabel: l.onbAcceptAll,
             onPressed: () {
               onData(true);
               onEstimates(true);
@@ -116,7 +108,7 @@ class PrivacyScreen extends StatelessWidget {
               padding: const EdgeInsets.all(10),
               child: ExcludeSemantics(
                 child: Text(
-                  'Accept all',
+                  l.onbAcceptAll,
                   style: RefText.label.copyWith(
                     color: RefColors.rose,
                     fontWeight: FontWeight.w700,
@@ -144,20 +136,18 @@ class NameScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return QuestionBody(
       children: [
         const RefEmojiArt('hibiscus', size: 150),
         const SizedBox(height: 12),
-        const RefHeader(
-          title: 'What should we\ncall you?',
-          subtitle: 'Optional. Your name stays inside the app.',
-        ),
+        RefHeader(title: l.onbNameTitle, subtitle: l.onbNameSubtitle),
         const SizedBox(height: 24),
         StaggerIn(
           index: 3,
           child: RefTextField(
             controller: controller,
-            hint: 'First name or nickname',
+            hint: l.onbNameHint,
             onSubmitted: onSubmitted,
           ),
         ),
@@ -221,7 +211,7 @@ class _GreetScreenState extends State<GreetScreen> {
                   header: true,
                   liveRegion: true,
                   child: Text(
-                    'Nice to meet you,\n${widget.name.trim()}!',
+                    context.l10n.onbGreet(widget.name.trim()),
                     textAlign: TextAlign.center,
                     style: RefText.title.copyWith(fontSize: 32),
                   ),
@@ -237,8 +227,10 @@ class _GreetScreenState extends State<GreetScreen> {
 
 // Single choice list ---------------------------------------------------------
 
+/// [value] is what gets stored (English); [label] is what is shown.
 typedef RefChoice = ({
   String value,
+  String label,
   String? subtitle,
   String? detail,
   String? emoji,
@@ -246,10 +238,17 @@ typedef RefChoice = ({
 
 RefChoice refChoice(
   String value, {
+  String? label,
   String? subtitle,
   String? detail,
   String? emoji,
-}) => (value: value, subtitle: subtitle, detail: detail, emoji: emoji);
+}) => (
+  value: value,
+  label: label ?? value,
+  subtitle: subtitle,
+  detail: detail,
+  emoji: emoji,
+);
 
 /// A question with one answer from a list (trying, regularity).
 class ChoiceScreen extends StatelessWidget {
@@ -283,7 +282,7 @@ class ChoiceScreen extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: RefChoiceTile(
-                label: choices[i].value,
+                label: choices[i].label,
                 subtitle: choices[i].subtitle,
                 detail: choices[i].detail,
                 emoji: choices[i].emoji,
@@ -312,14 +311,12 @@ class DueDateScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final today = dateOnly(DateTime.now());
+    final l = context.l10n;
     return QuestionBody(
       children: [
         const RefEmojiArt('baby', size: 160),
         const SizedBox(height: 12),
-        const RefHeader(
-          title: 'When is your\ndue date?',
-          subtitle: 'The date your doctor or midwife\ngave you.',
-        ),
+        RefHeader(title: l.onbDueTitle, subtitle: l.onbDueSubtitle),
         const SizedBox(height: 24),
         StaggerIn(
           index: 3,
@@ -327,8 +324,8 @@ class DueDateScreen extends StatelessWidget {
             value: value,
             firstDate: addDays(today, -35),
             lastDate: addDays(today, 310),
-            placeholder: 'Choose your due date',
-            sheetTitle: 'Your due date',
+            placeholder: l.onbDuePlaceholder,
+            sheetTitle: l.onbDueSheetTitle,
             onChanged: onChanged,
           ),
         ),
@@ -355,9 +352,9 @@ class PeriodLengthScreen extends StatelessWidget {
       children: [
         const RefEmojiArt('drop', size: 160),
         const SizedBox(height: 12),
-        const RefHeader(
-          title: 'How long does\nyour period last?',
-          subtitle: 'Count the days with any bleeding.',
+        RefHeader(
+          title: context.l10n.onbPeriodLengthTitle,
+          subtitle: context.l10n.onbPeriodLengthSubtitle,
         ),
         const SizedBox(height: 20),
         StaggerIn(
@@ -403,13 +400,12 @@ class FeelScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final first = name.trim();
+    final l = context.l10n;
     return QuestionBody(
       children: [
         RefHeader(
-          title: first.isEmpty
-              ? 'How do you\nfeel today?'
-              : '$first, how do\nyou feel today?',
-          subtitle: 'Pick any. This becomes your first log.',
+          title: first.isEmpty ? l.onbFeelTitle : l.onbFeelTitleNamed(first),
+          subtitle: l.onbFeelSubtitle,
         ),
         const SizedBox(height: 22),
         StaggerIn(
@@ -417,11 +413,29 @@ class FeelScreen extends StatelessWidget {
           child: LayoutBuilder(
             builder: (context, constraints) {
               const gap = 10.0;
-              final columns = MediaQuery.textScalerOf(context).scale(14) > 20
-                  ? 2
-                  : 3;
-              final width =
+              final scaler = MediaQuery.textScalerOf(context);
+              // Three across, unless big text or a long word (German
+              // "Rückenschmerzen") would have to shrink a lot to fit.
+              double widthFor(int columns) =>
                   (constraints.maxWidth - gap * (columns - 1)) / columns;
+              final style = DefaultTextStyle.of(context).style
+                  .merge(RefText.label);
+              var longest = 0.0;
+              for (final s in symptomList) {
+                for (final word in symptomLabel(l, s).split(' ')) {
+                  final p = TextPainter(
+                    text: TextSpan(text: word, style: style),
+                    textDirection: Directionality.of(context),
+                    textScaler: scaler,
+                  )..layout();
+                  if (p.width > longest) longest = p.width;
+                  p.dispose();
+                }
+              }
+              // Card inner width: 8 px padding on each side.
+              final fitsThree = longest * 0.8 <= widthFor(3) - 16;
+              final columns = scaler.scale(14) > 20 || !fitsThree ? 2 : 3;
+              final width = widthFor(columns);
               return Wrap(
                 spacing: gap,
                 runSpacing: gap + 2,
@@ -430,7 +444,7 @@ class FeelScreen extends StatelessWidget {
                     SizedBox(
                       width: width,
                       child: RefOptionCard(
-                        label: s,
+                        label: symptomLabel(l, s),
                         icon: LumaEmoji(_emoji[s] ?? 'sparkles', size: 40),
                         selected: selected.contains(s),
                         height: 104,

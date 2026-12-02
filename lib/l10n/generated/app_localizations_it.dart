@@ -1,0 +1,2338 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Italian (`it`).
+class AppLocalizationsIt extends AppLocalizations {
+  AppLocalizationsIt([String locale = 'it']) : super(locale);
+
+  @override
+  String get advTitle => 'Consigli del giorno';
+
+  @override
+  String get advSubtitle =>
+      'Letture brevi e chiare sul tuo ciclo e sul tuo corpo.';
+
+  @override
+  String get advSearchHint => 'Cerca articoli';
+
+  @override
+  String get advClearSearch => 'Cancella ricerca';
+
+  @override
+  String get advAll => 'Tutti';
+
+  @override
+  String get advSaved => 'Salvati';
+
+  @override
+  String get advGettingStarted => 'Per iniziare';
+
+  @override
+  String get advSeeAll => 'Vedi tutti';
+
+  @override
+  String advSeeAllIn(String section) {
+    return 'Vedi tutti in $section';
+  }
+
+  @override
+  String advFeatured(String category) {
+    return 'In evidenza · $category';
+  }
+
+  @override
+  String advFeaturedLabel(String title) {
+    return 'In evidenza: $title';
+  }
+
+  @override
+  String get advRead => 'Leggi';
+
+  @override
+  String advReadingTime(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes min di lettura',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String advReadingTimeLong(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minuti di lettura',
+      one: '1 minuto di lettura',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String advArticleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count articoli',
+      one: '1 articolo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String advNoMatchTitle(String query) {
+    return 'Nessun articolo corrisponde a «$query».';
+  }
+
+  @override
+  String get advNoMatchHint =>
+      'Prova un\'altra parola, come crampi, sonno o ovulazione.';
+
+  @override
+  String get advSavedEmptyTitle => 'Ancora niente di salvato.';
+
+  @override
+  String get advSavedEmptyHint =>
+      'Tocca il segnalibro in alto in un articolo per tenerlo qui per dopo.';
+
+  @override
+  String get advSaveArticle => 'Salva articolo';
+
+  @override
+  String get advRemoveSaved => 'Rimuovi dai salvati';
+
+  @override
+  String get advDoctorTitle => 'Quando rivolgersi a un medico';
+
+  @override
+  String get advSources => 'Fonti';
+
+  @override
+  String get advEducationNote =>
+      'Solo a scopo informativo, non è un consiglio medico. Se qualcosa ti preoccupa, parlane con un medico o un\'infermiera.';
+
+  @override
+  String get advKeepReading => 'Continua a leggere';
+
+  @override
+  String get advCatCycle => 'Il tuo ciclo';
+
+  @override
+  String get advCatPeriods => 'Mestruazioni';
+
+  @override
+  String get advCatSymptoms => 'Sintomi e corpo';
+
+  @override
+  String get advCatFertility => 'Fertilità e concepimento';
+
+  @override
+  String get advCatPregnancy => 'Gravidanza: le basi';
+
+  @override
+  String get advCatMind => 'Mente e umore';
+
+  @override
+  String get advCatNutrition => 'Alimentazione e movimento';
+
+  @override
+  String get advCatApp => 'Usare LUMA';
+
+  @override
+  String get appName => 'LUMA';
+
+  @override
+  String get commonContinue => 'Continua';
+
+  @override
+  String get commonDone => 'Fatto';
+
+  @override
+  String get commonCancel => 'Annulla';
+
+  @override
+  String get commonSave => 'Salva';
+
+  @override
+  String get commonBack => 'Indietro';
+
+  @override
+  String get commonClose => 'Chiudi';
+
+  @override
+  String get commonSkipForNow => 'Salta per ora';
+
+  @override
+  String get commonGotIt => 'Capito';
+
+  @override
+  String get commonTryAgain => 'Riprova.';
+
+  @override
+  String get commonToday => 'Oggi';
+
+  @override
+  String get settingsLanguage => 'Lingua';
+
+  @override
+  String get settingsLanguageSystem => 'Lingua del telefono';
+
+  @override
+  String get settingsLanguageSheetTitle => 'Scegli la tua lingua';
+
+  @override
+  String settingsLanguageSystemHint(String language) {
+    return 'Segue il telefono: $language';
+  }
+
+  @override
+  String get logPrevDay => 'Giorno precedente';
+
+  @override
+  String get logNextDay => 'Giorno successivo';
+
+  @override
+  String logCycleDay(int day) {
+    return 'Giorno $day del ciclo';
+  }
+
+  @override
+  String get logSearchHint => 'Cerca sintomi, umore, test…';
+
+  @override
+  String get logSearchClear => 'Cancella ricerca';
+
+  @override
+  String logNoMatch(String query) {
+    return 'Nessun risultato per «$query». Prova un’altra parola.';
+  }
+
+  @override
+  String get logCategories => 'Categorie';
+
+  @override
+  String get logEdit => 'Modifica';
+
+  @override
+  String get logEditCategories => 'Modifica categorie';
+
+  @override
+  String get logSaveDay => 'Salva la giornata';
+
+  @override
+  String get logSavedToday => 'Salvato per oggi.';
+
+  @override
+  String logSavedOn(String date) {
+    return 'Salvato: $date.';
+  }
+
+  @override
+  String get logSaveDayError => 'Impossibile salvare questa giornata. Riprova.';
+
+  @override
+  String get logSaveStorageError =>
+      'Impossibile salvare. Forse il telefono ha poco spazio. Libera un po’ di spazio e riprova.';
+
+  @override
+  String get logCatPeriod => 'Mestruazioni';
+
+  @override
+  String get logCatMood => 'Umore';
+
+  @override
+  String get logCatSymptoms => 'Sintomi';
+
+  @override
+  String get logCatDischarge => 'Perdite vaginali';
+
+  @override
+  String get logCatSex => 'Sesso e desiderio';
+
+  @override
+  String get logCatActivity => 'Attività fisica';
+
+  @override
+  String get logCatTests => 'Test';
+
+  @override
+  String get logCatPills => 'Pillole';
+
+  @override
+  String get logCatWater => 'Acqua';
+
+  @override
+  String get logCatWeight => 'Peso';
+
+  @override
+  String get logCatTemperature => 'Temperatura basale';
+
+  @override
+  String get logCatNotes => 'Note';
+
+  @override
+  String get logKwPeriod => 'flusso inizio sanguinamento ciclo';
+
+  @override
+  String get logKwWater => 'bere bicchieri';
+
+  @override
+  String get logKwWeight => 'kg lb';
+
+  @override
+  String get logKwTemperature => 'temperatura corporea';
+
+  @override
+  String get logKwTests => 'ovulazione gravidanza test';
+
+  @override
+  String get logKwPills => 'aggiungi pillola anticoncezionale';
+
+  @override
+  String get logPeriodStarted => 'Mestruazioni iniziate in questo giorno';
+
+  @override
+  String get logOvulationTest => 'Risultato del test di ovulazione';
+
+  @override
+  String get logPregnancyTest => 'Risultato del test di gravidanza';
+
+  @override
+  String get logWaterServing => '1 bicchiere = 250 ml';
+
+  @override
+  String get logWaterLess => 'Un bicchiere in meno';
+
+  @override
+  String get logWaterMore => 'Un bicchiere in più';
+
+  @override
+  String logWaterGoal(int goal) {
+    String _temp0 = intl.Intl.pluralLogic(
+      goal,
+      locale: localeName,
+      other: '/ $goal bicchieri',
+      one: '/ 1 bicchiere',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String logWaterValue(int count, int goal) {
+    String _temp0 = intl.Intl.pluralLogic(
+      goal,
+      locale: localeName,
+      other: '$count su $goal bicchieri',
+      one: '$count su 1 bicchiere',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get logWeightPrompt => 'Registra il tuo peso';
+
+  @override
+  String get logWeightPicker => 'Il tuo peso';
+
+  @override
+  String get logTempPrompt => 'Registra la tua temperatura';
+
+  @override
+  String get logClearWeight => 'Cancella il peso';
+
+  @override
+  String get logEditWeight => 'Modifica il peso';
+
+  @override
+  String get logClearTemp => 'Cancella la temperatura basale';
+
+  @override
+  String get logEditTemp => 'Modifica la temperatura basale';
+
+  @override
+  String get logUnitKg => 'kg';
+
+  @override
+  String get logUnitLb => 'lb';
+
+  @override
+  String get logBirthControl => 'Pillola anticoncezionale';
+
+  @override
+  String get logOtherPills => 'Altre pillole';
+
+  @override
+  String get logAddPill => 'Aggiungi pillola';
+
+  @override
+  String get logEditPills => 'Modifica pillole';
+
+  @override
+  String get logNotesHintToday => 'Qualcos’altro su oggi?';
+
+  @override
+  String get logNotesHintDay => 'Qualcos’altro su questo giorno?';
+
+  @override
+  String get logLayoutHint =>
+      'Trascina per riordinare. Disattiva ciò che non registri.';
+
+  @override
+  String logReorder(String category) {
+    return 'Sposta $category';
+  }
+
+  @override
+  String get logAlwaysOn => 'Sempre attivo';
+
+  @override
+  String logShowCategory(String category) {
+    return 'Mostra $category';
+  }
+
+  @override
+  String get logResetDefault => 'Ripristina l’ordine';
+
+  @override
+  String get logPillsHint =>
+      'Vitamine, ferro, antidolorifici… Aggiungi quelli che prendi, poi spuntali nel diario.';
+
+  @override
+  String get logPillName => 'Nome della pillola';
+
+  @override
+  String get logPillDuplicate => 'Questa pillola è già nella tua lista.';
+
+  @override
+  String get logNoPills => 'Ancora nessuna pillola.';
+
+  @override
+  String logRemovePill(String pill) {
+    return 'Rimuovi $pill';
+  }
+
+  @override
+  String get lblMoodCalm => 'Calma';
+
+  @override
+  String get lblMoodHappy => 'Felice';
+
+  @override
+  String get lblMoodEnergetic => 'Piena di energia';
+
+  @override
+  String get lblMoodLow => 'Giù di morale';
+
+  @override
+  String get lblMoodIrritable => 'Irritabile';
+
+  @override
+  String get lblMoodAnxious => 'Ansiosa';
+
+  @override
+  String get lblMoodSensitive => 'Sensibile';
+
+  @override
+  String get lblMoodSwings => 'Sbalzi d’umore';
+
+  @override
+  String get lblSymNone => 'Tutto bene';
+
+  @override
+  String get lblSymCramps => 'Crampi';
+
+  @override
+  String get lblSymHeadache => 'Mal di testa';
+
+  @override
+  String get lblSymBloating => 'Gonfiore';
+
+  @override
+  String get lblSymFatigue => 'Stanchezza';
+
+  @override
+  String get lblSymAcne => 'Acne';
+
+  @override
+  String get lblSymBackPain => 'Mal di schiena';
+
+  @override
+  String get lblSymNausea => 'Nausea';
+
+  @override
+  String get lblSymCravings => 'Voglie';
+
+  @override
+  String get lblSymTenderBreasts => 'Seno dolorante';
+
+  @override
+  String get lblSymAbdominalPain => 'Dolore addominale';
+
+  @override
+  String get lblSymInsomnia => 'Insonnia';
+
+  @override
+  String get lblSymDizziness => 'Vertigini';
+
+  @override
+  String get lblSymDiarrhea => 'Diarrea';
+
+  @override
+  String get lblSymConstipation => 'Stitichezza';
+
+  @override
+  String get lblSymJointPain => 'Dolori articolari';
+
+  @override
+  String get lblFlowNone => 'Nessuno';
+
+  @override
+  String get lblFlowLight => 'Leggero';
+
+  @override
+  String get lblFlowMedium => 'Medio';
+
+  @override
+  String get lblFlowHeavy => 'Abbondante';
+
+  @override
+  String get lblDisNone => 'Nessuna perdita';
+
+  @override
+  String get lblDisCreamy => 'Cremose';
+
+  @override
+  String get lblDisWatery => 'Acquose';
+
+  @override
+  String get lblDisSticky => 'Appiccicose';
+
+  @override
+  String get lblDisEggWhite => 'Albume d’uovo';
+
+  @override
+  String get lblDisSpotting => 'Spotting';
+
+  @override
+  String get lblDisUnusual => 'Insolite';
+
+  @override
+  String get lblSexNone => 'Nessun rapporto';
+
+  @override
+  String get lblSexProtected => 'Rapporto protetto';
+
+  @override
+  String get lblSexUnprotected => 'Rapporto non protetto';
+
+  @override
+  String get lblSexMasturbation => 'Masturbazione';
+
+  @override
+  String get lblSexHighDrive => 'Libido alta';
+
+  @override
+  String get lblSexNeutralDrive => 'Libido nella norma';
+
+  @override
+  String get lblSexLowDrive => 'Libido bassa';
+
+  @override
+  String get lblActNone => 'Nessuno sport';
+
+  @override
+  String get lblActWalking => 'Camminata';
+
+  @override
+  String get lblActYoga => 'Yoga';
+
+  @override
+  String get lblActGym => 'Palestra';
+
+  @override
+  String get lblActRunning => 'Corsa';
+
+  @override
+  String get lblActCycling => 'Ciclismo';
+
+  @override
+  String get lblActSwimming => 'Nuoto';
+
+  @override
+  String get lblActDancing => 'Danza';
+
+  @override
+  String get lblActTeamSports => 'Sport di squadra';
+
+  @override
+  String get lblPillOnTime => 'Presa in orario';
+
+  @override
+  String get lblPillLate => 'Presa in ritardo';
+
+  @override
+  String get lblPillMissed => 'Dimenticata';
+
+  @override
+  String get lblTestPositive => 'Positivo';
+
+  @override
+  String get lblTestNegative => 'Negativo';
+
+  @override
+  String get lblTestUnclear => 'Non chiaro';
+
+  @override
+  String get lblTestFaintLine => 'Linea debole';
+
+  @override
+  String get lblGoalTrack => 'Seguire il mio ciclo';
+
+  @override
+  String get lblGoalBody => 'Capire la mia energia';
+
+  @override
+  String get lblGoalTrying => 'Cerco una gravidanza';
+
+  @override
+  String get lblGoalPregnancy => 'Seguire la mia gravidanza';
+
+  @override
+  String get lblHealthTrack => 'Seguire il mio ciclo';
+
+  @override
+  String get lblHealthSymptoms => 'Capire i miei sintomi';
+
+  @override
+  String get lblHealthLearn => 'Conoscere la mia salute';
+
+  @override
+  String get lblHealthPregnancy => 'Pianificare una gravidanza';
+
+  @override
+  String get lblFocusCycle => 'Monitoraggio del ciclo';
+
+  @override
+  String get lblFocusSymptoms => 'Analisi dei sintomi';
+
+  @override
+  String get lblFocusPregnancy => 'La mia gravidanza';
+
+  @override
+  String get lblPatternRegular => 'Regolare';
+
+  @override
+  String get lblPatternIrregular => 'Irregolare';
+
+  @override
+  String get lblPatternNone => 'Niente ciclo al momento';
+
+  @override
+  String get onbGetStarted => 'Inizia';
+
+  @override
+  String get onbIAgree => 'Accetto';
+
+  @override
+  String get onbGoToDashboard => 'Vai alla mia pagina';
+
+  @override
+  String get onbSkipDontRemember => 'Non ricordo';
+
+  @override
+  String get onbSkipNotSure => 'Non sono sicura';
+
+  @override
+  String get onbSkipFeelGood => 'Oggi sto bene';
+
+  @override
+  String get onbSaveError =>
+      'Non è stato possibile salvare le tue risposte. Riprova.';
+
+  @override
+  String get onbWelcomeTagline => 'Conosci il tuo corpo.\nAma il tuo percorso.';
+
+  @override
+  String get onbWelcomeSubtitle =>
+      'Segui il tuo ciclo, capisci\nla tua salute e sentiti al meglio.';
+
+  @override
+  String get onbPrivacyTitle => 'Il tuo corpo.\nI tuoi dati.';
+
+  @override
+  String get onbPrivacySubtitle => 'LUMA è privata fin dalla progettazione.';
+
+  @override
+  String get onbPrivacyFactPhone =>
+      'I tuoi dati restano salvati su questo telefono.';
+
+  @override
+  String get onbPrivacyFactShare =>
+      'Non condividiamo nulla, a meno che tu non chieda all’assistente, e prima te lo chiediamo.';
+
+  @override
+  String get onbPrivacyFactDelete =>
+      'Cancella tutto quando vuoi nelle Impostazioni.';
+
+  @override
+  String get onbPrivacyData =>
+      'Accetto che LUMA tratti i miei dati sulla salute (mestruazioni, sintomi e note) per far funzionare l’app per me.';
+
+  @override
+  String get onbPrivacyEstimates =>
+      'Capisco che le previsioni sono stime, non consigli medici né un metodo contraccettivo.';
+
+  @override
+  String get onbAcceptAll => 'Accetta tutto';
+
+  @override
+  String get onbNameTitle => 'Come vuoi\nche ti chiamiamo?';
+
+  @override
+  String get onbNameSubtitle => 'Facoltativo. Il tuo nome resta nell’app.';
+
+  @override
+  String get onbNameHint => 'Nome o soprannome';
+
+  @override
+  String onbGreet(String name) {
+    return 'Piacere di conoscerti,\n$name!';
+  }
+
+  @override
+  String get onbFocusTitle => 'Su cosa vuoi\nconcentrarti?';
+
+  @override
+  String get onbFocusSubtitle => 'Puoi sempre cambiarlo in seguito.';
+
+  @override
+  String get onbFocusCycle => 'Il mio\nciclo';
+
+  @override
+  String get onbFocusSymptoms => 'I miei\nsintomi';
+
+  @override
+  String get onbFocusPregnancy => 'La mia\ngravidanza';
+
+  @override
+  String get onbGoalsTitle => 'Quali sono i tuoi\nobiettivi di salute?';
+
+  @override
+  String get onbGoalsSubtitle => 'Scegli ciò che conta per te.';
+
+  @override
+  String get onbGoalTrack => 'Seguire\nil mio ciclo';
+
+  @override
+  String get onbGoalSymptoms => 'Capire\ni miei sintomi';
+
+  @override
+  String get onbGoalLearn => 'Conoscere\nla mia salute';
+
+  @override
+  String get onbGoalPregnancy => 'Pianificare\nuna gravidanza';
+
+  @override
+  String get onbFeelingTitle => 'Come ti senti\nall’idea di provarci?';
+
+  @override
+  String get onbFeelingSubtitle =>
+      'Ogni risposta va bene. Ci aiuta a scegliere il tono giusto.';
+
+  @override
+  String get onbFeelingExcited => 'Emozionata';
+
+  @override
+  String get onbFeelingExcitedDetail =>
+      'Che bello. Ti mostreremo le stime della tua finestra fertile e ti spiegheremo ogni fase man mano.';
+
+  @override
+  String get onbFeelingUnsure => 'Un po’ incerta';
+
+  @override
+  String get onbFeelingUnsureDetail =>
+      'È molto comune. Terremo tutto semplice e ti spiegheremo cosa significa ogni giorno del tuo ciclo.';
+
+  @override
+  String get onbFeelingWorried => 'Preoccupata o stressata';
+
+  @override
+  String get onbFeelingWorriedDetail =>
+      'Non sei sola. Lo stress è comune quando ci si prova. LUMA punta su informazioni chiare e serene.';
+
+  @override
+  String get onbFeelingMixed => 'Sentimenti contrastanti';
+
+  @override
+  String get onbFeelingMixedDetail =>
+      'È tutto valido. Puoi registrare come ti senti ogni giorno e vedere come cambia con il ciclo.';
+
+  @override
+  String get onbTimingTitle => 'Quando vorresti\nrimanere incinta?';
+
+  @override
+  String get onbTimingAsap => 'Il prima possibile';
+
+  @override
+  String get onbTimingNoRush => 'Nessuna fretta, mi informo';
+
+  @override
+  String get onbDurationTitle => 'Da quanto tempo\nci stai provando?';
+
+  @override
+  String get onbDurationStarting => 'Ho appena iniziato';
+
+  @override
+  String get onbDurationUnder3 => 'Meno di 3 mesi';
+
+  @override
+  String get onbDuration3to6 => 'Da 3 a 6 mesi';
+
+  @override
+  String get onbDuration6to12 => 'Da 6 a 12 mesi';
+
+  @override
+  String get onbDurationOverYear => 'Più di un anno';
+
+  @override
+  String get onbDueTitle => 'Qual è la data\npresunta del parto?';
+
+  @override
+  String get onbDueSubtitle =>
+      'La data indicata dal tuo medico\no dalla tua ostetrica.';
+
+  @override
+  String get onbDuePlaceholder => 'Scegli la data del parto';
+
+  @override
+  String get onbDueSheetTitle => 'La data del parto';
+
+  @override
+  String get onbRegularTitle => 'Il tuo ciclo\nè regolare?';
+
+  @override
+  String get onbRegularSubtitle =>
+      'Questo cambia quanto ci fidiamo\ndelle stime.';
+
+  @override
+  String get onbRegularRegularHint => 'Più o meno la stessa durata ogni volta';
+
+  @override
+  String get onbRegularRegularDetail =>
+      'Ottimo. Possiamo stimare le prossime mestruazioni dalla durata del tuo ciclo, e la stima migliora man mano che registri.';
+
+  @override
+  String get onbRegularIrregularHint =>
+      'La durata cambia di più di qualche giorno';
+
+  @override
+  String get onbRegularIrregularDetail =>
+      'All’inizio saremo cauti con le previsioni e impareremo il tuo ritmo dalle mestruazioni che registri.';
+
+  @override
+  String get onbRegularNoneHint =>
+      'Per esempio dopo il parto o con alcuni farmaci';
+
+  @override
+  String get onbRegularNoneDetail =>
+      'Nessun problema. Puoi comunque registrare come ti senti e aggiungere le mestruazioni quando arrivano.';
+
+  @override
+  String get onbLastTitle =>
+      'Quando sono iniziate le\ntue ultime mestruazioni?';
+
+  @override
+  String get onbLastSubtitle =>
+      'Ci aiuta a stimare\nle tue prossime mestruazioni.';
+
+  @override
+  String get onbLastPlaceholder => 'Scegli una data';
+
+  @override
+  String get onbLastSheetTitle => 'Primo giorno delle ultime mestruazioni';
+
+  @override
+  String get onbPeriodLengthTitle => 'Quanto durano le\ntue mestruazioni?';
+
+  @override
+  String get onbPeriodLengthSubtitle =>
+      'Conta i giorni con qualsiasi perdita di sangue.';
+
+  @override
+  String get onbCycleLengthTitle => 'Quanto dura\nil tuo ciclo?';
+
+  @override
+  String get onbCycleLengthSubtitle =>
+      'In media, un ciclo dura\ntra 21 e 35 giorni.';
+
+  @override
+  String get onbFeelTitle => 'Come ti senti\noggi?';
+
+  @override
+  String onbFeelTitleNamed(String name) {
+    return '$name, come ti\nsenti oggi?';
+  }
+
+  @override
+  String get onbFeelSubtitle =>
+      'Scegli quelli che vuoi. Sarà la tua prima registrazione.';
+
+  @override
+  String get onbRemindersTitle => 'Vuoi dei promemoria\ndelicati?';
+
+  @override
+  String get onbRemindersSubtitle =>
+      'Resta aggiornata sul tuo ciclo\ne sul tuo benessere quotidiano.';
+
+  @override
+  String get onbRemindersToggle => 'Attiva le notifiche';
+
+  @override
+  String get onbRemindersFooter =>
+      'Puoi cambiarlo quando vuoi\nnelle Impostazioni.';
+
+  @override
+  String get onbAssistantTitle =>
+      'Le tue domande sulla salute,\ncon risposte premurose.';
+
+  @override
+  String get onbAssistantSubtitle =>
+      'Spiegazioni personalizzate\ne informazioni affidabili.';
+
+  @override
+  String get onbAskTry => 'Prova a chiedere:';
+
+  @override
+  String get onbAskTired => '«Perché mi sento stanca?»';
+
+  @override
+  String get onbAskNormal => '«Cos’è normale durante il ciclo?»';
+
+  @override
+  String get onbAllSetTitle => 'Tutto pronto!';
+
+  @override
+  String get onbAllSetBody =>
+      'Benvenuta in LUMA.\nPrendiamoci cura della tua salute,\ninsieme.';
+
+  @override
+  String onbStepOf(int step, int total) {
+    return 'Passaggio $step di $total';
+  }
+
+  @override
+  String get onbFewerDays => 'Meno giorni';
+
+  @override
+  String get onbMoreDays => 'Più giorni';
+
+  @override
+  String onbDaysUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'giorni',
+      one: 'giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String onbDaysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count giorni',
+      one: '1 giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onbSplashOpening => 'LUMA si sta aprendo';
+
+  @override
+  String get onbSplashTagline => 'Il tuo ciclo, spiegato.';
+
+  @override
+  String get onbSplashErrorTitle => 'Impossibile aprire LUMA';
+
+  @override
+  String get onbSplashErrorBody =>
+      'I tuoi dati sono ancora salvati su questo telefono. Riprova e, se succede ancora, riavvia il telefono.';
+
+  @override
+  String get onbSplashTryAgain => 'Riprova';
+
+  @override
+  String get setTitle => 'Impostazioni';
+
+  @override
+  String get setPremiumActive => 'Attivo';
+
+  @override
+  String get setPremiumSoon => 'In arrivo · Il monitoraggio resta gratuito';
+
+  @override
+  String get setManageSubscription => 'Gestisci abbonamento';
+
+  @override
+  String get setPrivacyPolicy => 'Informativa sulla privacy';
+
+  @override
+  String get setTerms => 'Condizioni d\'uso';
+
+  @override
+  String get setDefaultCycle => 'Durata predefinita del ciclo';
+
+  @override
+  String get setPeriodLength => 'Durata delle mestruazioni';
+
+  @override
+  String get setLengthsHint =>
+      'Si usa finché non hai registrato almeno 2 cicli. Poi si usa la tua media reale.';
+
+  @override
+  String get setDailyPlan => 'Piano giornaliero';
+
+  @override
+  String get setTrackingGoal => 'Obiettivo';
+
+  @override
+  String get setGoalRoutine => 'Creare una routine quotidiana';
+
+  @override
+  String get setTimeToMove => 'Tempo per muoverti';
+
+  @override
+  String setMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get setFoodPreference => 'Preferenza alimentare';
+
+  @override
+  String get setFoodEverything => 'Tutto';
+
+  @override
+  String get setFoodVegetarian => 'Vegetariano';
+
+  @override
+  String get setFoodVegan => 'Vegano';
+
+  @override
+  String get setEnergyMode => 'Modalità energia';
+
+  @override
+  String get setEnergyModeHint =>
+      'Pianifica in base al check-in quotidiano e metti in pausa le stime del ciclo.';
+
+  @override
+  String get setRemindersAllOff => 'Tutti disattivati';
+
+  @override
+  String setRemindersOn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count attivi',
+      one: '1 attivo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get setUnits => 'Unità';
+
+  @override
+  String get setUnitsImperial => 'lb e °F';
+
+  @override
+  String get setUnitsMetric => 'kg e °C';
+
+  @override
+  String get setDataLocal => 'I tuoi dati restano su questo telefono';
+
+  @override
+  String get setDataLocalHint => 'Niente viene caricato o condiviso.';
+
+  @override
+  String get setExport => 'Esporta i miei dati';
+
+  @override
+  String get setExportHint =>
+      'Un foglio di calcolo (CSV) e una copia completa (JSON).';
+
+  @override
+  String get setExportEmpty =>
+      'Ancora niente da esportare. Prima registra un giorno.';
+
+  @override
+  String get setExportSubject => 'I miei dati LUMA';
+
+  @override
+  String get setExportFailed => 'Impossibile aprire la condivisione. Riprova.';
+
+  @override
+  String get setDeleteAll => 'Elimina tutti i miei dati';
+
+  @override
+  String get setDeleteTitle => 'Eliminare tutto?';
+
+  @override
+  String get setDeleteBody =>
+      'Questo elimina tutti i cicli, le registrazioni e le impostazioni da questo telefono. Non si può annullare.';
+
+  @override
+  String get setDeleteConfirm => 'Elimina tutto';
+
+  @override
+  String setFooter(String version) {
+    return 'LUMA $version · Le tue registrazioni sono salvate su questo dispositivo.';
+  }
+
+  @override
+  String get remTitle => 'Promemoria';
+
+  @override
+  String get remIntro =>
+      'Solo quelli che attivi. Niente pubblicità né marketing, mai.';
+
+  @override
+  String get remBlocked =>
+      'Le notifiche di LUMA sono disattivate. Attivale in Impostazioni del telefono → LUMA → Notifiche, poi riprova.';
+
+  @override
+  String get remSectionCycle => 'Il tuo ciclo';
+
+  @override
+  String get remPregnancyPaused =>
+      'I promemoria del ciclo sono in pausa mentre segui la gravidanza.';
+
+  @override
+  String get remPeriodSoon => 'Mestruazioni in arrivo';
+
+  @override
+  String remPeriodSoonHint(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days giorni prima del possibile inizio',
+      one: '1 giorno prima del possibile inizio',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get remPeriodStart => 'Ti sono arrivate le mestruazioni?';
+
+  @override
+  String get remPeriodStartHint => 'Nel giorno più probabile';
+
+  @override
+  String get remFertile => 'Finestra fertile';
+
+  @override
+  String get remFertileOff => 'Richiede le stime (modalità energia attiva)';
+
+  @override
+  String get remFertileHint => 'Quando potrebbe iniziare (stima)';
+
+  @override
+  String get remCycleAt => 'Promemoria del ciclo alle';
+
+  @override
+  String get remSectionDaily => 'Ogni giorno';
+
+  @override
+  String get remDaily => 'Check-in quotidiano';
+
+  @override
+  String remAt(String time) {
+    return 'Alle $time';
+  }
+
+  @override
+  String get remTime => 'Ora';
+
+  @override
+  String get remPill => 'Promemoria pillola';
+
+  @override
+  String get remSectionPrivacy => 'Privacy';
+
+  @override
+  String get remDiscreet => 'Testo discreto';
+
+  @override
+  String get remDiscreetHint =>
+      'La schermata di blocco non dice mai “mestruazioni”.';
+
+  @override
+  String get remFooter =>
+      'I promemoria sono programmati su questo telefono. Niente viene inviato a un server.';
+
+  @override
+  String get remPickTitle => 'Ricordamelo alle';
+
+  @override
+  String remChangeTime(String label, String time) {
+    return '$label $time. Modifica';
+  }
+
+  @override
+  String get remDaysBefore => 'Giorni prima';
+
+  @override
+  String get remOneLess => 'Un giorno in meno';
+
+  @override
+  String get remOneMore => 'Un giorno in più';
+
+  @override
+  String remPreviewLabel(String title, String body) {
+    return 'Anteprima schermata di blocco: $title. $body';
+  }
+
+  @override
+  String get remNow => 'ora';
+
+  @override
+  String get notifDailyTitle => 'Come ti senti oggi?';
+
+  @override
+  String get notifDailyBody =>
+      'Un check-in di 10 secondi aiuta LUMA a conoscere le tue tendenze.';
+
+  @override
+  String get notifDailyQuiet => 'È l\'ora del tuo check-in.';
+
+  @override
+  String get notifPillTitle => 'Promemoria pillola';
+
+  @override
+  String get notifPillBody => 'È ora di prendere la pillola.';
+
+  @override
+  String get notifPillQuiet => 'Il tuo promemoria quotidiano.';
+
+  @override
+  String get notifPeriodSoonTitle =>
+      'Le mestruazioni potrebbero arrivare presto';
+
+  @override
+  String notifPeriodSoonBody(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other:
+          'Potrebbero arrivare tra circa $days giorni. Una stima basata sui tuoi cicli.',
+      one: 'Potrebbero arrivare tra circa 1 giorno. Una stima basata sui tuoi cicli.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifGentle => 'Un piccolo promemoria da LUMA.';
+
+  @override
+  String get notifPeriodStartTitle => 'Ti sono arrivate le mestruazioni?';
+
+  @override
+  String get notifPeriodStartBody =>
+      'Registralo in LUMA e le tue stime si aggiornano subito.';
+
+  @override
+  String get notifQuickCheckIn => 'È l\'ora di un breve check-in.';
+
+  @override
+  String get notifFertileTitle =>
+      'La tua finestra fertile potrebbe iniziare oggi';
+
+  @override
+  String get notifFertileBody => 'Una stima, non un metodo contraccettivo.';
+
+  @override
+  String get notifTrialTitle => 'La tua prova gratuita termina tra 2 giorni';
+
+  @override
+  String get notifTrialBody =>
+      'La tua prova gratuita termina tra 2 giorni. Se annulli prima, non ti verrà addebitato nulla.';
+
+  @override
+  String get notifTrialQuiet =>
+      'Un promemoria sul tuo account. Apri LUMA per i dettagli.';
+
+  @override
+  String get premTitle => 'LUMA Premium';
+
+  @override
+  String get premClose => 'Chiudi Premium';
+
+  @override
+  String get premHeadlineActive => 'Il tuo spazio per capirti meglio';
+
+  @override
+  String get premHeadline => 'Un po\' più di chiarezza,\ncon LUMA Premium';
+
+  @override
+  String get premFree => 'Il monitoraggio del ciclo resta gratuito. Sempre.';
+
+  @override
+  String get premBenefitAi => 'Più spazio per le tue domande';
+
+  @override
+  String get premBenefitAiDetail => 'Conversazioni IA estese · In arrivo';
+
+  @override
+  String get premBenefitInsights => 'Uno sguardo più attento alle tue tendenze';
+
+  @override
+  String get premBenefitInsightsDetail => 'Analisi avanzate · In arrivo';
+
+  @override
+  String get premBenefitReport =>
+      'Un momento per riflettere sulla tua settimana';
+
+  @override
+  String get premBenefitReportDetail => 'Report settimanali IA · In arrivo';
+
+  @override
+  String get premPlannedUsd => 'Piani previsti · USD';
+
+  @override
+  String get premPlannedTag => 'Previsto · USD';
+
+  @override
+  String get premYearly => 'Annuale';
+
+  @override
+  String get premMonthly => 'Mensile';
+
+  @override
+  String premPerYear(String price) {
+    return '$price/anno';
+  }
+
+  @override
+  String premPerMonth(String price) {
+    return '$price/mese';
+  }
+
+  @override
+  String premAboutMonthly(String price) {
+    return 'circa $price/mese';
+  }
+
+  @override
+  String premTrialYear(int days, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days giorni',
+      one: '1 giorno',
+    );
+    return 'Prova gratuita di $_temp0, poi $price/anno. Annulla quando vuoi nelle Impostazioni.';
+  }
+
+  @override
+  String premRenewYear(String price) {
+    return '$price/anno. Si rinnova automaticamente. Annulla quando vuoi nelle Impostazioni.';
+  }
+
+  @override
+  String premTrialMonth(int days, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days giorni',
+      one: '1 giorno',
+    );
+    return 'Prova gratuita di $_temp0, poi $price/mese. Annulla quando vuoi nelle Impostazioni.';
+  }
+
+  @override
+  String premRenewMonth(String price) {
+    return '$price/mese. Si rinnova automaticamente. Annulla quando vuoi nelle Impostazioni.';
+  }
+
+  @override
+  String premPlannedOffer(String price) {
+    return 'Offerta annuale prevista: prova gratuita di 7 giorni, poi $price/anno. Annulla quando vuoi nelle Impostazioni. L\'idoneità è confermata dallo store.';
+  }
+
+  @override
+  String get premSoon =>
+      'Premium arriverà presto. Gli acquisti non sono ancora disponibili.';
+
+  @override
+  String get premActiveNote => 'Premium è attivo sul tuo account.';
+
+  @override
+  String get premActiveButton => 'Premium attivo';
+
+  @override
+  String get premStartTrial => 'Inizia la prova gratuita';
+
+  @override
+  String get premContinue => 'Continua con Premium';
+
+  @override
+  String get premRestore => 'Ripristina acquisti';
+
+  @override
+  String get premRestored => 'Acquisti ripristinati.';
+
+  @override
+  String get premNoSubscription => 'Nessun abbonamento attivo trovato.';
+
+  @override
+  String get premTerms => 'Termini';
+
+  @override
+  String get premPrivacy => 'Privacy';
+
+  @override
+  String get premLinkUnavailable =>
+      'Questa pagina non è ancora disponibile. Riprova più tardi.';
+
+  @override
+  String get premErrProcessing =>
+      'Il tuo acquisto è ancora in elaborazione. Prova a ripristinare gli acquisti tra poco.';
+
+  @override
+  String get premErrNotFound =>
+      'Nessun abbonamento Premium attivo trovato per questo account dello store.';
+
+  @override
+  String get premErrUnreachable =>
+      'Impossibile raggiungere lo store. Controlla la connessione e riprova.';
+
+  @override
+  String get premErrPurchaseFailed =>
+      'Impossibile completare l\'acquisto. Riprova.';
+
+  @override
+  String get premErrRestoreFailed =>
+      'Impossibile ripristinare gli acquisti. Controlla la connessione e riprova.';
+
+  @override
+  String get premErrUnavailable =>
+      'Gli acquisti non sono ancora disponibili su questo dispositivo. Riprova più tardi.';
+
+  @override
+  String get coreEstimate => 'Stima';
+
+  @override
+  String get corePhasePeriod => 'Mestruazioni';
+
+  @override
+  String get corePhaseFollicular => 'Fase follicolare';
+
+  @override
+  String get corePhaseFertile => 'Finestra fertile (stima)';
+
+  @override
+  String get corePhaseOvulation => 'Ovulazione (stima)';
+
+  @override
+  String get corePhaseLuteal => 'Fase luteale';
+
+  @override
+  String get corePeriodStartQuestion => 'Quando sono iniziate le mestruazioni?';
+
+  @override
+  String get coreSavedToday => 'Inizio delle mestruazioni salvato per oggi.';
+
+  @override
+  String coreSavedOn(String date) {
+    return 'Inizio delle mestruazioni salvato per il $date.';
+  }
+
+  @override
+  String get coreSavedOnTime =>
+      'Salvato. Proprio nel giorno stimato. Previsioni aggiornate.';
+
+  @override
+  String coreSavedEarlier(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other:
+          'Salvato. Sono arrivate $days giorni prima del previsto. Previsioni aggiornate.',
+      one: 'Salvato. Sono arrivate 1 giorno prima del previsto. Previsioni aggiornate.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coreSavedLater(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other:
+          'Salvato. Sono arrivate $days giorni dopo il previsto. Previsioni aggiornate.',
+      one: 'Salvato. Sono arrivate 1 giorno dopo il previsto. Previsioni aggiornate.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get coreSaveFailed => 'Impossibile salvare. Riprova.';
+
+  @override
+  String get coreChooseDate => 'Scegli una data';
+
+  @override
+  String coreDateChange(String date) {
+    return 'Data, $date. Modifica';
+  }
+
+  @override
+  String get corePrevMonth => 'Mese precedente';
+
+  @override
+  String get coreNextMonth => 'Mese successivo';
+
+  @override
+  String get coreProgress => 'Avanzamento';
+
+  @override
+  String coreStep(int current, int total) {
+    return 'Passo $current di $total';
+  }
+
+  @override
+  String corePart(int current, int total) {
+    return 'Parte $current di $total';
+  }
+
+  @override
+  String coreDaysUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'giorni',
+      one: 'giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coreDaysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count giorni',
+      one: '1 giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shellToday => 'Oggi';
+
+  @override
+  String get shellCalendar => 'Calendario';
+
+  @override
+  String get shellInsights => 'Analisi';
+
+  @override
+  String get shellAdvice => 'Consigli';
+
+  @override
+  String get shellMessages => 'Messaggi';
+
+  @override
+  String get phasePeriod => 'Mestruazioni';
+
+  @override
+  String get phaseFollicular => 'Fase follicolare';
+
+  @override
+  String get phaseFertile => 'Finestra fertile (stima)';
+
+  @override
+  String get phaseOvulation => 'Ovulazione (stima)';
+
+  @override
+  String get phaseLuteal => 'Fase luteale';
+
+  @override
+  String get phaseShortFertile => 'Finestra fertile';
+
+  @override
+  String get phaseShortOvulation => 'Ovulazione';
+
+  @override
+  String get phaseHintMenstruation =>
+      'Durante le mestruazioni l\'energia è spesso più bassa. Riposo e calore possono alleviare i crampi.';
+
+  @override
+  String get phaseHintFollicular =>
+      'Molte persone sentono più energia ora che gli estrogeni aumentano.';
+
+  @override
+  String get phaseHintFertile =>
+      'Questa è la tua finestra fertile stimata. Non è un metodo contraccettivo.';
+
+  @override
+  String get phaseHintOvulation =>
+      'L\'ovulazione potrebbe avvenire intorno a oggi. È una stima, non un metodo contraccettivo.';
+
+  @override
+  String get phaseHintLuteal =>
+      'L\'energia spesso cala nei giorni prima delle mestruazioni. Andare a letto prima può aiutare.';
+
+  @override
+  String get todayStatusEnergy => 'Organizzati in base alla tua energia';
+
+  @override
+  String get todayStatusNoData =>
+      'Aggiungi le tue ultime mestruazioni per vedere il tuo ciclo';
+
+  @override
+  String todayStatusPeriodDay(int day) {
+    return 'Giorno $day delle mestruazioni';
+  }
+
+  @override
+  String todayStatusRange(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: 'Le mestruazioni potrebbero iniziare tra $from e $to giorni',
+      one: 'Le mestruazioni potrebbero iniziare tra $from e $to giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayStatusInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Le mestruazioni potrebbero iniziare tra $days giorni',
+      one: 'Le mestruazioni potrebbero iniziare tra 1 giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todaySubEstimatedFor(String date) {
+    return 'Stima: $date';
+  }
+
+  @override
+  String get todaySubVaries =>
+      'I tuoi cicli variano, quindi è una finestra, non una data.';
+
+  @override
+  String get todayStatusTomorrow =>
+      'Le mestruazioni potrebbero iniziare domani';
+
+  @override
+  String get todayStatusToday => 'Mestruazioni previste per oggi';
+
+  @override
+  String get todaySubExpectedToday =>
+      'È una stima. Registrale quando iniziano.';
+
+  @override
+  String get todayStatusAnyDay =>
+      'Le mestruazioni possono arrivare da un giorno all\'altro';
+
+  @override
+  String todaySubPastEstimate(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days giorni dopo la stima, ancora nella tua finestra abituale.',
+      one: '1 giorno dopo la stima, ancora nella tua finestra abituale.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayStatusLate(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Le mestruazioni sono in ritardo di $days giorni sulla stima',
+      one: 'Le mestruazioni sono in ritardo di 1 giorno sulla stima',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todaySubLate =>
+      'Stress, viaggi o malattie possono ritardare le mestruazioni. Se potresti essere incinta, un test può dirtelo.';
+
+  @override
+  String get todayEditPeriod => 'Modifica mestruazioni';
+
+  @override
+  String get todayLogPeriodStart => 'Registra l\'inizio';
+
+  @override
+  String get todayLogFeels => 'Registra come ti senti';
+
+  @override
+  String get todaySymptoms => 'Sintomi';
+
+  @override
+  String get todayLogTest => 'Registra test';
+
+  @override
+  String get todayDailyInsights => 'I miei spunti del giorno';
+
+  @override
+  String get todayDailyGuides => 'Guide quotidiane';
+
+  @override
+  String get todayJournal => 'Il mio diario';
+
+  @override
+  String get todayPatterns => 'I miei schemi';
+
+  @override
+  String get todayCycleHistory => 'Storico dei cicli';
+
+  @override
+  String get todayRingDay => 'Giorno';
+
+  @override
+  String get todaySettingsTooltip => 'Impostazioni';
+
+  @override
+  String get todayOpenCalendar => 'Apri calendario';
+
+  @override
+  String get todayEnergyToday => 'Energia di oggi';
+
+  @override
+  String get todayFutureSnack => 'Puoi registrare oggi o i giorni precedenti.';
+
+  @override
+  String get todayFertileEst => 'Finestra fertile (stima)';
+
+  @override
+  String get todayOvulationEst => 'Ovulazione (stima)';
+
+  @override
+  String get todayEstimatesOnly =>
+      'Solo stime. Non è un metodo contraccettivo.';
+
+  @override
+  String todayDayCount(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days giorni',
+      one: '1 giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayConfLearning => 'In apprendimento';
+
+  @override
+  String get todayConfLow => 'Affidabilità bassa';
+
+  @override
+  String get todayConfGood => 'Affidabilità buona';
+
+  @override
+  String get todayConfHigh => 'Affidabilità alta';
+
+  @override
+  String get todayNextPeriod => 'Prossime mestruazioni';
+
+  @override
+  String todayMostLikely(String date) {
+    return 'Più probabile: $date';
+  }
+
+  @override
+  String todayNextSem(
+    String from,
+    String to,
+    String likely,
+    String confidence,
+  ) {
+    return 'Prossime mestruazioni probabili tra il $from e il $to, più probabilmente il $likely. $confidence.';
+  }
+
+  @override
+  String get todayEnergyModeNote =>
+      'La modalità energia è attiva, quindi Oggi non mostra una data precisa.';
+
+  @override
+  String get todayHowEstimate => 'Come facciamo la stima';
+
+  @override
+  String get todayHowLumaEstimates => 'Come stima LUMA';
+
+  @override
+  String todayWhyLearning(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other:
+          'In base alla durata del ciclo impostata ($days giorni). Registra le prossime mestruazioni e LUMA inizierà a imparare il tuo ritmo.',
+      one: 'In base alla durata del ciclo impostata (1 giorno). Registra le prossime mestruazioni e LUMA inizierà a imparare il tuo ritmo.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todaySpanRange(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to giorni',
+      one: '$from–$to giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayWhyVaries(int n, String span) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          'I tuoi ultimi $n cicli sono durati $span, quindi la finestra è più ampia. È normale, e diventerà più precisa man mano che registri.',
+      one:
+          'Il tuo ultimo ciclo è durato $span, quindi la finestra è più ampia. È normale, e diventerà più precisa man mano che registri.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayWhyFewBased(int n, String span) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'In base a $n cicli registrati ($span).',
+      one: 'In base a 1 ciclo registrato ($span).',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayWhyFewMore(int more) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: 'Registrane ancora $more per renderla più precisa.',
+      one: 'Registrane ancora 1 per renderla più precisa.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayWhySteady(int n, String span) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'In base ai tuoi ultimi $n cicli ($span).',
+      one: 'In base al tuo ultimo ciclo ($span).',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayExpOwnTitle => 'Dalle tue mestruazioni';
+
+  @override
+  String get todayExpOwnBody =>
+      'Facciamo la media dei tuoi ultimi 6 cicli. Prima di allora, usiamo la durata del ciclo che hai scelto.';
+
+  @override
+  String get todayExpWindowTitle => 'Una finestra, non un solo giorno';
+
+  @override
+  String get todayExpWindowBody =>
+      'I cicli si spostano di qualche giorno, quindi mostriamo i giorni in cui è probabile che inizino le mestruazioni. Più i tuoi cicli variano, più la finestra è ampia.';
+
+  @override
+  String get todayExpSureTitle => 'Quanto siamo sicuri';
+
+  @override
+  String get todayExpSureBody =>
+      'In apprendimento: nessun ciclo completo. Bassa: 1–2 cicli o cicli molto variabili. Buona e alta: 3 o più cicli regolari.';
+
+  @override
+  String get todayExpLearnTitle => 'Impara man mano che registri';
+
+  @override
+  String get todayExpLearnBody =>
+      'Ogni ciclo che registri aggiorna subito la finestra.';
+
+  @override
+  String get todayExpDisclaimer =>
+      'Solo stime, non sono un consiglio medico né un metodo contraccettivo.';
+
+  @override
+  String get todayPlanTitle => 'Il tuo piano del giorno';
+
+  @override
+  String get todayPlanEnergyQ => 'Come va la tua energia?';
+
+  @override
+  String get todayPlanLow => 'Bassa';
+
+  @override
+  String get todayPlanSteady => 'Stabile';
+
+  @override
+  String get todayPlanHigh => 'Alta';
+
+  @override
+  String todayPlanMove(int minutes) {
+    return 'Movimento · $minutes min';
+  }
+
+  @override
+  String get todayPlanMeal => 'Idea per un pasto';
+
+  @override
+  String get todayPlanCare => 'Cura di sé';
+
+  @override
+  String todayPlanSwap(String title) {
+    return 'Cambia: $title';
+  }
+
+  @override
+  String get todayPlanStop => 'Fermati se qualcosa fa male.';
+
+  @override
+  String get todayPlanUndone => 'Segna come da fare';
+
+  @override
+  String get todayPlanDone => 'Segna come fatto';
+
+  @override
+  String get todayIdeaMoveStrollTitle => 'Una passeggiata facile all\'aperto';
+
+  @override
+  String get todayIdeaMoveStrollSteps =>
+      'Scegli un percorso pianeggiante. Cammina a passo rilassato, poi rallenta negli ultimi minuti.';
+
+  @override
+  String get todayIdeaMoveChairTitle => 'Mobilità dolce sulla sedia';
+
+  @override
+  String get todayIdeaMoveChairSteps =>
+      'Siediti comoda, ruota le spalle e le caviglie. Alterna una marcia lenta da seduta a delle pause.';
+
+  @override
+  String get todayIdeaMoveLoopTitle => 'Il giro del quartiere';
+
+  @override
+  String get todayIdeaMoveLoopSteps =>
+      'Inizia con una camminata tranquilla. Aumenta il passo finché ti senti a tuo agio, poi finisci lentamente.';
+
+  @override
+  String get todayIdeaMoveStretchTitle => 'Una pausa di stretching in piedi';
+
+  @override
+  String get todayIdeaMoveStretchSteps =>
+      'Marcia piano sul posto. Alterna allungamenti laterali e allungamenti dolci dei polpacci, con pause tra i movimenti.';
+
+  @override
+  String get todayIdeaMoveBriskTitle => 'Intervalli di camminata veloce';
+
+  @override
+  String get todayIdeaMoveBriskSteps =>
+      'Cammina con calma per scaldarti. Alterna un minuto di camminata veloce a un minuto a passo tranquillo. Defaticati lentamente.';
+
+  @override
+  String get todayIdeaMoveCircuitTitle => 'Un circuito in soggiorno';
+
+  @override
+  String get todayIdeaMoveCircuitSteps =>
+      'Scaldati marciando con calma. Alterna alzate dalla sedia, piegamenti al muro e passi laterali, riposando tra un giro e l\'altro.';
+
+  @override
+  String get todayIdeaMealChickpeaTitle => 'Bowl di ceci al limone';
+
+  @override
+  String get todayIdeaMealChickpeaSteps =>
+      'Sciacqua i ceci e affetta il cetriolo. Mescola con riso cotto, succo di limone e olio d\'oliva.';
+
+  @override
+  String get todayIdeaMealOatsTitle => 'Avena al burro di arachidi';
+
+  @override
+  String get todayIdeaMealOatsSteps =>
+      'Cuoci i fiocchi d\'avena in acqua finché sono morbidi. Aggiungi burro di arachidi e banana a fette.';
+
+  @override
+  String get todayIdeaMealLentilTitle => 'Toast con lenticchie e pomodoro';
+
+  @override
+  String get todayIdeaMealLentilSteps =>
+      'Scalda lenticchie cotte con pomodori tritati. Versale sul pane tostato e aggiungi erbe fresche.';
+
+  @override
+  String get todayIdeaMealAvocadoTitle => 'Toast avocado e lime';
+
+  @override
+  String get todayIdeaMealAvocadoSteps =>
+      'Schiaccia l\'avocado con succo di lime. Spalmalo sul pane tostato e aggiungi pomodori a fette.';
+
+  @override
+  String get todayIdeaMealYogurtTitle => 'Bowl di yogurt e frutti di bosco';
+
+  @override
+  String get todayIdeaMealYogurtSteps =>
+      'Metti lo yogurt bianco in una ciotola. Aggiungi frutti di bosco, avena e un pizzico di cannella.';
+
+  @override
+  String get todayIdeaMealTunaTitle => 'Wrap tonno e cetriolo';
+
+  @override
+  String get todayIdeaMealTunaSteps =>
+      'Mescola il tonno in scatola con succo di limone e olio d\'oliva. Aggiungi cetriolo a fette e arrotola in una tortilla.';
+
+  @override
+  String get todayIdeaCareOutsideTitle => 'Un minuto di calma all\'aperto';
+
+  @override
+  String get todayIdeaCareOutsideSteps =>
+      'Esci o siediti vicino a una finestra. Nota tre suoni intorno a te e lascia rilassare le spalle.';
+
+  @override
+  String get todayIdeaCareEveningTitle => 'Prepara una serata rilassante';
+
+  @override
+  String get todayIdeaCareEveningSteps =>
+      'Scegli un orario per staccare. Tieni da parte qualcosa di piacevole da leggere e abbassa una luce vicina.';
+
+  @override
+  String get todayIdeaCarePauseTitle => 'Una pausa tra un impegno e l\'altro';
+
+  @override
+  String get todayIdeaCarePauseSteps =>
+      'Metti da parte il telefono, siediti comoda e concediti un minuto prima del prossimo impegno.';
+
+  @override
+  String get todayPregJournal => 'Il tuo diario della gravidanza';
+
+  @override
+  String get todayPregDueToday => 'La data presunta del parto è oggi';
+
+  @override
+  String get todayPregTimeline => 'La tua gravidanza nel tempo';
+
+  @override
+  String todayPregDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Mancano $days giorni alla data presunta',
+      one: 'Manca 1 giorno alla data presunta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayPregDueDate(String date) {
+    return 'Data presunta del parto · $date';
+  }
+
+  @override
+  String get todayPregDueHelp => 'Data presunta del parto';
+
+  @override
+  String get todayPregAddDue => 'Aggiungi la data presunta del parto';
+
+  @override
+  String get todayPregEditDue => 'Modifica la data presunta';
+
+  @override
+  String get todayPregClear => 'Cancella data';
+
+  @override
+  String get calGoToday => 'Vai a oggi';
+
+  @override
+  String get calMonth => 'Mese';
+
+  @override
+  String get calYear => 'Anno';
+
+  @override
+  String get calPrevMonth => 'Mese precedente';
+
+  @override
+  String get calNextMonth => 'Mese successivo';
+
+  @override
+  String get calPrevYear => 'Anno precedente';
+
+  @override
+  String get calNextYear => 'Anno successivo';
+
+  @override
+  String get calPredictionsUpdated => 'Previsioni aggiornate';
+
+  @override
+  String get calSaveError =>
+      'Non è stato possibile salvare i giorni delle mestruazioni. Riprova.';
+
+  @override
+  String get calLegendPredicted => 'Mestruazioni previste';
+
+  @override
+  String get calLegendPossible => 'Possibile inizio (finestra ampia)';
+
+  @override
+  String get calPredictedEst => 'Mestruazioni previste (stima)';
+
+  @override
+  String calCycleDay(int day) {
+    return 'Giorno $day del ciclo';
+  }
+
+  @override
+  String get calPeriodStarted => 'Inizio mestruazioni';
+
+  @override
+  String calFlow(String flow) {
+    return 'Flusso: $flow';
+  }
+
+  @override
+  String calOvulationTest(String result) {
+    return 'Test di ovulazione: $result';
+  }
+
+  @override
+  String calPregnancyTest(String result) {
+    return 'Test di gravidanza: $result';
+  }
+
+  @override
+  String calWater(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bicchieri d\'acqua',
+      one: '1 bicchiere d\'acqua',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get calFutureEmpty =>
+      'Potrai registrare questo giorno quando arriverà.';
+
+  @override
+  String get calNothingLogged => 'Nessun sintomo o attività registrati.';
+
+  @override
+  String get calLogDay => 'Registra questo giorno';
+
+  @override
+  String get calEditDay => 'Modifica questo giorno';
+
+  @override
+  String get calStatPeriodDays => 'Giorni di mestruazioni registrati';
+
+  @override
+  String get calStatCycles => 'Cicli monitorati';
+
+  @override
+  String get calNoDataBanner =>
+      'Registra le ultime mestruazioni per vedere le previsioni.';
+
+  @override
+  String get calTapDays => 'Tocca i giorni in cui hai avuto le mestruazioni.';
+
+  @override
+  String calDaysSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count giorni selezionati',
+      one: '1 giorno selezionato',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get calSaving => 'Salvataggio…';
+
+  @override
+  String get calFooterHint =>
+      'Tocca un giorno per modificarlo. I giorni futuri non si possono ancora registrare.';
+
+  @override
+  String get calSemSeparator => ', ';
+
+  @override
+  String get calSemLogged => 'mestruazioni registrate';
+
+  @override
+  String get calSemPredicted => 'mestruazioni previste';
+
+  @override
+  String get calSemPossible => 'le mestruazioni possono iniziare';
+
+  @override
+  String get calSemFertile => 'finestra fertile stimata';
+
+  @override
+  String get calSemOvulation => 'ovulazione stimata';
+
+  @override
+  String get calSemToday => 'oggi';
+
+  @override
+  String get calSemHasLog => 'con registrazione';
+
+  @override
+  String get calSemUnavailable => 'non disponibile';
+
+  @override
+  String get insNeeds3 => 'Servono 3 cicli';
+
+  @override
+  String get insVeryRegular => 'Molto regolare';
+
+  @override
+  String get insFairlyRegular => 'Abbastanza regolare';
+
+  @override
+  String get insIrregular => 'Irregolare';
+
+  @override
+  String get insAvgCycle => 'Ciclo medio';
+
+  @override
+  String get insPeriodSetting => 'Durata mestruazioni (impostazione)';
+
+  @override
+  String get insAvgPeriod => 'Durata media mestruazioni';
+
+  @override
+  String get insCyclesLogged => 'Cicli registrati';
+
+  @override
+  String get insRegularity => 'Regolarità';
+
+  @override
+  String insUnitDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'giorni',
+      one: 'giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insLog2 =>
+      'Registra 2 cicli mestruali per vedere la durata del tuo ciclo.';
+
+  @override
+  String get insUntilThen =>
+      'Fino ad allora, i numeri qui sopra vengono dalle tue impostazioni.';
+
+  @override
+  String get insTopSymptoms => 'Sintomi più registrati';
+
+  @override
+  String get insSymptomsEmpty =>
+      'Registra i tuoi sintomi per qualche giorno per vedere degli schemi.';
+
+  @override
+  String get insTopMoods => 'Umori più registrati';
+
+  @override
+  String get insMoodsEmpty =>
+      'Registra il tuo umore per qualche giorno per vedere degli schemi.';
+
+  @override
+  String insDaySoFar(int day) {
+    return 'Giorno $day finora';
+  }
+
+  @override
+  String get insYourCycles => 'I tuoi cicli';
+
+  @override
+  String get insShowFewer => 'Mostra meno';
+
+  @override
+  String get insSeeAll => 'Vedi tutti';
+
+  @override
+  String get insDashHint =>
+      'Ogni trattino è un giorno. I trattini rosa scuro sono i giorni di mestruazioni.';
+
+  @override
+  String insSemPeriodDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count giorni di mestruazioni',
+      one: '1 giorno di mestruazioni',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insPeriodLength => 'Durata delle mestruazioni';
+
+  @override
+  String insPeriodsLast(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Le tue mestruazioni durano in media $days giorni',
+      one: 'Le tue mestruazioni durano in media 1 giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get msgReview => 'Rivedi la tua registrazione';
+
+  @override
+  String get msgReviewSub =>
+      'Apri l\'umore e i sintomi che hai registrato oggi.';
+
+  @override
+  String get msgCheckin => 'Il tuo check-in quotidiano';
+
+  @override
+  String get msgCheckinSub => 'Registra come ti senti oggi.';
+
+  @override
+  String get msgCalendar => 'Il calendario del tuo ciclo';
+
+  @override
+  String get msgCalendarSub =>
+      'Sfoglia i giorni precedenti e modifica una registrazione.';
+
+  @override
+  String get msgGuides => 'Guide per la tua giornata';
+
+  @override
+  String get msgGuidesSub =>
+      'Leggi del tuo calendario, del movimento e dei pasti.';
+}

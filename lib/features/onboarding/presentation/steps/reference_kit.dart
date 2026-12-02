@@ -4,6 +4,7 @@ import 'package:g1455/g1455.dart' as g;
 import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/core/design_system/design_system.dart';
+import 'package:cycle_app/l10n/l10n.dart';
 
 /// Colours sampled from design/reference_onboarding_v5.png.
 abstract final class RefColors {
@@ -168,11 +169,12 @@ class RefTopBar extends StatelessWidget {
         children: [
           LumaPressable(
             onPressed: onBack,
-            semanticLabel: 'Back',
+            semanticLabel: context.l10n.commonBack,
             pressedScale: 0.9,
             child: const SizedBox.square(
               dimension: 40,
               child: Icon(
+                // Phosphor icons mirror by themselves in RTL.
                 PhosphorIconsRegular.caretLeft,
                 size: 24,
                 color: RefColors.title,
@@ -182,7 +184,7 @@ class RefTopBar extends StatelessWidget {
           const SizedBox(width: 6),
           Expanded(
             child: Semantics(
-              label: 'Step $step of $total',
+              label: context.l10n.onbStepOf(step, total),
               child: ExcludeSemantics(
                 child: ClipRRect(
                   borderRadius: AppRadii.pillBorder,
@@ -197,7 +199,7 @@ class RefTopBar extends StatelessWidget {
                           duration: const Duration(milliseconds: 420),
                           curve: Curves.easeOutCubic,
                           builder: (context, v, _) => FractionallySizedBox(
-                            alignment: Alignment.centerLeft,
+                            alignment: AlignmentDirectional.centerStart,
                             widthFactor: v,
                             child: const DecoratedBox(
                               decoration: BoxDecoration(
@@ -341,18 +343,13 @@ class RefOptionCard extends StatelessWidget {
                         ),
                   ),
                   const SizedBox(height: 10),
-                  Text(
-                    label,
-                    style: RefText.label,
-                    textAlign: TextAlign.center,
-                    maxLines: 2,
-                  ),
+                  _WordFitText(label, style: RefText.label, maxLines: 2),
                 ],
               ),
             ),
-            Positioned(
+            PositionedDirectional(
               top: -9,
-              right: -7,
+              end: -7,
               child: AnimatedScale(
                 scale: selected ? 1 : 0,
                 duration: const Duration(milliseconds: 200),
@@ -376,6 +373,52 @@ class RefOptionCard extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Centred text that never breaks inside a word: when the longest word
+/// (German "Kopfschmerzen", "Schwangerschaft"…) is wider than the box, the
+/// text shrinks just enough for it to fit.
+class _WordFitText extends StatelessWidget {
+  const _WordFitText(this.text, {required this.style, this.maxLines});
+
+  final String text;
+  final TextStyle style;
+  final int? maxLines;
+
+  @override
+  Widget build(BuildContext context) {
+    final scaler = MediaQuery.textScalerOf(context);
+    final direction = Directionality.of(context);
+    // What the Text below really draws with (inherited letter spacing…).
+    final effective = DefaultTextStyle.of(context).style.merge(style);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        var widest = 0.0;
+        for (final word in text.split(RegExp(r'\s+'))) {
+          if (word.isEmpty) continue;
+          final painter = TextPainter(
+            text: TextSpan(text: word, style: effective),
+            textDirection: direction,
+            textScaler: scaler,
+            maxLines: 1,
+          )..layout();
+          if (painter.width > widest) widest = painter.width;
+          painter.dispose();
+        }
+        // A little slack so rounding never pushes the last letter over.
+        final max = constraints.maxWidth - 2;
+        final shrink = widest > max && widest > 0 ? max / widest : 1.0;
+        return Text(
+          text,
+          style: shrink < 1
+              ? style.copyWith(fontSize: (style.fontSize ?? 14) * shrink * 0.97)
+              : style,
+          textAlign: TextAlign.center,
+          maxLines: maxLines,
+        );
+      },
     );
   }
 }
@@ -421,24 +464,24 @@ class RefStepper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return Column(
       children: [
         Container(
           height: 104,
           padding: const EdgeInsets.symmetric(horizontal: 18),
-          decoration: refCard(
-            radius: 22,
-          ).copyWith(color: const Color(0x80FCEFF3)),
+          decoration: refCard(radius: 22)
+              .copyWith(color: const Color(0x80FCEFF3)),
           child: Row(
             children: [
               _round(
                 PhosphorIconsBold.minus,
-                'Fewer days',
+                l.onbFewerDays,
                 value > min ? () => _set(value - 1) : null,
               ),
               Expanded(
                 child: Semantics(
-                  value: '$value days',
+                  value: l.onbDaysCount(value),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -459,7 +502,7 @@ class RefStepper extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        'days',
+                        l.onbDaysUnit(value),
                         style: RefText.body.copyWith(
                           color: RefColors.title,
                           fontSize: 19,
@@ -472,7 +515,7 @@ class RefStepper extends StatelessWidget {
               ),
               _round(
                 PhosphorIconsBold.plus,
-                'More days',
+                l.onbMoreDays,
                 value < max ? () => _set(value + 1) : null,
               ),
             ],
@@ -500,7 +543,7 @@ class RefStepper extends StatelessWidget {
             min: min.toDouble(),
             max: max.toDouble(),
             divisions: max - min,
-            semanticFormatterCallback: (v) => '${v.round()} days',
+            semanticFormatterCallback: (v) => l.onbDaysCount(v.round()),
             onChanged: (v) => _set(v.round()),
           ),
         ),
@@ -539,7 +582,7 @@ class RefToggleCard extends StatelessWidget {
     return MergeSemantics(
       child: Container(
         height: 72,
-        padding: const EdgeInsets.only(left: 20, right: 14),
+        padding: const EdgeInsetsDirectional.only(start: 20, end: 14),
         decoration: refCard(radius: 18),
         child: Row(
           children: [
@@ -577,7 +620,9 @@ class RefAskBubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomPaint(
-      painter: const _BubbleTail(),
+      painter: _BubbleTail(
+        rtl: Directionality.of(context) == TextDirection.rtl,
+      ),
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
@@ -589,7 +634,7 @@ class RefAskBubble extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Try asking:',
+              context.l10n.onbAskTry,
               style: RefText.label.copyWith(
                 fontWeight: FontWeight.w700,
                 fontSize: 15.5,
@@ -600,7 +645,7 @@ class RefAskBubble extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(top: 2),
                 child: Text(
-                  '“$q”',
+                  q,
                   style: RefText.body.copyWith(color: RefColors.title),
                 ),
               ),
@@ -611,21 +656,25 @@ class RefAskBubble extends StatelessWidget {
   }
 }
 
+/// The little tail under the bubble, on the start side (mirrored in RTL).
 class _BubbleTail extends CustomPainter {
-  const _BubbleTail();
+  const _BubbleTail({required this.rtl});
+
+  final bool rtl;
 
   @override
   void paint(Canvas canvas, Size size) {
+    double x(double v) => rtl ? size.width - v : v;
     final path = Path()
-      ..moveTo(26, size.height - 2)
-      ..lineTo(30, size.height + 12)
-      ..lineTo(46, size.height - 2)
+      ..moveTo(x(26), size.height - 2)
+      ..lineTo(x(30), size.height + 12)
+      ..lineTo(x(46), size.height - 2)
       ..close();
     canvas.drawPath(path, Paint()..color = RefColors.roseSoft);
   }
 
   @override
-  bool shouldRepaint(_BubbleTail old) => false;
+  bool shouldRepaint(_BubbleTail old) => old.rtl != rtl;
 }
 
 /// The quiet grey "Skip for now" link under the main button.

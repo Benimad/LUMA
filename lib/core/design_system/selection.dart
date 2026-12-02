@@ -231,7 +231,7 @@ class LumaChoiceTile extends StatelessWidget {
                       AnimatedSize(
                         duration: const Duration(milliseconds: 240),
                         curve: Curves.easeOutCubic,
-                        alignment: Alignment.topLeft,
+                        alignment: AlignmentDirectional.topStart,
                         child: selected && detail != null
                             ? Padding(
                                 padding: const EdgeInsets.only(top: 10),
@@ -351,8 +351,8 @@ class LumaChoiceCard extends StatelessWidget {
                       child: _art(42),
                     ),
                   ),
-                  Positioned(
-                    right: -2,
+                  PositionedDirectional(
+                    end: -2,
                     top: -2,
                     child: AnimatedScale(
                       scale: selected ? 1 : 0,
@@ -441,7 +441,11 @@ class LumaChoiceCard extends StatelessWidget {
                   ],
                 ],
               ),
-              Positioned(right: 0, top: 0, child: _Check(selected: selected)),
+              PositionedDirectional(
+                end: 0,
+                top: 0,
+                child: _Check(selected: selected),
+              ),
             ],
           ),
         ),

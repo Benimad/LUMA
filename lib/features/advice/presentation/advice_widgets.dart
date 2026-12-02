@@ -3,6 +3,26 @@ import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/features/advice/data/article.dart';
+import 'package:cycle_app/l10n/l10n.dart';
+
+/// [c]'s name in the app language (ArticleCategory.label stays English).
+String categoryLabel(AppLocalizations l, ArticleCategory c) => switch (c) {
+  ArticleCategory.cycle => l.advCatCycle,
+  ArticleCategory.periods => l.advCatPeriods,
+  ArticleCategory.symptoms => l.advCatSymptoms,
+  ArticleCategory.fertility => l.advCatFertility,
+  ArticleCategory.pregnancy => l.advCatPregnancy,
+  ArticleCategory.mind => l.advCatMind,
+  ArticleCategory.nutrition => l.advCatNutrition,
+  ArticleCategory.app => l.advCatApp,
+};
+
+// Phosphor icons set matchTextDirection, so carets and arrows mirror in
+// RTL by themselves: never swap them by hand.
+
+/// Spoken label for an article card: "Title. 4 minute read".
+String articleSemantics(BuildContext context, Article a, {String? title}) =>
+    '${title ?? a.title}. ${context.l10n.advReadingTimeLong(a.readingMinutes)}';
 
 /// Blue or yellow art that is recoloured into the rose range (DESIGN.md 13).
 const _pinkArt = {'calendar', 'regular', 'book', 'bell', 'shield', 'backpain'};
@@ -32,7 +52,7 @@ ShapeDecoration _whiteCard(double radius) => ShapeDecoration(
   shadows: _cardShadow,
 );
 
-/// "4 min read" with a small clock.
+/// "4 min read" (localized) with a small clock.
 class ReadingTime extends StatelessWidget {
   const ReadingTime(this.minutes, {super.key, this.color});
 
@@ -47,7 +67,14 @@ class ReadingTime extends StatelessWidget {
       children: [
         Icon(PhosphorIconsRegular.clock, size: 14, color: c),
         const SizedBox(width: AppSpacing.xs),
-        Text('$minutes min read', style: AppText.caption.copyWith(color: c)),
+        Flexible(
+          child: Text(
+            context.l10n.advReadingTime(minutes),
+            style: AppText.caption.copyWith(color: c),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
       ],
     );
   }
@@ -98,8 +125,11 @@ class FeaturedArticleCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return LumaPressable(
       onPressed: onOpen,
-      semanticLabel:
-          'Featured: ${article.title}. ${article.readingMinutes} minute read',
+      semanticLabel: articleSemantics(
+        context,
+        article,
+        title: context.l10n.advFeaturedLabel(article.title),
+      ),
       child: Container(
         decoration: ShapeDecoration(
           gradient: const LinearGradient(
@@ -119,7 +149,7 @@ class FeaturedArticleCard extends StatelessWidget {
             ),
           ],
         ),
-        padding: const EdgeInsets.fromLTRB(20, 20, 12, 20),
+        padding: const EdgeInsetsDirectional.fromSTEB(20, 20, 12, 20),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
@@ -128,7 +158,9 @@ class FeaturedArticleCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Featured · ${article.category.label}',
+                    context.l10n.advFeatured(
+                      categoryLabel(context.l10n, article.category),
+                    ),
                     style: AppText.eyebrow,
                   ),
                   const SizedBox(height: AppSpacing.sm),
@@ -159,14 +191,14 @@ class FeaturedArticleCard extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              'Read',
+                              context.l10n.advRead,
                               style: AppText.labelSmall.copyWith(
                                 color: AppColors.onStrongFill,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
                             const SizedBox(width: 6),
-                            const Icon(
+                            Icon(
                               PhosphorIconsBold.arrowRight,
                               size: 14,
                               color: AppColors.onStrongFill,
@@ -217,7 +249,7 @@ class ArticleCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return LumaPressable(
       onPressed: onOpen,
-      semanticLabel: '${article.title}. ${article.readingMinutes} minute read',
+      semanticLabel: articleSemantics(context, article),
       child: Container(
         width: width,
         height: height,
@@ -313,7 +345,7 @@ class ArticleRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return LumaPressable(
       onPressed: onOpen,
-      semanticLabel: '${article.title}. ${article.readingMinutes} minute read',
+      semanticLabel: articleSemantics(context, article),
       child: Container(
         decoration: _whiteCard(AppRadii.card - 2),
         padding: const EdgeInsets.all(AppSpacing.md),
@@ -349,7 +381,7 @@ class ArticleRow extends StatelessWidget {
               ),
             ),
             const SizedBox(width: AppSpacing.xs),
-            const Icon(
+            Icon(
               PhosphorIconsRegular.caretRight,
               size: 18,
               color: AppColors.plumSoft,
@@ -389,7 +421,7 @@ class AdviceChip extends StatelessWidget {
         child: AnimatedContainer(
           duration: LumaMotion.select,
           height: AppDims.chipHeight,
-          padding: EdgeInsets.fromLTRB(
+          padding: EdgeInsetsDirectional.fromSTEB(
             emoji != null || icon != null ? 10 : 16,
             0,
             16,
@@ -444,14 +476,14 @@ class AdviceSectionHeader extends StatelessWidget {
           if (onSeeAll != null)
             LumaPressable(
               onPressed: onSeeAll,
-              semanticLabel: 'See all in $title',
+              semanticLabel: context.l10n.advSeeAllIn(title),
               child: Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: AppSpacing.xs,
                   vertical: AppSpacing.sm,
                 ),
                 child: Text(
-                  'See all',
+                  context.l10n.advSeeAll,
                   style: AppText.labelSmall.copyWith(color: AppColors.iris),
                 ),
               ),
@@ -462,15 +494,12 @@ class AdviceSectionHeader extends StatelessWidget {
   }
 }
 
-/// "Education only, not medical advice."
+/// "Education only, not medical advice." in the app language.
 class EducationNote extends StatelessWidget {
-  const EducationNote({super.key, this.text = _default});
+  const EducationNote({super.key, this.text});
 
-  static const _default =
-      'Education only, not medical advice. If something worries you, '
-      'talk to a doctor or nurse.';
-
-  final String text;
+  /// Overrides the default localized note.
+  final String? text;
 
   @override
   Widget build(BuildContext context) {
@@ -488,7 +517,7 @@ class EducationNote extends StatelessWidget {
         const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: Text(
-            text,
+            text ?? context.l10n.advEducationNote,
             style: AppText.caption.copyWith(color: AppColors.plumSoft),
           ),
         ),

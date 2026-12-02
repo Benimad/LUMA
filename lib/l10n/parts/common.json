@@ -1,0 +1,144 @@
+{
+ "appName": {
+  "en": "LUMA",
+  "fr": "LUMA",
+  "es": "LUMA",
+  "de": "LUMA",
+  "it": "LUMA",
+  "nb": "LUMA",
+  "ar": "LUMA"
+ },
+ "commonContinue": {
+  "en": "Continue",
+  "fr": "Continuer",
+  "es": "Continuar",
+  "de": "Weiter",
+  "it": "Continua",
+  "nb": "Fortsett",
+  "ar": "متابعة"
+ },
+ "commonDone": {
+  "en": "Done",
+  "fr": "Terminé",
+  "es": "Listo",
+  "de": "Fertig",
+  "it": "Fatto",
+  "nb": "Ferdig",
+  "ar": "تم"
+ },
+ "commonCancel": {
+  "en": "Cancel",
+  "fr": "Annuler",
+  "es": "Cancelar",
+  "de": "Abbrechen",
+  "it": "Annulla",
+  "nb": "Avbryt",
+  "ar": "إلغاء"
+ },
+ "commonSave": {
+  "en": "Save",
+  "fr": "Enregistrer",
+  "es": "Guardar",
+  "de": "Speichern",
+  "it": "Salva",
+  "nb": "Lagre",
+  "ar": "حفظ"
+ },
+ "commonBack": {
+  "en": "Back",
+  "fr": "Retour",
+  "es": "Atrás",
+  "de": "Zurück",
+  "it": "Indietro",
+  "nb": "Tilbake",
+  "ar": "رجوع"
+ },
+ "commonClose": {
+  "en": "Close",
+  "fr": "Fermer",
+  "es": "Cerrar",
+  "de": "Schließen",
+  "it": "Chiudi",
+  "nb": "Lukk",
+  "ar": "إغلاق"
+ },
+ "commonSkipForNow": {
+  "en": "Skip for now",
+  "fr": "Passer pour l’instant",
+  "es": "Omitir por ahora",
+  "de": "Vorerst überspringen",
+  "it": "Salta per ora",
+  "nb": "Hopp over nå",
+  "ar": "تخطَّ الآن"
+ },
+ "commonGotIt": {
+  "en": "Got it",
+  "fr": "Compris",
+  "es": "Entendido",
+  "de": "Verstanden",
+  "it": "Capito",
+  "nb": "Skjønner",
+  "ar": "فهمت"
+ },
+ "commonTryAgain": {
+  "en": "Try again.",
+  "fr": "Réessayez.",
+  "es": "Inténtalo de nuevo.",
+  "de": "Versuch es noch einmal.",
+  "it": "Riprova.",
+  "nb": "Prøv igjen.",
+  "ar": "حاولي مرة أخرى."
+ },
+ "commonToday": {
+  "en": "Today",
+  "fr": "Aujourd’hui",
+  "es": "Hoy",
+  "de": "Heute",
+  "it": "Oggi",
+  "nb": "I dag",
+  "ar": "اليوم"
+ },
+ "settingsLanguage": {
+  "en": "Language",
+  "fr": "Langue",
+  "es": "Idioma",
+  "de": "Sprache",
+  "it": "Lingua",
+  "nb": "Språk",
+  "ar": "اللغة"
+ },
+ "settingsLanguageSystem": {
+  "en": "Phone language",
+  "fr": "Langue du téléphone",
+  "es": "Idioma del teléfono",
+  "de": "Sprache des Telefons",
+  "it": "Lingua del telefono",
+  "nb": "Telefonens språk",
+  "ar": "لغة الهاتف"
+ },
+ "settingsLanguageSheetTitle": {
+  "en": "Choose your language",
+  "fr": "Choisissez votre langue",
+  "es": "Elige tu idioma",
+  "de": "Wähle deine Sprache",
+  "it": "Scegli la tua lingua",
+  "nb": "Velg språk",
+  "ar": "اختاري لغتك"
+ },
+ "settingsLanguageSystemHint": {
+  "en": "Follows your phone: {language}",
+  "fr": "Suit votre téléphone : {language}",
+  "es": "Sigue tu teléfono: {language}",
+  "de": "Folgt deinem Telefon: {language}",
+  "it": "Segue il telefono: {language}",
+  "nb": "Følger telefonen: {language}",
+  "ar": "حسب هاتفك: {language}",
+  "@": {
+   "placeholders": {
+    "language": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

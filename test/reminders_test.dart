@@ -7,6 +7,7 @@ import 'package:cycle_app/domain/entities/reminder_settings.dart';
 import 'package:cycle_app/domain/services/cycle_engine.dart';
 import 'package:cycle_app/domain/services/reminder_planner.dart';
 import 'package:cycle_app/features/settings/presentation/reminders_screen.dart';
+import 'package:cycle_app/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:g1455/g1455.dart' show GlassHost, GlassSwitch;
@@ -35,6 +36,8 @@ Future<NoopReminderScheduler> _open(
   await tester.pumpWidget(
     MaterialApp(
       theme: buildAppTheme(),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       builder: (context, child) => GlassHost(child: child!),
       home: RemindersScreen(state: state),
     ),

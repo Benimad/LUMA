@@ -8,7 +8,9 @@ import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:share_plus/share_plus.dart';
 
 import 'package:cycle_app/data/export/data_export.dart';
+import 'package:cycle_app/features/settings/presentation/language_sheet.dart';
 import 'package:cycle_app/features/settings/presentation/reminders_screen.dart';
+import 'package:cycle_app/l10n/l10n.dart';
 import 'package:cycle_app/features/premium/presentation/premium_screen.dart';
 import 'package:cycle_app/core/config/env.dart';
 
@@ -34,19 +36,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Delete everything?'),
-        content: const Text(
-          "This removes all periods, logs and settings from this phone. It can't be undone.",
-        ),
+        title: Text(c.l10n.setDeleteTitle),
+        content: Text(c.l10n.setDeleteBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(c, false),
-            child: const Text('Cancel'),
+            child: Text(c.l10n.commonCancel),
           ),
           TextButton(
             style: TextButton.styleFrom(foregroundColor: AppColors.error),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Delete everything'),
+            child: Text(c.l10n.setDeleteConfirm),
           ),
         ],
       ),
@@ -65,19 +65,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _export(BuildContext rowContext) async {
     final box = rowContext.findRenderObject() as RenderBox?;
     final messenger = ScaffoldMessenger.of(context);
+    final l = context.l10n;
     final s = widget.state;
     if (s.logs.isEmpty && s.periodStarts.isEmpty) {
-      messenger.showSnackBar(
-        const SnackBar(
-          content: Text('Nothing to export yet. Log a day first.'),
-        ),
-      );
+      messenger.showSnackBar(SnackBar(content: Text(l.setExportEmpty)));
       return;
     }
     try {
       await SharePlus.instance.share(
         ShareParams(
-          subject: 'My LUMA data',
+          subject: l.setExportSubject,
           files: [
             XFile.fromData(utf8.encode(buildLogsCsv(s)), mimeType: 'text/csv'),
             XFile.fromData(
@@ -93,16 +90,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ),
       );
     } catch (_) {
-      messenger.showSnackBar(
-        const SnackBar(content: Text("Couldn't open sharing. Try again.")),
-      );
+      messenger.showSnackBar(SnackBar(content: Text(l.setExportFailed)));
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+      appBar: AppBar(title: Text(l.setTitle)),
       body: ListView(
         padding: EdgeInsets.fromLTRB(
           AppSpacing.screen,
@@ -117,15 +113,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
               children: [
                 _SettingsRow(
                   icon: PhosphorIconsRegular.sparkle,
-                  title: 'LUMA Premium',
+                  title: l.premTitle,
                   subtitle: widget.state.isPremium
-                      ? 'Active'
-                      : 'Coming soon · Tracking stays free',
+                      ? l.setPremiumActive
+                      : l.setPremiumSoon,
                   onTap: () => openPremium(context, widget.state),
                 ),
                 _SettingsRow(
                   icon: PhosphorIconsRegular.arrowCounterClockwise,
-                  title: 'Restore purchases',
+                  title: l.premRestore,
                   onTap: () async {
                     if (widget.state.billingBusy) return;
                     await widget.state.restorePurchases();
@@ -133,10 +129,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text(
-                          widget.state.billingError ??
-                              (widget.state.isPremium
-                                  ? 'Purchases restored.'
-                                  : 'No active subscription found.'),
+                          widget.state.billingIssue != null
+                              ? billingIssueText(
+                                  context.l10n,
+                                  widget.state.billingIssue!,
+                                )
+                              : widget.state.isPremium
+                              ? context.l10n.premRestored
+                              : context.l10n.premNoSubscription,
                         ),
                       ),
                     );
@@ -144,7 +144,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 _SettingsRow(
                   icon: PhosphorIconsRegular.creditCard,
-                  title: 'Manage subscription',
+                  title: l.setManageSubscription,
                   onTap: () => openPremiumLink(
                     context,
                     widget.state.billingStatus.managementUrl ??
@@ -155,12 +155,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 _SettingsRow(
                   icon: PhosphorIconsRegular.shieldCheck,
-                  title: 'Privacy policy',
+                  title: l.setPrivacyPolicy,
                   onTap: () => openPremiumLink(context, Env.privacyUrl),
                 ),
                 _SettingsRow(
                   icon: PhosphorIconsRegular.fileText,
-                  title: 'Terms of use',
+                  title: l.setTerms,
                   onTap: () => openPremiumLink(context, Env.termsUrl),
                 ),
               ],
@@ -171,14 +171,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _ValueRow(label: 'Default cycle length', value: _cycle.round()),
+                _ValueRow(label: l.setDefaultCycle, value: _cycle.round()),
                 Slider(
                   value: _cycle,
                   min: 21,
                   max: 45,
                   divisions: 24,
                   label: '${_cycle.round()}',
-                  semanticFormatterCallback: (v) => '${v.round()} days',
+                  semanticFormatterCallback: (v) => l.coreDaysCount(v.round()),
                   onChanged: (v) => setState(() => _cycle = v),
                   onChangeEnd: (_) => _saveCycleSettings(),
                 ),
@@ -186,23 +186,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
                   child: Divider(),
                 ),
-                _ValueRow(label: 'Period length', value: _period.round()),
+                _ValueRow(label: l.setPeriodLength, value: _period.round()),
                 Slider(
                   value: _period,
                   min: 2,
                   max: 10,
                   divisions: 8,
                   label: '${_period.round()}',
-                  semanticFormatterCallback: (v) => '${v.round()} days',
+                  semanticFormatterCallback: (v) => l.coreDaysCount(v.round()),
                   onChanged: (v) => setState(() => _period = v),
                   onChangeEnd: (_) => _saveCycleSettings(),
                 ),
                 const SizedBox(height: AppSpacing.xs),
-                const Text(
-                  'Used until you have logged 2 or more cycles. Then your '
-                  'real average is used.',
-                  style: AppText.caption,
-                ),
+                Text(l.setLengthsHint, style: AppText.caption),
               ],
             ),
           ),
@@ -213,15 +209,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Daily plan', style: AppText.title),
+                  Text(l.setDailyPlan, style: AppText.title),
                   const SizedBox(height: AppSpacing.md),
                   DropdownButtonFormField<String>(
                     initialValue: widget.state.goal.isEmpty
                         ? null
                         : widget.state.goal,
-                    decoration: const InputDecoration(
-                      labelText: 'Tracking goal',
-                    ),
+                    decoration: InputDecoration(labelText: l.setTrackingGoal),
                     isExpanded: true,
                     items: [
                       for (final goal in [
@@ -231,20 +225,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         'Trying to conceive',
                         'Follow my pregnancy',
                       ])
-                        DropdownMenuItem(value: goal, child: Text(goal)),
+                        DropdownMenuItem(
+                          value: goal,
+                          child: Text(_goalText(l, goal)),
+                        ),
                     ],
                     onChanged: (goal) {
                       if (goal != null) widget.state.changeGoal(goal);
                     },
                   ),
                   const SizedBox(height: AppSpacing.md),
-                  const Text('Time to move'),
+                  Text(l.setTimeToMove),
                   Wrap(
                     spacing: 6,
                     children: [
                       for (final minutes in [10, 20, 30])
                         ChoiceChip(
-                          label: Text('$minutes min'),
+                          label: Text(l.setMinutes(minutes)),
                           selected: widget.state.moveMinutes == minutes,
                           onSelected: (selected) {
                             if (selected) {
@@ -257,13 +254,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ],
                   ),
                   const SizedBox(height: AppSpacing.md),
-                  const Text('Food preference'),
+                  Text(l.setFoodPreference),
                   Wrap(
                     spacing: 6,
                     children: [
                       for (final diet in ['Everything', 'Vegetarian', 'Vegan'])
                         ChoiceChip(
-                          label: Text(diet),
+                          label: Text(_foodText(l, diet)),
                           selected: widget.state.foodStyle == diet,
                           onSelected: (selected) {
                             if (selected) {
@@ -276,10 +273,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   const SizedBox(height: AppSpacing.md),
                   CheckboxListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: const Text('Energy mode'),
-                    subtitle: const Text(
-                      'Plan around your daily check-in and pause cycle estimates.',
-                    ),
+                    title: Text(l.setEnergyMode),
+                    subtitle: Text(l.setEnergyModeHint),
                     value: widget.state.energyMode,
                     onChanged: (value) =>
                         widget.state.updatePlanPreferences(useEnergy: value),
@@ -302,8 +297,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ].where((v) => v).length;
                   return _SettingsRow(
                     icon: PhosphorIconsRegular.bell,
-                    title: 'Reminders',
-                    subtitle: on == 0 ? 'All off' : '$on on',
+                    title: l.remTitle,
+                    subtitle: on == 0
+                        ? l.setRemindersAllOff
+                        : l.setRemindersOn(on),
                     onTap: () async {
                       await Navigator.of(context).push(
                         CupertinoPageRoute<void>(
@@ -320,12 +317,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SizedBox(height: AppSpacing.lg),
           _RowCard(
             children: [
+              Builder(
+                builder: (context) => _SettingsRow(
+                  icon: PhosphorIconsRegular.translate,
+                  title: context.l10n.settingsLanguage,
+                  subtitle: languageChoiceLabel(context, widget.state),
+                  onTap: () async {
+                    await showLanguageSheet(context, widget.state);
+                    if (mounted) setState(() {});
+                  },
+                ),
+              ),
               _SettingsRow(
                 icon: PhosphorIconsRegular.ruler,
-                title: 'Units',
+                title: l.setUnits,
                 subtitle: widget.state.imperialUnits
-                    ? 'lb and °F'
-                    : 'kg and °C',
+                    ? l.setUnitsImperial
+                    : l.setUnitsMetric,
                 trailing: Switch(
                   value: widget.state.imperialUnits,
                   onChanged: (v) async {
@@ -339,16 +347,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SizedBox(height: AppSpacing.lg),
           _RowCard(
             children: [
-              const _SettingsRow(
+              _SettingsRow(
                 icon: PhosphorIconsRegular.lock,
-                title: 'Your data stays on this phone',
-                subtitle: 'Nothing is uploaded or shared.',
+                title: l.setDataLocal,
+                subtitle: l.setDataLocalHint,
               ),
               Builder(
                 builder: (context) => _SettingsRow(
                   icon: PhosphorIconsRegular.export,
-                  title: 'Export my data',
-                  subtitle: 'A spreadsheet (CSV) and a full copy (JSON).',
+                  title: l.setExport,
+                  subtitle: l.setExportHint,
                   onTap: () => _export(context),
                 ),
               ),
@@ -359,12 +367,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
             child: OutlinedButton(
               style: AppButtonStyles.destructive,
               onPressed: _reset,
-              child: const Text('Delete all my data'),
+              child: Text(l.setDeleteAll),
             ),
           ),
           const SizedBox(height: AppSpacing.xl),
-          const Text(
-            'LUMA 1.0.0 · Your entries are stored on this device.',
+          Text(
+            l.setFooter('1.0.0'),
             style: AppText.caption,
             textAlign: TextAlign.center,
           ),
@@ -373,6 +381,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 }
+
+/// A goal stored in English, shown in the app language.
+String _goalText(AppLocalizations l, String goal) =>
+    goal == 'Build a daily routine' ? l.setGoalRoutine : goalLabel(l, goal);
+
+/// A food style stored in English, shown in the app language.
+String _foodText(AppLocalizations l, String diet) => switch (diet) {
+  'Everything' => l.setFoodEverything,
+  'Vegetarian' => l.setFoodVegetarian,
+  'Vegan' => l.setFoodVegan,
+  _ => diet,
+};
 
 /// "Default cycle length ........ 28 days": the number in stat type.
 class _ValueRow extends StatelessWidget {
@@ -391,7 +411,10 @@ class _ValueRow extends StatelessWidget {
           TextSpan(
             children: [
               TextSpan(text: '$value', style: AppText.stat),
-              const TextSpan(text: ' days', style: AppText.body),
+              TextSpan(
+                text: ' ${context.l10n.coreDaysUnit(value)}',
+                style: AppText.body,
+              ),
             ],
           ),
         ),
@@ -468,7 +491,12 @@ class _SettingsRow extends StatelessWidget {
               trailing!,
             ] else if (onTap != null) ...[
               const SizedBox(width: AppSpacing.md),
-              Icon(PhosphorIconsRegular.caretRight, color: color, size: 18),
+              Icon(
+                // Phosphor mirrors it in RTL by itself.
+                PhosphorIconsRegular.caretRight,
+                color: color,
+                size: 18,
+              ),
             ],
           ],
         ),

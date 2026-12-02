@@ -5,9 +5,10 @@ import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/features/advice/data/article.dart';
-import 'package:cycle_app/features/advice/data/articles.dart';
+import 'package:cycle_app/features/advice/data/articles_by_locale.dart';
 import 'package:cycle_app/features/advice/data/saved_articles.dart';
 import 'package:cycle_app/features/advice/presentation/advice_widgets.dart';
+import 'package:cycle_app/l10n/l10n.dart';
 
 /// The article reader, pushed with a Cupertino route (swipe back works).
 class ArticleScreen extends StatelessWidget {
@@ -26,7 +27,10 @@ class ArticleScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final related = relatedTo(article);
+    // Same id in the app language, so a language change shows up here too.
+    final library = articlesFor(Localizations.localeOf(context).languageCode);
+    final article = articleIn(library, this.article.id) ?? this.article;
+    final related = relatedIn(library, article);
     final bottom = MediaQuery.paddingOf(context).bottom + AppSpacing.xxl;
     var step = 0;
     Widget enter(Widget child) =>
@@ -63,7 +67,10 @@ class ArticleScreen extends StatelessWidget {
                                 crossAxisAlignment: WrapCrossAlignment.center,
                                 children: [
                                   Text(
-                                    article.category.label,
+                                    categoryLabel(
+                                      context.l10n,
+                                      article.category,
+                                    ),
                                     style: AppText.eyebrow,
                                   ),
                                   ReadingTime(article.readingMinutes),
@@ -94,11 +101,13 @@ class ArticleScreen extends StatelessWidget {
                   ),
                   if (related.isNotEmpty) ...[
                     const SizedBox(height: AppSpacing.xxl),
-                    const Padding(
-                      padding: EdgeInsets.symmetric(
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
                         horizontal: AppSpacing.screen,
                       ),
-                      child: AdviceSectionHeader(title: 'Keep reading'),
+                      child: AdviceSectionHeader(
+                        title: context.l10n.advKeepReading,
+                      ),
                     ),
                     ArticleCarousel(
                       articles: related,
@@ -134,11 +143,11 @@ class _TopBar extends StatelessWidget {
         children: [
           // Tooltip "Back" also lets tests and assistive tech find it.
           Tooltip(
-            message: 'Back',
+            message: context.l10n.commonBack,
             excludeFromSemantics: true,
             child: LumaIconButton(
               icon: PhosphorIconsBold.caretLeft,
-              semanticLabel: 'Back',
+              semanticLabel: context.l10n.commonBack,
               onPressed: () => Navigator.of(context).maybePop(),
             ),
           ),
@@ -151,7 +160,9 @@ class _TopBar extends StatelessWidget {
                 icon: on
                     ? PhosphorIconsFill.bookmarkSimple
                     : PhosphorIconsBold.bookmarkSimple,
-                semanticLabel: on ? 'Remove from saved' : 'Save article',
+                semanticLabel: on
+                    ? context.l10n.advRemoveSaved
+                    : context.l10n.advSaveArticle,
                 onPressed: () {
                   HapticFeedback.selectionClick();
                   saved.toggle(article.id);
@@ -241,7 +252,10 @@ class _SectionBlock extends StatelessWidget {
                     Container(
                       width: 7,
                       height: 7,
-                      margin: const EdgeInsets.only(top: 10, right: 12),
+                      margin: const EdgeInsetsDirectional.only(
+                        top: 10,
+                        end: 12,
+                      ),
                       decoration: const BoxDecoration(
                         color: AppColors.rose,
                         shape: BoxShape.circle,
@@ -291,7 +305,7 @@ class _DoctorNote extends StatelessWidget {
                 Semantics(
                   header: true,
                   child: Text(
-                    'When to see a doctor',
+                    context.l10n.advDoctorTitle,
                     style: AppText.titleSmall.copyWith(color: AppColors.wine),
                   ),
                 ),
@@ -319,7 +333,7 @@ class _Sources extends StatelessWidget {
         Semantics(
           header: true,
           child: Text(
-            'Sources',
+            context.l10n.advSources,
             style: AppText.titleSmall.copyWith(color: AppColors.wine),
           ),
         ),

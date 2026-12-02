@@ -6,6 +6,7 @@ import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:cycle_app/domain/services/cycle_engine.dart';
 import 'package:cycle_app/core/theme/app_theme.dart';
 import 'package:cycle_app/core/design_system/controls.dart';
+import 'package:cycle_app/core/design_system/core_l10n.dart';
 import 'package:cycle_app/core/design_system/pressable.dart';
 
 /// A one-month date picker in the LUMA style: Monday first, round 40px days,
@@ -65,6 +66,14 @@ class _LumaMonthCalendarState extends State<LumaMonthCalendar> {
 
   @override
   Widget build(BuildContext context) {
+    final l = coreL10n(context);
+    final rtl = isRtl(context);
+    // Narrow weekday names in the app language, Monday first
+    // (2024-01-01 was a Monday).
+    final narrow = DateFormat('EEEEE');
+    final weekdays = [
+      for (var i = 0; i < 7; i++) narrow.format(DateTime(2024, 1, 1 + i)),
+    ];
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -81,13 +90,13 @@ class _LumaMonthCalendarState extends State<LumaMonthCalendar> {
             ),
             LumaIconButton(
               icon: PhosphorIconsRegular.caretLeft,
-              semanticLabel: 'Previous month',
+              semanticLabel: l.corePrevMonth,
               onPressed: _canBack ? () => _go(-1) : null,
             ),
             const SizedBox(width: AppSpacing.sm),
             LumaIconButton(
               icon: PhosphorIconsRegular.caretRight,
-              semanticLabel: 'Next month',
+              semanticLabel: l.coreNextMonth,
               onPressed: _canForward ? () => _go(1) : null,
             ),
           ],
@@ -96,7 +105,7 @@ class _LumaMonthCalendarState extends State<LumaMonthCalendar> {
         ExcludeSemantics(
           child: Row(
             children: [
-              for (final d in const ['M', 'T', 'W', 'T', 'F', 'S', 'S'])
+              for (final d in weekdays)
                 Expanded(
                   child: Text(
                     d,
@@ -114,7 +123,7 @@ class _LumaMonthCalendarState extends State<LumaMonthCalendar> {
             opacity: animation,
             child: SlideTransition(
               position: Tween(
-                begin: Offset(0.06 * _direction, 0),
+                begin: Offset(0.06 * _direction * (rtl ? -1 : 1), 0),
                 end: Offset.zero,
               ).animate(animation),
               child: child,

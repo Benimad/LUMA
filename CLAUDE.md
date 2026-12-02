@@ -26,6 +26,7 @@ Full product brief: `design/BRIEF.md`. Design system: `design/DESIGN.md`.
 - Run in Chrome: `flutter run -d chrome --dart-define-from-file=env/dev.json` (or pick the Android emulator with `flutter devices`). Without the env file the app runs offline (no Supabase).
 - Env: `env/dev.json` (gitignored; template `env/example.json`) holds only `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. The secret key and the database password never go in the app or the repo. Supabase project ref: `xndkmsfyknpvqnwprxev` ("luma").
 - Checks after every change: `flutter analyze`, then `flutter test` when tests exist
+- Languages: en, fr, es, de, it, nb, ar (RTL). Texts live in `lib/l10n/parts/<area>.json` (all languages side by side); never edit the `.arb` files or `lib/l10n/generated/`. After changing a part: `~/fvm/versions/3.47.5/bin/dart run tool/build_l10n.dart && fvm flutter gen-l10n`. Rules, tone and terms: `lib/l10n/GLOSSARY.md`. Stored values stay English; translate only at display (`lib/l10n/labels.dart`).
 - Format: `dart format .`
 - Dependencies: `flutter pub get`
 - iOS build: push to the repository connected to Codemagic, which signs the app and uploads it to TestFlight. Codemagic needs `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` as environment variables, written to `env/dev.json` in a pre-build script, and the build passes `--dart-define-from-file=env/dev.json`.

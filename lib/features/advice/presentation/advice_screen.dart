@@ -4,10 +4,13 @@ import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/features/advice/data/article.dart';
-import 'package:cycle_app/features/advice/data/articles.dart';
+import 'package:cycle_app/features/advice/data/articles.dart'
+    show featuredArticleId;
+import 'package:cycle_app/features/advice/data/articles_by_locale.dart';
 import 'package:cycle_app/features/advice/data/saved_articles.dart';
 import 'package:cycle_app/features/advice/presentation/advice_widgets.dart';
 import 'package:cycle_app/features/advice/presentation/article_screen.dart';
+import 'package:cycle_app/l10n/l10n.dart';
 
 /// The filter chosen with the chips: everything, one category, or saved.
 sealed class _Filter {
@@ -77,6 +80,10 @@ class _AdviceScreenState extends State<AdviceScreen> {
 
   void _select(_Filter f) => setState(() => _filter = f);
 
+  /// The library in the app language (English when not translated).
+  List<Article> get _library =>
+      articlesFor(Localizations.localeOf(context).languageCode);
+
   void _clearSearch() {
     _search.clear();
     FocusScope.of(context).unfocus();
@@ -84,11 +91,14 @@ class _AdviceScreenState extends State<AdviceScreen> {
   }
 
   /// Articles for the current filter, before search.
-  List<Article> _pool() => switch (_filter) {
-    _All() => articles,
-    _Saved() => [for (final id in _saved.ids) ?articleById(id)],
-    _Category(:final category) => articlesIn(category),
-  };
+  List<Article> _pool() {
+    final library = _library;
+    return switch (_filter) {
+      _All() => library,
+      _Saved() => [for (final id in _saved.ids) ?articleIn(library, id)],
+      _Category(:final category) => articlesInCategory(library, category),
+    };
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -119,6 +129,8 @@ class _AdviceScreenState extends State<AdviceScreen> {
     );
   }
 
+  AppLocalizations get _l => context.l10n;
+
   static Widget _pad(Widget child) => Padding(
     padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screen),
     child: child,
@@ -127,12 +139,9 @@ class _AdviceScreenState extends State<AdviceScreen> {
   Widget _header() => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Text('Daily advice', style: AppText.headline),
+      Text(_l.advTitle, style: AppText.headline),
       const SizedBox(height: AppSpacing.xs),
-      Text(
-        'Short, plain reads about your cycle and your body.',
-        style: AppText.onGlass(AppText.bodySmall),
-      ),
+      Text(_l.advSubtitle, style: AppText.onGlass(AppText.bodySmall)),
     ],
   );
 
@@ -140,7 +149,7 @@ class _AdviceScreenState extends State<AdviceScreen> {
     return Container(
       height: 50,
       decoration: lumaFrost(radius: 999),
-      padding: const EdgeInsets.only(left: 16, right: 6),
+      padding: const EdgeInsetsDirectional.only(start: 16, end: 6),
       child: Row(
         children: [
           const Icon(
@@ -158,7 +167,7 @@ class _AdviceScreenState extends State<AdviceScreen> {
               style: AppText.body,
               cursorColor: AppColors.primary,
               decoration: InputDecoration(
-                hintText: 'Search articles',
+                hintText: _l.advSearchHint,
                 hintStyle: AppText.body.copyWith(color: AppColors.plumSoft),
                 border: InputBorder.none,
                 enabledBorder: InputBorder.none,
@@ -172,7 +181,7 @@ class _AdviceScreenState extends State<AdviceScreen> {
           if (_search.text.isNotEmpty)
             LumaPressable(
               onPressed: _clearSearch,
-              semanticLabel: 'Clear search',
+              semanticLabel: _l.advClearSearch,
               child: const SizedBox.square(
                 dimension: 40,
                 child: Icon(
@@ -190,12 +199,12 @@ class _AdviceScreenState extends State<AdviceScreen> {
   Widget _chips() {
     final chips = <Widget>[
       AdviceChip(
-        label: 'All',
+        label: _l.advAll,
         selected: _filter is _All,
         onTap: () => _select(const _All()),
       ),
       AdviceChip(
-        label: 'Saved',
+        label: _l.advSaved,
         icon: _filter is _Saved
             ? PhosphorIconsFill.bookmarkSimple
             : PhosphorIconsRegular.bookmarkSimple,
@@ -204,7 +213,7 @@ class _AdviceScreenState extends State<AdviceScreen> {
       ),
       for (final c in ArticleCategory.values)
         AdviceChip(
-          label: c.label,
+          label: categoryLabel(_l, c),
           emoji: c.emoji,
           selected: _filter == _Category(c),
           onTap: () => _select(_Category(c)),
@@ -225,7 +234,7 @@ class _AdviceScreenState extends State<AdviceScreen> {
 
   /// Default view: featured, getting started, then one row per category.
   List<Widget> _browse() {
-    final featured = articleById(featuredArticleId)!;
+    final featured = articleIn(_library, featuredArticleId)!;
     return [
       _pad(
         StaggerIn(
@@ -239,7 +248,7 @@ class _AdviceScreenState extends State<AdviceScreen> {
       const SizedBox(height: AppSpacing.xl + 4),
       StaggerIn(
         index: 4,
-        child: _section(ArticleCategory.app, title: 'Getting started'),
+        child: _section(ArticleCategory.app, title: _l.advGettingStarted),
       ),
       for (final c in ArticleCategory.values)
         if (c != ArticleCategory.app) _section(c),
@@ -247,15 +256,16 @@ class _AdviceScreenState extends State<AdviceScreen> {
   }
 
   Widget _section(ArticleCategory c, {String? title}) {
-    final items = articlesIn(c)
-        .where((a) => a.id != featuredArticleId)
-        .toList();
+    final items = articlesInCategory(
+      _library,
+      c,
+    ).where((a) => a.id != featuredArticleId).toList();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _pad(
           AdviceSectionHeader(
-            title: title ?? c.label,
+            title: title ?? categoryLabel(_l, c),
             onSeeAll: () => _select(_Category(c)),
           ),
         ),
@@ -268,28 +278,31 @@ class _AdviceScreenState extends State<AdviceScreen> {
   /// Filtered view: a category, saved articles, or search results.
   List<Widget> _list() {
     final pool = _pool();
-    final results = pool.where((a) => a.matches(_query)).toList();
+    final results = pool
+        .where(
+          (a) =>
+              a.matches(_query, categoryLabel: categoryLabel(_l, a.category)),
+        )
+        .toList();
 
     if (results.isEmpty) {
       if (_query.isNotEmpty) {
         return [
           AdviceEmptyState(
             emoji: 'thinking',
-            title: 'No articles match "$_query".',
-            hint: 'Try another word, like cramps, sleep or ovulation.',
-            actionLabel: 'Clear search',
+            title: _l.advNoMatchTitle(_query),
+            hint: _l.advNoMatchHint,
+            actionLabel: _l.advClearSearch,
             onAction: _clearSearch,
           ),
         ];
       }
       if (_filter is _Saved) {
-        return const [
+        return [
           AdviceEmptyState(
             emoji: 'book',
-            title: 'Nothing saved yet.',
-            hint:
-                'Tap the bookmark at the top of any article to keep it '
-                'here for later.',
+            title: _l.advSavedEmptyTitle,
+            hint: _l.advSavedEmptyHint,
           ),
         ];
       }
@@ -297,11 +310,10 @@ class _AdviceScreenState extends State<AdviceScreen> {
 
     final heading = switch (_filter) {
       _All() => null,
-      _Saved() => 'Saved',
-      _Category(:final category) => category.label,
+      _Saved() => _l.advSaved,
+      _Category(:final category) => categoryLabel(_l, category),
     };
-    final count =
-        '${results.length} ${results.length == 1 ? 'article' : 'articles'}';
+    final count = _l.advArticleCount(results.length);
     return [
       Text(
         heading == null ? count : '$heading · $count',

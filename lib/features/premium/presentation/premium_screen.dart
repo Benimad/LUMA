@@ -8,6 +8,18 @@ import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/core/config/env.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/data/billing/billing_service.dart';
+import 'package:cycle_app/l10n/l10n.dart';
+
+/// A billing problem in the user's language.
+String billingIssueText(AppLocalizations l, BillingIssue issue) =>
+    switch (issue) {
+      BillingIssue.processing => l.premErrProcessing,
+      BillingIssue.notFound => l.premErrNotFound,
+      BillingIssue.unreachable => l.premErrUnreachable,
+      BillingIssue.purchaseFailed => l.premErrPurchaseFailed,
+      BillingIssue.restoreFailed => l.premErrRestoreFailed,
+      BillingIssue.unavailable => l.premErrUnavailable,
+    };
 
 Future<void> openPremium(BuildContext context, AppState state) async {
   if (!state.claimPaywall()) return;
@@ -28,13 +40,9 @@ Future<void> openPremiumLink(BuildContext context, String value) async {
     }
   }
   if (!opened && context.mounted) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text(
-          'This page is not available yet. Please try again later.',
-        ),
-      ),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(context.l10n.premLinkUnavailable)));
   }
 }
 
@@ -61,6 +69,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: widget.state,
     builder: (context, _) {
+      final l = context.l10n;
       final state = widget.state;
       final plans = state.billingPlans;
       final matching = plans.where((p) => p.annual == annual);
@@ -88,11 +97,11 @@ class _PremiumScreenState extends State<PremiumScreen> {
                         child: Row(
                           children: [
                             Expanded(
-                              child: Text('LUMA Premium', style: AppText.label),
+                              child: Text(l.premTitle, style: AppText.label),
                             ),
                             LumaIconButton(
                               icon: PhosphorIconsRegular.x,
-                              semanticLabel: 'Close Premium',
+                              semanticLabel: l.premClose,
                               onPressed: () => Navigator.of(context).pop(),
                             ),
                           ],
@@ -108,8 +117,8 @@ class _PremiumScreenState extends State<PremiumScreen> {
                               const SizedBox(height: 20),
                               Text(
                                 state.isPremium
-                                    ? 'Your space for more insight'
-                                    : 'A little more insight,\nwith LUMA Premium',
+                                    ? l.premHeadlineActive
+                                    : l.premHeadline,
                                 style: AppText.title.copyWith(
                                   fontSize: 28,
                                   color: AppColors.wine,
@@ -117,37 +126,35 @@ class _PremiumScreenState extends State<PremiumScreen> {
                                 textAlign: TextAlign.center,
                               ),
                               const SizedBox(height: 12),
-                              const Text(
-                                'Your cycle tracking stays free. Always.',
+                              Text(
+                                l.premFree,
                                 style: AppText.bodySmall,
                                 textAlign: TextAlign.center,
                               ),
                               const SizedBox(height: 24),
                               DecoratedBox(
                                 decoration: lumaFrost(radius: 24),
-                                child: const Padding(
-                                  padding: EdgeInsets.all(18),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(18),
                                   child: Column(
                                     children: [
                                       _Benefit(
                                         icon:
                                             PhosphorIconsRegular.chatCircleDots,
-                                        title: 'More room for your questions',
-                                        detail: 'Expanded AI conversations · Coming soon',
+                                        title: l.premBenefitAi,
+                                        detail: l.premBenefitAiDetail,
                                       ),
-                                      SizedBox(height: 16),
+                                      const SizedBox(height: 16),
                                       _Benefit(
                                         icon: PhosphorIconsRegular.chartLineUp,
-                                        title: 'A closer look at your patterns',
-                                        detail:
-                                            'Advanced insights · Coming soon',
+                                        title: l.premBenefitInsights,
+                                        detail: l.premBenefitInsightsDetail,
                                       ),
-                                      SizedBox(height: 16),
+                                      const SizedBox(height: 16),
                                       _Benefit(
                                         icon: PhosphorIconsRegular.notebook,
-                                        title: 'Time to reflect on your week',
-                                        detail:
-                                            'Weekly AI reports · Coming soon',
+                                        title: l.premBenefitReport,
+                                        detail: l.premBenefitReportDetail,
                                       ),
                                     ],
                                   ),
@@ -155,10 +162,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
                               ),
                               const SizedBox(height: 22),
                               if (plans.isEmpty) ...[
-                                const Text(
-                                  'Planned plans · USD',
-                                  style: AppText.caption,
-                                ),
+                                Text(l.premPlannedUsd, style: AppText.caption),
                                 const SizedBox(height: 8),
                               ],
                               for (final yearly in [true, false]) ...[
@@ -177,42 +181,52 @@ class _PremiumScreenState extends State<PremiumScreen> {
                               ],
                               Text(
                                 selected != null && selected.trialDays > 0
-                                    ? '${selected.trialDays}-day free trial, then ${selected.price}/${annual ? 'year' : 'month'}. Cancel anytime in Settings.'
+                                    ? (annual
+                                          ? l.premTrialYear(
+                                              selected.trialDays,
+                                              selected.price,
+                                            )
+                                          : l.premTrialMonth(
+                                              selected.trialDays,
+                                              selected.price,
+                                            ))
                                     : selected != null
-                                    ? '${selected.price}/${annual ? 'year' : 'month'}. Renews automatically. Cancel anytime in Settings.'
-                                    : 'Planned annual offer: 7-day free trial, then \$39.99/year. Cancel anytime in Settings. Eligibility is confirmed by the store.',
+                                    ? (annual
+                                          ? l.premRenewYear(selected.price)
+                                          : l.premRenewMonth(selected.price))
+                                    : l.premPlannedOffer(_plannedYearly),
                                 style: AppText.bodySmall,
                                 textAlign: TextAlign.center,
                               ),
                               const SizedBox(height: 16),
-                              if (state.billingError != null)
+                              if (state.billingIssue != null)
                                 Semantics(
                                   liveRegion: true,
                                   child: Text(
-                                    state.billingError!,
+                                    billingIssueText(l, state.billingIssue!),
                                     style: AppText.bodySmall,
                                     textAlign: TextAlign.center,
                                   ),
                                 ),
                               if (!available && !state.isPremium)
-                                const Text(
-                                  'Premium is coming soon. Purchases are not available yet.',
+                                Text(
+                                  l.premSoon,
                                   style: AppText.bodySmall,
                                   textAlign: TextAlign.center,
                                 ),
                               if (state.isPremium)
-                                const Text(
-                                  'Premium is active on your account.',
+                                Text(
+                                  l.premActiveNote,
                                   style: AppText.label,
                                   textAlign: TextAlign.center,
                                 ),
                               const SizedBox(height: 12),
                               LumaButton(
                                 label: state.isPremium
-                                    ? 'Premium active'
+                                    ? l.premActiveButton
                                     : selected != null && selected.trialDays > 0
-                                    ? 'Start free trial'
-                                    : 'Continue with Premium',
+                                    ? l.premStartTrial
+                                    : l.premContinue,
                                 loading: state.billingBusy,
                                 onPressed: available && !state.billingBusy
                                     ? () => state.purchasePremium(selected)
@@ -220,21 +234,21 @@ class _PremiumScreenState extends State<PremiumScreen> {
                               ),
                               const SizedBox(height: 8),
                               LumaButton.text(
-                                label: 'Restore purchases',
+                                label: l.premRestore,
                                 expand: true,
                                 onPressed: state.billingBusy
                                     ? null
                                     : () async {
                                         await state.restorePurchases();
                                         if (context.mounted &&
-                                            state.billingError == null) {
+                                            state.billingIssue == null) {
                                           ScaffoldMessenger.of(context)
                                               .showSnackBar(
                                                 SnackBar(
                                                   content: Text(
                                                     state.isPremium
-                                                        ? 'Purchases restored.'
-                                                        : 'No active subscription found.',
+                                                        ? l.premRestored
+                                                        : l.premNoSubscription,
                                                   ),
                                                 ),
                                               );
@@ -246,12 +260,12 @@ class _PremiumScreenState extends State<PremiumScreen> {
                                 spacing: 12,
                                 children: [
                                   LumaButton.text(
-                                    label: 'Terms',
+                                    label: l.premTerms,
                                     onPressed: () =>
                                         openPremiumLink(context, Env.termsUrl),
                                   ),
                                   LumaButton.text(
-                                    label: 'Privacy',
+                                    label: l.premPrivacy,
                                     onPressed: () => openPremiumLink(
                                       context,
                                       Env.privacyUrl,
@@ -274,6 +288,11 @@ class _PremiumScreenState extends State<PremiumScreen> {
     },
   );
 }
+
+/// Planned prices shown before the store has plans (never translated).
+const _plannedYearly = '\$39.99';
+const _plannedMonthly = '\$7.99';
+const _plannedMonthlyEquivalent = '\$3.33';
 
 class _PremiumEmblem extends StatelessWidget {
   const _PremiumEmblem();
@@ -333,58 +352,67 @@ class _PlanChoice extends StatelessWidget {
   final BillingPlan? plan;
   final VoidCallback onTap;
   @override
-  Widget build(BuildContext context) => Semantics(
-    selected: selected,
-    button: true,
-    child: LumaPressable(
-      onPressed: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(18),
-        decoration: ShapeDecoration(
-          color: lumaFrost().color,
-          shadows: lumaFrost().shadows,
-          shape: RoundedSuperellipseBorder(
-            borderRadius: BorderRadius.circular(22),
-            side: BorderSide(
-              color: selected ? AppColors.primary : AppColors.hairline,
-              width: selected ? 2 : 1,
-            ),
-          ),
-        ),
-        child: Row(
-          children: [
-            Icon(
-              selected
-                  ? PhosphorIconsFill.checkCircle
-                  : PhosphorIconsRegular.circle,
-              color: selected ? AppColors.primary : AppColors.outline,
-              size: 24,
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(annual ? 'Yearly' : 'Monthly', style: AppText.label),
-                  if (plan == null)
-                    const Text('Planned · USD', style: AppText.caption),
-                  Text(
-                    '${plan?.price ?? (annual ? '\$39.99' : '\$7.99')}/${annual ? 'year' : 'month'}',
-                    style: AppText.body,
-                  ),
-                  if (annual)
-                    Text(
-                      plan?.monthlyEquivalent == null
-                          ? 'about \$3.33/month'
-                          : 'about ${plan!.monthlyEquivalent}/month',
-                      style: AppText.caption,
-                    ),
-                ],
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final price = plan?.price ?? (annual ? _plannedYearly : _plannedMonthly);
+    return Semantics(
+      selected: selected,
+      button: true,
+      child: LumaPressable(
+        onPressed: onTap,
+        child: Container(
+          padding: const EdgeInsets.all(18),
+          decoration: ShapeDecoration(
+            color: lumaFrost().color,
+            shadows: lumaFrost().shadows,
+            shape: RoundedSuperellipseBorder(
+              borderRadius: BorderRadius.circular(22),
+              side: BorderSide(
+                color: selected ? AppColors.primary : AppColors.hairline,
+                width: selected ? 2 : 1,
               ),
             ),
-          ],
+          ),
+          child: Row(
+            children: [
+              Icon(
+                selected
+                    ? PhosphorIconsFill.checkCircle
+                    : PhosphorIconsRegular.circle,
+                color: selected ? AppColors.primary : AppColors.outline,
+                size: 24,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      annual ? l.premYearly : l.premMonthly,
+                      style: AppText.label,
+                    ),
+                    if (plan == null)
+                      Text(l.premPlannedTag, style: AppText.caption),
+                    Text(
+                      annual ? l.premPerYear(price) : l.premPerMonth(price),
+                      style: AppText.body,
+                    ),
+                    // A store plan without a monthly figure shows none.
+                    if (annual &&
+                        (plan == null || plan!.monthlyEquivalent != null))
+                      Text(
+                        l.premAboutMonthly(
+                          plan?.monthlyEquivalent ?? _plannedMonthlyEquivalent,
+                        ),
+                        style: AppText.caption,
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }

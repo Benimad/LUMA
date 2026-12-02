@@ -779,3 +779,12 @@ typography and glass controls. Future dates cannot be logged.
   month boundaries, toggling a gap to merge ranges, removing the first day,
   cancelling changes, saving and re-opening, disabled future days, small
   phone and large text. Render the edit state with real bundled fonts.
+
+## 21. Languages (2026-12-02)
+
+- 7 languages: English, French (vous), Spanish, German, Italian, Norwegian Bokmål (tu/du), Arabic (RTL, feminine address, Latin digits). The app follows the phone language (no/nn → nb, unknown → English); Settings → Language lets the user pick one (sheet listing "Phone language" + each language in its own name), saved in AppState.localeCode.
+- 621 interface keys in `lib/l10n/parts/*.json` → `tool/build_l10n.dart` → ARB → `flutter gen-l10n`. Stored values (symptoms, moods, goals, answers) stay English; `lib/l10n/labels.dart` translates them for display.
+- 24 articles translated per language (`lib/features/advice/data/articles_<code>.dart`, `articlesFor(code)` falls back to English if a file is incomplete).
+- Notifications are planned in the app language (lookupAppLocalizations), discreet text checked in all 7 languages. Dates use locale-aware `DateFormat` skeletons; `Intl.defaultLocale` follows the app.
+- RTL: directional paddings, mirrored calendar capsules, timeline, tab bar and speech bubble; Phosphor icons mirror themselves.
+- Long words (German) shrink to fit in option cards instead of breaking.

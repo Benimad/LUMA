@@ -11,6 +11,7 @@ import 'package:cycle_app/features/onboarding/presentation/onboarding_draft.dart
 import 'package:cycle_app/features/onboarding/presentation/steps/question_screens.dart';
 import 'package:cycle_app/features/onboarding/presentation/steps/reference_kit.dart';
 import 'package:cycle_app/features/onboarding/presentation/steps/reference_screens.dart';
+import 'package:cycle_app/l10n/l10n.dart';
 
 /// First-run setup. Look: design/reference_onboarding_v5.png. Logic: the
 /// questions branch on the answers (see [OnboardingDraft.steps]).
@@ -66,10 +67,10 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     OnboardingStep.greet ||
     OnboardingStep.regularity ||
     OnboardingStep.ready => null,
-    OnboardingStep.lastPeriod => "I don't remember",
-    OnboardingStep.cycleLength => "I'm not sure",
-    OnboardingStep.feel => 'I feel good today',
-    _ => 'Skip for now',
+    OnboardingStep.lastPeriod => context.l10n.onbSkipDontRemember,
+    OnboardingStep.cycleLength => context.l10n.onbSkipNotSure,
+    OnboardingStep.feel => context.l10n.onbSkipFeelGood,
+    _ => context.l10n.commonSkipForNow,
   };
 
   void _skip() {
@@ -108,10 +109,10 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
   };
 
   String get _label => switch (_step) {
-    OnboardingStep.welcome => 'Get Started',
-    OnboardingStep.privacy => 'I agree',
-    OnboardingStep.ready => 'Go to My Dashboard',
-    _ => 'Continue',
+    OnboardingStep.welcome => context.l10n.onbGetStarted,
+    OnboardingStep.privacy => context.l10n.onbIAgree,
+    OnboardingStep.ready => context.l10n.onbGoToDashboard,
+    _ => context.l10n.commonContinue,
   };
 
   /// Page dots: 3 on the welcome and the end, else one per section.
@@ -162,14 +163,14 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     } catch (_) {
       if (!mounted) return;
       setState(() => _saving = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Couldn't save your answers. Try again.")),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(context.l10n.onbSaveError)));
     }
   }
 
   Widget _body() {
     final d = _draft;
+    final l = context.l10n;
     return switch (_step) {
       OnboardingStep.welcome => const WelcomeScreen(),
       OnboardingStep.privacy => PrivacyScreen(
@@ -191,64 +192,66 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
         ),
       ),
       OnboardingStep.tryingFeeling => ChoiceScreen(
-        title: 'How do you feel\nabout trying?',
-        subtitle: 'Any answer is okay. It helps us\nchoose the right tone.',
+        title: l.onbFeelingTitle,
+        subtitle: l.onbFeelingSubtitle,
         selected: d.tryingFeeling,
         onSelect: (v) => _update(() => d.tryingFeeling = v),
         choices: [
           refChoice(
             'Excited',
+            label: l.onbFeelingExcited,
             emoji: 'smiling',
-            detail:
-                'Lovely. We will show your fertile window estimates and '
-                'explain each phase as you go.',
+            detail: l.onbFeelingExcitedDetail,
           ),
           refChoice(
             'A little unsure',
+            label: l.onbFeelingUnsure,
             emoji: 'thinking',
-            detail:
-                'That is very common. We will keep things simple and '
-                'explain what each day of your cycle means.',
+            detail: l.onbFeelingUnsureDetail,
           ),
           refChoice(
             'Worried or stressed',
+            label: l.onbFeelingWorried,
             emoji: 'worried',
-            detail:
-                'You are not alone. Stress is common when trying. LUMA '
-                'keeps the focus on calm, clear information.',
+            detail: l.onbFeelingWorriedDetail,
           ),
           refChoice(
             'A mix of feelings',
+            label: l.onbFeelingMixed,
             emoji: 'mixed',
-            detail:
-                'All of it is valid. You can log how you feel each day '
-                'and see how it changes with your cycle.',
+            detail: l.onbFeelingMixedDetail,
           ),
         ],
       ),
       OnboardingStep.tryingTiming => ChoiceScreen(
         art: const RefEmojiArt('hourglass', size: 130),
-        title: 'When would you\nlike to conceive?',
+        title: l.onbTimingTitle,
         selected: d.tryingTiming,
         onSelect: (v) => _update(() => d.tryingTiming = v),
         choices: [
-          refChoice('As soon as possible', emoji: 'hourglass'),
-          refChoice('No rush, just learning', emoji: 'herb'),
+          refChoice(
+            'As soon as possible',
+            label: l.onbTimingAsap,
+            emoji: 'hourglass',
+          ),
+          refChoice(
+            'No rush, just learning',
+            label: l.onbTimingNoRush,
+            emoji: 'herb',
+          ),
         ],
       ),
       OnboardingStep.tryingDuration => ChoiceScreen(
-        title: 'How long have\nyou been trying?',
+        title: l.onbDurationTitle,
         selected: d.tryingDuration,
         onSelect: (v) => _update(() => d.tryingDuration = v),
         choices: [
-          for (final v in const [
-            'Just starting',
-            'Under 3 months',
-            '3 to 6 months',
-            '6 to 12 months',
-            'Over a year',
-          ])
-            refChoice(v),
+          // Stored in English; shown translated.
+          refChoice('Just starting', label: l.onbDurationStarting),
+          refChoice('Under 3 months', label: l.onbDurationUnder3),
+          refChoice('3 to 6 months', label: l.onbDuration3to6),
+          refChoice('6 to 12 months', label: l.onbDuration6to12),
+          refChoice('Over a year', label: l.onbDurationOverYear),
         ],
       ),
       OnboardingStep.dueDate => DueDateScreen(
@@ -256,35 +259,38 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
         onChanged: (v) => _update(() => d.dueDate = v),
       ),
       OnboardingStep.regularity => ChoiceScreen(
-        title: 'Is your cycle\nregular?',
-        subtitle: 'This changes how much we\ntrust the estimates.',
+        title: l.onbRegularTitle,
+        subtitle: l.onbRegularSubtitle,
         selected: d.pattern,
         onSelect: (v) => _update(() => d.pattern = v),
         choices: [
-          refChoice(
-            Patterns.regular,
-            emoji: 'regular',
-            subtitle: 'About the same length each time',
-            detail:
-                'Great. We can estimate your next period from your cycle '
-                'length, and the estimate improves as you log.',
-          ),
-          refChoice(
-            Patterns.irregular,
-            emoji: 'irregular',
-            subtitle: 'The length changes by more than a few days',
-            detail:
-                'We will hold back on predictions at first and learn your '
-                'rhythm from the periods you log.',
-          ),
-          refChoice(
-            Patterns.none,
-            emoji: 'moon',
-            subtitle: 'For example after giving birth, or on some medicines',
-            detail:
-                'No problem. You can still log how you feel, and add a '
-                'period whenever one comes.',
-          ),
+          for (final (value, emoji, hint, detail) in [
+            (
+              Patterns.regular,
+              'regular',
+              l.onbRegularRegularHint,
+              l.onbRegularRegularDetail,
+            ),
+            (
+              Patterns.irregular,
+              'irregular',
+              l.onbRegularIrregularHint,
+              l.onbRegularIrregularDetail,
+            ),
+            (
+              Patterns.none,
+              'moon',
+              l.onbRegularNoneHint,
+              l.onbRegularNoneDetail,
+            ),
+          ])
+            refChoice(
+              value,
+              label: patternLabel(l, value),
+              emoji: emoji,
+              subtitle: hint,
+              detail: detail,
+            ),
         ],
       ),
       OnboardingStep.lastPeriod => LastPeriodScreen(

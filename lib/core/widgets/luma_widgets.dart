@@ -3,7 +3,9 @@
 import 'package:flutter/material.dart';
 import 'package:g1455/g1455.dart' as g;
 
+import 'package:cycle_app/core/design_system/core_l10n.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
+import 'package:cycle_app/l10n/l10n.dart';
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/domain/services/cycle_engine.dart';
@@ -69,12 +71,21 @@ class PhaseBadge extends StatelessWidget {
         borderRadius: AppRadii.pillAll,
       ),
       child: Text(
-        phaseName(phase),
+        phaseText(coreL10n(context), phase),
         style: AppText.caption.copyWith(color: phaseOnFill(phase)),
       ),
     );
   }
 }
+
+/// Short phase name for badges, in the app language.
+String phaseText(AppLocalizations l, Phase p) => switch (p) {
+  Phase.menstruation => l.corePhasePeriod,
+  Phase.follicular => l.corePhaseFollicular,
+  Phase.fertile => l.corePhaseFertile,
+  Phase.ovulation => l.corePhaseOvulation,
+  Phase.luteal => l.corePhaseLuteal,
+};
 
 /// Small "Estimate" tag next to predictions.
 class EstimateBadge extends StatelessWidget {
@@ -92,7 +103,7 @@ class EstimateBadge extends StatelessWidget {
         borderRadius: const BorderRadius.all(Radius.circular(AppRadii.tag)),
         border: Border.all(color: AppColors.hairline),
       ),
-      child: Text('Estimate', style: AppText.caption),
+      child: Text(coreL10n(context).coreEstimate, style: AppText.caption),
     );
   }
 }
@@ -112,7 +123,8 @@ Future<void> pickPeriodStart(BuildContext context, AppState state) async {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'When did your period start?',
+                coreL10n(context).corePeriodStartQuestion,
+                textAlign: TextAlign.center,
                 style: AppText.hero.copyWith(fontSize: 22),
               ),
               const SizedBox(height: AppSpacing.lg),
@@ -125,7 +137,7 @@ Future<void> pickPeriodStart(BuildContext context, AppState state) async {
               ),
               const SizedBox(height: AppSpacing.lg),
               LumaButton(
-                label: 'Save',
+                label: coreL10n(context).commonSave,
                 arrow: false,
                 onPressed: picked == null
                     ? null
@@ -148,10 +160,11 @@ Future<void> savePeriodStart(
   DateTime day,
 ) async {
   final messenger = ScaffoldMessenger.of(context);
+  final l = coreL10n(context);
   final today = dateOnly(DateTime.now());
-  final when = diffDays(day, today) == 0
-      ? 'today'
-      : MaterialLocalizations.of(context).formatMediumDate(day);
+  final savedText = diffDays(day, today) == 0
+      ? l.coreSavedToday
+      : l.coreSavedOn(MaterialLocalizations.of(context).formatMediumDate(day));
   // Compare with the estimate before it changes (Flo's "Predictions
   // updated", in plain words).
   final before = state.engine;
@@ -159,15 +172,14 @@ Future<void> savePeriodStart(
   final isNewest = before.lastStart == null || day.isAfter(before.lastStart!);
   try {
     await state.addPeriodStart(day);
-    var text = 'Period start saved for $when.';
+    var text = savedText;
     if (estimate != null && isNewest && !state.energyMode) {
       final off = diffDays(day, estimate);
-      final n = off.abs();
-      final days = '$n ${n == 1 ? 'day' : 'days'}';
       text = off == 0
-          ? 'Saved. Right on the estimated day. Predictions updated.'
-          : 'Saved. It came $days ${off < 0 ? 'earlier' : 'later'} than '
-                'estimated. Predictions updated.';
+          ? l.coreSavedOnTime
+          : off < 0
+          ? l.coreSavedEarlier(off.abs())
+          : l.coreSavedLater(off);
     }
     messenger
       ..hideCurrentSnackBar()
@@ -175,8 +187,6 @@ Future<void> savePeriodStart(
   } catch (_) {
     messenger
       ..hideCurrentSnackBar()
-      ..showSnackBar(
-        const SnackBar(content: Text("Couldn't save. Try again.")),
-      );
+      ..showSnackBar(SnackBar(content: Text(l.coreSaveFailed)));
   }
 }

@@ -6,9 +6,17 @@ import 'package:flutter/cupertino.dart' show CupertinoPicker;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:g1455/g1455.dart' as g;
+import 'package:intl/intl.dart' show NumberFormat;
 import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/core/design_system/design_system.dart';
+import 'package:cycle_app/l10n/l10n.dart';
+
+/// The app strings for the log; English when a host has no app
+/// localizations (bare widget-test hosts).
+AppLocalizations logL10n(BuildContext context) =>
+    Localizations.of<AppLocalizations>(context, AppLocalizations) ??
+    lookupAppLocalizations(const Locale('en'));
 
 const _rose = Color(0xFFE07A98);
 const _roseSoft = Color(0xFFF9DCE5);
@@ -157,8 +165,8 @@ class LogChip extends StatelessWidget {
                 ],
               ),
             ),
-            Positioned(
-              right: -4,
+            PositionedDirectional(
+              end: -4,
               bottom: -4,
               child: AnimatedScale(
                 scale: selected ? 1 : 0,
@@ -295,11 +303,17 @@ class LogMeasureCard extends StatelessWidget {
     required this.secondary,
     required this.onEdit,
     required this.onClear,
+    required this.clearLabel,
+    required this.editLabel,
   });
 
   final String title;
   final IconData icon;
   final String prompt;
+
+  /// Screen-reader labels of the trash and pencil buttons.
+  final String clearLabel;
+  final String editLabel;
   final String? value;
   final String unit;
 
@@ -319,14 +333,14 @@ class LogMeasureCard extends StatelessWidget {
           if (value != null) ...[
             LogRoundButton(
               icon: PhosphorIconsRegular.trash,
-              label: 'Clear ${title.toLowerCase()}',
+              label: clearLabel,
               onPressed: onClear,
             ),
             const SizedBox(width: 8),
           ],
           LogRoundButton(
             icon: PhosphorIconsRegular.pencilSimple,
-            label: 'Edit ${title.toLowerCase()}',
+            label: editLabel,
             onPressed: onEdit,
           ),
         ],
@@ -343,6 +357,8 @@ class LogMeasureCard extends StatelessWidget {
                 const Spacer(),
                 if (secondary != null)
                   Text(
+                    // Keep "60.0 kg" in reading order in Arabic too.
+                    textDirection: TextDirection.ltr,
                     secondary!,
                     style: AppText.caption.copyWith(color: _body),
                   ),
@@ -431,6 +447,10 @@ class _MeasurePickerState extends State<_MeasurePicker> {
   }
 
   double get _shown => _whole + _tenth / 10;
+
+  /// "." or "," for the app language.
+  String _decimalSeparator() =>
+      NumberFormat.decimalPattern().symbols.DECIMAL_SEP;
   double get _metric => _second ? widget.fromSecond(_shown) : _shown;
 
   void _switch(bool second) {
@@ -562,23 +582,38 @@ class _MeasurePickerState extends State<_MeasurePicker> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    _wheel(
-                      controller: _wholeCtrl,
-                      count: _unit.max - _unit.min + 1,
-                      label: (i) => '${_unit.min + i}',
-                      onChanged: (i) => _whole = _unit.min + i,
-                    ),
-                    Text('.', style: AppText.title.copyWith(fontSize: 24)),
-                    _wheel(
-                      controller: _tenthCtrl,
-                      count: 10,
-                      label: (i) => '$i',
-                      onChanged: (i) => _tenth = i,
+                    // Balances the unit so the number stays centred.
+                    const SizedBox(width: 56),
+                    // Digits read left to right in every language.
+                    Directionality(
+                      textDirection: TextDirection.ltr,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          _wheel(
+                            controller: _wholeCtrl,
+                            count: _unit.max - _unit.min + 1,
+                            label: (i) => '${_unit.min + i}',
+                            onChanged: (i) => _whole = _unit.min + i,
+                          ),
+                          Text(
+                            _decimalSeparator(),
+                            style: AppText.title.copyWith(fontSize: 24),
+                          ),
+                          _wheel(
+                            controller: _tenthCtrl,
+                            count: 10,
+                            label: (i) => '$i',
+                            onChanged: (i) => _tenth = i,
+                          ),
+                        ],
+                      ),
                     ),
                     SizedBox(
                       width: 56,
                       child: Text(
                         _unit.label,
+                        textAlign: TextAlign.center,
                         style: AppText.title.copyWith(
                           color: _body,
                           fontSize: 20,
@@ -591,7 +626,7 @@ class _MeasurePickerState extends State<_MeasurePicker> {
             ),
             const SizedBox(height: 16),
             LumaButton(
-              label: 'Done',
+              label: logL10n(context).commonDone,
               arrow: false,
               onPressed: () =>
                   Navigator.of(context).pop((value: _metric, second: _second)),
@@ -652,18 +687,24 @@ class _LayoutEditorState extends State<_LayoutEditor> {
 
   @override
   Widget build(BuildContext context) {
+    final l = logL10n(context);
     return Column(
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
           child: Text(
-            'Edit categories',
+            l.logEditCategories,
+            textAlign: TextAlign.center,
             style: AppText.hero.copyWith(fontSize: 22),
           ),
         ),
-        Text(
-          'Drag to reorder. Turn off what you don’t track.',
-          style: AppText.caption.copyWith(color: _body),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Text(
+            l.logLayoutHint,
+            textAlign: TextAlign.center,
+            style: AppText.caption.copyWith(color: _body),
+          ),
         ),
         const SizedBox(height: 8),
         Expanded(
@@ -681,14 +722,14 @@ class _LayoutEditorState extends State<_LayoutEditor> {
                 Container(
                   key: ValueKey(_order[i]),
                   margin: const EdgeInsets.only(bottom: 8),
-                  padding: const EdgeInsets.fromLTRB(6, 6, 12, 6),
+                  padding: const EdgeInsetsDirectional.fromSTEB(6, 6, 12, 6),
                   decoration: lumaFrost(radius: 16),
                   child: Row(
                     children: [
                       ReorderableDragStartListener(
                         index: i,
                         child: Semantics(
-                          label: 'Reorder ${widget.titles[_order[i]]}',
+                          label: l.logReorder(widget.titles[_order[i]]!),
                           child: const SizedBox.square(
                             dimension: 40,
                             child: Icon(
@@ -707,14 +748,16 @@ class _LayoutEditorState extends State<_LayoutEditor> {
                       ),
                       if (_order[i] == widget.locked)
                         Text(
-                          'Always on',
+                          l.logAlwaysOn,
                           style: AppText.caption.copyWith(color: _body),
                         )
                       else
                         g.GlassSwitch(
                           value: !_hidden.contains(_order[i]),
                           activeColor: _rose,
-                          semanticLabel: 'Show ${widget.titles[_order[i]]}',
+                          semanticLabel: l.logShowCategory(
+                            widget.titles[_order[i]]!,
+                          ),
                           onChanged: (v) => setState(() {
                             HapticFeedback.selectionClick();
                             v
@@ -736,15 +779,15 @@ class _LayoutEditorState extends State<_LayoutEditor> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 LumaButton(
-                  label: 'Done',
+                  label: l.commonDone,
                   arrow: false,
                   onPressed: () => Navigator.of(context).pop((_order, _hidden)),
                 ),
                 LumaButton.text(
-                  label: 'Reset to default',
-                  onPressed: () => Navigator.of(
-                    context,
-                  ).pop((widget.titles.keys.toList(), <String>{})),
+                  label: l.logResetDefault,
+                  onPressed: () =>
+                      Navigator.of(context)
+                          .pop((widget.titles.keys.toList(), <String>{})),
                 ),
               ],
             ),
@@ -814,6 +857,7 @@ class _PillsEditorState extends State<_PillsEditor> {
 
   @override
   Widget build(BuildContext context) {
+    final l = logL10n(context);
     return SafeArea(
       child: Padding(
         padding: EdgeInsets.fromLTRB(
@@ -827,20 +871,19 @@ class _PillsEditorState extends State<_PillsEditor> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Other pills',
+              l.logOtherPills,
               textAlign: TextAlign.center,
               style: AppText.hero.copyWith(fontSize: 22),
             ),
             const SizedBox(height: 4),
             Text(
-              'Vitamins, iron, pain relief… Add the ones you take, then tick '
-              'them in your log.',
+              l.logPillsHint,
               textAlign: TextAlign.center,
               style: AppText.caption.copyWith(color: _body),
             ),
             const SizedBox(height: 14),
             Container(
-              padding: const EdgeInsets.only(left: 14, right: 6),
+              padding: const EdgeInsetsDirectional.only(start: 14, end: 6),
               decoration: lumaFrost(radius: 16),
               child: Row(
                 children: [
@@ -853,8 +896,8 @@ class _PillsEditorState extends State<_PillsEditor> {
                       onSubmitted: (_) => _add(),
                       style: AppText.body.copyWith(color: _title),
                       cursorColor: _rose,
-                      decoration: const InputDecoration(
-                        hintText: 'Pill name',
+                      decoration: InputDecoration(
+                        hintText: l.logPillName,
                         counterText: '',
                         filled: false,
                         border: InputBorder.none,
@@ -865,7 +908,7 @@ class _PillsEditorState extends State<_PillsEditor> {
                   ),
                   LogRoundButton(
                     icon: PhosphorIconsBold.plus,
-                    label: 'Add pill',
+                    label: l.logAddPill,
                     onPressed: _canAdd ? _add : null,
                   ),
                 ],
@@ -875,14 +918,14 @@ class _PillsEditorState extends State<_PillsEditor> {
               Padding(
                 padding: const EdgeInsets.only(top: 6),
                 child: Text(
-                  'This pill is already in your list.',
+                  l.logPillDuplicate,
                   style: AppText.caption.copyWith(color: AppColors.error),
                 ),
               ),
             const SizedBox(height: 12),
             if (_pills.isEmpty)
               Text(
-                'No pills yet.',
+                l.logNoPills,
                 textAlign: TextAlign.center,
                 style: AppText.body.copyWith(color: _body),
               )
@@ -890,7 +933,7 @@ class _PillsEditorState extends State<_PillsEditor> {
               for (final p in _pills)
                 Container(
                   margin: const EdgeInsets.only(bottom: 8),
-                  padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
+                  padding: const EdgeInsetsDirectional.fromSTEB(14, 6, 6, 6),
                   decoration: lumaFrost(radius: 14),
                   child: Row(
                     children: [
@@ -904,7 +947,7 @@ class _PillsEditorState extends State<_PillsEditor> {
                       ),
                       LogRoundButton(
                         icon: PhosphorIconsRegular.trash,
-                        label: 'Remove $p',
+                        label: l.logRemovePill(p),
                         onPressed: () async {
                           await widget.onRemove(p);
                           setState(() => _pills.remove(p));

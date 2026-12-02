@@ -1,27 +1,47 @@
 // Phase names and short insight copy. Voice rules: design/DESIGN.md section 7.
 // Colors for phases live in AppPhase (app_theme.dart), not here.
+// Strings: lib/l10n/parts/today.json (keys `phase…`).
+
+import 'package:flutter/widgets.dart';
 
 import 'package:cycle_app/domain/services/cycle_engine.dart';
+import 'package:cycle_app/l10n/l10n.dart';
 
-/// Short phase name for badges and the ring centre.
-String phaseLabel(Phase p) => switch (p) {
-  Phase.menstruation => 'Period',
-  Phase.follicular => 'Follicular phase',
-  Phase.fertile => 'Fertile window (estimate)',
-  Phase.ovulation => 'Ovulation (estimate)',
-  Phase.luteal => 'Luteal phase',
+/// The app's strings, or English when a widget is pumped on its own (tests
+/// that build a bare MaterialApp without the localization delegates).
+AppLocalizations l10nOf(BuildContext context) =>
+    Localizations.of<AppLocalizations>(context, AppLocalizations) ??
+    lookupAppLocalizations(const Locale('en'));
+
+/// Phase name for badges and the ring centre, in the app language.
+String phaseLabelL10n(AppLocalizations l, Phase p) => switch (p) {
+  Phase.menstruation => l.phasePeriod,
+  Phase.follicular => l.phaseFollicular,
+  Phase.fertile => l.phaseFertile,
+  Phase.ovulation => l.phaseOvulation,
+  Phase.luteal => l.phaseLuteal,
+};
+
+/// Phase name without the "(estimate)" note, for tight spots.
+String phaseShortLabelL10n(AppLocalizations l, Phase p) => switch (p) {
+  Phase.fertile => l.phaseShortFertile,
+  Phase.ovulation => l.phaseShortOvulation,
+  _ => phaseLabelL10n(l, p),
 };
 
 /// Two-line insight for the Today card. Predictions always say "estimate".
-String phaseHint(Phase p) => switch (p) {
-  Phase.menstruation =>
-    'Energy is often lower during a period. Rest and warmth can ease cramps.',
-  Phase.follicular => 'Many people feel more energy now as estrogen rises.',
-  Phase.fertile =>
-    'This is your estimated fertile window. Not a method of contraception.',
-  Phase.ovulation =>
-    'Ovulation may happen around today. This is an estimate, not a method '
-        'of contraception.',
-  Phase.luteal =>
-    'Energy often dips in the days before a period. Earlier nights can help.',
+String phaseHintL10n(AppLocalizations l, Phase p) => switch (p) {
+  Phase.menstruation => l.phaseHintMenstruation,
+  Phase.follicular => l.phaseHintFollicular,
+  Phase.fertile => l.phaseHintFertile,
+  Phase.ovulation => l.phaseHintOvulation,
+  Phase.luteal => l.phaseHintLuteal,
 };
+
+/// English phase name (kept for callers outside the localized screens).
+String phaseLabel(Phase p) =>
+    phaseLabelL10n(lookupAppLocalizations(const Locale('en')), p);
+
+/// English insight (kept for callers outside the localized screens).
+String phaseHint(Phase p) =>
+    phaseHintL10n(lookupAppLocalizations(const Locale('en')), p);

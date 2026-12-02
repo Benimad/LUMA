@@ -36,22 +36,34 @@ class LumaTabBar extends StatelessWidget {
     // Real Liquid Glass tab bar (iOS 26 style): the selection lifts into a
     // clear drop that magnifies the bar and can be dragged between tabs.
     if (context.findAncestorWidgetOfExactType<g.GlassHost>() != null) {
-      return Padding(
-        padding: padding,
-        child: g.GlassTabBar(
-          activeColor: AppColors.primary,
-          selectedIndex: index,
-          onSelected: (i) {
-            if (i != index) HapticFeedback.selectionClick();
-            onSelect(i);
-          },
-          items: [
-            for (var i = 0; i < tabs.length; i++)
-              g.GlassTabItem(
-                label: tabs[i].label,
-                icon: i == index ? tabs[i].activeIcon : tabs[i].icon,
-              ),
-          ],
+      // GlassTabBar lays out, draws its drop and hit-tests left to right
+      // only. In RTL it gets the tabs in reverse inside an LTR box, so the
+      // first tab sits on the right and a tap selects the tab under it.
+      final rtl = Directionality.of(context) == TextDirection.rtl;
+      final last = tabs.length - 1;
+      int visual(int i) => rtl ? last - i : i;
+      return Directionality(
+        textDirection: TextDirection.ltr,
+        child: Padding(
+          padding: padding,
+          child: g.GlassTabBar(
+            activeColor: AppColors.primary,
+            selectedIndex: visual(index),
+            onSelected: (v) {
+              final i = visual(v);
+              if (i != index) HapticFeedback.selectionClick();
+              onSelect(i);
+            },
+            items: [
+              for (var v = 0; v < tabs.length; v++)
+                g.GlassTabItem(
+                  label: tabs[visual(v)].label,
+                  icon: visual(v) == index
+                      ? tabs[visual(v)].activeIcon
+                      : tabs[visual(v)].icon,
+                ),
+            ],
+          ),
         ),
       );
     }

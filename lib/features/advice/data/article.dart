@@ -94,11 +94,13 @@ class Article {
   }
 
   /// Does this article match a search? Looks at the title, summary and
-  /// category name, ignoring case.
-  bool matches(String query) {
+  /// category name ([categoryLabel], the shown name, or the English one),
+  /// ignoring case.
+  bool matches(String query, {String? categoryLabel}) {
     final q = query.trim().toLowerCase();
     if (q.isEmpty) return true;
-    return '$title $summary ${category.label}'.toLowerCase().contains(q);
+    final label = categoryLabel ?? category.label;
+    return '$title $summary $label'.toLowerCase().contains(q);
   }
 
   static int _words(String s) =>

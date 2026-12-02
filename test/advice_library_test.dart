@@ -4,6 +4,7 @@ import 'package:cycle_app/features/advice/data/article.dart';
 import 'package:cycle_app/features/advice/data/articles.dart';
 import 'package:cycle_app/features/advice/data/saved_articles.dart';
 import 'package:cycle_app/features/advice/presentation/advice_screen.dart';
+import 'package:cycle_app/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -11,6 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 Future<SavedArticles> pumpLibrary(
   WidgetTester tester, {
   Map<String, Object> prefs = const {},
+  Locale locale = const Locale('en'),
 }) async {
   tester.view.physicalSize = const Size(430, 1000);
   tester.view.devicePixelRatio = 1;
@@ -19,6 +21,9 @@ Future<SavedArticles> pumpLibrary(
   final saved = SavedArticles();
   await tester.pumpWidget(
     MaterialApp(
+      locale: locale,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(body: AdviceScreen(saved: saved)),
     ),
   );

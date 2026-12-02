@@ -56,6 +56,7 @@ class PreferencesAppRepository implements AppRepository {
       logOrder: _preferences.getStringList('logOrder') ?? const [],
       logHidden: _preferences.getStringList('logHidden') ?? const [],
       customPills: _preferences.getStringList('customPills') ?? const [],
+      localeCode: _preferences.getString('locale'),
       reminders: ReminderSettings.fromJson(
         jsonDecode(_preferences.getString('reminders') ?? '{}')
             as Map<String, dynamic>,
@@ -91,6 +92,11 @@ class PreferencesAppRepository implements AppRepository {
     await _preferences.setStringList('logOrder', data.logOrder);
     await _preferences.setStringList('logHidden', data.logHidden);
     await _preferences.setStringList('customPills', data.customPills);
+    if (data.localeCode == null) {
+      await _preferences.remove('locale');
+    } else {
+      await _preferences.setString('locale', data.localeCode!);
+    }
     await _preferences.setString(
       'reminders',
       jsonEncode(data.reminders.toJson()),

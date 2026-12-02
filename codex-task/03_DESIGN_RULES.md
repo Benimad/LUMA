@@ -44,6 +44,14 @@ premium, iOS-native, warm, and never like a default Flutter app.
   `HapticFeedback.selectionClick()`; value changes: AnimatedSwitcher
   fade + scale; layout changes: AnimatedSize 220–260 ms easeOutCubic.
 
+## Languages (7, incl. Arabic RTL)
+
+- No hard-coded user-facing text: add keys to `lib/l10n/parts/<area>.json`
+  in all 7 languages, use `context.l10n.key`. Rules: `lib/l10n/GLOSSARY.md`.
+- Check every new screen in **fr, de and ar** (long words, RTL). Use
+  `EdgeInsetsDirectional` / `AlignmentDirectional`. Phosphor icons mirror
+  themselves: never swap carets by hand.
+
 ## Content and accessibility
 
 - Plain, warm, short sentences. Health copy is education only; estimates say

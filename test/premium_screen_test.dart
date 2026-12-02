@@ -3,6 +3,7 @@ import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/data/repositories/preferences_app_repository.dart';
 import 'package:cycle_app/features/premium/presentation/premium_screen.dart';
 import 'package:cycle_app/app/app.dart';
+import 'package:cycle_app/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -52,6 +53,8 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           theme: buildAppTheme(),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: PremiumScreen(state: s),
         ),
       );
@@ -96,6 +99,8 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           theme: buildAppTheme(),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           builder: (context, child) => MediaQuery(
             data: MediaQuery.of(context)
                 .copyWith(textScaler: const TextScaler.linear(2)),

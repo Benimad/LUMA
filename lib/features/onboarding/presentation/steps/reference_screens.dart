@@ -8,6 +8,7 @@ import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/domain/services/cycle_engine.dart';
 import 'package:cycle_app/features/onboarding/presentation/onboarding_draft.dart';
 import 'package:cycle_app/features/onboarding/presentation/steps/reference_kit.dart';
+import 'package:cycle_app/l10n/l10n.dart';
 
 /// Scrolls when the screen is short; centred art on top.
 class _StepBody extends StatelessWidget {
@@ -31,6 +32,7 @@ class WelcomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return Column(
       children: [
         const SizedBox(height: 14),
@@ -56,7 +58,7 @@ class WelcomeScreen extends StatelessWidget {
         StaggerIn(
           index: 2,
           child: Text(
-            'Know your body.\nLove your journey.',
+            l.onbWelcomeTagline,
             textAlign: TextAlign.center,
             style: AppText.display.copyWith(
               fontSize: 25,
@@ -71,7 +73,7 @@ class WelcomeScreen extends StatelessWidget {
         StaggerIn(
           index: 3,
           child: Text(
-            'Track your cycle, understand\nyour health, and feel your best.',
+            l.onbWelcomeSubtitle,
             textAlign: TextAlign.center,
             style: RefText.body.copyWith(fontSize: 16),
           ),
@@ -110,14 +112,12 @@ class LastPeriodScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final today = dateOnly(DateTime.now());
+    final l = context.l10n;
     return _StepBody(
       children: [
         const RefArt('ref_calendar', height: 190),
         const SizedBox(height: 14),
-        const RefHeader(
-          title: 'When did your\nlast period start?',
-          subtitle: 'This helps us predict your next\nperiod accurately.',
-        ),
+        RefHeader(title: l.onbLastTitle, subtitle: l.onbLastSubtitle),
         const SizedBox(height: 24),
         StaggerIn(
           index: 3,
@@ -126,8 +126,8 @@ class LastPeriodScreen extends StatelessWidget {
             firstDate: addDays(today, -365),
             lastDate: today,
             rangeLength: periodLength,
-            placeholder: 'Choose a date',
-            sheetTitle: 'First day of your last period',
+            placeholder: l.onbLastPlaceholder,
+            sheetTitle: l.onbLastSheetTitle,
             onChanged: onChanged,
           ),
         ),
@@ -154,9 +154,9 @@ class CycleLengthScreen extends StatelessWidget {
       children: [
         const RefArt('ref_cycle', height: 180),
         const SizedBox(height: 14),
-        const RefHeader(
-          title: 'How long is\nyour cycle?',
-          subtitle: 'On average, a cycle lasts\nbetween 21 and 35 days.',
+        RefHeader(
+          title: context.l10n.onbCycleLengthTitle,
+          subtitle: context.l10n.onbCycleLengthSubtitle,
         ),
         const SizedBox(height: 20),
         StaggerIn(
@@ -192,17 +192,20 @@ class GoalsScreen extends StatelessWidget {
     HealthGoals.pregnancy: 'ref_goal_pregnancy',
   };
 
-  static const _labels = {
-    HealthGoals.track: 'Track my\ncycle',
-    HealthGoals.symptoms: 'Understand\nmy symptoms',
-    HealthGoals.learn: 'Learn about\nmy health',
-    HealthGoals.pregnancy: 'Pregnancy\nplanning',
+  /// Two-line card label for a stored goal.
+  static String _label(AppLocalizations l, String goal) => switch (goal) {
+    HealthGoals.track => l.onbGoalTrack,
+    HealthGoals.symptoms => l.onbGoalSymptoms,
+    HealthGoals.learn => l.onbGoalLearn,
+    HealthGoals.pregnancy => l.onbGoalPregnancy,
+    _ => healthGoalLabel(l, goal),
   };
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     Widget card(String goal) => RefOptionCard(
-      label: _labels[goal]!,
+      label: _label(l, goal),
       art: _art[goal]!,
       selected: selected.contains(goal),
       onTap: () => onToggle(goal),
@@ -211,10 +214,7 @@ class GoalsScreen extends StatelessWidget {
       children: [
         const RefArt('ref_leaves', height: 96),
         const SizedBox(height: 10),
-        const RefHeader(
-          title: 'What are your\nhealth goals?',
-          subtitle: 'Choose what matters to you.',
-        ),
+        RefHeader(title: l.onbGoalsTitle, subtitle: l.onbGoalsSubtitle),
         const SizedBox(height: 22),
         StaggerIn(
           index: 3,
@@ -257,19 +257,17 @@ class RemindersScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return _StepBody(
       children: [
         const RefArt('ref_bell', height: 180, motion: ArtMotion.swing),
         const SizedBox(height: 14),
-        const RefHeader(
-          title: 'Would you like\ngentle reminders?',
-          subtitle: 'Stay informed about your cycle\nand daily wellness.',
-        ),
+        RefHeader(title: l.onbRemindersTitle, subtitle: l.onbRemindersSubtitle),
         const SizedBox(height: 24),
         StaggerIn(
           index: 3,
           child: RefToggleCard(
-            label: 'Enable Notifications',
+            label: l.onbRemindersToggle,
             value: value,
             onChanged: onChanged,
           ),
@@ -278,7 +276,7 @@ class RemindersScreen extends StatelessWidget {
         StaggerIn(
           index: 4,
           child: Text(
-            'You can change this anytime\nin settings.',
+            l.onbRemindersFooter,
             textAlign: TextAlign.center,
             style: RefText.body.copyWith(fontSize: 15),
           ),
@@ -302,22 +300,22 @@ class FocusScreen extends StatelessWidget {
     FocusArea.pregnancy: 'ref_focus_pregnancy',
   };
 
-  static const _labels = {
-    FocusArea.cycle: 'Cycle\nTracking',
-    FocusArea.symptoms: 'Symptom\nInsights',
-    FocusArea.pregnancy: 'Pregnancy\nJourney',
+  /// Two-line card label for a stored focus.
+  static String _label(AppLocalizations l, String focus) => switch (focus) {
+    FocusArea.cycle => l.onbFocusCycle,
+    FocusArea.symptoms => l.onbFocusSymptoms,
+    FocusArea.pregnancy => l.onbFocusPregnancy,
+    _ => focusLabel(l, focus),
   };
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return _StepBody(
       children: [
         const RefArt('ref_flower', height: 180),
         const SizedBox(height: 14),
-        const RefHeader(
-          title: 'What would you\nlike to focus on?',
-          subtitle: 'You can always change this later.',
-        ),
+        RefHeader(title: l.onbFocusTitle, subtitle: l.onbFocusSubtitle),
         const SizedBox(height: 22),
         StaggerIn(
           index: 3,
@@ -327,7 +325,7 @@ class FocusScreen extends StatelessWidget {
                 if (i > 0) const SizedBox(width: 10),
                 Expanded(
                   child: RefOptionCard(
-                    label: _labels[FocusArea.all[i]]!,
+                    label: _label(l, FocusArea.all[i]),
                     art: _art[FocusArea.all[i]]!,
                     selected: value == FocusArea.all[i],
                     artSize: 46,
@@ -351,23 +349,16 @@ class AssistantScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const _StepBody(
+    final l = context.l10n;
+    return _StepBody(
       children: [
-        RefArt('ref_robot', height: 186),
-        SizedBox(height: 12),
-        RefHeader(
-          title: 'Your health questions,\nanswered with care.',
-          subtitle: 'Get personalized insights\nand trusted information.',
-        ),
-        SizedBox(height: 22),
+        const RefArt('ref_robot', height: 186),
+        const SizedBox(height: 12),
+        RefHeader(title: l.onbAssistantTitle, subtitle: l.onbAssistantSubtitle),
+        const SizedBox(height: 22),
         StaggerIn(
           index: 3,
-          child: RefAskBubble(
-            questions: [
-              'Why am I feeling tired?',
-              'What’s normal during my cycle?',
-            ],
-          ),
+          child: RefAskBubble(questions: [l.onbAskTired, l.onbAskNormal]),
         ),
       ],
     );
@@ -381,6 +372,7 @@ class AllSetScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return Column(
       children: [
         const SizedBox(height: 40),
@@ -401,7 +393,7 @@ class AllSetScreen extends StatelessWidget {
           child: Semantics(
             header: true,
             child: Text(
-              'You’re all set!',
+              l.onbAllSetTitle,
               style: RefText.title.copyWith(fontSize: 32),
               textAlign: TextAlign.center,
             ),
@@ -411,7 +403,7 @@ class AllSetScreen extends StatelessWidget {
         StaggerIn(
           index: 2,
           child: Text(
-            'Welcome to LUMA.\nLet’s take care of your health\ntogether.',
+            l.onbAllSetBody,
             textAlign: TextAlign.center,
             style: RefText.body.copyWith(
               fontSize: 16.5,

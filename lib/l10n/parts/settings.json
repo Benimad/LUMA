@@ -1,0 +1,1493 @@
+{
+ "setTitle": {
+  "en": "Settings",
+  "fr": "Réglages",
+  "es": "Ajustes",
+  "de": "Einstellungen",
+  "it": "Impostazioni",
+  "nb": "Innstillinger",
+  "ar": "الإعدادات"
+ },
+ "setPremiumActive": {
+  "en": "Active",
+  "fr": "Actif",
+  "es": "Activo",
+  "de": "Aktiv",
+  "it": "Attivo",
+  "nb": "Aktiv",
+  "ar": "مفعّل"
+ },
+ "setPremiumSoon": {
+  "en": "Coming soon · Tracking stays free",
+  "fr": "Bientôt disponible · Le suivi reste gratuit",
+  "es": "Próximamente · El seguimiento sigue siendo gratis",
+  "de": "Bald verfügbar · Das Tracking bleibt kostenlos",
+  "it": "In arrivo · Il monitoraggio resta gratuito",
+  "nb": "Kommer snart · Sporingen er fortsatt gratis",
+  "ar": "قريبًا · التتبّع يبقى مجانيًا"
+ },
+ "setManageSubscription": {
+  "en": "Manage subscription",
+  "fr": "Gérer l’abonnement",
+  "es": "Gestionar suscripción",
+  "de": "Abo verwalten",
+  "it": "Gestisci abbonamento",
+  "nb": "Administrer abonnement",
+  "ar": "إدارة الاشتراك"
+ },
+ "setPrivacyPolicy": {
+  "en": "Privacy policy",
+  "fr": "Politique de confidentialité",
+  "es": "Política de privacidad",
+  "de": "Datenschutzerklärung",
+  "it": "Informativa sulla privacy",
+  "nb": "Personvernerklæring",
+  "ar": "سياسة الخصوصية"
+ },
+ "setTerms": {
+  "en": "Terms of use",
+  "fr": "Conditions d’utilisation",
+  "es": "Condiciones de uso",
+  "de": "Nutzungsbedingungen",
+  "it": "Condizioni d'uso",
+  "nb": "Vilkår for bruk",
+  "ar": "شروط الاستخدام"
+ },
+ "setDefaultCycle": {
+  "en": "Default cycle length",
+  "fr": "Durée du cycle par défaut",
+  "es": "Duración del ciclo por defecto",
+  "de": "Standard-Zykluslänge",
+  "it": "Durata predefinita del ciclo",
+  "nb": "Standard sykluslengde",
+  "ar": "طول الدورة الافتراضي"
+ },
+ "setPeriodLength": {
+  "en": "Period length",
+  "fr": "Durée des règles",
+  "es": "Duración de la regla",
+  "de": "Periodenlänge",
+  "it": "Durata delle mestruazioni",
+  "nb": "Menslengde",
+  "ar": "مدة الدورة الشهرية"
+ },
+ "setLengthsHint": {
+  "en": "Used until you have logged 2 or more cycles. Then your real average is used.",
+  "fr": "Utilisée jusqu’à ce que vous ayez noté au moins 2 cycles. Ensuite, votre vraie moyenne prend le relais.",
+  "es": "Se usa hasta que registres 2 ciclos o más. Después se usa tu promedio real.",
+  "de": "Gilt, bis du 2 oder mehr Zyklen eingetragen hast. Danach zählt dein echter Durchschnitt.",
+  "it": "Si usa finché non hai registrato almeno 2 cicli. Poi si usa la tua media reale.",
+  "nb": "Brukes til du har registrert 2 eller flere sykluser. Deretter brukes ditt faktiske snitt.",
+  "ar": "يُستخدم حتى تسجّلي دورتين أو أكثر. بعدها يُستخدم متوسطك الفعلي."
+ },
+ "setDailyPlan": {
+  "en": "Daily plan",
+  "fr": "Programme du jour",
+  "es": "Plan diario",
+  "de": "Tagesplan",
+  "it": "Piano giornaliero",
+  "nb": "Dagsplan",
+  "ar": "الخطة اليومية"
+ },
+ "setTrackingGoal": {
+  "en": "Tracking goal",
+  "fr": "Objectif de suivi",
+  "es": "Objetivo de seguimiento",
+  "de": "Tracking-Ziel",
+  "it": "Obiettivo",
+  "nb": "Mål med sporingen",
+  "ar": "هدف التتبّع"
+ },
+ "setGoalRoutine": {
+  "en": "Build a daily routine",
+  "fr": "Créer une routine quotidienne",
+  "es": "Crear una rutina diaria",
+  "de": "Eine tägliche Routine aufbauen",
+  "it": "Creare una routine quotidiana",
+  "nb": "Bygge en daglig rutine",
+  "ar": "بناء روتين يومي"
+ },
+ "setTimeToMove": {
+  "en": "Time to move",
+  "fr": "Temps pour bouger",
+  "es": "Tiempo para moverte",
+  "de": "Zeit für Bewegung",
+  "it": "Tempo per muoverti",
+  "nb": "Tid til bevegelse",
+  "ar": "وقت الحركة"
+ },
+ "setMinutes": {
+  "en": "{minutes} min",
+  "fr": "{minutes} min",
+  "es": "{minutes} min",
+  "de": "{minutes} Min.",
+  "it": "{minutes} min",
+  "nb": "{minutes} min",
+  "ar": "{minutes} دقيقة",
+  "@": {
+   "placeholders": {
+    "minutes": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "setFoodPreference": {
+  "en": "Food preference",
+  "fr": "Préférence alimentaire",
+  "es": "Preferencia alimentaria",
+  "de": "Ernährung",
+  "it": "Preferenza alimentare",
+  "nb": "Kosthold",
+  "ar": "تفضيل الطعام"
+ },
+ "setFoodEverything": {
+  "en": "Everything",
+  "fr": "Tout",
+  "es": "Todo",
+  "de": "Alles",
+  "it": "Tutto",
+  "nb": "Alt",
+  "ar": "الكل"
+ },
+ "setFoodVegetarian": {
+  "en": "Vegetarian",
+  "fr": "Végétarien",
+  "es": "Vegetariana",
+  "de": "Vegetarisch",
+  "it": "Vegetariano",
+  "nb": "Vegetar",
+  "ar": "نباتي"
+ },
+ "setFoodVegan": {
+  "en": "Vegan",
+  "fr": "Végan",
+  "es": "Vegana",
+  "de": "Vegan",
+  "it": "Vegano",
+  "nb": "Vegan",
+  "ar": "نباتي صرف"
+ },
+ "setEnergyMode": {
+  "en": "Energy mode",
+  "fr": "Mode énergie",
+  "es": "Modo energía",
+  "de": "Energiemodus",
+  "it": "Modalità energia",
+  "nb": "Energimodus",
+  "ar": "وضع الطاقة"
+ },
+ "setEnergyModeHint": {
+  "en": "Plan around your daily check-in and pause cycle estimates.",
+  "fr": "Organisez votre journée selon votre bilan quotidien et mettez en pause les estimations du cycle.",
+  "es": "Planifica según tu registro diario y pausa las estimaciones del ciclo.",
+  "de": "Plane nach deinem täglichen Check-in und pausiere die Zyklus-Schätzungen.",
+  "it": "Pianifica in base al check-in quotidiano e metti in pausa le stime del ciclo.",
+  "nb": "Planlegg etter den daglige innsjekken og sett syklusanslagene på pause.",
+  "ar": "خطّطي حسب تسجيلك اليومي وأوقفي تقديرات الدورة مؤقتًا."
+ },
+ "setRemindersAllOff": {
+  "en": "All off",
+  "fr": "Tous désactivés",
+  "es": "Todos desactivados",
+  "de": "Alle aus",
+  "it": "Tutti disattivati",
+  "nb": "Alle av",
+  "ar": "كلها متوقفة"
+ },
+ "setRemindersOn": {
+  "en": "{count} on",
+  "fr": "{count, plural, =1{1 activé} other{{count} activés}}",
+  "es": "{count, plural, =1{1 activado} other{{count} activados}}",
+  "de": "{count} aktiv",
+  "it": "{count, plural, =1{1 attivo} other{{count} attivi}}",
+  "nb": "{count} på",
+  "ar": "{count, plural, one{تذكير واحد مفعّل} two{تذكيران مفعّلان} few{{count} تذكيرات مفعّلة} other{{count} تذكير مفعّل}}",
+  "@": {
+   "placeholders": {
+    "count": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "setUnits": {
+  "en": "Units",
+  "fr": "Unités",
+  "es": "Unidades",
+  "de": "Einheiten",
+  "it": "Unità",
+  "nb": "Enheter",
+  "ar": "الوحدات"
+ },
+ "setUnitsImperial": {
+  "en": "lb and °F",
+  "fr": "lb et °F",
+  "es": "lb y °F",
+  "de": "lb und °F",
+  "it": "lb e °F",
+  "nb": "lb og °F",
+  "ar": "lb و °F"
+ },
+ "setUnitsMetric": {
+  "en": "kg and °C",
+  "fr": "kg et °C",
+  "es": "kg y °C",
+  "de": "kg und °C",
+  "it": "kg e °C",
+  "nb": "kg og °C",
+  "ar": "kg و °C"
+ },
+ "setDataLocal": {
+  "en": "Your data stays on this phone",
+  "fr": "Vos données restent sur ce téléphone",
+  "es": "Tus datos se quedan en este teléfono",
+  "de": "Deine Daten bleiben auf diesem Telefon",
+  "it": "I tuoi dati restano su questo telefono",
+  "nb": "Dataene dine blir på denne telefonen",
+  "ar": "بياناتك تبقى على هذا الهاتف"
+ },
+ "setDataLocalHint": {
+  "en": "Nothing is uploaded or shared.",
+  "fr": "Rien n’est envoyé ni partagé.",
+  "es": "No se sube ni se comparte nada.",
+  "de": "Nichts wird hochgeladen oder geteilt.",
+  "it": "Niente viene caricato o condiviso.",
+  "nb": "Ingenting lastes opp eller deles.",
+  "ar": "لا يُرفع أو يُشارك أي شيء."
+ },
+ "setExport": {
+  "en": "Export my data",
+  "fr": "Exporter mes données",
+  "es": "Exportar mis datos",
+  "de": "Meine Daten exportieren",
+  "it": "Esporta i miei dati",
+  "nb": "Eksporter dataene mine",
+  "ar": "تصدير بياناتي"
+ },
+ "setExportHint": {
+  "en": "A spreadsheet (CSV) and a full copy (JSON).",
+  "fr": "Un tableur (CSV) et une copie complète (JSON).",
+  "es": "Una hoja de cálculo (CSV) y una copia completa (JSON).",
+  "de": "Eine Tabelle (CSV) und eine vollständige Kopie (JSON).",
+  "it": "Un foglio di calcolo (CSV) e una copia completa (JSON).",
+  "nb": "Et regneark (CSV) og en full kopi (JSON).",
+  "ar": "جدول بيانات (CSV) ونسخة كاملة (JSON)."
+ },
+ "setExportEmpty": {
+  "en": "Nothing to export yet. Log a day first.",
+  "fr": "Rien à exporter pour l’instant. Notez d’abord une journée.",
+  "es": "Aún no hay nada que exportar. Primero registra un día.",
+  "de": "Noch nichts zu exportieren. Trag zuerst einen Tag ein.",
+  "it": "Ancora niente da esportare. Prima registra un giorno.",
+  "nb": "Ingenting å eksportere ennå. Registrer en dag først.",
+  "ar": "لا يوجد ما يُصدَّر بعد. سجّلي يومًا أولًا."
+ },
+ "setExportSubject": {
+  "en": "My LUMA data",
+  "fr": "Mes données LUMA",
+  "es": "Mis datos de LUMA",
+  "de": "Meine LUMA-Daten",
+  "it": "I miei dati LUMA",
+  "nb": "Mine LUMA-data",
+  "ar": "بياناتي في LUMA"
+ },
+ "setExportFailed": {
+  "en": "Couldn't open sharing. Try again.",
+  "fr": "Impossible d’ouvrir le partage. Réessayez.",
+  "es": "No se pudo abrir el menú para compartir. Inténtalo de nuevo.",
+  "de": "Teilen konnte nicht geöffnet werden. Versuch es noch einmal.",
+  "it": "Impossibile aprire la condivisione. Riprova.",
+  "nb": "Kunne ikke åpne deling. Prøv igjen.",
+  "ar": "تعذّر فتح المشاركة. حاولي مرة أخرى."
+ },
+ "setDeleteAll": {
+  "en": "Delete all my data",
+  "fr": "Supprimer toutes mes données",
+  "es": "Borrar todos mis datos",
+  "de": "Alle meine Daten löschen",
+  "it": "Elimina tutti i miei dati",
+  "nb": "Slett alle dataene mine",
+  "ar": "حذف كل بياناتي"
+ },
+ "setDeleteTitle": {
+  "en": "Delete everything?",
+  "fr": "Tout supprimer ?",
+  "es": "¿Borrar todo?",
+  "de": "Alles löschen?",
+  "it": "Eliminare tutto?",
+  "nb": "Slette alt?",
+  "ar": "حذف كل شيء؟"
+ },
+ "setDeleteBody": {
+  "en": "This removes all periods, logs and settings from this phone. It can't be undone.",
+  "fr": "Cela supprime toutes les règles, notes et réglages de ce téléphone. C’est irréversible.",
+  "es": "Esto borra todas las reglas, registros y ajustes de este teléfono. No se puede deshacer.",
+  "de": "Damit werden alle Perioden, Einträge und Einstellungen von diesem Telefon gelöscht. Das lässt sich nicht rückgängig machen.",
+  "it": "Questo elimina tutti i cicli, le registrazioni e le impostazioni da questo telefono. Non si può annullare.",
+  "nb": "Dette fjerner alle mensdata, logger og innstillinger fra denne telefonen. Det kan ikke angres.",
+  "ar": "سيؤدي هذا إلى حذف كل الدورات والتسجيلات والإعدادات من هذا الهاتف. لا يمكن التراجع عن ذلك."
+ },
+ "setDeleteConfirm": {
+  "en": "Delete everything",
+  "fr": "Tout supprimer",
+  "es": "Borrar todo",
+  "de": "Alles löschen",
+  "it": "Elimina tutto",
+  "nb": "Slett alt",
+  "ar": "حذف كل شيء"
+ },
+ "setFooter": {
+  "en": "LUMA {version} · Your entries are stored on this device.",
+  "fr": "LUMA {version} · Vos données sont enregistrées sur cet appareil.",
+  "es": "LUMA {version} · Tus registros se guardan en este dispositivo.",
+  "de": "LUMA {version} · Deine Einträge werden auf diesem Gerät gespeichert.",
+  "it": "LUMA {version} · Le tue registrazioni sono salvate su questo dispositivo.",
+  "nb": "LUMA {version} · Oppføringene dine lagres på denne enheten.",
+  "ar": "LUMA {version} · تُحفظ تسجيلاتك على هذا الجهاز.",
+  "@": {
+   "placeholders": {
+    "version": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "remTitle": {
+  "en": "Reminders",
+  "fr": "Rappels",
+  "es": "Recordatorios",
+  "de": "Erinnerungen",
+  "it": "Promemoria",
+  "nb": "Påminnelser",
+  "ar": "التذكيرات"
+ },
+ "remIntro": {
+  "en": "Only the ones you turn on. No ads, no marketing, ever.",
+  "fr": "Seulement ceux que vous activez. Jamais de pub ni de marketing.",
+  "es": "Solo los que actives. Sin anuncios ni marketing, nunca.",
+  "de": "Nur die, die du einschaltest. Keine Werbung, kein Marketing, niemals.",
+  "it": "Solo quelli che attivi. Niente pubblicità né marketing, mai.",
+  "nb": "Bare de du slår på. Aldri reklame eller markedsføring.",
+  "ar": "فقط ما تفعّلينه. بلا إعلانات ولا تسويق، أبدًا."
+ },
+ "remBlocked": {
+  "en": "Notifications are off for LUMA. Turn them on in your phone’s Settings → LUMA → Notifications, then try again.",
+  "fr": "Les notifications sont désactivées pour LUMA. Activez-les dans Réglages du téléphone → LUMA → Notifications, puis réessayez.",
+  "es": "Las notificaciones de LUMA están desactivadas. Actívalas en Ajustes del teléfono → LUMA → Notificaciones y vuelve a intentarlo.",
+  "de": "Mitteilungen für LUMA sind aus. Schalte sie in den Einstellungen deines Telefons → LUMA → Mitteilungen ein und versuch es dann noch einmal.",
+  "it": "Le notifiche di LUMA sono disattivate. Attivale in Impostazioni del telefono → LUMA → Notifiche, poi riprova.",
+  "nb": "Varsler er slått av for LUMA. Slå dem på i telefonens Innstillinger → LUMA → Varsler, og prøv igjen.",
+  "ar": "الإشعارات متوقفة لتطبيق LUMA. فعّليها من إعدادات الهاتف ← LUMA ← الإشعارات، ثم حاولي مرة أخرى."
+ },
+ "remSectionCycle": {
+  "en": "Your cycle",
+  "fr": "Votre cycle",
+  "es": "Tu ciclo",
+  "de": "Dein Zyklus",
+  "it": "Il tuo ciclo",
+  "nb": "Syklusen din",
+  "ar": "دورتك"
+ },
+ "remPregnancyPaused": {
+  "en": "Cycle reminders are paused while you follow your pregnancy.",
+  "fr": "Les rappels du cycle sont en pause pendant le suivi de votre grossesse.",
+  "es": "Los recordatorios del ciclo están en pausa mientras sigues tu embarazo.",
+  "de": "Zyklus-Erinnerungen sind pausiert, solange du deine Schwangerschaft verfolgst.",
+  "it": "I promemoria del ciclo sono in pausa mentre segui la gravidanza.",
+  "nb": "Syklusvarsler er satt på pause mens du følger svangerskapet.",
+  "ar": "تذكيرات الدورة متوقفة مؤقتًا أثناء متابعتك لحملك."
+ },
+ "remPeriodSoon": {
+  "en": "Period coming soon",
+  "fr": "Règles bientôt",
+  "es": "Regla próxima",
+  "de": "Periode kommt bald",
+  "it": "Mestruazioni in arrivo",
+  "nb": "Mens snart",
+  "ar": "اقتراب الدورة الشهرية"
+ },
+ "remPeriodSoonHint": {
+  "en": "{days, plural, =1{1 day before it may start} other{{days} days before it may start}}",
+  "fr": "{days, plural, one{{days} jour avant le début possible} other{{days} jours avant le début possible}}",
+  "es": "{days, plural, =1{1 día antes de que pueda empezar} other{{days} días antes de que pueda empezar}}",
+  "de": "{days, plural, =1{1 Tag vor dem möglichen Beginn} other{{days} Tage vor dem möglichen Beginn}}",
+  "it": "{days, plural, =1{1 giorno prima del possibile inizio} other{{days} giorni prima del possibile inizio}}",
+  "nb": "{days, plural, =1{1 dag før den kan starte} other{{days} dager før den kan starte}}",
+  "ar": "{days, plural, one{قبل يوم من موعدها المحتمل} two{قبل يومين من موعدها المحتمل} few{قبل {days} أيام من موعدها المحتمل} other{قبل {days} يومًا من موعدها المحتمل}}",
+  "@": {
+   "placeholders": {
+    "days": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "remPeriodStart": {
+  "en": "Did your period start?",
+  "fr": "Vos règles ont-elles commencé ?",
+  "es": "¿Te ha venido la regla?",
+  "de": "Hat deine Periode begonnen?",
+  "it": "Ti sono arrivate le mestruazioni?",
+  "nb": "Har mensen startet?",
+  "ar": "هل بدأت دورتك الشهرية؟"
+ },
+ "remPeriodStartHint": {
+  "en": "On the most likely day",
+  "fr": "Le jour le plus probable",
+  "es": "El día más probable",
+  "de": "Am wahrscheinlichsten Tag",
+  "it": "Nel giorno più probabile",
+  "nb": "På den mest sannsynlige dagen",
+  "ar": "في اليوم الأكثر احتمالًا"
+ },
+ "remFertile": {
+  "en": "Fertile window",
+  "fr": "Fenêtre fertile",
+  "es": "Ventana fértil",
+  "de": "Fruchtbares Fenster",
+  "it": "Finestra fertile",
+  "nb": "Fruktbart vindu",
+  "ar": "فترة الخصوبة"
+ },
+ "remFertileOff": {
+  "en": "Needs estimates (energy mode is on)",
+  "fr": "Nécessite les estimations (mode énergie activé)",
+  "es": "Necesita estimaciones (el modo energía está activado)",
+  "de": "Braucht Schätzungen (Energiemodus ist an)",
+  "it": "Richiede le stime (modalità energia attiva)",
+  "nb": "Krever anslag (energimodus er på)",
+  "ar": "يحتاج إلى التقديرات (وضع الطاقة مفعّل)"
+ },
+ "remFertileHint": {
+  "en": "When it may start (estimate)",
+  "fr": "Quand elle peut commencer (estimation)",
+  "es": "Cuando pueda empezar (estimación)",
+  "de": "Wenn es beginnen könnte (Schätzung)",
+  "it": "Quando potrebbe iniziare (stima)",
+  "nb": "Når det kan starte (anslag)",
+  "ar": "عندما قد تبدأ (تقدير)"
+ },
+ "remCycleAt": {
+  "en": "Cycle reminders at",
+  "fr": "Rappels du cycle à",
+  "es": "Recordatorios del ciclo a las",
+  "de": "Zyklus-Erinnerungen um",
+  "it": "Promemoria del ciclo alle",
+  "nb": "Syklusvarsler kl.",
+  "ar": "تذكيرات الدورة الساعة"
+ },
+ "remSectionDaily": {
+  "en": "Every day",
+  "fr": "Chaque jour",
+  "es": "Cada día",
+  "de": "Jeden Tag",
+  "it": "Ogni giorno",
+  "nb": "Hver dag",
+  "ar": "كل يوم"
+ },
+ "remDaily": {
+  "en": "Daily check-in",
+  "fr": "Bilan du jour",
+  "es": "Registro diario",
+  "de": "Täglicher Check-in",
+  "it": "Check-in quotidiano",
+  "nb": "Daglig innsjekk",
+  "ar": "التسجيل اليومي"
+ },
+ "remAt": {
+  "en": "At {time}",
+  "fr": "À {time}",
+  "es": "A las {time}",
+  "de": "Um {time}",
+  "it": "Alle {time}",
+  "nb": "Kl. {time}",
+  "ar": "الساعة {time}",
+  "@": {
+   "placeholders": {
+    "time": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "remTime": {
+  "en": "Time",
+  "fr": "Heure",
+  "es": "Hora",
+  "de": "Uhrzeit",
+  "it": "Ora",
+  "nb": "Tid",
+  "ar": "الوقت"
+ },
+ "remPill": {
+  "en": "Pill reminder",
+  "fr": "Rappel de pilule",
+  "es": "Recordatorio de la píldora",
+  "de": "Pillen-Erinnerung",
+  "it": "Promemoria pillola",
+  "nb": "Pillepåminnelse",
+  "ar": "تذكير الحبوب"
+ },
+ "remSectionPrivacy": {
+  "en": "Privacy",
+  "fr": "Confidentialité",
+  "es": "Privacidad",
+  "de": "Privatsphäre",
+  "it": "Privacy",
+  "nb": "Personvern",
+  "ar": "الخصوصية"
+ },
+ "remDiscreet": {
+  "en": "Discreet text",
+  "fr": "Texte discret",
+  "es": "Texto discreto",
+  "de": "Diskreter Text",
+  "it": "Testo discreto",
+  "nb": "Diskret tekst",
+  "ar": "نص متحفّظ"
+ },
+ "remDiscreetHint": {
+  "en": "The lock screen never says “period”.",
+  "fr": "L’écran verrouillé n’affiche jamais « règles ».",
+  "es": "La pantalla de bloqueo nunca dice «regla».",
+  "de": "Der Sperrbildschirm zeigt nie „Periode“.",
+  "it": "La schermata di blocco non dice mai “mestruazioni”.",
+  "nb": "Låseskjermen sier aldri «mens».",
+  "ar": "لا تذكر شاشة القفل أبدًا «الدورة الشهرية»."
+ },
+ "remFooter": {
+  "en": "Reminders are scheduled on this phone. Nothing is sent to a server.",
+  "fr": "Les rappels sont programmés sur ce téléphone. Rien n’est envoyé à un serveur.",
+  "es": "Los recordatorios se programan en este teléfono. No se envía nada a ningún servidor.",
+  "de": "Erinnerungen werden auf diesem Telefon geplant. Nichts wird an einen Server gesendet.",
+  "it": "I promemoria sono programmati su questo telefono. Niente viene inviato a un server.",
+  "nb": "Påminnelsene planlegges på denne telefonen. Ingenting sendes til en server.",
+  "ar": "تُجدوَل التذكيرات على هذا الهاتف. لا يُرسل أي شيء إلى خادم."
+ },
+ "remPickTitle": {
+  "en": "Remind me at",
+  "fr": "Me le rappeler à",
+  "es": "Recordármelo a las",
+  "de": "Erinnere mich um",
+  "it": "Ricordamelo alle",
+  "nb": "Minn meg på kl.",
+  "ar": "موعد التذكير"
+ },
+ "remChangeTime": {
+  "en": "{label} {time}. Change",
+  "fr": "{label} {time}. Modifier",
+  "es": "{label} {time}. Cambiar",
+  "de": "{label} {time}. Ändern",
+  "it": "{label} {time}. Modifica",
+  "nb": "{label} {time}. Endre",
+  "ar": "{label} {time}. تغيير",
+  "@": {
+   "placeholders": {
+    "label": {
+     "type": "String"
+    },
+    "time": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "remDaysBefore": {
+  "en": "Days before",
+  "fr": "Jours avant",
+  "es": "Días antes",
+  "de": "Tage vorher",
+  "it": "Giorni prima",
+  "nb": "Dager før",
+  "ar": "عدد الأيام قبلها"
+ },
+ "remOneLess": {
+  "en": "One day less",
+  "fr": "Un jour de moins",
+  "es": "Un día menos",
+  "de": "Einen Tag weniger",
+  "it": "Un giorno in meno",
+  "nb": "Én dag mindre",
+  "ar": "يوم أقل"
+ },
+ "remOneMore": {
+  "en": "One day more",
+  "fr": "Un jour de plus",
+  "es": "Un día más",
+  "de": "Einen Tag mehr",
+  "it": "Un giorno in più",
+  "nb": "Én dag mer",
+  "ar": "يوم أكثر"
+ },
+ "remPreviewLabel": {
+  "en": "Lock screen preview: {title}. {body}",
+  "fr": "Aperçu de l’écran verrouillé : {title}. {body}",
+  "es": "Vista previa de la pantalla de bloqueo: {title}. {body}",
+  "de": "Vorschau Sperrbildschirm: {title}. {body}",
+  "it": "Anteprima schermata di blocco: {title}. {body}",
+  "nb": "Forhåndsvisning av låseskjermen: {title}. {body}",
+  "ar": "معاينة شاشة القفل: {title}. {body}",
+  "@": {
+   "placeholders": {
+    "title": {
+     "type": "String"
+    },
+    "body": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "remNow": {
+  "en": "now",
+  "fr": "maintenant",
+  "es": "ahora",
+  "de": "jetzt",
+  "it": "ora",
+  "nb": "nå",
+  "ar": "الآن"
+ },
+ "notifDailyTitle": {
+  "en": "How do you feel today?",
+  "fr": "Comment vous sentez-vous aujourd’hui ?",
+  "es": "¿Cómo te sientes hoy?",
+  "de": "Wie fühlst du dich heute?",
+  "it": "Come ti senti oggi?",
+  "nb": "Hvordan har du det i dag?",
+  "ar": "كيف تشعرين اليوم؟"
+ },
+ "notifDailyBody": {
+  "en": "A 10-second check-in helps LUMA learn your patterns.",
+  "fr": "Un bilan de 10 secondes aide LUMA à connaître vos tendances.",
+  "es": "Un registro de 10 segundos ayuda a LUMA a conocer tus patrones.",
+  "de": "Ein Check-in von 10 Sekunden hilft LUMA, deine Muster kennenzulernen.",
+  "it": "Un check-in di 10 secondi aiuta LUMA a conoscere le tue tendenze.",
+  "nb": "En innsjekk på 10 sekunder hjelper LUMA å lære mønstrene dine.",
+  "ar": "تسجيل لمدة 10 ثوانٍ يساعد LUMA على فهم أنماطك."
+ },
+ "notifDailyQuiet": {
+  "en": "Time for your check-in.",
+  "fr": "C’est l’heure de votre bilan.",
+  "es": "Es hora de tu registro.",
+  "de": "Zeit für deinen Check-in.",
+  "it": "È l'ora del tuo check-in.",
+  "nb": "Tid for innsjekk.",
+  "ar": "حان وقت تسجيلك."
+ },
+ "notifPillTitle": {
+  "en": "Pill reminder",
+  "fr": "Rappel de pilule",
+  "es": "Recordatorio de la píldora",
+  "de": "Pillen-Erinnerung",
+  "it": "Promemoria pillola",
+  "nb": "Pillepåminnelse",
+  "ar": "تذكير الحبوب"
+ },
+ "notifPillBody": {
+  "en": "Time to take your pill.",
+  "fr": "C’est l’heure de prendre votre pilule.",
+  "es": "Es hora de tomar tu píldora.",
+  "de": "Zeit für deine Pille.",
+  "it": "È ora di prendere la pillola.",
+  "nb": "På tide å ta p-pillen.",
+  "ar": "حان وقت تناول حبتك."
+ },
+ "notifPillQuiet": {
+  "en": "Your daily reminder.",
+  "fr": "Votre rappel quotidien.",
+  "es": "Tu recordatorio diario.",
+  "de": "Deine tägliche Erinnerung.",
+  "it": "Il tuo promemoria quotidiano.",
+  "nb": "Din daglige påminnelse.",
+  "ar": "تذكيرك اليومي."
+ },
+ "notifPeriodSoonTitle": {
+  "en": "Your period may start soon",
+  "fr": "Vos règles pourraient bientôt commencer",
+  "es": "Tu regla podría empezar pronto",
+  "de": "Deine Periode könnte bald beginnen",
+  "it": "Le mestruazioni potrebbero arrivare presto",
+  "nb": "Mensen kan starte snart",
+  "ar": "قد تبدأ دورتك الشهرية قريبًا"
+ },
+ "notifPeriodSoonBody": {
+  "en": "{days, plural, =1{It may start in about 1 day. An estimate based on your cycles.} other{It may start in about {days} days. An estimate based on your cycles.}}",
+  "fr": "{days, plural, one{Elles pourraient commencer dans environ {days} jour. Une estimation basée sur vos cycles.} other{Elles pourraient commencer dans environ {days} jours. Une estimation basée sur vos cycles.}}",
+  "es": "{days, plural, =1{Podría empezar en aproximadamente 1 día. Es una estimación basada en tus ciclos.} other{Podría empezar en aproximadamente {days} días. Es una estimación basada en tus ciclos.}}",
+  "de": "{days, plural, =1{Sie könnte in etwa 1 Tag beginnen. Eine Schätzung auf Basis deiner Zyklen.} other{Sie könnte in etwa {days} Tagen beginnen. Eine Schätzung auf Basis deiner Zyklen.}}",
+  "it": "{days, plural, =1{Potrebbero arrivare tra circa 1 giorno. Una stima basata sui tuoi cicli.} other{Potrebbero arrivare tra circa {days} giorni. Una stima basata sui tuoi cicli.}}",
+  "nb": "{days, plural, =1{Den kan starte om omtrent 1 dag. Et anslag basert på syklusene dine.} other{Den kan starte om omtrent {days} dager. Et anslag basert på syklusene dine.}}",
+  "ar": "{days, plural, one{قد تبدأ بعد يوم واحد تقريبًا. تقدير مبني على دوراتك.} two{قد تبدأ بعد يومين تقريبًا. تقدير مبني على دوراتك.} few{قد تبدأ بعد {days} أيام تقريبًا. تقدير مبني على دوراتك.} other{قد تبدأ بعد {days} يومًا تقريبًا. تقدير مبني على دوراتك.}}",
+  "@": {
+   "placeholders": {
+    "days": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "notifGentle": {
+  "en": "A gentle reminder from LUMA.",
+  "fr": "Un petit rappel de LUMA.",
+  "es": "Un recordatorio amable de LUMA.",
+  "de": "Eine sanfte Erinnerung von LUMA.",
+  "it": "Un piccolo promemoria da LUMA.",
+  "nb": "En vennlig påminnelse fra LUMA.",
+  "ar": "تذكير لطيف من LUMA."
+ },
+ "notifPeriodStartTitle": {
+  "en": "Has your period started?",
+  "fr": "Vos règles ont-elles commencé ?",
+  "es": "¿Te ha venido la regla?",
+  "de": "Hat deine Periode begonnen?",
+  "it": "Ti sono arrivate le mestruazioni?",
+  "nb": "Har mensen startet?",
+  "ar": "هل بدأت دورتك الشهرية؟"
+ },
+ "notifPeriodStartBody": {
+  "en": "Log it in LUMA and your estimates update right away.",
+  "fr": "Notez-le dans LUMA et vos estimations se mettent à jour aussitôt.",
+  "es": "Regístralo en LUMA y tus estimaciones se actualizan al instante.",
+  "de": "Trag es in LUMA ein, dann werden deine Schätzungen sofort aktualisiert.",
+  "it": "Registralo in LUMA e le tue stime si aggiornano subito.",
+  "nb": "Registrer det i LUMA, så oppdateres anslagene med en gang.",
+  "ar": "سجّليها في LUMA وستتحدّث تقديراتك فورًا."
+ },
+ "notifQuickCheckIn": {
+  "en": "Time for a quick check-in.",
+  "fr": "C’est l’heure d’un petit bilan.",
+  "es": "Es hora de un registro rápido.",
+  "de": "Zeit für einen kurzen Check-in.",
+  "it": "È l'ora di un breve check-in.",
+  "nb": "Tid for en rask innsjekk.",
+  "ar": "حان وقت تسجيل سريع."
+ },
+ "notifFertileTitle": {
+  "en": "Your fertile window may start today",
+  "fr": "Votre fenêtre fertile pourrait commencer aujourd’hui",
+  "es": "Tu ventana fértil podría empezar hoy",
+  "de": "Dein fruchtbares Fenster könnte heute beginnen",
+  "it": "La tua finestra fertile potrebbe iniziare oggi",
+  "nb": "Det fruktbare vinduet ditt kan starte i dag",
+  "ar": "قد تبدأ فترة خصوبتك اليوم"
+ },
+ "notifFertileBody": {
+  "en": "An estimate, not a method of contraception.",
+  "fr": "Une estimation, pas une méthode de contraception.",
+  "es": "Es una estimación, no un método anticonceptivo.",
+  "de": "Eine Schätzung, keine Verhütungsmethode.",
+  "it": "Una stima, non un metodo contraccettivo.",
+  "nb": "Et anslag, ikke en prevensjonsmetode.",
+  "ar": "هذا تقدير وليس وسيلة لمنع الحمل."
+ },
+ "notifTrialTitle": {
+  "en": "Your free trial ends in 2 days",
+  "fr": "Votre essai gratuit se termine dans 2 jours",
+  "es": "Tu prueba gratuita termina en 2 días",
+  "de": "Dein kostenloser Testzeitraum endet in 2 Tagen",
+  "it": "La tua prova gratuita termina tra 2 giorni",
+  "nb": "Den gratis prøveperioden din slutter om 2 dager",
+  "ar": "تنتهي تجربتك المجانية بعد يومين"
+ },
+ "notifTrialBody": {
+  "en": "Your free trial ends in 2 days. You won't be charged if you cancel before.",
+  "fr": "Votre essai gratuit se termine dans 2 jours. Aucun prélèvement si vous résiliez avant.",
+  "es": "Tu prueba gratuita termina en 2 días. No se te cobrará si cancelas antes.",
+  "de": "Dein kostenloser Testzeitraum endet in 2 Tagen. Wenn du vorher kündigst, zahlst du nichts.",
+  "it": "La tua prova gratuita termina tra 2 giorni. Se annulli prima, non ti verrà addebitato nulla.",
+  "nb": "Den gratis prøveperioden din slutter om 2 dager. Du blir ikke belastet hvis du avslutter før.",
+  "ar": "تنتهي تجربتك المجانية بعد يومين. لن يتم تحصيل أي مبلغ إذا ألغيتِ قبل ذلك."
+ },
+ "notifTrialQuiet": {
+  "en": "A reminder about your account. Open LUMA for details.",
+  "fr": "Un rappel concernant votre compte. Ouvrez LUMA pour en savoir plus.",
+  "es": "Un recordatorio sobre tu cuenta. Abre LUMA para ver los detalles.",
+  "de": "Eine Erinnerung zu deinem Konto. Öffne LUMA für Details.",
+  "it": "Un promemoria sul tuo account. Apri LUMA per i dettagli.",
+  "nb": "En påminnelse om kontoen din. Åpne LUMA for detaljer.",
+  "ar": "تذكير بخصوص حسابك. افتحي LUMA لمعرفة التفاصيل."
+ },
+ "premTitle": {
+  "en": "LUMA Premium",
+  "fr": "LUMA Premium",
+  "es": "LUMA Premium",
+  "de": "LUMA Premium",
+  "it": "LUMA Premium",
+  "nb": "LUMA Premium",
+  "ar": "LUMA Premium"
+ },
+ "premClose": {
+  "en": "Close Premium",
+  "fr": "Fermer Premium",
+  "es": "Cerrar Premium",
+  "de": "Premium schließen",
+  "it": "Chiudi Premium",
+  "nb": "Lukk Premium",
+  "ar": "إغلاق Premium"
+ },
+ "premHeadlineActive": {
+  "en": "Your space for more insight",
+  "fr": "Votre espace pour mieux vous comprendre",
+  "es": "Tu espacio para entenderte mejor",
+  "de": "Dein Raum für mehr Einblick",
+  "it": "Il tuo spazio per capirti meglio",
+  "nb": "Ditt rom for mer innsikt",
+  "ar": "مساحتك لفهم أعمق"
+ },
+ "premHeadline": {
+  "en": "A little more insight,\nwith LUMA Premium",
+  "fr": "Un peu plus de clarté,\navec LUMA Premium",
+  "es": "Un poco más de claridad,\ncon LUMA Premium",
+  "de": "Ein bisschen mehr Einblick,\nmit LUMA Premium",
+  "it": "Un po' più di chiarezza,\ncon LUMA Premium",
+  "nb": "Litt mer innsikt,\nmed LUMA Premium",
+  "ar": "فهم أعمق قليلًا،\nمع LUMA Premium"
+ },
+ "premFree": {
+  "en": "Your cycle tracking stays free. Always.",
+  "fr": "Le suivi de votre cycle reste gratuit. Toujours.",
+  "es": "El seguimiento de tu ciclo sigue siendo gratis. Siempre.",
+  "de": "Dein Zyklus-Tracking bleibt kostenlos. Immer.",
+  "it": "Il monitoraggio del ciclo resta gratuito. Sempre.",
+  "nb": "Sporingen av syklusen din er gratis. Alltid.",
+  "ar": "تتبّع دورتك يبقى مجانيًا. دائمًا."
+ },
+ "premBenefitAi": {
+  "en": "More room for your questions",
+  "fr": "Plus de place pour vos questions",
+  "es": "Más espacio para tus preguntas",
+  "de": "Mehr Raum für deine Fragen",
+  "it": "Più spazio per le tue domande",
+  "nb": "Mer rom for spørsmålene dine",
+  "ar": "مساحة أكبر لأسئلتك"
+ },
+ "premBenefitAiDetail": {
+  "en": "Expanded AI conversations · Coming soon",
+  "fr": "Conversations IA étendues · Bientôt",
+  "es": "Conversaciones con IA ampliadas · Próximamente",
+  "de": "Erweiterte KI-Gespräche · Bald verfügbar",
+  "it": "Conversazioni IA estese · In arrivo",
+  "nb": "Utvidede KI-samtaler · Kommer snart",
+  "ar": "محادثات أوسع مع الذكاء الاصطناعي · قريبًا"
+ },
+ "premBenefitInsights": {
+  "en": "A closer look at your patterns",
+  "fr": "Un regard plus précis sur vos tendances",
+  "es": "Una mirada más cercana a tus patrones",
+  "de": "Ein genauerer Blick auf deine Muster",
+  "it": "Uno sguardo più attento alle tue tendenze",
+  "nb": "Et nærmere blikk på mønstrene dine",
+  "ar": "نظرة أقرب إلى أنماطك"
+ },
+ "premBenefitInsightsDetail": {
+  "en": "Advanced insights · Coming soon",
+  "fr": "Analyses avancées · Bientôt",
+  "es": "Análisis avanzados · Próximamente",
+  "de": "Erweiterte Einblicke · Bald verfügbar",
+  "it": "Analisi avanzate · In arrivo",
+  "nb": "Utvidet innsikt · Kommer snart",
+  "ar": "إحصاءات متقدمة · قريبًا"
+ },
+ "premBenefitReport": {
+  "en": "Time to reflect on your week",
+  "fr": "Un moment pour faire le point sur votre semaine",
+  "es": "Un momento para repasar tu semana",
+  "de": "Zeit, auf deine Woche zu schauen",
+  "it": "Un momento per riflettere sulla tua settimana",
+  "nb": "Tid til å se tilbake på uken",
+  "ar": "وقت للتأمل في أسبوعك"
+ },
+ "premBenefitReportDetail": {
+  "en": "Weekly AI reports · Coming soon",
+  "fr": "Bilans IA hebdomadaires · Bientôt",
+  "es": "Informes semanales con IA · Próximamente",
+  "de": "Wöchentliche KI-Berichte · Bald verfügbar",
+  "it": "Report settimanali IA · In arrivo",
+  "nb": "Ukentlige KI-rapporter · Kommer snart",
+  "ar": "تقارير أسبوعية بالذكاء الاصطناعي · قريبًا"
+ },
+ "premPlannedUsd": {
+  "en": "Planned plans · USD",
+  "fr": "Offres prévues · USD",
+  "es": "Planes previstos · USD",
+  "de": "Geplante Tarife · USD",
+  "it": "Piani previsti · USD",
+  "nb": "Planlagte abonnementer · USD",
+  "ar": "الخطط المقترحة · USD"
+ },
+ "premPlannedTag": {
+  "en": "Planned · USD",
+  "fr": "Prévu · USD",
+  "es": "Previsto · USD",
+  "de": "Geplant · USD",
+  "it": "Previsto · USD",
+  "nb": "Planlagt · USD",
+  "ar": "مقترحة · USD"
+ },
+ "premYearly": {
+  "en": "Yearly",
+  "fr": "Annuel",
+  "es": "Anual",
+  "de": "Jährlich",
+  "it": "Annuale",
+  "nb": "Årlig",
+  "ar": "سنوي"
+ },
+ "premMonthly": {
+  "en": "Monthly",
+  "fr": "Mensuel",
+  "es": "Mensual",
+  "de": "Monatlich",
+  "it": "Mensile",
+  "nb": "Månedlig",
+  "ar": "شهري"
+ },
+ "premPerYear": {
+  "en": "{price}/year",
+  "fr": "{price}/an",
+  "es": "{price}/año",
+  "de": "{price}/Jahr",
+  "it": "{price}/anno",
+  "nb": "{price}/år",
+  "ar": "{price}/سنة",
+  "@": {
+   "placeholders": {
+    "price": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "premPerMonth": {
+  "en": "{price}/month",
+  "fr": "{price}/mois",
+  "es": "{price}/mes",
+  "de": "{price}/Monat",
+  "it": "{price}/mese",
+  "nb": "{price}/mnd.",
+  "ar": "{price}/شهر",
+  "@": {
+   "placeholders": {
+    "price": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "premAboutMonthly": {
+  "en": "about {price}/month",
+  "fr": "environ {price}/mois",
+  "es": "unos {price}/mes",
+  "de": "etwa {price}/Monat",
+  "it": "circa {price}/mese",
+  "nb": "omtrent {price}/mnd.",
+  "ar": "حوالي {price}/شهر",
+  "@": {
+   "placeholders": {
+    "price": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "premTrialYear": {
+  "en": "{days}-day free trial, then {price}/year. Cancel anytime in Settings.",
+  "fr": "Essai gratuit de {days, plural, one{{days} jour} other{{days} jours}}, puis {price}/an. Résiliable à tout moment dans les Réglages.",
+  "es": "Prueba gratuita de {days, plural, =1{1 día} other{{days} días}}, después {price}/año. Cancela cuando quieras en Ajustes.",
+  "de": "{days, plural, =1{1 Tag} other{{days} Tage}} kostenlos testen, danach {price}/Jahr. Jederzeit in den Einstellungen kündbar.",
+  "it": "Prova gratuita di {days, plural, =1{1 giorno} other{{days} giorni}}, poi {price}/anno. Annulla quando vuoi nelle Impostazioni.",
+  "nb": "{days, plural, =1{1 dag} other{{days} dager}} gratis prøveperiode, deretter {price}/år. Avslutt når som helst i Innstillinger.",
+  "ar": "تجربة مجانية لمدة {days, plural, one{يوم واحد} two{يومين} few{{days} أيام} other{{days} يومًا}}، ثم {price}/سنة. يمكنك الإلغاء في أي وقت من الإعدادات.",
+  "@": {
+   "placeholders": {
+    "days": {
+     "type": "int"
+    },
+    "price": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "premRenewYear": {
+  "en": "{price}/year. Renews automatically. Cancel anytime in Settings.",
+  "fr": "{price}/an. Renouvellement automatique. Résiliable à tout moment dans les Réglages.",
+  "es": "{price}/año. Se renueva automáticamente. Cancela cuando quieras en Ajustes.",
+  "de": "{price}/Jahr. Verlängert sich automatisch. Jederzeit in den Einstellungen kündbar.",
+  "it": "{price}/anno. Si rinnova automaticamente. Annulla quando vuoi nelle Impostazioni.",
+  "nb": "{price}/år. Fornyes automatisk. Avslutt når som helst i Innstillinger.",
+  "ar": "{price}/سنة. يتجدد تلقائيًا. يمكنك الإلغاء في أي وقت من الإعدادات.",
+  "@": {
+   "placeholders": {
+    "price": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "premTrialMonth": {
+  "en": "{days}-day free trial, then {price}/month. Cancel anytime in Settings.",
+  "fr": "Essai gratuit de {days, plural, one{{days} jour} other{{days} jours}}, puis {price}/mois. Résiliable à tout moment dans les Réglages.",
+  "es": "Prueba gratuita de {days, plural, =1{1 día} other{{days} días}}, después {price}/mes. Cancela cuando quieras en Ajustes.",
+  "de": "{days, plural, =1{1 Tag} other{{days} Tage}} kostenlos testen, danach {price}/Monat. Jederzeit in den Einstellungen kündbar.",
+  "it": "Prova gratuita di {days, plural, =1{1 giorno} other{{days} giorni}}, poi {price}/mese. Annulla quando vuoi nelle Impostazioni.",
+  "nb": "{days, plural, =1{1 dag} other{{days} dager}} gratis prøveperiode, deretter {price}/mnd.. Avslutt når som helst i Innstillinger.",
+  "ar": "تجربة مجانية لمدة {days, plural, one{يوم واحد} two{يومين} few{{days} أيام} other{{days} يومًا}}، ثم {price}/شهر. يمكنك الإلغاء في أي وقت من الإعدادات.",
+  "@": {
+   "placeholders": {
+    "days": {
+     "type": "int"
+    },
+    "price": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "premRenewMonth": {
+  "en": "{price}/month. Renews automatically. Cancel anytime in Settings.",
+  "fr": "{price}/mois. Renouvellement automatique. Résiliable à tout moment dans les Réglages.",
+  "es": "{price}/mes. Se renueva automáticamente. Cancela cuando quieras en Ajustes.",
+  "de": "{price}/Monat. Verlängert sich automatisch. Jederzeit in den Einstellungen kündbar.",
+  "it": "{price}/mese. Si rinnova automaticamente. Annulla quando vuoi nelle Impostazioni.",
+  "nb": "{price}/mnd.. Fornyes automatisk. Avslutt når som helst i Innstillinger.",
+  "ar": "{price}/شهر. يتجدد تلقائيًا. يمكنك الإلغاء في أي وقت من الإعدادات.",
+  "@": {
+   "placeholders": {
+    "price": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "premPlannedOffer": {
+  "en": "Planned annual offer: 7-day free trial, then {price}/year. Cancel anytime in Settings. Eligibility is confirmed by the store.",
+  "fr": "Offre annuelle prévue : essai gratuit de 7 jours, puis {price}/an. Résiliable à tout moment dans les Réglages. L’éligibilité est confirmée par la boutique.",
+  "es": "Oferta anual prevista: prueba gratuita de 7 días, después {price}/año. Cancela cuando quieras en Ajustes. La tienda confirma si cumples los requisitos.",
+  "de": "Geplantes Jahresangebot: 7 Tage kostenlos testen, danach {price}/Jahr. Jederzeit in den Einstellungen kündbar. Die Berechtigung bestätigt der Store.",
+  "it": "Offerta annuale prevista: prova gratuita di 7 giorni, poi {price}/anno. Annulla quando vuoi nelle Impostazioni. L'idoneità è confermata dallo store.",
+  "nb": "Planlagt årstilbud: 7 dager gratis prøveperiode, deretter {price}/år. Avslutt når som helst i Innstillinger. Butikken bekrefter om du har rett på tilbudet.",
+  "ar": "العرض السنوي المقترح: تجربة مجانية لمدة 7 أيام، ثم {price}/سنة. يمكنك الإلغاء في أي وقت من الإعدادات. يؤكّد المتجر أهليتك.",
+  "@": {
+   "placeholders": {
+    "price": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "premSoon": {
+  "en": "Premium is coming soon. Purchases are not available yet.",
+  "fr": "Premium arrive bientôt. Les achats ne sont pas encore disponibles.",
+  "es": "Premium llegará pronto. Las compras aún no están disponibles.",
+  "de": "Premium kommt bald. Käufe sind noch nicht möglich.",
+  "it": "Premium arriverà presto. Gli acquisti non sono ancora disponibili.",
+  "nb": "Premium kommer snart. Kjøp er ikke tilgjengelig ennå.",
+  "ar": "Premium قادم قريبًا. الشراء غير متاح بعد."
+ },
+ "premActiveNote": {
+  "en": "Premium is active on your account.",
+  "fr": "Premium est actif sur votre compte.",
+  "es": "Premium está activo en tu cuenta.",
+  "de": "Premium ist in deinem Konto aktiv.",
+  "it": "Premium è attivo sul tuo account.",
+  "nb": "Premium er aktivt på kontoen din.",
+  "ar": "Premium مفعّل في حسابك."
+ },
+ "premActiveButton": {
+  "en": "Premium active",
+  "fr": "Premium actif",
+  "es": "Premium activo",
+  "de": "Premium aktiv",
+  "it": "Premium attivo",
+  "nb": "Premium aktivt",
+  "ar": "Premium مفعّل"
+ },
+ "premStartTrial": {
+  "en": "Start free trial",
+  "fr": "Commencer l’essai gratuit",
+  "es": "Empezar prueba gratuita",
+  "de": "Kostenlos testen",
+  "it": "Inizia la prova gratuita",
+  "nb": "Start gratis prøveperiode",
+  "ar": "ابدئي التجربة المجانية"
+ },
+ "premContinue": {
+  "en": "Continue with Premium",
+  "fr": "Continuer avec Premium",
+  "es": "Continuar con Premium",
+  "de": "Weiter mit Premium",
+  "it": "Continua con Premium",
+  "nb": "Fortsett med Premium",
+  "ar": "المتابعة مع Premium"
+ },
+ "premRestore": {
+  "en": "Restore purchases",
+  "fr": "Restaurer les achats",
+  "es": "Restaurar compras",
+  "de": "Käufe wiederherstellen",
+  "it": "Ripristina acquisti",
+  "nb": "Gjenopprett kjøp",
+  "ar": "استعادة المشتريات"
+ },
+ "premRestored": {
+  "en": "Purchases restored.",
+  "fr": "Achats restaurés.",
+  "es": "Compras restauradas.",
+  "de": "Käufe wiederhergestellt.",
+  "it": "Acquisti ripristinati.",
+  "nb": "Kjøp gjenopprettet.",
+  "ar": "تمت استعادة المشتريات."
+ },
+ "premNoSubscription": {
+  "en": "No active subscription found.",
+  "fr": "Aucun abonnement actif trouvé.",
+  "es": "No se encontró ninguna suscripción activa.",
+  "de": "Kein aktives Abo gefunden.",
+  "it": "Nessun abbonamento attivo trovato.",
+  "nb": "Fant ingen aktive abonnementer.",
+  "ar": "لم يتم العثور على اشتراك فعّال."
+ },
+ "premTerms": {
+  "en": "Terms",
+  "fr": "Conditions",
+  "es": "Condiciones",
+  "de": "Bedingungen",
+  "it": "Termini",
+  "nb": "Vilkår",
+  "ar": "الشروط"
+ },
+ "premPrivacy": {
+  "en": "Privacy",
+  "fr": "Confidentialité",
+  "es": "Privacidad",
+  "de": "Datenschutz",
+  "it": "Privacy",
+  "nb": "Personvern",
+  "ar": "الخصوصية"
+ },
+ "premLinkUnavailable": {
+  "en": "This page is not available yet. Please try again later.",
+  "fr": "Cette page n’est pas encore disponible. Réessayez plus tard.",
+  "es": "Esta página aún no está disponible. Inténtalo más tarde.",
+  "de": "Diese Seite ist noch nicht verfügbar. Versuch es später noch einmal.",
+  "it": "Questa pagina non è ancora disponibile. Riprova più tardi.",
+  "nb": "Denne siden er ikke tilgjengelig ennå. Prøv igjen senere.",
+  "ar": "هذه الصفحة غير متاحة بعد. حاولي مرة أخرى لاحقًا."
+ },
+ "premErrProcessing": {
+  "en": "Your purchase is still processing. Try restoring purchases shortly.",
+  "fr": "Votre achat est encore en cours de traitement. Essayez de restaurer vos achats dans un instant.",
+  "es": "Tu compra aún se está procesando. Prueba a restaurar las compras en un momento.",
+  "de": "Dein Kauf wird noch verarbeitet. Versuch gleich, deine Käufe wiederherzustellen.",
+  "it": "Il tuo acquisto è ancora in elaborazione. Prova a ripristinare gli acquisti tra poco.",
+  "nb": "Kjøpet ditt behandles fortsatt. Prøv å gjenopprette kjøp om litt.",
+  "ar": "لا تزال عملية الشراء قيد المعالجة. جرّبي استعادة المشتريات بعد قليل."
+ },
+ "premErrNotFound": {
+  "en": "No active Premium subscription was found for this store account.",
+  "fr": "Aucun abonnement Premium actif n’a été trouvé pour ce compte de la boutique.",
+  "es": "No se encontró ninguna suscripción Premium activa para esta cuenta de la tienda.",
+  "de": "Für dieses Store-Konto wurde kein aktives Premium-Abo gefunden.",
+  "it": "Nessun abbonamento Premium attivo trovato per questo account dello store.",
+  "nb": "Fant ikke noe aktivt Premium-abonnement for denne butikkontoen.",
+  "ar": "لم يتم العثور على اشتراك Premium فعّال لحساب المتجر هذا."
+ },
+ "premErrUnreachable": {
+  "en": "Couldn't reach the store. Check your connection and try again.",
+  "fr": "Impossible de joindre la boutique. Vérifiez votre connexion et réessayez.",
+  "es": "No se pudo conectar con la tienda. Revisa tu conexión e inténtalo de nuevo.",
+  "de": "Der Store ist nicht erreichbar. Prüf deine Verbindung und versuch es noch einmal.",
+  "it": "Impossibile raggiungere lo store. Controlla la connessione e riprova.",
+  "nb": "Fikk ikke kontakt med butikken. Sjekk tilkoblingen og prøv igjen.",
+  "ar": "تعذّر الوصول إلى المتجر. تحقّقي من اتصالك وحاولي مرة أخرى."
+ },
+ "premErrPurchaseFailed": {
+  "en": "Couldn't complete the purchase. Try again.",
+  "fr": "Impossible de finaliser l’achat. Réessayez.",
+  "es": "No se pudo completar la compra. Inténtalo de nuevo.",
+  "de": "Der Kauf konnte nicht abgeschlossen werden. Versuch es noch einmal.",
+  "it": "Impossibile completare l'acquisto. Riprova.",
+  "nb": "Kunne ikke fullføre kjøpet. Prøv igjen.",
+  "ar": "تعذّر إتمام الشراء. حاولي مرة أخرى."
+ },
+ "premErrRestoreFailed": {
+  "en": "Couldn't restore purchases. Check your connection and try again.",
+  "fr": "Impossible de restaurer les achats. Vérifiez votre connexion et réessayez.",
+  "es": "No se pudieron restaurar las compras. Revisa tu conexión e inténtalo de nuevo.",
+  "de": "Käufe konnten nicht wiederhergestellt werden. Prüf deine Verbindung und versuch es noch einmal.",
+  "it": "Impossibile ripristinare gli acquisti. Controlla la connessione e riprova.",
+  "nb": "Kunne ikke gjenopprette kjøp. Sjekk tilkoblingen og prøv igjen.",
+  "ar": "تعذّرت استعادة المشتريات. تحقّقي من اتصالك وحاولي مرة أخرى."
+ },
+ "premErrUnavailable": {
+  "en": "Purchases are not available on this device yet. Try again later.",
+  "fr": "Les achats ne sont pas encore disponibles sur cet appareil. Réessayez plus tard.",
+  "es": "Las compras aún no están disponibles en este dispositivo. Inténtalo más tarde.",
+  "de": "Käufe sind auf diesem Gerät noch nicht verfügbar. Versuch es später noch einmal.",
+  "it": "Gli acquisti non sono ancora disponibili su questo dispositivo. Riprova più tardi.",
+  "nb": "Kjøp er ikke tilgjengelig på denne enheten ennå. Prøv igjen senere.",
+  "ar": "الشراء غير متاح على هذا الجهاز بعد. حاولي مرة أخرى لاحقًا."
+ },
+ "coreEstimate": {
+  "en": "Estimate",
+  "fr": "Estimation",
+  "es": "Estimación",
+  "de": "Schätzung",
+  "it": "Stima",
+  "nb": "Anslag",
+  "ar": "تقدير"
+ },
+ "corePhasePeriod": {
+  "en": "Period",
+  "fr": "Règles",
+  "es": "Regla",
+  "de": "Periode",
+  "it": "Mestruazioni",
+  "nb": "Mens",
+  "ar": "الدورة الشهرية"
+ },
+ "corePhaseFollicular": {
+  "en": "Follicular phase",
+  "fr": "Phase folliculaire",
+  "es": "Fase folicular",
+  "de": "Follikelphase",
+  "it": "Fase follicolare",
+  "nb": "Follikkelfase",
+  "ar": "المرحلة الجريبية"
+ },
+ "corePhaseFertile": {
+  "en": "Fertile window (estimate)",
+  "fr": "Fenêtre fertile (estimation)",
+  "es": "Ventana fértil (estimación)",
+  "de": "Fruchtbares Fenster (Schätzung)",
+  "it": "Finestra fertile (stima)",
+  "nb": "Fruktbart vindu (anslag)",
+  "ar": "فترة الخصوبة (تقدير)"
+ },
+ "corePhaseOvulation": {
+  "en": "Ovulation (estimate)",
+  "fr": "Ovulation (estimation)",
+  "es": "Ovulación (estimación)",
+  "de": "Eisprung (Schätzung)",
+  "it": "Ovulazione (stima)",
+  "nb": "Eggløsning (anslag)",
+  "ar": "الإباضة (تقدير)"
+ },
+ "corePhaseLuteal": {
+  "en": "Luteal phase",
+  "fr": "Phase lutéale",
+  "es": "Fase lútea",
+  "de": "Lutealphase",
+  "it": "Fase luteale",
+  "nb": "Lutealfase",
+  "ar": "المرحلة الأصفرية"
+ },
+ "corePeriodStartQuestion": {
+  "en": "When did your period start?",
+  "fr": "Quand vos règles ont-elles commencé ?",
+  "es": "¿Cuándo empezó tu regla?",
+  "de": "Wann hat deine Periode begonnen?",
+  "it": "Quando sono iniziate le mestruazioni?",
+  "nb": "Når startet mensen?",
+  "ar": "متى بدأت دورتك الشهرية؟"
+ },
+ "coreSavedToday": {
+  "en": "Period start saved for today.",
+  "fr": "Début des règles enregistré pour aujourd’hui.",
+  "es": "Inicio de la regla guardado para hoy.",
+  "de": "Periodenbeginn für heute gespeichert.",
+  "it": "Inizio delle mestruazioni salvato per oggi.",
+  "nb": "Mensstart lagret for i dag.",
+  "ar": "تم حفظ بداية الدورة الشهرية لليوم."
+ },
+ "coreSavedOn": {
+  "en": "Period start saved for {date}.",
+  "fr": "Début des règles enregistré pour le {date}.",
+  "es": "Inicio de la regla guardado para el {date}.",
+  "de": "Periodenbeginn für den {date} gespeichert.",
+  "it": "Inizio delle mestruazioni salvato per il {date}.",
+  "nb": "Mensstart lagret for {date}.",
+  "ar": "تم حفظ بداية الدورة الشهرية في {date}.",
+  "@": {
+   "placeholders": {
+    "date": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "coreSavedOnTime": {
+  "en": "Saved. Right on the estimated day. Predictions updated.",
+  "fr": "Enregistré. Pile le jour estimé. Prévisions mises à jour.",
+  "es": "Guardado. Justo el día estimado. Predicciones actualizadas.",
+  "de": "Gespeichert. Genau am geschätzten Tag. Vorhersagen aktualisiert.",
+  "it": "Salvato. Proprio nel giorno stimato. Previsioni aggiornate.",
+  "nb": "Lagret. Akkurat på den anslåtte dagen. Prognosene er oppdatert.",
+  "ar": "تم الحفظ. في اليوم المُقدَّر تمامًا. تم تحديث التوقعات."
+ },
+ "coreSavedEarlier": {
+  "en": "{days, plural, =1{Saved. It came 1 day earlier than estimated. Predictions updated.} other{Saved. It came {days} days earlier than estimated. Predictions updated.}}",
+  "fr": "{days, plural, one{Enregistré. Elles sont arrivées {days} jour plus tôt que prévu. Prévisions mises à jour.} other{Enregistré. Elles sont arrivées {days} jours plus tôt que prévu. Prévisions mises à jour.}}",
+  "es": "{days, plural, =1{Guardado. Llegó 1 día antes de lo estimado. Predicciones actualizadas.} other{Guardado. Llegó {days} días antes de lo estimado. Predicciones actualizadas.}}",
+  "de": "{days, plural, =1{Gespeichert. Sie kam 1 Tag früher als geschätzt. Vorhersagen aktualisiert.} other{Gespeichert. Sie kam {days} Tage früher als geschätzt. Vorhersagen aktualisiert.}}",
+  "it": "{days, plural, =1{Salvato. Sono arrivate 1 giorno prima del previsto. Previsioni aggiornate.} other{Salvato. Sono arrivate {days} giorni prima del previsto. Previsioni aggiornate.}}",
+  "nb": "{days, plural, =1{Lagret. Den kom 1 dag tidligere enn anslått. Prognosene er oppdatert.} other{Lagret. Den kom {days} dager tidligere enn anslått. Prognosene er oppdatert.}}",
+  "ar": "{days, plural, one{تم الحفظ. جاءت قبل الموعد المُقدَّر بيوم واحد. تم تحديث التوقعات.} two{تم الحفظ. جاءت قبل الموعد المُقدَّر بيومين. تم تحديث التوقعات.} few{تم الحفظ. جاءت قبل الموعد المُقدَّر بـ{days} أيام. تم تحديث التوقعات.} other{تم الحفظ. جاءت قبل الموعد المُقدَّر بـ{days} يومًا. تم تحديث التوقعات.}}",
+  "@": {
+   "placeholders": {
+    "days": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "coreSavedLater": {
+  "en": "{days, plural, =1{Saved. It came 1 day later than estimated. Predictions updated.} other{Saved. It came {days} days later than estimated. Predictions updated.}}",
+  "fr": "{days, plural, one{Enregistré. Elles sont arrivées {days} jour plus tard que prévu. Prévisions mises à jour.} other{Enregistré. Elles sont arrivées {days} jours plus tard que prévu. Prévisions mises à jour.}}",
+  "es": "{days, plural, =1{Guardado. Llegó 1 día después de lo estimado. Predicciones actualizadas.} other{Guardado. Llegó {days} días después de lo estimado. Predicciones actualizadas.}}",
+  "de": "{days, plural, =1{Gespeichert. Sie kam 1 Tag später als geschätzt. Vorhersagen aktualisiert.} other{Gespeichert. Sie kam {days} Tage später als geschätzt. Vorhersagen aktualisiert.}}",
+  "it": "{days, plural, =1{Salvato. Sono arrivate 1 giorno dopo il previsto. Previsioni aggiornate.} other{Salvato. Sono arrivate {days} giorni dopo il previsto. Previsioni aggiornate.}}",
+  "nb": "{days, plural, =1{Lagret. Den kom 1 dag senere enn anslått. Prognosene er oppdatert.} other{Lagret. Den kom {days} dager senere enn anslått. Prognosene er oppdatert.}}",
+  "ar": "{days, plural, one{تم الحفظ. جاءت بعد الموعد المُقدَّر بيوم واحد. تم تحديث التوقعات.} two{تم الحفظ. جاءت بعد الموعد المُقدَّر بيومين. تم تحديث التوقعات.} few{تم الحفظ. جاءت بعد الموعد المُقدَّر بـ{days} أيام. تم تحديث التوقعات.} other{تم الحفظ. جاءت بعد الموعد المُقدَّر بـ{days} يومًا. تم تحديث التوقعات.}}",
+  "@": {
+   "placeholders": {
+    "days": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "coreSaveFailed": {
+  "en": "Couldn't save. Try again.",
+  "fr": "Impossible d’enregistrer. Réessayez.",
+  "es": "No se pudo guardar. Inténtalo de nuevo.",
+  "de": "Speichern fehlgeschlagen. Versuch es noch einmal.",
+  "it": "Impossibile salvare. Riprova.",
+  "nb": "Kunne ikke lagre. Prøv igjen.",
+  "ar": "تعذّر الحفظ. حاولي مرة أخرى."
+ },
+ "coreChooseDate": {
+  "en": "Choose a date",
+  "fr": "Choisissez une date",
+  "es": "Elige una fecha",
+  "de": "Wähle ein Datum",
+  "it": "Scegli una data",
+  "nb": "Velg en dato",
+  "ar": "اختاري تاريخًا"
+ },
+ "coreDateChange": {
+  "en": "Date, {date}. Change",
+  "fr": "Date, {date}. Modifier",
+  "es": "Fecha, {date}. Cambiar",
+  "de": "Datum, {date}. Ändern",
+  "it": "Data, {date}. Modifica",
+  "nb": "Dato, {date}. Endre",
+  "ar": "التاريخ، {date}. تغيير",
+  "@": {
+   "placeholders": {
+    "date": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "corePrevMonth": {
+  "en": "Previous month",
+  "fr": "Mois précédent",
+  "es": "Mes anterior",
+  "de": "Vorheriger Monat",
+  "it": "Mese precedente",
+  "nb": "Forrige måned",
+  "ar": "الشهر السابق"
+ },
+ "coreNextMonth": {
+  "en": "Next month",
+  "fr": "Mois suivant",
+  "es": "Mes siguiente",
+  "de": "Nächster Monat",
+  "it": "Mese successivo",
+  "nb": "Neste måned",
+  "ar": "الشهر التالي"
+ },
+ "coreProgress": {
+  "en": "Progress",
+  "fr": "Progression",
+  "es": "Progreso",
+  "de": "Fortschritt",
+  "it": "Avanzamento",
+  "nb": "Fremdrift",
+  "ar": "التقدّم"
+ },
+ "coreStep": {
+  "en": "Step {current} of {total}",
+  "fr": "Étape {current} sur {total}",
+  "es": "Paso {current} de {total}",
+  "de": "Schritt {current} von {total}",
+  "it": "Passo {current} di {total}",
+  "nb": "Steg {current} av {total}",
+  "ar": "الخطوة {current} من {total}",
+  "@": {
+   "placeholders": {
+    "current": {
+     "type": "int"
+    },
+    "total": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "corePart": {
+  "en": "Part {current} of {total}",
+  "fr": "Partie {current} sur {total}",
+  "es": "Parte {current} de {total}",
+  "de": "Teil {current} von {total}",
+  "it": "Parte {current} di {total}",
+  "nb": "Del {current} av {total}",
+  "ar": "الجزء {current} من {total}",
+  "@": {
+   "placeholders": {
+    "current": {
+     "type": "int"
+    },
+    "total": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "coreDaysUnit": {
+  "en": "{count, plural, =1{day} other{days}}",
+  "fr": "{count, plural, one{jour} other{jours}}",
+  "es": "{count, plural, =1{día} other{días}}",
+  "de": "{count, plural, =1{Tag} other{Tage}}",
+  "it": "{count, plural, =1{giorno} other{giorni}}",
+  "nb": "{count, plural, =1{dag} other{dager}}",
+  "ar": "{count, plural, one{يوم} two{أيام} few{أيام} other{يومًا}}",
+  "@": {
+   "placeholders": {
+    "count": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "coreDaysCount": {
+  "en": "{count, plural, =1{1 day} other{{count} days}}",
+  "fr": "{count, plural, one{{count} jour} other{{count} jours}}",
+  "es": "{count, plural, =1{1 día} other{{count} días}}",
+  "de": "{count, plural, =1{1 Tag} other{{count} Tage}}",
+  "it": "{count, plural, =1{1 giorno} other{{count} giorni}}",
+  "nb": "{count, plural, =1{1 dag} other{{count} dager}}",
+  "ar": "{count, plural, one{يوم واحد} two{يومان} few{{count} أيام} other{{count} يومًا}}",
+  "@": {
+   "placeholders": {
+    "count": {
+     "type": "int"
+    }
+   }
+  }
+ }
+}

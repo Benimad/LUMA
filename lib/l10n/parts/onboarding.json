@@ -1,0 +1,895 @@
+{
+ "onbGetStarted": {
+  "en": "Get Started",
+  "fr": "Commencer",
+  "es": "Empezar",
+  "de": "Los geht’s",
+  "it": "Inizia",
+  "nb": "Kom i gang",
+  "ar": "لنبدأ"
+ },
+ "onbIAgree": {
+  "en": "I agree",
+  "fr": "J’accepte",
+  "es": "Acepto",
+  "de": "Ich stimme zu",
+  "it": "Accetto",
+  "nb": "Jeg godtar",
+  "ar": "أوافق"
+ },
+ "onbGoToDashboard": {
+  "en": "Go to My Dashboard",
+  "fr": "Voir mon tableau de bord",
+  "es": "Ir a mi panel",
+  "de": "Zu meiner Übersicht",
+  "it": "Vai alla mia pagina",
+  "nb": "Gå til oversikten min",
+  "ar": "الانتقال إلى لوحتي"
+ },
+ "onbSkipDontRemember": {
+  "en": "I don't remember",
+  "fr": "Je ne m’en souviens pas",
+  "es": "No lo recuerdo",
+  "de": "Ich weiß es nicht mehr",
+  "it": "Non ricordo",
+  "nb": "Jeg husker ikke",
+  "ar": "لا أتذكّر"
+ },
+ "onbSkipNotSure": {
+  "en": "I'm not sure",
+  "fr": "Je ne suis pas sûre",
+  "es": "No estoy segura",
+  "de": "Ich bin mir nicht sicher",
+  "it": "Non sono sicura",
+  "nb": "Jeg er usikker",
+  "ar": "لستُ متأكدة"
+ },
+ "onbSkipFeelGood": {
+  "en": "I feel good today",
+  "fr": "Je me sens bien aujourd’hui",
+  "es": "Hoy me siento bien",
+  "de": "Mir geht’s heute gut",
+  "it": "Oggi sto bene",
+  "nb": "Jeg har det bra i dag",
+  "ar": "أشعر أنني بخير اليوم"
+ },
+ "onbSaveError": {
+  "en": "Couldn't save your answers. Try again.",
+  "fr": "Impossible d’enregistrer vos réponses. Réessayez.",
+  "es": "No se pudieron guardar tus respuestas. Inténtalo de nuevo.",
+  "de": "Deine Antworten konnten nicht gespeichert werden. Versuch es noch einmal.",
+  "it": "Non è stato possibile salvare le tue risposte. Riprova.",
+  "nb": "Kunne ikke lagre svarene dine. Prøv igjen.",
+  "ar": "تعذّر حفظ إجاباتك. حاولي مرة أخرى."
+ },
+ "onbWelcomeTagline": {
+  "en": "Know your body.\nLove your journey.",
+  "fr": "Connaissez votre corps.\nAimez votre parcours.",
+  "es": "Conoce tu cuerpo.\nAma tu camino.",
+  "de": "Kenne deinen Körper.\nLiebe deinen Weg.",
+  "it": "Conosci il tuo corpo.\nAma il tuo percorso.",
+  "nb": "Kjenn kroppen din.\nElsk reisen din.",
+  "ar": "اعرفي جسدكِ.\nأحبّي رحلتكِ."
+ },
+ "onbWelcomeSubtitle": {
+  "en": "Track your cycle, understand\nyour health, and feel your best.",
+  "fr": "Suivez votre cycle, comprenez\nvotre santé et sentez-vous au mieux.",
+  "es": "Sigue tu ciclo, entiende\ntu salud y siéntete genial.",
+  "de": "Verfolge deinen Zyklus, verstehe\ndeine Gesundheit, fühl dich wohl.",
+  "it": "Segui il tuo ciclo, capisci\nla tua salute e sentiti al meglio.",
+  "nb": "Følg syklusen din, forstå\nhelsen din og kjenn deg vel.",
+  "ar": "تابعي دورتكِ، وافهمي صحتكِ،\nوكوني في أفضل حال."
+ },
+ "onbPrivacyTitle": {
+  "en": "Your body.\nYour data.",
+  "fr": "Votre corps.\nVos données.",
+  "es": "Tu cuerpo.\nTus datos.",
+  "de": "Dein Körper.\nDeine Daten.",
+  "it": "Il tuo corpo.\nI tuoi dati.",
+  "nb": "Din kropp.\nDine data.",
+  "ar": "جسدكِ.\nبياناتكِ."
+ },
+ "onbPrivacySubtitle": {
+  "en": "LUMA is private by design.",
+  "fr": "LUMA est conçue pour protéger votre vie privée.",
+  "es": "LUMA está pensada para tu privacidad.",
+  "de": "LUMA ist von Grund auf privat.",
+  "it": "LUMA è privata fin dalla progettazione.",
+  "nb": "LUMA er laget med personvern i fokus.",
+  "ar": "صُمّم LUMA ليحمي خصوصيتكِ."
+ },
+ "onbPrivacyFactPhone": {
+  "en": "Your entries are saved on this phone.",
+  "fr": "Vos saisies sont enregistrées sur ce téléphone.",
+  "es": "Tus registros se guardan en este teléfono.",
+  "de": "Deine Einträge werden auf diesem Telefon gespeichert.",
+  "it": "I tuoi dati restano salvati su questo telefono.",
+  "nb": "Det du registrerer, lagres på denne telefonen.",
+  "ar": "تُحفَظ تسجيلاتكِ على هذا الهاتف."
+ },
+ "onbPrivacyFactShare": {
+  "en": "Nothing is shared unless you ask the assistant, and we ask you first.",
+  "fr": "Rien n’est partagé, sauf si vous interrogez l’assistant, et nous vous le demandons d’abord.",
+  "es": "No se comparte nada salvo que preguntes al asistente, y antes te pedimos permiso.",
+  "de": "Nichts wird geteilt, außer du fragst den Assistenten – und wir fragen dich vorher.",
+  "it": "Non condividiamo nulla, a meno che tu non chieda all’assistente, e prima te lo chiediamo.",
+  "nb": "Ingenting deles med mindre du spør assistenten, og vi spør deg først.",
+  "ar": "لا نشارك أي شيء إلا إذا سألتِ المساعد، ونستأذنكِ أولًا."
+ },
+ "onbPrivacyFactDelete": {
+  "en": "Delete everything anytime in Settings.",
+  "fr": "Supprimez tout, à tout moment, dans Réglages.",
+  "es": "Borra todo cuando quieras en Ajustes.",
+  "de": "Lösche jederzeit alles in den Einstellungen.",
+  "it": "Cancella tutto quando vuoi nelle Impostazioni.",
+  "nb": "Slett alt når som helst i Innstillinger.",
+  "ar": "احذفي كل شيء في أي وقت من الإعدادات."
+ },
+ "onbPrivacyData": {
+  "en": "I agree that LUMA processes my health data (periods, symptoms and notes) to run the app for me.",
+  "fr": "J’accepte que LUMA traite mes données de santé (règles, symptômes et notes) pour faire fonctionner l’application pour moi.",
+  "es": "Acepto que LUMA trate mis datos de salud (regla, síntomas y notas) para que la app funcione para mí.",
+  "de": "Ich stimme zu, dass LUMA meine Gesundheitsdaten (Periode, Symptome und Notizen) verarbeitet, damit die App für mich funktioniert.",
+  "it": "Accetto che LUMA tratti i miei dati sulla salute (mestruazioni, sintomi e note) per far funzionare l’app per me.",
+  "nb": "Jeg godtar at LUMA behandler helsedataene mine (mens, symptomer og notater) for at appen skal fungere for meg.",
+  "ar": "أوافق على أن يعالج LUMA بياناتي الصحية (الدورة الشهرية والأعراض والملاحظات) لتشغيل التطبيق من أجلي."
+ },
+ "onbPrivacyEstimates": {
+  "en": "I understand that predictions are estimates, not medical advice or a method of contraception.",
+  "fr": "Je comprends que les prévisions sont des estimations, et non un avis médical ni une méthode de contraception.",
+  "es": "Entiendo que las predicciones son estimaciones, no consejo médico ni un método anticonceptivo.",
+  "de": "Ich verstehe, dass Vorhersagen Schätzungen sind – keine medizinische Beratung und keine Verhütungsmethode.",
+  "it": "Capisco che le previsioni sono stime, non consigli medici né un metodo contraccettivo.",
+  "nb": "Jeg forstår at prognosene er anslag, ikke medisinske råd eller en prevensjonsmetode.",
+  "ar": "أفهم أن التوقعات مجرد تقديرات، وليست نصيحة طبية ولا وسيلة لمنع الحمل."
+ },
+ "onbAcceptAll": {
+  "en": "Accept all",
+  "fr": "Tout accepter",
+  "es": "Aceptar todo",
+  "de": "Allem zustimmen",
+  "it": "Accetta tutto",
+  "nb": "Godta alt",
+  "ar": "الموافقة على الكل"
+ },
+ "onbNameTitle": {
+  "en": "What should we\ncall you?",
+  "fr": "Comment souhaitez-vous\nqu’on vous appelle ?",
+  "es": "¿Cómo quieres\nque te llamemos?",
+  "de": "Wie sollen wir\ndich nennen?",
+  "it": "Come vuoi\nche ti chiamiamo?",
+  "nb": "Hva skal vi\nkalle deg?",
+  "ar": "بماذا\nنناديكِ؟"
+ },
+ "onbNameSubtitle": {
+  "en": "Optional. Your name stays inside the app.",
+  "fr": "Facultatif. Votre prénom reste dans l’application.",
+  "es": "Opcional. Tu nombre se queda en la app.",
+  "de": "Optional. Dein Name bleibt in der App.",
+  "it": "Facoltativo. Il tuo nome resta nell’app.",
+  "nb": "Valgfritt. Navnet ditt blir i appen.",
+  "ar": "اختياري. يبقى اسمكِ داخل التطبيق."
+ },
+ "onbNameHint": {
+  "en": "First name or nickname",
+  "fr": "Prénom ou surnom",
+  "es": "Nombre o apodo",
+  "de": "Vorname oder Spitzname",
+  "it": "Nome o soprannome",
+  "nb": "Fornavn eller kallenavn",
+  "ar": "اسمكِ أو لقبكِ"
+ },
+ "onbGreet": {
+  "en": "Nice to meet you,\n{name}!",
+  "fr": "Ravis de vous rencontrer,\n{name} !",
+  "es": "¡Qué gusto conocerte,\n{name}!",
+  "de": "Schön, dich kennenzulernen,\n{name}!",
+  "it": "Piacere di conoscerti,\n{name}!",
+  "nb": "Hyggelig å møte deg,\n{name}!",
+  "ar": "سعداء بلقائكِ،\n{name}!",
+  "@": {
+   "placeholders": {
+    "name": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "onbFocusTitle": {
+  "en": "What would you\nlike to focus on?",
+  "fr": "Votre priorité\nen ce moment ?",
+  "es": "¿En qué quieres\ncentrarte?",
+  "de": "Worauf möchtest du\ndich konzentrieren?",
+  "it": "Su cosa vuoi\nconcentrarti?",
+  "nb": "Hva vil du\nfokusere på?",
+  "ar": "على ماذا تودّين\nالتركيز؟"
+ },
+ "onbFocusSubtitle": {
+  "en": "You can always change this later.",
+  "fr": "Vous pourrez changer plus tard.",
+  "es": "Puedes cambiarlo cuando quieras.",
+  "de": "Du kannst das später jederzeit ändern.",
+  "it": "Puoi sempre cambiarlo in seguito.",
+  "nb": "Du kan alltid endre dette senere.",
+  "ar": "يمكنكِ تغيير ذلك لاحقًا في أي وقت."
+ },
+ "onbFocusCycle": {
+  "en": "Cycle\nTracking",
+  "fr": "Suivi\ndu cycle",
+  "es": "Mi\nciclo",
+  "de": "Zyklus\nverfolgen",
+  "it": "Il mio\nciclo",
+  "nb": "Syklus-\nsporing",
+  "ar": "تتبّع\nالدورة"
+ },
+ "onbFocusSymptoms": {
+  "en": "Symptom\nInsights",
+  "fr": "Mes\nsymptômes",
+  "es": "Mis\nsíntomas",
+  "de": "Symptome\nverstehen",
+  "it": "I miei\nsintomi",
+  "nb": "Symptom-\ninnsikt",
+  "ar": "فهم\nالأعراض"
+ },
+ "onbFocusPregnancy": {
+  "en": "Pregnancy\nJourney",
+  "fr": "Ma\ngrossesse",
+  "es": "Mi\nembarazo",
+  "de": "Schwanger-\nschaft",
+  "it": "La mia\ngravidanza",
+  "nb": "Svanger-\nskap",
+  "ar": "رحلة\nالحمل"
+ },
+ "onbGoalsTitle": {
+  "en": "What are your\nhealth goals?",
+  "fr": "Quels sont vos\nobjectifs santé ?",
+  "es": "¿Cuáles son tus\nobjetivos de salud?",
+  "de": "Was sind deine\nGesundheitsziele?",
+  "it": "Quali sono i tuoi\nobiettivi di salute?",
+  "nb": "Hva er\nhelsemålene dine?",
+  "ar": "ما أهدافكِ\nالصحية؟"
+ },
+ "onbGoalsSubtitle": {
+  "en": "Choose what matters to you.",
+  "fr": "Choisissez ce qui compte pour vous.",
+  "es": "Elige lo que te importa.",
+  "de": "Wähle, was dir wichtig ist.",
+  "it": "Scegli ciò che conta per te.",
+  "nb": "Velg det som betyr noe for deg.",
+  "ar": "اختاري ما يهمّكِ."
+ },
+ "onbGoalTrack": {
+  "en": "Track my\ncycle",
+  "fr": "Suivre\nmon cycle",
+  "es": "Seguir\nmi ciclo",
+  "de": "Meinen Zyklus\nverfolgen",
+  "it": "Seguire\nil mio ciclo",
+  "nb": "Følge\nsyklusen min",
+  "ar": "تتبّع\nدورتي"
+ },
+ "onbGoalSymptoms": {
+  "en": "Understand\nmy symptoms",
+  "fr": "Comprendre\nmes symptômes",
+  "es": "Entender\nmis síntomas",
+  "de": "Meine Symptome\nverstehen",
+  "it": "Capire\ni miei sintomi",
+  "nb": "Forstå\nsymptomene mine",
+  "ar": "فهم\nأعراضي"
+ },
+ "onbGoalLearn": {
+  "en": "Learn about\nmy health",
+  "fr": "Mieux connaître\nma santé",
+  "es": "Aprender sobre\nmi salud",
+  "de": "Mehr über meine\nGesundheit lernen",
+  "it": "Conoscere\nla mia salute",
+  "nb": "Lære om\nhelsen min",
+  "ar": "التعرّف على\nصحتي"
+ },
+ "onbGoalPregnancy": {
+  "en": "Pregnancy\nplanning",
+  "fr": "Projet\nde grossesse",
+  "es": "Planificar\nun embarazo",
+  "de": "Schwangerschaft\nplanen",
+  "it": "Pianificare\nuna gravidanza",
+  "nb": "Planlegge\ngraviditet",
+  "ar": "التخطيط\nللحمل"
+ },
+ "onbFeelingTitle": {
+  "en": "How do you feel\nabout trying?",
+  "fr": "Comment vivez-vous\nce projet bébé ?",
+  "es": "¿Cómo te sientes\nal intentarlo?",
+  "de": "Wie geht es dir mit\ndem Kinderwunsch?",
+  "it": "Come ti senti\nall’idea di provarci?",
+  "nb": "Hvordan har du det\nmed å prøve?",
+  "ar": "ما شعوركِ تجاه\nمحاولة الحمل؟"
+ },
+ "onbFeelingSubtitle": {
+  "en": "Any answer is okay. It helps us\nchoose the right tone.",
+  "fr": "Toutes les réponses sont valables. Elles nous aident à trouver le bon ton.",
+  "es": "Cualquier respuesta está bien. Nos ayuda a elegir el tono adecuado.",
+  "de": "Jede Antwort ist okay. Sie hilft uns, den richtigen Ton zu finden.",
+  "it": "Ogni risposta va bene. Ci aiuta a scegliere il tono giusto.",
+  "nb": "Alle svar er greit. Det hjelper oss å velge riktig tone.",
+  "ar": "كل إجابة مقبولة. تساعدنا على اختيار الأسلوب المناسب."
+ },
+ "onbFeelingExcited": {
+  "en": "Excited",
+  "fr": "Enthousiaste",
+  "es": "Ilusionada",
+  "de": "Voller Vorfreude",
+  "it": "Emozionata",
+  "nb": "Spent og glad",
+  "ar": "متحمّسة"
+ },
+ "onbFeelingExcitedDetail": {
+  "en": "Lovely. We will show your fertile window estimates and explain each phase as you go.",
+  "fr": "Très bien. Nous afficherons les estimations de votre fenêtre fertile et vous expliquerons chaque phase au fil du temps.",
+  "es": "Genial. Te mostraremos las estimaciones de tu ventana fértil y te explicaremos cada fase sobre la marcha.",
+  "de": "Wie schön. Wir zeigen dir Schätzungen für dein fruchtbares Fenster und erklären dir jede Phase.",
+  "it": "Che bello. Ti mostreremo le stime della tua finestra fertile e ti spiegheremo ogni fase man mano.",
+  "nb": "Så fint. Vi viser anslag for det fruktbare vinduet ditt og forklarer hver fase underveis.",
+  "ar": "رائع. سنعرض لكِ تقديرات فترة الخصوبة ونشرح كل مرحلة خطوة بخطوة."
+ },
+ "onbFeelingUnsure": {
+  "en": "A little unsure",
+  "fr": "Un peu incertaine",
+  "es": "Un poco insegura",
+  "de": "Etwas unsicher",
+  "it": "Un po’ incerta",
+  "nb": "Litt usikker",
+  "ar": "مترددة قليلًا"
+ },
+ "onbFeelingUnsureDetail": {
+  "en": "That is very common. We will keep things simple and explain what each day of your cycle means.",
+  "fr": "C’est très courant. Nous resterons simples et vous expliquerons ce que signifie chaque jour de votre cycle.",
+  "es": "Es muy común. Lo mantendremos sencillo y te explicaremos qué significa cada día de tu ciclo.",
+  "de": "Das geht vielen so. Wir halten alles einfach und erklären dir, was jeder Tag deines Zyklus bedeutet.",
+  "it": "È molto comune. Terremo tutto semplice e ti spiegheremo cosa significa ogni giorno del tuo ciclo.",
+  "nb": "Det er helt vanlig. Vi holder det enkelt og forklarer hva hver dag i syklusen betyr.",
+  "ar": "هذا شائع جدًا. سنُبقي الأمور بسيطة ونشرح لكِ معنى كل يوم في دورتكِ."
+ },
+ "onbFeelingWorried": {
+  "en": "Worried or stressed",
+  "fr": "Inquiète ou stressée",
+  "es": "Preocupada o estresada",
+  "de": "Besorgt oder gestresst",
+  "it": "Preoccupata o stressata",
+  "nb": "Bekymret eller stresset",
+  "ar": "قلقة أو متوترة"
+ },
+ "onbFeelingWorriedDetail": {
+  "en": "You are not alone. Stress is common when trying. LUMA keeps the focus on calm, clear information.",
+  "fr": "Vous n’êtes pas seule. Le stress est fréquent quand on essaie. LUMA mise sur des informations claires et apaisantes.",
+  "es": "No estás sola. El estrés es común cuando lo intentas. LUMA se centra en información clara y tranquila.",
+  "de": "Du bist nicht allein. Stress ist beim Kinderwunsch häufig. LUMA setzt auf ruhige, klare Informationen.",
+  "it": "Non sei sola. Lo stress è comune quando ci si prova. LUMA punta su informazioni chiare e serene.",
+  "nb": "Du er ikke alene. Stress er vanlig når man prøver. LUMA holder fokus på rolig og tydelig informasjon.",
+  "ar": "لستِ وحدكِ. التوتر شائع أثناء المحاولة. يركّز LUMA على معلومات هادئة وواضحة."
+ },
+ "onbFeelingMixed": {
+  "en": "A mix of feelings",
+  "fr": "Un mélange d’émotions",
+  "es": "Un poco de todo",
+  "de": "Gemischte Gefühle",
+  "it": "Sentimenti contrastanti",
+  "nb": "Blandede følelser",
+  "ar": "مشاعر مختلطة"
+ },
+ "onbFeelingMixedDetail": {
+  "en": "All of it is valid. You can log how you feel each day and see how it changes with your cycle.",
+  "fr": "Tout cela est légitime. Vous pouvez noter votre ressenti chaque jour et voir comment il évolue avec votre cycle.",
+  "es": "Todo es válido. Puedes registrar cómo te sientes cada día y ver cómo cambia con tu ciclo.",
+  "de": "Alles davon ist okay. Du kannst täglich eintragen, wie du dich fühlst, und sehen, wie es sich mit deinem Zyklus verändert.",
+  "it": "È tutto valido. Puoi registrare come ti senti ogni giorno e vedere come cambia con il ciclo.",
+  "nb": "Alt sammen er gyldig. Du kan registrere hvordan du har det hver dag og se hvordan det endrer seg med syklusen.",
+  "ar": "كل ذلك طبيعي. يمكنكِ تسجيل شعوركِ كل يوم ورؤية كيف يتغيّر مع دورتكِ."
+ },
+ "onbTimingTitle": {
+  "en": "When would you\nlike to conceive?",
+  "fr": "Quand souhaitez-vous\ntomber enceinte ?",
+  "es": "¿Cuándo te gustaría\nquedarte embarazada?",
+  "de": "Wann möchtest du\nschwanger werden?",
+  "it": "Quando vorresti\nrimanere incinta?",
+  "nb": "Når vil du\nbli gravid?",
+  "ar": "متى تودّين\nأن تحملي؟"
+ },
+ "onbTimingAsap": {
+  "en": "As soon as possible",
+  "fr": "Dès que possible",
+  "es": "Lo antes posible",
+  "de": "So bald wie möglich",
+  "it": "Il prima possibile",
+  "nb": "Så snart som mulig",
+  "ar": "في أقرب وقت ممكن"
+ },
+ "onbTimingNoRush": {
+  "en": "No rush, just learning",
+  "fr": "Rien ne presse, je m’informe",
+  "es": "Sin prisa, solo aprendiendo",
+  "de": "Keine Eile, ich informiere mich",
+  "it": "Nessuna fretta, mi informo",
+  "nb": "Ingen hast, jeg vil bare lære",
+  "ar": "لا عجلة، أتعلّم فقط"
+ },
+ "onbDurationTitle": {
+  "en": "How long have\nyou been trying?",
+  "fr": "Depuis quand\nessayez-vous ?",
+  "es": "¿Cuánto tiempo llevas\nintentándolo?",
+  "de": "Wie lange versuchst\ndu es schon?",
+  "it": "Da quanto tempo\nci stai provando?",
+  "nb": "Hvor lenge har\ndu prøvd?",
+  "ar": "منذ متى\nتحاولين؟"
+ },
+ "onbDurationStarting": {
+  "en": "Just starting",
+  "fr": "Je commence tout juste",
+  "es": "Acabo de empezar",
+  "de": "Gerade erst angefangen",
+  "it": "Ho appena iniziato",
+  "nb": "Har akkurat begynt",
+  "ar": "بدأتُ للتو"
+ },
+ "onbDurationUnder3": {
+  "en": "Under 3 months",
+  "fr": "Moins de 3 mois",
+  "es": "Menos de 3 meses",
+  "de": "Weniger als 3 Monate",
+  "it": "Meno di 3 mesi",
+  "nb": "Under 3 måneder",
+  "ar": "أقل من 3 أشهر"
+ },
+ "onbDuration3to6": {
+  "en": "3 to 6 months",
+  "fr": "3 à 6 mois",
+  "es": "De 3 a 6 meses",
+  "de": "3 bis 6 Monate",
+  "it": "Da 3 a 6 mesi",
+  "nb": "3 til 6 måneder",
+  "ar": "من 3 إلى 6 أشهر"
+ },
+ "onbDuration6to12": {
+  "en": "6 to 12 months",
+  "fr": "6 à 12 mois",
+  "es": "De 6 a 12 meses",
+  "de": "6 bis 12 Monate",
+  "it": "Da 6 a 12 mesi",
+  "nb": "6 til 12 måneder",
+  "ar": "من 6 إلى 12 شهرًا"
+ },
+ "onbDurationOverYear": {
+  "en": "Over a year",
+  "fr": "Plus d’un an",
+  "es": "Más de un año",
+  "de": "Mehr als ein Jahr",
+  "it": "Più di un anno",
+  "nb": "Over ett år",
+  "ar": "أكثر من سنة"
+ },
+ "onbDueTitle": {
+  "en": "When is your\ndue date?",
+  "fr": "Quand est prévu\nl’accouchement ?",
+  "es": "¿Cuál es tu fecha\nprevista de parto?",
+  "de": "Wann ist dein\nGeburtstermin?",
+  "it": "Qual è la data\npresunta del parto?",
+  "nb": "Når er\ntermindatoen din?",
+  "ar": "ما موعد\nولادتكِ المتوقّع؟"
+ },
+ "onbDueSubtitle": {
+  "en": "The date your doctor or midwife\ngave you.",
+  "fr": "La date donnée par votre médecin\nou votre sage-femme.",
+  "es": "La fecha que te dio tu médico\no tu matrona.",
+  "de": "Der Termin, den du von deiner\nÄrztin oder Hebamme hast.",
+  "it": "La data indicata dal tuo medico\no dalla tua ostetrica.",
+  "nb": "Datoen du har fått\nav lege eller jordmor.",
+  "ar": "التاريخ الذي حدّده لكِ\nطبيبكِ أو قابلتكِ."
+ },
+ "onbDuePlaceholder": {
+  "en": "Choose your due date",
+  "fr": "Choisir la date prévue",
+  "es": "Elige tu fecha de parto",
+  "de": "Geburtstermin wählen",
+  "it": "Scegli la data del parto",
+  "nb": "Velg termindato",
+  "ar": "اختاري موعد الولادة"
+ },
+ "onbDueSheetTitle": {
+  "en": "Your due date",
+  "fr": "Votre date prévue",
+  "es": "Tu fecha de parto",
+  "de": "Dein Geburtstermin",
+  "it": "La data del parto",
+  "nb": "Termindatoen din",
+  "ar": "موعد ولادتكِ"
+ },
+ "onbRegularTitle": {
+  "en": "Is your cycle\nregular?",
+  "fr": "Votre cycle est-il\nrégulier ?",
+  "es": "¿Tu ciclo es\nregular?",
+  "de": "Ist dein Zyklus\nregelmäßig?",
+  "it": "Il tuo ciclo\nè regolare?",
+  "nb": "Er syklusen din\nregelmessig?",
+  "ar": "هل دورتكِ\nمنتظمة؟"
+ },
+ "onbRegularSubtitle": {
+  "en": "This changes how much we\ntrust the estimates.",
+  "fr": "Cela change la confiance que nous\naccordons aux estimations.",
+  "es": "Esto cambia cuánto confiamos\nen las estimaciones.",
+  "de": "Davon hängt ab, wie sehr wir\nden Schätzungen vertrauen.",
+  "it": "Questo cambia quanto ci fidiamo\ndelle stime.",
+  "nb": "Dette avgjør hvor mye\nvi stoler på anslagene.",
+  "ar": "يؤثّر ذلك في مدى ثقتنا\nبالتقديرات."
+ },
+ "onbRegularRegularHint": {
+  "en": "About the same length each time",
+  "fr": "À peu près la même durée à chaque fois",
+  "es": "Más o menos la misma duración cada vez",
+  "de": "Ungefähr jedes Mal gleich lang",
+  "it": "Più o meno la stessa durata ogni volta",
+  "nb": "Omtrent like lang hver gang",
+  "ar": "بالطول نفسه تقريبًا في كل مرة"
+ },
+ "onbRegularRegularDetail": {
+  "en": "Great. We can estimate your next period from your cycle length, and the estimate improves as you log.",
+  "fr": "Parfait. Nous pouvons estimer vos prochaines règles à partir de la durée de votre cycle, et l’estimation s’affine à mesure que vous notez.",
+  "es": "Genial. Podemos estimar tu próxima regla a partir de la duración de tu ciclo, y la estimación mejora a medida que registras.",
+  "de": "Super. Wir können deine nächste Periode aus deiner Zykluslänge schätzen, und die Schätzung wird mit jedem Eintrag genauer.",
+  "it": "Ottimo. Possiamo stimare le prossime mestruazioni dalla durata del tuo ciclo, e la stima migliora man mano che registri.",
+  "nb": "Flott. Vi kan anslå neste mens ut fra sykluslengden din, og anslaget blir bedre jo mer du registrerer.",
+  "ar": "رائع. يمكننا تقدير دورتكِ الشهرية القادمة من طول دورتكِ، ويتحسّن التقدير كلما سجّلتِ أكثر."
+ },
+ "onbRegularIrregularHint": {
+  "en": "The length changes by more than a few days",
+  "fr": "La durée varie de plus de quelques jours",
+  "es": "La duración cambia más de unos días",
+  "de": "Die Länge schwankt um mehr als ein paar Tage",
+  "it": "La durata cambia di più di qualche giorno",
+  "nb": "Lengden varierer med mer enn noen dager",
+  "ar": "يتغيّر طولها بأكثر من بضعة أيام"
+ },
+ "onbRegularIrregularDetail": {
+  "en": "We will hold back on predictions at first and learn your rhythm from the periods you log.",
+  "fr": "Nous resterons prudents avec les prévisions au début et apprendrons votre rythme grâce aux règles que vous notez.",
+  "es": "Al principio seremos prudentes con las predicciones y aprenderemos tu ritmo con las reglas que registres.",
+  "de": "Anfangs halten wir uns mit Vorhersagen zurück und lernen deinen Rhythmus aus den Perioden, die du einträgst.",
+  "it": "All’inizio saremo cauti con le previsioni e impareremo il tuo ritmo dalle mestruazioni che registri.",
+  "nb": "Vi venter litt med prognoser i starten og lærer rytmen din fra mensen du registrerer.",
+  "ar": "سنتريّث في التوقعات في البداية، ونتعرّف على إيقاعكِ من الدورات التي تسجّلينها."
+ },
+ "onbRegularNoneHint": {
+  "en": "For example after giving birth, or on some medicines",
+  "fr": "Par exemple après un accouchement ou avec certains médicaments",
+  "es": "Por ejemplo, tras dar a luz o con algunos medicamentos",
+  "de": "Zum Beispiel nach einer Geburt oder durch manche Medikamente",
+  "it": "Per esempio dopo il parto o con alcuni farmaci",
+  "nb": "For eksempel etter fødsel eller med enkelte medisiner",
+  "ar": "مثلًا بعد الولادة أو مع بعض الأدوية"
+ },
+ "onbRegularNoneDetail": {
+  "en": "No problem. You can still log how you feel, and add a period whenever one comes.",
+  "fr": "Pas de souci. Vous pouvez quand même noter votre ressenti et ajouter des règles dès qu’elles arrivent.",
+  "es": "No pasa nada. Puedes registrar cómo te sientes y añadir una regla cuando llegue.",
+  "de": "Kein Problem. Du kannst trotzdem eintragen, wie du dich fühlst, und eine Periode hinzufügen, sobald sie kommt.",
+  "it": "Nessun problema. Puoi comunque registrare come ti senti e aggiungere le mestruazioni quando arrivano.",
+  "nb": "Helt i orden. Du kan fortsatt registrere hvordan du har det og legge til mens når den kommer.",
+  "ar": "لا مشكلة. يمكنكِ تسجيل شعوركِ، وإضافة دورتكِ الشهرية متى جاءت."
+ },
+ "onbLastTitle": {
+  "en": "When did your\nlast period start?",
+  "fr": "Quand ont commencé\nvos dernières règles ?",
+  "es": "¿Cuándo empezó\ntu última regla?",
+  "de": "Wann hat deine letzte\nPeriode begonnen?",
+  "it": "Quando sono iniziate le\ntue ultime mestruazioni?",
+  "nb": "Når begynte\nforrige mens?",
+  "ar": "متى بدأت دورتكِ\nالشهرية الأخيرة؟"
+ },
+ "onbLastSubtitle": {
+  "en": "This helps us predict your next\nperiod accurately.",
+  "fr": "Cela nous aide à estimer\nvos prochaines règles.",
+  "es": "Así podemos estimar\ntu próxima regla.",
+  "de": "So können wir deine nächste\nPeriode besser schätzen.",
+  "it": "Ci aiuta a stimare\nle tue prossime mestruazioni.",
+  "nb": "Det hjelper oss å anslå\nneste mens.",
+  "ar": "يساعدنا ذلك على تقدير\nموعد دورتكِ القادمة."
+ },
+ "onbLastPlaceholder": {
+  "en": "Choose a date",
+  "fr": "Choisir une date",
+  "es": "Elige una fecha",
+  "de": "Datum wählen",
+  "it": "Scegli una data",
+  "nb": "Velg en dato",
+  "ar": "اختاري تاريخًا"
+ },
+ "onbLastSheetTitle": {
+  "en": "First day of your last period",
+  "fr": "Premier jour de vos dernières règles",
+  "es": "Primer día de tu última regla",
+  "de": "Erster Tag deiner letzten Periode",
+  "it": "Primo giorno delle ultime mestruazioni",
+  "nb": "Første dag av forrige mens",
+  "ar": "أول يوم من دورتكِ الأخيرة"
+ },
+ "onbPeriodLengthTitle": {
+  "en": "How long does\nyour period last?",
+  "fr": "Combien de temps\ndurent vos règles ?",
+  "es": "¿Cuántos días\nte dura la regla?",
+  "de": "Wie lange dauert\ndeine Periode?",
+  "it": "Quanto durano le\ntue mestruazioni?",
+  "nb": "Hvor lenge varer\nmensen din?",
+  "ar": "كم تستمر\nدورتكِ الشهرية؟"
+ },
+ "onbPeriodLengthSubtitle": {
+  "en": "Count the days with any bleeding.",
+  "fr": "Comptez les jours avec des saignements, même légers.",
+  "es": "Cuenta los días con cualquier sangrado.",
+  "de": "Zähle alle Tage mit Blutung.",
+  "it": "Conta i giorni con qualsiasi perdita di sangue.",
+  "nb": "Tell dagene med blødning, uansett mengde.",
+  "ar": "احسبي كل الأيام التي فيها نزيف."
+ },
+ "onbCycleLengthTitle": {
+  "en": "How long is\nyour cycle?",
+  "fr": "Quelle est la durée\nde votre cycle ?",
+  "es": "¿Cuánto dura\ntu ciclo?",
+  "de": "Wie lang ist\ndein Zyklus?",
+  "it": "Quanto dura\nil tuo ciclo?",
+  "nb": "Hvor lang er\nsyklusen din?",
+  "ar": "كم يبلغ طول\nدورتكِ؟"
+ },
+ "onbCycleLengthSubtitle": {
+  "en": "On average, a cycle lasts\nbetween 21 and 35 days.",
+  "fr": "En moyenne, un cycle dure\nentre 21 et 35 jours.",
+  "es": "De media, un ciclo dura\nentre 21 y 35 días.",
+  "de": "Im Schnitt dauert ein Zyklus\nzwischen 21 und 35 Tagen.",
+  "it": "In media, un ciclo dura\ntra 21 e 35 giorni.",
+  "nb": "En syklus varer i snitt\nmellom 21 og 35 dager.",
+  "ar": "تستمر الدورة في المتوسط\nبين 21 و35 يومًا."
+ },
+ "onbFeelTitle": {
+  "en": "How do you\nfeel today?",
+  "fr": "Comment allez-vous\naujourd’hui ?",
+  "es": "¿Cómo te sientes\nhoy?",
+  "de": "Wie fühlst du\ndich heute?",
+  "it": "Come ti senti\noggi?",
+  "nb": "Hvordan har du\ndet i dag?",
+  "ar": "كيف تشعرين\nاليوم؟"
+ },
+ "onbFeelTitleNamed": {
+  "en": "{name}, how do\nyou feel today?",
+  "fr": "{name}, comment\nallez-vous aujourd’hui ?",
+  "es": "{name}, ¿cómo te\nsientes hoy?",
+  "de": "{name}, wie fühlst\ndu dich heute?",
+  "it": "{name}, come ti\nsenti oggi?",
+  "nb": "{name}, hvordan har\ndu det i dag?",
+  "ar": "{name}، كيف تشعرين\nاليوم؟",
+  "@": {
+   "placeholders": {
+    "name": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "onbFeelSubtitle": {
+  "en": "Pick any. This becomes your first log.",
+  "fr": "Choisissez librement. Ce sera votre premier journal.",
+  "es": "Elige los que quieras. Será tu primer registro.",
+  "de": "Wähle beliebig viele. Das wird dein erster Eintrag.",
+  "it": "Scegli quelli che vuoi. Sarà la tua prima registrazione.",
+  "nb": "Velg så mange du vil. Dette blir din første logg.",
+  "ar": "اختاري ما يناسبكِ. سيكون هذا أول تسجيل لكِ."
+ },
+ "onbRemindersTitle": {
+  "en": "Would you like\ngentle reminders?",
+  "fr": "Souhaitez-vous\nde doux rappels ?",
+  "es": "¿Quieres recibir\nrecordatorios suaves?",
+  "de": "Möchtest du sanfte\nErinnerungen?",
+  "it": "Vuoi dei promemoria\ndelicati?",
+  "nb": "Vil du ha vennlige\npåminnelser?",
+  "ar": "هل تودّين تلقّي\nتذكيرات لطيفة؟"
+ },
+ "onbRemindersSubtitle": {
+  "en": "Stay informed about your cycle\nand daily wellness.",
+  "fr": "Restez informée sur votre cycle\net votre bien-être au quotidien.",
+  "es": "Mantente al tanto de tu ciclo\ny tu bienestar diario.",
+  "de": "Bleib über deinen Zyklus und\ndein Wohlbefinden informiert.",
+  "it": "Resta aggiornata sul tuo ciclo\ne sul tuo benessere quotidiano.",
+  "nb": "Hold deg oppdatert om syklusen\nog den daglige trivselen din.",
+  "ar": "ابقي على اطّلاع بدورتكِ\nوبعافيتكِ اليومية."
+ },
+ "onbRemindersToggle": {
+  "en": "Enable Notifications",
+  "fr": "Activer les notifications",
+  "es": "Activar notificaciones",
+  "de": "Mitteilungen aktivieren",
+  "it": "Attiva le notifiche",
+  "nb": "Slå på varsler",
+  "ar": "تفعيل الإشعارات"
+ },
+ "onbRemindersFooter": {
+  "en": "You can change this anytime\nin settings.",
+  "fr": "Vous pourrez modifier ce choix\nà tout moment dans les réglages.",
+  "es": "Puedes cambiarlo cuando quieras\nen Ajustes.",
+  "de": "Du kannst das jederzeit\nin den Einstellungen ändern.",
+  "it": "Puoi cambiarlo quando vuoi\nnelle Impostazioni.",
+  "nb": "Du kan endre dette når som helst\ni Innstillinger.",
+  "ar": "يمكنكِ تغيير ذلك في أي وقت\nمن الإعدادات."
+ },
+ "onbAssistantTitle": {
+  "en": "Your health questions,\nanswered with care.",
+  "fr": "Vos questions santé,\ndes réponses bienveillantes.",
+  "es": "Tus preguntas de salud,\nrespondidas con cariño.",
+  "de": "Deine Gesundheitsfragen,\nliebevoll beantwortet.",
+  "it": "Le tue domande sulla salute,\ncon risposte premurose.",
+  "nb": "Helsespørsmålene dine,\nbesvart med omtanke.",
+  "ar": "أسئلتكِ الصحية،\nبإجابات مليئة بالاهتمام."
+ },
+ "onbAssistantSubtitle": {
+  "en": "Get personalized insights\nand trusted information.",
+  "fr": "Des explications personnalisées\net des informations fiables.",
+  "es": "Recibe explicaciones personalizadas\ne información fiable.",
+  "de": "Persönliche Einblicke\nund verlässliche Informationen.",
+  "it": "Spiegazioni personalizzate\ne informazioni affidabili.",
+  "nb": "Få personlig innsikt\nog pålitelig informasjon.",
+  "ar": "احصلي على رؤى مخصّصة\nومعلومات موثوقة."
+ },
+ "onbAskTry": {
+  "en": "Try asking:",
+  "fr": "Essayez de demander :",
+  "es": "Prueba a preguntar:",
+  "de": "Frag zum Beispiel:",
+  "it": "Prova a chiedere:",
+  "nb": "Prøv å spørre:",
+  "ar": "جرّبي أن تسألي:"
+ },
+ "onbAskTired": {
+  "en": "“Why am I feeling tired?”",
+  "fr": "« Pourquoi suis-je fatiguée ? »",
+  "es": "«¿Por qué estoy cansada?»",
+  "de": "„Warum bin ich so müde?“",
+  "it": "«Perché mi sento stanca?»",
+  "nb": "«Hvorfor er jeg så sliten?»",
+  "ar": "«لماذا أشعر بالتعب؟»"
+ },
+ "onbAskNormal": {
+  "en": "“What’s normal during my cycle?”",
+  "fr": "« Qu’est-ce qui est normal pendant mon cycle ? »",
+  "es": "«¿Qué es normal durante mi ciclo?»",
+  "de": "„Was ist in meinem Zyklus normal?“",
+  "it": "«Cos’è normale durante il ciclo?»",
+  "nb": "«Hva er normalt i løpet av syklusen?»",
+  "ar": "«ما الطبيعي خلال دورتي؟»"
+ },
+ "onbAllSetTitle": {
+  "en": "You’re all set!",
+  "fr": "Tout est prêt !",
+  "es": "¡Todo listo!",
+  "de": "Alles bereit!",
+  "it": "Tutto pronto!",
+  "nb": "Alt er klart!",
+  "ar": "كل شيء جاهز!"
+ },
+ "onbAllSetBody": {
+  "en": "Welcome to LUMA.\nLet’s take care of your health\ntogether.",
+  "fr": "Bienvenue sur LUMA.\nPrenons soin de votre santé,\nensemble.",
+  "es": "Te damos la bienvenida a LUMA.\nCuidemos de tu salud\njuntas.",
+  "de": "Willkommen bei LUMA.\nLass uns gemeinsam auf\ndeine Gesundheit achten.",
+  "it": "Benvenuta in LUMA.\nPrendiamoci cura della tua salute,\ninsieme.",
+  "nb": "Velkommen til LUMA.\nLa oss ta vare på helsen din\nsammen.",
+  "ar": "أهلًا بكِ في LUMA.\nلنعتنِ بصحتكِ\nمعًا."
+ },
+ "onbStepOf": {
+  "en": "Step {step} of {total}",
+  "fr": "Étape {step} sur {total}",
+  "es": "Paso {step} de {total}",
+  "de": "Schritt {step} von {total}",
+  "it": "Passaggio {step} di {total}",
+  "nb": "Steg {step} av {total}",
+  "ar": "الخطوة {step} من {total}",
+  "@": {
+   "placeholders": {
+    "step": {
+     "type": "int"
+    },
+    "total": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "onbFewerDays": {
+  "en": "Fewer days",
+  "fr": "Moins de jours",
+  "es": "Menos días",
+  "de": "Weniger Tage",
+  "it": "Meno giorni",
+  "nb": "Færre dager",
+  "ar": "أيام أقل"
+ },
+ "onbMoreDays": {
+  "en": "More days",
+  "fr": "Plus de jours",
+  "es": "Más días",
+  "de": "Mehr Tage",
+  "it": "Più giorni",
+  "nb": "Flere dager",
+  "ar": "أيام أكثر"
+ },
+ "onbDaysUnit": {
+  "en": "{count, plural, =1{day} other{days}}",
+  "fr": "{count, plural, =1{jour} other{jours}}",
+  "es": "{count, plural, =1{día} other{días}}",
+  "de": "{count, plural, =1{Tag} other{Tage}}",
+  "it": "{count, plural, =1{giorno} other{giorni}}",
+  "nb": "{count, plural, =1{dag} other{dager}}",
+  "ar": "{count, plural, zero{يوم} one{يوم} two{يومان} few{أيام} many{يومًا} other{يوم}}",
+  "@": {
+   "placeholders": {
+    "count": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "onbDaysCount": {
+  "en": "{count, plural, =1{1 day} other{{count} days}}",
+  "fr": "{count, plural, =1{1 jour} other{{count} jours}}",
+  "es": "{count, plural, =1{1 día} other{{count} días}}",
+  "de": "{count, plural, =1{1 Tag} other{{count} Tage}}",
+  "it": "{count, plural, =1{1 giorno} other{{count} giorni}}",
+  "nb": "{count, plural, =1{1 dag} other{{count} dager}}",
+  "ar": "{count, plural, zero{{count} يوم} one{يوم واحد} two{يومان} few{{count} أيام} many{{count} يومًا} other{{count} يوم}}",
+  "@": {
+   "placeholders": {
+    "count": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "onbSplashOpening": {
+  "en": "LUMA is opening",
+  "fr": "LUMA s’ouvre",
+  "es": "LUMA se está abriendo",
+  "de": "LUMA wird geöffnet",
+  "it": "LUMA si sta aprendo",
+  "nb": "LUMA åpnes",
+  "ar": "جارٍ فتح LUMA"
+ },
+ "onbSplashTagline": {
+  "en": "Your cycle, explained.",
+  "fr": "Votre cycle, expliqué.",
+  "es": "Tu ciclo, explicado.",
+  "de": "Dein Zyklus, erklärt.",
+  "it": "Il tuo ciclo, spiegato.",
+  "nb": "Syklusen din, forklart.",
+  "ar": "دورتكِ، بوضوح."
+ },
+ "onbSplashErrorTitle": {
+  "en": "Couldn't open LUMA",
+  "fr": "Impossible d’ouvrir LUMA",
+  "es": "No se pudo abrir LUMA",
+  "de": "LUMA ließ sich nicht öffnen",
+  "it": "Impossibile aprire LUMA",
+  "nb": "Kunne ikke åpne LUMA",
+  "ar": "تعذّر فتح LUMA"
+ },
+ "onbSplashErrorBody": {
+  "en": "Your entries are still saved on this phone. Try again, and if it keeps happening, restart your phone.",
+  "fr": "Vos saisies sont toujours enregistrées sur ce téléphone. Réessayez et, si le problème persiste, redémarrez votre téléphone.",
+  "es": "Tus registros siguen guardados en este teléfono. Inténtalo de nuevo y, si sigue pasando, reinicia el teléfono.",
+  "de": "Deine Einträge sind weiterhin auf diesem Telefon gespeichert. Versuch es noch einmal und starte dein Telefon neu, falls es weiter passiert.",
+  "it": "I tuoi dati sono ancora salvati su questo telefono. Riprova e, se succede ancora, riavvia il telefono.",
+  "nb": "Det du har registrert, er fortsatt lagret på denne telefonen. Prøv igjen, og start telefonen på nytt hvis det fortsetter.",
+  "ar": "لا تزال تسجيلاتكِ محفوظة على هذا الهاتف. حاولي مرة أخرى، وإذا تكرّر الأمر فأعيدي تشغيل هاتفكِ."
+ },
+ "onbSplashTryAgain": {
+  "en": "Try again",
+  "fr": "Réessayer",
+  "es": "Reintentar",
+  "de": "Erneut versuchen",
+  "it": "Riprova",
+  "nb": "Prøv igjen",
+  "ar": "إعادة المحاولة"
+ }
+}

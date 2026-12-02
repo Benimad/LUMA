@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import 'package:cycle_app/core/design_system/core_l10n.dart';
 import 'package:cycle_app/core/theme/app_theme.dart';
 
 /// Page dots under the primary button (DESIGN.md 13): the current one is a
@@ -13,7 +14,7 @@ class LumaPageDots extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'Step ${index + 1} of $count',
+      label: coreL10n(context).coreStep(index + 1, count),
       child: ExcludeSemantics(
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -60,8 +61,8 @@ class LumaSegmentedProgress extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: semanticLabel ?? 'Progress',
-      value: 'Part ${current + 1} of $segments',
+      label: semanticLabel ?? coreL10n(context).coreProgress,
+      value: coreL10n(context).corePart(current + 1, segments),
       child: ExcludeSemantics(
         child: Row(
           children: [
@@ -104,7 +105,7 @@ class _Segment extends StatelessWidget {
               duration: const Duration(milliseconds: 450),
               curve: Curves.easeOutCubic,
               builder: (context, v, _) => FractionallySizedBox(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 widthFactor: v,
                 child: const DecoratedBox(
                   decoration: BoxDecoration(

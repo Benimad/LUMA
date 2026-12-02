@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
 
 import 'package:cycle_app/application/app_state.dart';
+import 'package:cycle_app/core/theme/phase_copy.dart' show l10nOf;
 import 'package:cycle_app/features/advice/presentation/advice_screen.dart';
 import 'package:cycle_app/features/messages/presentation/messages_screen.dart';
 import 'package:cycle_app/features/day_log/presentation/day_sheet.dart';
@@ -27,12 +28,16 @@ class _ShellState extends State<Shell> {
 
   void _select(int i) => setState(() => _index = i);
 
+  Widget _tabBar(BuildContext context, List<LumaTab> tabs) =>
+      LumaTabBar(index: _index, onSelect: _select, tabs: tabs);
+
   @override
   Widget build(BuildContext context) {
     // Rebuild every tab when data changes.
     return ListenableBuilder(
       listenable: widget.state,
       builder: (context, _) {
+        final l = l10nOf(context);
         final pages = [
           HomeScreen(
             state: widget.state,
@@ -69,37 +74,33 @@ class _ShellState extends State<Shell> {
                     child: Column(
                       children: [
                         Expanded(child: pages[_index]),
-                        LumaTabBar(
-                          index: _index,
-                          onSelect: _select,
-                          tabs: const [
-                            (
-                              icon: PhosphorIconsRegular.calendarCheck,
-                              activeIcon: PhosphorIconsFill.calendarCheck,
-                              label: 'Today',
-                            ),
-                            (
-                              icon: PhosphorIconsRegular.calendarBlank,
-                              activeIcon: PhosphorIconsFill.calendarBlank,
-                              label: 'Calendar',
-                            ),
-                            (
-                              icon: PhosphorIconsRegular.chartLine,
-                              activeIcon: PhosphorIconsFill.chartLine,
-                              label: 'Insights',
-                            ),
-                            (
-                              icon: PhosphorIconsRegular.bookOpenText,
-                              activeIcon: PhosphorIconsFill.bookOpenText,
-                              label: 'Advice',
-                            ),
-                            (
-                              icon: PhosphorIconsRegular.chatCircleText,
-                              activeIcon: PhosphorIconsFill.chatCircleText,
-                              label: 'Messages',
-                            ),
-                          ],
-                        ),
+                        _tabBar(context, [
+                          (
+                            icon: PhosphorIconsRegular.calendarCheck,
+                            activeIcon: PhosphorIconsFill.calendarCheck,
+                            label: l.shellToday,
+                          ),
+                          (
+                            icon: PhosphorIconsRegular.calendarBlank,
+                            activeIcon: PhosphorIconsFill.calendarBlank,
+                            label: l.shellCalendar,
+                          ),
+                          (
+                            icon: PhosphorIconsRegular.chartLine,
+                            activeIcon: PhosphorIconsFill.chartLine,
+                            label: l.shellInsights,
+                          ),
+                          (
+                            icon: PhosphorIconsRegular.bookOpenText,
+                            activeIcon: PhosphorIconsFill.bookOpenText,
+                            label: l.shellAdvice,
+                          ),
+                          (
+                            icon: PhosphorIconsRegular.chatCircleText,
+                            activeIcon: PhosphorIconsFill.chatCircleText,
+                            label: l.shellMessages,
+                          ),
+                        ]),
                       ],
                     ),
                   ),

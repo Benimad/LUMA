@@ -1,13 +1,16 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' show DateFormat;
 
 import 'package:cycle_app/application/app_state.dart';
-import 'package:cycle_app/domain/entities/day_log.dart';
+import 'package:cycle_app/domain/entities/day_log.dart' hide moodLabel;
 import 'package:cycle_app/domain/services/cycle_engine.dart';
 import 'package:cycle_app/core/theme/app_theme.dart';
+import 'package:cycle_app/core/theme/phase_copy.dart' show l10nOf;
 import 'package:cycle_app/core/widgets/luma_widgets.dart';
+import 'package:cycle_app/l10n/l10n.dart'
+    show AppLocalizations, moodLabel, symptomLabel;
 
 /// Logged period length (consecutive flow days from the start) for every
 /// start that has flow logged on its first day, oldest first.
@@ -60,12 +63,16 @@ class InsightsScreen extends StatelessWidget {
   /// Switches the Shell to the Calendar tab (empty-state button).
   final VoidCallback onOpenCalendar;
 
-  List<_CycleRow> _cycleRows(DateTime today, int fallbackPeriod) {
+  List<_CycleRow> _cycleRows(
+    AppLocalizations l,
+    DateTime today,
+    int fallbackPeriod,
+  ) {
     final starts = state.engine.starts;
     final measured = {
       for (final p in measuredPeriods(state)) dateKey(p.start): p.days,
     };
-    final f = DateFormat('d MMM');
+    final f = DateFormat.MMMd();
     final rows = <_CycleRow>[];
     for (var i = 0; i < starts.length; i++) {
       final isLast = i == starts.length - 1;
@@ -83,7 +90,7 @@ class InsightsScreen extends StatelessWidget {
         days,
       );
       rows.add((
-        title: isLast ? 'Day $days so far' : '$days days',
+        title: isLast ? l.insDaySoFar(days) : l.todayDayCount(days),
         range:
             '${f.format(starts[i])} – ${f.format(addDays(starts[i], days - 1))}',
         days: days,
@@ -96,17 +103,18 @@ class InsightsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = l10nOf(context);
     final today = dateOnly(DateTime.now());
     final e = state.engine;
     final lengths = e.cycleLengths;
     final v = e.variability;
     final regularity = v == null
-        ? 'Needs 3 cycles'
+        ? l.insNeeds3
         : v <= 2
-        ? 'Very regular'
+        ? l.insVeryRegular
         : v <= 4
-        ? 'Fairly regular'
-        : 'Irregular';
+        ? l.insFairlyRegular
+        : l.insIrregular;
 
     final topSymptoms = _ranked(
       state.logs.values.expand((l) => l.symptoms).where((s) => s != noSymptoms),
@@ -114,7 +122,8 @@ class InsightsScreen extends StatelessWidget {
     final topMoods = _ranked(state.logs.values.expand((l) => l.moods));
     final periods = measuredPeriods(state);
     final measuredPeriod = measuredPeriodLength(state);
-    final rows = _cycleRows(today, e.periodLength);
+    final rows = _cycleRows(l, today, e.periodLength);
+    final periodValue = measuredPeriod ?? e.periodLength;
 
     return ListView(
       padding: EdgeInsets.fromLTRB(
@@ -124,20 +133,22 @@ class InsightsScreen extends StatelessWidget {
         AppDims.bottomReserve(context),
       ),
       children: [
-        const Text('Insights', style: AppText.headline),
+        Text(l.shellInsights, style: AppText.headline),
         const SizedBox(height: AppSpacing.lg),
         _StatGrid(
           tiles: [
-            _StatTileData('Average cycle', '${e.avgCycle}', unit: 'days'),
             _StatTileData(
-              measuredPeriod == null
-                  ? 'Period length (setting)'
-                  : 'Average period',
-              '${measuredPeriod ?? e.periodLength}',
-              unit: 'days',
+              l.insAvgCycle,
+              '${e.avgCycle}',
+              unit: l.insUnitDays(e.avgCycle),
             ),
-            _StatTileData('Cycles logged', '${e.starts.length}'),
-            _StatTileData('Regularity', regularity, sentence: true),
+            _StatTileData(
+              measuredPeriod == null ? l.insPeriodSetting : l.insAvgPeriod,
+              '$periodValue',
+              unit: l.insUnitDays(periodValue),
+            ),
+            _StatTileData(l.insCyclesLogged, '${e.starts.length}'),
+            _StatTileData(l.insRegularity, regularity, sentence: true),
           ],
         ),
         const SizedBox(height: AppSpacing.lg),
@@ -146,19 +157,13 @@ class InsightsScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text(
-                  'Log 2 periods to see your cycle length.',
-                  style: AppText.body,
-                ),
+                Text(l.insLog2, style: AppText.body),
                 const SizedBox(height: AppSpacing.xs),
-                Text(
-                  'Until then, the numbers above come from your settings.',
-                  style: AppText.bodySmall,
-                ),
+                Text(l.insUntilThen, style: AppText.bodySmall),
                 const SizedBox(height: AppSpacing.md),
                 OutlinedButton(
                   onPressed: onOpenCalendar,
-                  child: const Text('Open calendar'),
+                  child: Text(l.todayOpenCalendar),
                 ),
               ],
             ),
@@ -171,16 +176,17 @@ class InsightsScreen extends StatelessWidget {
         ],
         const SizedBox(height: AppSpacing.lg),
         _RankedCard(
-          title: 'Most logged symptoms',
+          title: l.insTopSymptoms,
           items: topSymptoms,
-          empty: 'Log your symptoms for a few days to see patterns.',
+          label: (s) => symptomLabel(l, s),
+          empty: l.insSymptomsEmpty,
         ),
         const SizedBox(height: AppSpacing.lg),
         _RankedCard(
-          title: 'Most logged moods',
+          title: l.insTopMoods,
           items: topMoods,
-          label: moodLabel,
-          empty: 'Log your mood for a few days to see patterns.',
+          label: (m) => moodLabel(l, m),
+          empty: l.insMoodsEmpty,
         ),
       ],
     );
@@ -287,6 +293,7 @@ class _DashPainter extends CustomPainter {
     required this.days,
     required this.periodDays,
     required this.dashWidth,
+    required this.rtl,
     this.todayDash = false,
   });
 
@@ -295,13 +302,18 @@ class _DashPainter extends CustomPainter {
   final double dashWidth;
   final bool todayDash;
 
+  /// Days run from the right in right-to-left languages.
+  final bool rtl;
+
   @override
   void paint(Canvas canvas, Size size) {
     for (var i = 0; i < days; i++) {
+      final start = i * (dashWidth + _dashGap);
+      final left = rtl ? size.width - start - dashWidth : start;
       final rect = RRect.fromLTRBR(
-        i * (dashWidth + _dashGap),
+        left,
         0,
-        i * (dashWidth + _dashGap) + dashWidth,
+        left + dashWidth,
         _dashHeight,
         const Radius.circular(_dashHeight / 2),
       );
@@ -330,7 +342,8 @@ class _DashPainter extends CustomPainter {
       old.days != days ||
       old.periodDays != periodDays ||
       old.dashWidth != dashWidth ||
-      old.todayDash != todayDash;
+      old.todayDash != todayDash ||
+      old.rtl != rtl;
 }
 
 class _DashStrip extends StatelessWidget {
@@ -348,8 +361,11 @@ class _DashStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = l10nOf(context);
     return Semantics(
-      label: '$days days, $periodDays period days',
+      label:
+          '${l.todayDayCount(days)}${l.calSemSeparator}'
+          '${l.insSemPeriodDays(periodDays)}',
       excludeSemantics: true,
       child: CustomPaint(
         size: Size(days * (dashWidth + _dashGap) - _dashGap, _dashHeight),
@@ -358,6 +374,7 @@ class _DashStrip extends StatelessWidget {
           periodDays: periodDays,
           dashWidth: dashWidth,
           todayDash: todayDash,
+          rtl: Directionality.of(context) == TextDirection.rtl,
         ),
       ),
     );
@@ -390,7 +407,7 @@ class _CyclesCardState extends State<_CyclesCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text('Your cycles', style: AppText.titleSmall),
+          Text(l10nOf(context).insYourCycles, style: AppText.titleSmall),
           const SizedBox(height: AppSpacing.md),
           LayoutBuilder(
             builder: (context, box) {
@@ -409,7 +426,7 @@ class _CyclesCardState extends State<_CyclesCard> {
                         child: Divider(),
                       ),
                     Align(
-                      alignment: Alignment.centerLeft,
+                      alignment: AlignmentDirectional.centerStart,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -445,17 +462,18 @@ class _CyclesCardState extends State<_CyclesCard> {
           ),
           if (rows.length > _preview)
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: TextButton(
                 onPressed: () => setState(() => _all = !_all),
-                child: Text(_all ? 'Show fewer' : 'See all'),
+                child: Text(
+                  _all
+                      ? l10nOf(context).insShowFewer
+                      : l10nOf(context).insSeeAll,
+                ),
               ),
             ),
           const SizedBox(height: AppSpacing.sm),
-          const Text(
-            'Each dash is one day. Dark pink dashes are period days.',
-            style: AppText.caption,
-          ),
+          Text(l10nOf(context).insDashHint, style: AppText.caption),
         ],
       ),
     );
@@ -474,18 +492,16 @@ class _PeriodLengthCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = l10nOf(context);
     final last = periods.reversed.take(3).toList(); // newest first
-    final f = DateFormat('d MMM');
+    final f = DateFormat.MMMd();
     return LumaCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Period length', style: AppText.titleSmall),
+          Text(l.insPeriodLength, style: AppText.titleSmall),
           const SizedBox(height: AppSpacing.xs),
-          Text(
-            'Your periods last $average days on average',
-            style: AppText.body,
-          ),
+          Text(l.insPeriodsLast(average), style: AppText.body),
           const SizedBox(height: AppSpacing.md),
           for (final p in last)
             Padding(
@@ -546,7 +562,7 @@ class _RankedCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      s.value == 1 ? '1 day' : '${s.value} days',
+                      l10nOf(context).todayDayCount(s.value),
                       style: AppText.labelSmall,
                     ),
                   ],

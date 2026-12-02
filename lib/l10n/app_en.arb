@@ -1,0 +1,1190 @@
+{
+  "@@locale": "en",
+  "advTitle": "Daily advice",
+  "advSubtitle": "Short, plain reads about your cycle and your body.",
+  "advSearchHint": "Search articles",
+  "advClearSearch": "Clear search",
+  "advAll": "All",
+  "advSaved": "Saved",
+  "advGettingStarted": "Getting started",
+  "advSeeAll": "See all",
+  "advSeeAllIn": "See all in {section}",
+  "@advSeeAllIn": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "advFeatured": "Featured · {category}",
+  "@advFeatured": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "advFeaturedLabel": "Featured: {title}",
+  "@advFeaturedLabel": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "advRead": "Read",
+  "advReadingTime": "{minutes, plural, other{{minutes} min read}}",
+  "@advReadingTime": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "advReadingTimeLong": "{minutes, plural, =1{1 minute read} other{{minutes} minute read}}",
+  "@advReadingTimeLong": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "advArticleCount": "{count, plural, =1{1 article} other{{count} articles}}",
+  "@advArticleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "advNoMatchTitle": "No articles match \"{query}\".",
+  "@advNoMatchTitle": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "advNoMatchHint": "Try another word, like cramps, sleep or ovulation.",
+  "advSavedEmptyTitle": "Nothing saved yet.",
+  "advSavedEmptyHint": "Tap the bookmark at the top of any article to keep it here for later.",
+  "advSaveArticle": "Save article",
+  "advRemoveSaved": "Remove from saved",
+  "advDoctorTitle": "When to see a doctor",
+  "advSources": "Sources",
+  "advEducationNote": "Education only, not medical advice. If something worries you, talk to a doctor or nurse.",
+  "advKeepReading": "Keep reading",
+  "advCatCycle": "Your cycle",
+  "advCatPeriods": "Periods",
+  "advCatSymptoms": "Symptoms & body",
+  "advCatFertility": "Fertility & trying",
+  "advCatPregnancy": "Pregnancy basics",
+  "advCatMind": "Mind & mood",
+  "advCatNutrition": "Nutrition & movement",
+  "advCatApp": "Using LUMA",
+  "appName": "LUMA",
+  "commonContinue": "Continue",
+  "commonDone": "Done",
+  "commonCancel": "Cancel",
+  "commonSave": "Save",
+  "commonBack": "Back",
+  "commonClose": "Close",
+  "commonSkipForNow": "Skip for now",
+  "commonGotIt": "Got it",
+  "commonTryAgain": "Try again.",
+  "commonToday": "Today",
+  "settingsLanguage": "Language",
+  "settingsLanguageSystem": "Phone language",
+  "settingsLanguageSheetTitle": "Choose your language",
+  "settingsLanguageSystemHint": "Follows your phone: {language}",
+  "@settingsLanguageSystemHint": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "logPrevDay": "Previous day",
+  "logNextDay": "Next day",
+  "logCycleDay": "Cycle day {day}",
+  "@logCycleDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "logSearchHint": "Search symptoms, mood, tests…",
+  "logSearchClear": "Clear search",
+  "logNoMatch": "Nothing matches “{query}”. Try another word.",
+  "@logNoMatch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "logCategories": "Categories",
+  "logEdit": "Edit",
+  "logEditCategories": "Edit categories",
+  "logSaveDay": "Save day",
+  "logSavedToday": "Saved for today.",
+  "logSavedOn": "Saved for {date}.",
+  "@logSavedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "logSaveDayError": "Couldn't save this day. Try again.",
+  "logSaveStorageError": "Couldn't save. Your phone may be out of storage. Free some space and try again.",
+  "logCatPeriod": "Period",
+  "logCatMood": "Mood",
+  "logCatSymptoms": "Symptoms",
+  "logCatDischarge": "Vaginal discharge",
+  "logCatSex": "Sex and sex drive",
+  "logCatActivity": "Physical activity",
+  "logCatTests": "Tests",
+  "logCatPills": "Pills",
+  "logCatWater": "Water",
+  "logCatWeight": "Weight",
+  "logCatTemperature": "Basal temperature",
+  "logCatNotes": "Notes",
+  "logKwPeriod": "flow started bleeding",
+  "logKwWater": "drink glasses",
+  "logKwWeight": "kg lb",
+  "logKwTemperature": "body temperature",
+  "logKwTests": "ovulation pregnancy test",
+  "logKwPills": "add pill birth control",
+  "logPeriodStarted": "Period started this day",
+  "logOvulationTest": "Ovulation test result",
+  "logPregnancyTest": "Pregnancy test result",
+  "logWaterServing": "1 glass = 250 ml",
+  "logWaterLess": "One glass less",
+  "logWaterMore": "One glass more",
+  "logWaterGoal": "{goal, plural, =1{/ 1 glass} other{/ {goal} glasses}}",
+  "@logWaterGoal": {
+    "placeholders": {
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "logWaterValue": "{goal, plural, =1{{count} of 1 glass} other{{count} of {goal} glasses}}",
+  "@logWaterValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "logWeightPrompt": "Log your weight",
+  "logWeightPicker": "Your weight",
+  "logTempPrompt": "Log your temperature",
+  "logClearWeight": "Clear weight",
+  "logEditWeight": "Edit weight",
+  "logClearTemp": "Clear basal temperature",
+  "logEditTemp": "Edit basal temperature",
+  "logUnitKg": "kg",
+  "logUnitLb": "lb",
+  "logBirthControl": "Birth control pill",
+  "logOtherPills": "Other pills",
+  "logAddPill": "Add pill",
+  "logEditPills": "Edit pills",
+  "logNotesHintToday": "Anything else about today?",
+  "logNotesHintDay": "Anything else about this day?",
+  "logLayoutHint": "Drag to reorder. Turn off what you don’t track.",
+  "logReorder": "Reorder {category}",
+  "@logReorder": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "logAlwaysOn": "Always on",
+  "logShowCategory": "Show {category}",
+  "@logShowCategory": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "logResetDefault": "Reset to default",
+  "logPillsHint": "Vitamins, iron, pain relief… Add the ones you take, then tick them in your log.",
+  "logPillName": "Pill name",
+  "logPillDuplicate": "This pill is already in your list.",
+  "logNoPills": "No pills yet.",
+  "logRemovePill": "Remove {pill}",
+  "@logRemovePill": {
+    "placeholders": {
+      "pill": {
+        "type": "String"
+      }
+    }
+  },
+  "lblMoodCalm": "Calm",
+  "lblMoodHappy": "Happy",
+  "lblMoodEnergetic": "Energetic",
+  "lblMoodLow": "Low",
+  "lblMoodIrritable": "Irritable",
+  "lblMoodAnxious": "Anxious",
+  "lblMoodSensitive": "Sensitive",
+  "lblMoodSwings": "Mood swings",
+  "lblSymNone": "Everything is fine",
+  "lblSymCramps": "Cramps",
+  "lblSymHeadache": "Headache",
+  "lblSymBloating": "Bloating",
+  "lblSymFatigue": "Fatigue",
+  "lblSymAcne": "Acne",
+  "lblSymBackPain": "Back pain",
+  "lblSymNausea": "Nausea",
+  "lblSymCravings": "Cravings",
+  "lblSymTenderBreasts": "Tender breasts",
+  "lblSymAbdominalPain": "Abdominal pain",
+  "lblSymInsomnia": "Insomnia",
+  "lblSymDizziness": "Dizziness",
+  "lblSymDiarrhea": "Diarrhea",
+  "lblSymConstipation": "Constipation",
+  "lblSymJointPain": "Joint pain",
+  "lblFlowNone": "None",
+  "lblFlowLight": "Light",
+  "lblFlowMedium": "Medium",
+  "lblFlowHeavy": "Heavy",
+  "lblDisNone": "No discharge",
+  "lblDisCreamy": "Creamy",
+  "lblDisWatery": "Watery",
+  "lblDisSticky": "Sticky",
+  "lblDisEggWhite": "Egg white",
+  "lblDisSpotting": "Spotting",
+  "lblDisUnusual": "Unusual",
+  "lblSexNone": "Didn’t have sex",
+  "lblSexProtected": "Protected sex",
+  "lblSexUnprotected": "Unprotected sex",
+  "lblSexMasturbation": "Masturbation",
+  "lblSexHighDrive": "High sex drive",
+  "lblSexNeutralDrive": "Neutral sex drive",
+  "lblSexLowDrive": "Low sex drive",
+  "lblActNone": "Didn’t exercise",
+  "lblActWalking": "Walking",
+  "lblActYoga": "Yoga",
+  "lblActGym": "Gym",
+  "lblActRunning": "Running",
+  "lblActCycling": "Cycling",
+  "lblActSwimming": "Swimming",
+  "lblActDancing": "Dancing",
+  "lblActTeamSports": "Team sports",
+  "lblPillOnTime": "Taken on time",
+  "lblPillLate": "Taken late",
+  "lblPillMissed": "Missed",
+  "lblTestPositive": "Positive",
+  "lblTestNegative": "Negative",
+  "lblTestUnclear": "Unclear",
+  "lblTestFaintLine": "Faint line",
+  "lblGoalTrack": "Track my cycle",
+  "lblGoalBody": "Understand my energy",
+  "lblGoalTrying": "Trying to conceive",
+  "lblGoalPregnancy": "Follow my pregnancy",
+  "lblHealthTrack": "Track my cycle",
+  "lblHealthSymptoms": "Understand my symptoms",
+  "lblHealthLearn": "Learn about my health",
+  "lblHealthPregnancy": "Pregnancy planning",
+  "lblFocusCycle": "Cycle Tracking",
+  "lblFocusSymptoms": "Symptom Insights",
+  "lblFocusPregnancy": "Pregnancy Journey",
+  "lblPatternRegular": "Regular",
+  "lblPatternIrregular": "Irregular",
+  "lblPatternNone": "No periods right now",
+  "onbGetStarted": "Get Started",
+  "onbIAgree": "I agree",
+  "onbGoToDashboard": "Go to My Dashboard",
+  "onbSkipDontRemember": "I don't remember",
+  "onbSkipNotSure": "I'm not sure",
+  "onbSkipFeelGood": "I feel good today",
+  "onbSaveError": "Couldn't save your answers. Try again.",
+  "onbWelcomeTagline": "Know your body.\nLove your journey.",
+  "onbWelcomeSubtitle": "Track your cycle, understand\nyour health, and feel your best.",
+  "onbPrivacyTitle": "Your body.\nYour data.",
+  "onbPrivacySubtitle": "LUMA is private by design.",
+  "onbPrivacyFactPhone": "Your entries are saved on this phone.",
+  "onbPrivacyFactShare": "Nothing is shared unless you ask the assistant, and we ask you first.",
+  "onbPrivacyFactDelete": "Delete everything anytime in Settings.",
+  "onbPrivacyData": "I agree that LUMA processes my health data (periods, symptoms and notes) to run the app for me.",
+  "onbPrivacyEstimates": "I understand that predictions are estimates, not medical advice or a method of contraception.",
+  "onbAcceptAll": "Accept all",
+  "onbNameTitle": "What should we\ncall you?",
+  "onbNameSubtitle": "Optional. Your name stays inside the app.",
+  "onbNameHint": "First name or nickname",
+  "onbGreet": "Nice to meet you,\n{name}!",
+  "@onbGreet": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "onbFocusTitle": "What would you\nlike to focus on?",
+  "onbFocusSubtitle": "You can always change this later.",
+  "onbFocusCycle": "Cycle\nTracking",
+  "onbFocusSymptoms": "Symptom\nInsights",
+  "onbFocusPregnancy": "Pregnancy\nJourney",
+  "onbGoalsTitle": "What are your\nhealth goals?",
+  "onbGoalsSubtitle": "Choose what matters to you.",
+  "onbGoalTrack": "Track my\ncycle",
+  "onbGoalSymptoms": "Understand\nmy symptoms",
+  "onbGoalLearn": "Learn about\nmy health",
+  "onbGoalPregnancy": "Pregnancy\nplanning",
+  "onbFeelingTitle": "How do you feel\nabout trying?",
+  "onbFeelingSubtitle": "Any answer is okay. It helps us\nchoose the right tone.",
+  "onbFeelingExcited": "Excited",
+  "onbFeelingExcitedDetail": "Lovely. We will show your fertile window estimates and explain each phase as you go.",
+  "onbFeelingUnsure": "A little unsure",
+  "onbFeelingUnsureDetail": "That is very common. We will keep things simple and explain what each day of your cycle means.",
+  "onbFeelingWorried": "Worried or stressed",
+  "onbFeelingWorriedDetail": "You are not alone. Stress is common when trying. LUMA keeps the focus on calm, clear information.",
+  "onbFeelingMixed": "A mix of feelings",
+  "onbFeelingMixedDetail": "All of it is valid. You can log how you feel each day and see how it changes with your cycle.",
+  "onbTimingTitle": "When would you\nlike to conceive?",
+  "onbTimingAsap": "As soon as possible",
+  "onbTimingNoRush": "No rush, just learning",
+  "onbDurationTitle": "How long have\nyou been trying?",
+  "onbDurationStarting": "Just starting",
+  "onbDurationUnder3": "Under 3 months",
+  "onbDuration3to6": "3 to 6 months",
+  "onbDuration6to12": "6 to 12 months",
+  "onbDurationOverYear": "Over a year",
+  "onbDueTitle": "When is your\ndue date?",
+  "onbDueSubtitle": "The date your doctor or midwife\ngave you.",
+  "onbDuePlaceholder": "Choose your due date",
+  "onbDueSheetTitle": "Your due date",
+  "onbRegularTitle": "Is your cycle\nregular?",
+  "onbRegularSubtitle": "This changes how much we\ntrust the estimates.",
+  "onbRegularRegularHint": "About the same length each time",
+  "onbRegularRegularDetail": "Great. We can estimate your next period from your cycle length, and the estimate improves as you log.",
+  "onbRegularIrregularHint": "The length changes by more than a few days",
+  "onbRegularIrregularDetail": "We will hold back on predictions at first and learn your rhythm from the periods you log.",
+  "onbRegularNoneHint": "For example after giving birth, or on some medicines",
+  "onbRegularNoneDetail": "No problem. You can still log how you feel, and add a period whenever one comes.",
+  "onbLastTitle": "When did your\nlast period start?",
+  "onbLastSubtitle": "This helps us predict your next\nperiod accurately.",
+  "onbLastPlaceholder": "Choose a date",
+  "onbLastSheetTitle": "First day of your last period",
+  "onbPeriodLengthTitle": "How long does\nyour period last?",
+  "onbPeriodLengthSubtitle": "Count the days with any bleeding.",
+  "onbCycleLengthTitle": "How long is\nyour cycle?",
+  "onbCycleLengthSubtitle": "On average, a cycle lasts\nbetween 21 and 35 days.",
+  "onbFeelTitle": "How do you\nfeel today?",
+  "onbFeelTitleNamed": "{name}, how do\nyou feel today?",
+  "@onbFeelTitleNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "onbFeelSubtitle": "Pick any. This becomes your first log.",
+  "onbRemindersTitle": "Would you like\ngentle reminders?",
+  "onbRemindersSubtitle": "Stay informed about your cycle\nand daily wellness.",
+  "onbRemindersToggle": "Enable Notifications",
+  "onbRemindersFooter": "You can change this anytime\nin settings.",
+  "onbAssistantTitle": "Your health questions,\nanswered with care.",
+  "onbAssistantSubtitle": "Get personalized insights\nand trusted information.",
+  "onbAskTry": "Try asking:",
+  "onbAskTired": "“Why am I feeling tired?”",
+  "onbAskNormal": "“What’s normal during my cycle?”",
+  "onbAllSetTitle": "You’re all set!",
+  "onbAllSetBody": "Welcome to LUMA.\nLet’s take care of your health\ntogether.",
+  "onbStepOf": "Step {step} of {total}",
+  "@onbStepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onbFewerDays": "Fewer days",
+  "onbMoreDays": "More days",
+  "onbDaysUnit": "{count, plural, =1{day} other{days}}",
+  "@onbDaysUnit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onbDaysCount": "{count, plural, =1{1 day} other{{count} days}}",
+  "@onbDaysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onbSplashOpening": "LUMA is opening",
+  "onbSplashTagline": "Your cycle, explained.",
+  "onbSplashErrorTitle": "Couldn't open LUMA",
+  "onbSplashErrorBody": "Your entries are still saved on this phone. Try again, and if it keeps happening, restart your phone.",
+  "onbSplashTryAgain": "Try again",
+  "setTitle": "Settings",
+  "setPremiumActive": "Active",
+  "setPremiumSoon": "Coming soon · Tracking stays free",
+  "setManageSubscription": "Manage subscription",
+  "setPrivacyPolicy": "Privacy policy",
+  "setTerms": "Terms of use",
+  "setDefaultCycle": "Default cycle length",
+  "setPeriodLength": "Period length",
+  "setLengthsHint": "Used until you have logged 2 or more cycles. Then your real average is used.",
+  "setDailyPlan": "Daily plan",
+  "setTrackingGoal": "Tracking goal",
+  "setGoalRoutine": "Build a daily routine",
+  "setTimeToMove": "Time to move",
+  "setMinutes": "{minutes} min",
+  "@setMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "setFoodPreference": "Food preference",
+  "setFoodEverything": "Everything",
+  "setFoodVegetarian": "Vegetarian",
+  "setFoodVegan": "Vegan",
+  "setEnergyMode": "Energy mode",
+  "setEnergyModeHint": "Plan around your daily check-in and pause cycle estimates.",
+  "setRemindersAllOff": "All off",
+  "setRemindersOn": "{count} on",
+  "@setRemindersOn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setUnits": "Units",
+  "setUnitsImperial": "lb and °F",
+  "setUnitsMetric": "kg and °C",
+  "setDataLocal": "Your data stays on this phone",
+  "setDataLocalHint": "Nothing is uploaded or shared.",
+  "setExport": "Export my data",
+  "setExportHint": "A spreadsheet (CSV) and a full copy (JSON).",
+  "setExportEmpty": "Nothing to export yet. Log a day first.",
+  "setExportSubject": "My LUMA data",
+  "setExportFailed": "Couldn't open sharing. Try again.",
+  "setDeleteAll": "Delete all my data",
+  "setDeleteTitle": "Delete everything?",
+  "setDeleteBody": "This removes all periods, logs and settings from this phone. It can't be undone.",
+  "setDeleteConfirm": "Delete everything",
+  "setFooter": "LUMA {version} · Your entries are stored on this device.",
+  "@setFooter": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "remTitle": "Reminders",
+  "remIntro": "Only the ones you turn on. No ads, no marketing, ever.",
+  "remBlocked": "Notifications are off for LUMA. Turn them on in your phone’s Settings → LUMA → Notifications, then try again.",
+  "remSectionCycle": "Your cycle",
+  "remPregnancyPaused": "Cycle reminders are paused while you follow your pregnancy.",
+  "remPeriodSoon": "Period coming soon",
+  "remPeriodSoonHint": "{days, plural, =1{1 day before it may start} other{{days} days before it may start}}",
+  "@remPeriodSoonHint": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "remPeriodStart": "Did your period start?",
+  "remPeriodStartHint": "On the most likely day",
+  "remFertile": "Fertile window",
+  "remFertileOff": "Needs estimates (energy mode is on)",
+  "remFertileHint": "When it may start (estimate)",
+  "remCycleAt": "Cycle reminders at",
+  "remSectionDaily": "Every day",
+  "remDaily": "Daily check-in",
+  "remAt": "At {time}",
+  "@remAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "remTime": "Time",
+  "remPill": "Pill reminder",
+  "remSectionPrivacy": "Privacy",
+  "remDiscreet": "Discreet text",
+  "remDiscreetHint": "The lock screen never says “period”.",
+  "remFooter": "Reminders are scheduled on this phone. Nothing is sent to a server.",
+  "remPickTitle": "Remind me at",
+  "remChangeTime": "{label} {time}. Change",
+  "@remChangeTime": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "remDaysBefore": "Days before",
+  "remOneLess": "One day less",
+  "remOneMore": "One day more",
+  "remPreviewLabel": "Lock screen preview: {title}. {body}",
+  "@remPreviewLabel": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "body": {
+        "type": "String"
+      }
+    }
+  },
+  "remNow": "now",
+  "notifDailyTitle": "How do you feel today?",
+  "notifDailyBody": "A 10-second check-in helps LUMA learn your patterns.",
+  "notifDailyQuiet": "Time for your check-in.",
+  "notifPillTitle": "Pill reminder",
+  "notifPillBody": "Time to take your pill.",
+  "notifPillQuiet": "Your daily reminder.",
+  "notifPeriodSoonTitle": "Your period may start soon",
+  "notifPeriodSoonBody": "{days, plural, =1{It may start in about 1 day. An estimate based on your cycles.} other{It may start in about {days} days. An estimate based on your cycles.}}",
+  "@notifPeriodSoonBody": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "notifGentle": "A gentle reminder from LUMA.",
+  "notifPeriodStartTitle": "Has your period started?",
+  "notifPeriodStartBody": "Log it in LUMA and your estimates update right away.",
+  "notifQuickCheckIn": "Time for a quick check-in.",
+  "notifFertileTitle": "Your fertile window may start today",
+  "notifFertileBody": "An estimate, not a method of contraception.",
+  "notifTrialTitle": "Your free trial ends in 2 days",
+  "notifTrialBody": "Your free trial ends in 2 days. You won't be charged if you cancel before.",
+  "notifTrialQuiet": "A reminder about your account. Open LUMA for details.",
+  "premTitle": "LUMA Premium",
+  "premClose": "Close Premium",
+  "premHeadlineActive": "Your space for more insight",
+  "premHeadline": "A little more insight,\nwith LUMA Premium",
+  "premFree": "Your cycle tracking stays free. Always.",
+  "premBenefitAi": "More room for your questions",
+  "premBenefitAiDetail": "Expanded AI conversations · Coming soon",
+  "premBenefitInsights": "A closer look at your patterns",
+  "premBenefitInsightsDetail": "Advanced insights · Coming soon",
+  "premBenefitReport": "Time to reflect on your week",
+  "premBenefitReportDetail": "Weekly AI reports · Coming soon",
+  "premPlannedUsd": "Planned plans · USD",
+  "premPlannedTag": "Planned · USD",
+  "premYearly": "Yearly",
+  "premMonthly": "Monthly",
+  "premPerYear": "{price}/year",
+  "@premPerYear": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "premPerMonth": "{price}/month",
+  "@premPerMonth": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "premAboutMonthly": "about {price}/month",
+  "@premAboutMonthly": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "premTrialYear": "{days}-day free trial, then {price}/year. Cancel anytime in Settings.",
+  "@premTrialYear": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "premRenewYear": "{price}/year. Renews automatically. Cancel anytime in Settings.",
+  "@premRenewYear": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "premTrialMonth": "{days}-day free trial, then {price}/month. Cancel anytime in Settings.",
+  "@premTrialMonth": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "premRenewMonth": "{price}/month. Renews automatically. Cancel anytime in Settings.",
+  "@premRenewMonth": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "premPlannedOffer": "Planned annual offer: 7-day free trial, then {price}/year. Cancel anytime in Settings. Eligibility is confirmed by the store.",
+  "@premPlannedOffer": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "premSoon": "Premium is coming soon. Purchases are not available yet.",
+  "premActiveNote": "Premium is active on your account.",
+  "premActiveButton": "Premium active",
+  "premStartTrial": "Start free trial",
+  "premContinue": "Continue with Premium",
+  "premRestore": "Restore purchases",
+  "premRestored": "Purchases restored.",
+  "premNoSubscription": "No active subscription found.",
+  "premTerms": "Terms",
+  "premPrivacy": "Privacy",
+  "premLinkUnavailable": "This page is not available yet. Please try again later.",
+  "premErrProcessing": "Your purchase is still processing. Try restoring purchases shortly.",
+  "premErrNotFound": "No active Premium subscription was found for this store account.",
+  "premErrUnreachable": "Couldn't reach the store. Check your connection and try again.",
+  "premErrPurchaseFailed": "Couldn't complete the purchase. Try again.",
+  "premErrRestoreFailed": "Couldn't restore purchases. Check your connection and try again.",
+  "premErrUnavailable": "Purchases are not available on this device yet. Try again later.",
+  "coreEstimate": "Estimate",
+  "corePhasePeriod": "Period",
+  "corePhaseFollicular": "Follicular phase",
+  "corePhaseFertile": "Fertile window (estimate)",
+  "corePhaseOvulation": "Ovulation (estimate)",
+  "corePhaseLuteal": "Luteal phase",
+  "corePeriodStartQuestion": "When did your period start?",
+  "coreSavedToday": "Period start saved for today.",
+  "coreSavedOn": "Period start saved for {date}.",
+  "@coreSavedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "coreSavedOnTime": "Saved. Right on the estimated day. Predictions updated.",
+  "coreSavedEarlier": "{days, plural, =1{Saved. It came 1 day earlier than estimated. Predictions updated.} other{Saved. It came {days} days earlier than estimated. Predictions updated.}}",
+  "@coreSavedEarlier": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "coreSavedLater": "{days, plural, =1{Saved. It came 1 day later than estimated. Predictions updated.} other{Saved. It came {days} days later than estimated. Predictions updated.}}",
+  "@coreSavedLater": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "coreSaveFailed": "Couldn't save. Try again.",
+  "coreChooseDate": "Choose a date",
+  "coreDateChange": "Date, {date}. Change",
+  "@coreDateChange": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "corePrevMonth": "Previous month",
+  "coreNextMonth": "Next month",
+  "coreProgress": "Progress",
+  "coreStep": "Step {current} of {total}",
+  "@coreStep": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "corePart": "Part {current} of {total}",
+  "@corePart": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "coreDaysUnit": "{count, plural, =1{day} other{days}}",
+  "@coreDaysUnit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coreDaysCount": "{count, plural, =1{1 day} other{{count} days}}",
+  "@coreDaysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellToday": "Today",
+  "shellCalendar": "Calendar",
+  "shellInsights": "Insights",
+  "shellAdvice": "Advice",
+  "shellMessages": "Messages",
+  "phasePeriod": "Period",
+  "phaseFollicular": "Follicular phase",
+  "phaseFertile": "Fertile window (estimate)",
+  "phaseOvulation": "Ovulation (estimate)",
+  "phaseLuteal": "Luteal phase",
+  "phaseShortFertile": "Fertile window",
+  "phaseShortOvulation": "Ovulation",
+  "phaseHintMenstruation": "Energy is often lower during a period. Rest and warmth can ease cramps.",
+  "phaseHintFollicular": "Many people feel more energy now as estrogen rises.",
+  "phaseHintFertile": "This is your estimated fertile window. Not a method of contraception.",
+  "phaseHintOvulation": "Ovulation may happen around today. This is an estimate, not a method of contraception.",
+  "phaseHintLuteal": "Energy often dips in the days before a period. Earlier nights can help.",
+  "todayStatusEnergy": "Plan around your energy",
+  "todayStatusNoData": "Add your last period to see your cycle",
+  "todayStatusPeriodDay": "Period day {day}",
+  "@todayStatusPeriodDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "todayStatusRange": "{to, plural, =1{Period may start in {from}–{to} day} other{Period may start in {from}–{to} days}}",
+  "@todayStatusRange": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "todayStatusInDays": "{days, plural, =1{Period may start in 1 day} other{Period may start in {days} days}}",
+  "@todayStatusInDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "todaySubEstimatedFor": "Estimated for {date}",
+  "@todaySubEstimatedFor": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "todaySubVaries": "Your cycles vary, so this is a window, not a date.",
+  "todayStatusTomorrow": "Period may start tomorrow",
+  "todayStatusToday": "Period expected today",
+  "todaySubExpectedToday": "This is an estimate. Log it when it starts.",
+  "todayStatusAnyDay": "Period may start any day now",
+  "todaySubPastEstimate": "{days, plural, =1{1 day past the estimate, still within your usual window.} other{{days} days past the estimate, still within your usual window.}}",
+  "@todaySubPastEstimate": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "todayStatusLate": "{days, plural, =1{Period is 1 day later than estimated} other{Period is {days} days later than estimated}}",
+  "@todayStatusLate": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "todaySubLate": "Stress, travel or illness can delay a period. If you could be pregnant, a test can tell you.",
+  "todayEditPeriod": "Edit period",
+  "todayLogPeriodStart": "Log period start",
+  "todayLogFeels": "Log how today feels",
+  "todaySymptoms": "Symptoms",
+  "todayLogTest": "Log test",
+  "todayDailyInsights": "My daily insights",
+  "todayDailyGuides": "Daily guides",
+  "todayJournal": "My journal",
+  "todayPatterns": "My patterns",
+  "todayCycleHistory": "Cycle history",
+  "todayRingDay": "Day",
+  "todaySettingsTooltip": "Settings",
+  "todayOpenCalendar": "Open calendar",
+  "todayEnergyToday": "Energy today",
+  "todayFutureSnack": "You can log today or earlier days.",
+  "todayFertileEst": "Fertile window (est.)",
+  "todayOvulationEst": "Ovulation (est.)",
+  "todayEstimatesOnly": "Estimates only. Not a method of contraception.",
+  "todayDayCount": "{days, plural, =1{1 day} other{{days} days}}",
+  "@todayDayCount": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "todayConfLearning": "Learning",
+  "todayConfLow": "Low confidence",
+  "todayConfGood": "Good confidence",
+  "todayConfHigh": "High confidence",
+  "todayNextPeriod": "Next period",
+  "todayMostLikely": "Most likely {date}",
+  "@todayMostLikely": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "todayNextSem": "Next period likely between {from} and {to}, most likely {likely}. {confidence}.",
+  "@todayNextSem": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "likely": {
+        "type": "String"
+      },
+      "confidence": {
+        "type": "String"
+      }
+    }
+  },
+  "todayEnergyModeNote": "Energy mode is on, so Today shows no single date.",
+  "todayHowEstimate": "How we estimate",
+  "todayHowLumaEstimates": "How LUMA estimates",
+  "todayWhyLearning": "{days, plural, =1{Based on your cycle length setting (1 day). Log your next period and LUMA starts learning your rhythm.} other{Based on your cycle length setting ({days} days). Log your next period and LUMA starts learning your rhythm.}}",
+  "@todayWhyLearning": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "todaySpanRange": "{to, plural, =1{{from}–{to} day} other{{from}–{to} days}}",
+  "@todaySpanRange": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "todayWhyVaries": "{n, plural, =1{Your last cycle was {span}, so the window is wider. That is common, and it gets sharper as you log.} other{Your last {n} cycles were {span}, so the window is wider. That is common, and it gets sharper as you log.}}",
+  "@todayWhyVaries": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "span": {
+        "type": "String"
+      }
+    }
+  },
+  "todayWhyFewBased": "{n, plural, =1{Based on 1 logged cycle ({span}).} other{Based on {n} logged cycles ({span}).}}",
+  "@todayWhyFewBased": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "span": {
+        "type": "String"
+      }
+    }
+  },
+  "todayWhyFewMore": "{more, plural, =1{Log 1 more to sharpen it.} other{Log {more} more to sharpen it.}}",
+  "@todayWhyFewMore": {
+    "placeholders": {
+      "more": {
+        "type": "int"
+      }
+    }
+  },
+  "todayWhySteady": "{n, plural, =1{Based on your last cycle ({span}).} other{Based on your last {n} cycles ({span}).}}",
+  "@todayWhySteady": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "span": {
+        "type": "String"
+      }
+    }
+  },
+  "todayExpOwnTitle": "From your own periods",
+  "todayExpOwnBody": "We average your last 6 cycles. Before that, we use the cycle length you chose.",
+  "todayExpWindowTitle": "A window, not one day",
+  "todayExpWindowBody": "Cycles move by a few days, so we show the days your period is likely to start. The more your cycles vary, the wider it is.",
+  "todayExpSureTitle": "How sure we are",
+  "todayExpSureBody": "Learning: no full cycle yet. Low: 1–2 cycles or cycles that vary a lot. Good and High: 3 or more steady cycles.",
+  "todayExpLearnTitle": "It learns as you log",
+  "todayExpLearnBody": "Each period you log updates the window right away.",
+  "todayExpDisclaimer": "Estimates only, not medical advice or a method of contraception.",
+  "todayPlanTitle": "Your daily plan",
+  "todayPlanEnergyQ": "How is your energy?",
+  "todayPlanLow": "Low",
+  "todayPlanSteady": "Steady",
+  "todayPlanHigh": "High",
+  "todayPlanMove": "Move · {minutes} min",
+  "@todayPlanMove": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "todayPlanMeal": "Meal idea",
+  "todayPlanCare": "Self-care",
+  "todayPlanSwap": "Swap {title}",
+  "@todayPlanSwap": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "todayPlanStop": "Stop if anything hurts.",
+  "todayPlanUndone": "Mark as unfinished",
+  "todayPlanDone": "Mark done",
+  "todayIdeaMoveStrollTitle": "An easy outdoor stroll",
+  "todayIdeaMoveStrollSteps": "Choose a flat route. Walk at a relaxed pace, then ease back for the last few minutes.",
+  "todayIdeaMoveChairTitle": "Gentle chair mobility",
+  "todayIdeaMoveChairSteps": "Sit comfortably, roll your shoulders and circle your ankles. Alternate slow seated marches with breaks.",
+  "todayIdeaMoveLoopTitle": "Your neighborhood loop",
+  "todayIdeaMoveLoopSteps": "Start with an easy walk. Pick up the pace until it feels comfortable, then finish slowly.",
+  "todayIdeaMoveStretchTitle": "A standing stretch break",
+  "todayIdeaMoveStretchSteps": "March gently in place. Alternate side reaches and gentle calf stretches, pausing between movements.",
+  "todayIdeaMoveBriskTitle": "Brisk walking intervals",
+  "todayIdeaMoveBriskSteps": "Walk easily to warm up. Alternate a minute of brisk walking with a minute at an easy pace. Cool down slowly.",
+  "todayIdeaMoveCircuitTitle": "A living-room circuit",
+  "todayIdeaMoveCircuitSteps": "Warm up with easy marching. Alternate chair sit-to-stands, wall push-ups and side steps, resting between rounds.",
+  "todayIdeaMealChickpeaTitle": "Lemon chickpea bowl",
+  "todayIdeaMealChickpeaSteps": "Rinse chickpeas and slice cucumber. Toss with cooked rice, lemon juice and olive oil.",
+  "todayIdeaMealOatsTitle": "Peanut butter oats",
+  "todayIdeaMealOatsSteps": "Simmer rolled oats in water until soft. Stir in peanut butter and top with sliced banana.",
+  "todayIdeaMealLentilTitle": "Tomato lentil toast",
+  "todayIdeaMealLentilSteps": "Warm cooked lentils with chopped tomatoes. Spoon over toasted bread and add fresh herbs.",
+  "todayIdeaMealAvocadoTitle": "Avocado lime toast",
+  "todayIdeaMealAvocadoSteps": "Mash avocado with lime juice. Spread onto toast and top with sliced tomatoes.",
+  "todayIdeaMealYogurtTitle": "Yogurt and berry bowl",
+  "todayIdeaMealYogurtSteps": "Spoon plain yogurt into a bowl. Add berries, oats and a sprinkle of cinnamon.",
+  "todayIdeaMealTunaTitle": "Tuna and cucumber wrap",
+  "todayIdeaMealTunaSteps": "Mix canned tuna with lemon juice and olive oil. Add sliced cucumber and roll in a tortilla.",
+  "todayIdeaCareOutsideTitle": "A quiet minute outside",
+  "todayIdeaCareOutsideSteps": "Step outside or sit by a window. Notice three sounds around you and let your shoulders relax.",
+  "todayIdeaCareEveningTitle": "Set up a restful evening",
+  "todayIdeaCareEveningSteps": "Choose a wind-down time. Set aside something comforting to read and dim a nearby light.",
+  "todayIdeaCarePauseTitle": "Pause between tasks",
+  "todayIdeaCarePauseSteps": "Put your phone aside, take a comfortable seat and give yourself a minute before starting your next task.",
+  "todayPregJournal": "Your pregnancy journal",
+  "todayPregDueToday": "Your due date is today",
+  "todayPregTimeline": "Your pregnancy timeline",
+  "todayPregDaysLeft": "{days, plural, =1{1 day until your due date} other{{days} days until your due date}}",
+  "@todayPregDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "todayPregDueDate": "Estimated due date · {date}",
+  "@todayPregDueDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "todayPregDueHelp": "Estimated due date",
+  "todayPregAddDue": "Add estimated due date",
+  "todayPregEditDue": "Edit due date",
+  "todayPregClear": "Clear date",
+  "calGoToday": "Go to today",
+  "calMonth": "Month",
+  "calYear": "Year",
+  "calPrevMonth": "Previous month",
+  "calNextMonth": "Next month",
+  "calPrevYear": "Previous year",
+  "calNextYear": "Next year",
+  "calPredictionsUpdated": "Predictions updated",
+  "calSaveError": "Couldn't save your period days. Try again.",
+  "calLegendPredicted": "Predicted period",
+  "calLegendPossible": "May start (wide window)",
+  "calPredictedEst": "Predicted period (estimate)",
+  "calCycleDay": "Cycle day {day}",
+  "@calCycleDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "calPeriodStarted": "Period started",
+  "calFlow": "Flow: {flow}",
+  "@calFlow": {
+    "placeholders": {
+      "flow": {
+        "type": "String"
+      }
+    }
+  },
+  "calOvulationTest": "Ovulation test: {result}",
+  "@calOvulationTest": {
+    "placeholders": {
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "calPregnancyTest": "Pregnancy test: {result}",
+  "@calPregnancyTest": {
+    "placeholders": {
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "calWater": "{count, plural, =1{1 glass of water} other{{count} glasses of water}}",
+  "@calWater": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calFutureEmpty": "You can log this day when it comes.",
+  "calNothingLogged": "No symptoms or activities logged.",
+  "calLogDay": "Log this day",
+  "calEditDay": "Edit this day",
+  "calStatPeriodDays": "Period days logged",
+  "calStatCycles": "Cycles tracked",
+  "calNoDataBanner": "Log your last period to see predictions.",
+  "calTapDays": "Tap the days you had your period.",
+  "calDaysSelected": "{count, plural, =1{1 day selected} other{{count} days selected}}",
+  "@calDaysSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calSaving": "Saving…",
+  "calFooterHint": "Tap a day to edit it. Future days can't be logged yet.",
+  "calSemSeparator": ", ",
+  "calSemLogged": "logged period",
+  "calSemPredicted": "predicted period",
+  "calSemPossible": "period may start",
+  "calSemFertile": "estimated fertile window",
+  "calSemOvulation": "estimated ovulation",
+  "calSemToday": "today",
+  "calSemHasLog": "has a log",
+  "calSemUnavailable": "unavailable",
+  "insNeeds3": "Needs 3 cycles",
+  "insVeryRegular": "Very regular",
+  "insFairlyRegular": "Fairly regular",
+  "insIrregular": "Irregular",
+  "insAvgCycle": "Average cycle",
+  "insPeriodSetting": "Period length (setting)",
+  "insAvgPeriod": "Average period",
+  "insCyclesLogged": "Cycles logged",
+  "insRegularity": "Regularity",
+  "insUnitDays": "{count, plural, =1{day} other{days}}",
+  "@insUnitDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "insLog2": "Log 2 periods to see your cycle length.",
+  "insUntilThen": "Until then, the numbers above come from your settings.",
+  "insTopSymptoms": "Most logged symptoms",
+  "insSymptomsEmpty": "Log your symptoms for a few days to see patterns.",
+  "insTopMoods": "Most logged moods",
+  "insMoodsEmpty": "Log your mood for a few days to see patterns.",
+  "insDaySoFar": "Day {day} so far",
+  "@insDaySoFar": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "insYourCycles": "Your cycles",
+  "insShowFewer": "Show fewer",
+  "insSeeAll": "See all",
+  "insDashHint": "Each dash is one day. Dark pink dashes are period days.",
+  "insSemPeriodDays": "{count, plural, =1{1 period day} other{{count} period days}}",
+  "@insSemPeriodDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "insPeriodLength": "Period length",
+  "insPeriodsLast": "{days, plural, =1{Your periods last 1 day on average} other{Your periods last {days} days on average}}",
+  "@insPeriodsLast": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "msgReview": "Review your entry",
+  "msgReviewSub": "Open the mood and symptoms you recorded today.",
+  "msgCheckin": "Your daily check-in",
+  "msgCheckinSub": "Record how you feel today.",
+  "msgCalendar": "Your cycle calendar",
+  "msgCalendarSub": "Browse previous days and edit an entry.",
+  "msgGuides": "Guides for your day",
+  "msgGuidesSub": "Read about your calendar, movement and meals."
+}

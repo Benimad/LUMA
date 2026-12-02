@@ -5,6 +5,7 @@ import 'package:cycle_app/domain/services/cycle_engine.dart';
 import 'package:cycle_app/features/onboarding/presentation/onboarding_draft.dart';
 import 'package:cycle_app/features/onboarding/presentation/steps/question_screens.dart';
 import 'package:cycle_app/features/onboarding/presentation/steps/reference_kit.dart';
+import 'package:cycle_app/l10n/l10n.dart';
 import 'package:cycle_app/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -92,9 +93,10 @@ void main() {
     await _start(tester);
     await _tap(tester, 'Get Started');
     expect(_primary(tester, 'I agree').onPressed, isNull);
-    await _tap(tester, PrivacyScreen.dataText);
+    final en = lookupAppLocalizations(const Locale('en'));
+    await _tap(tester, en.onbPrivacyData);
     expect(_primary(tester, 'I agree').onPressed, isNull);
-    await _tap(tester, PrivacyScreen.estimatesText);
+    await _tap(tester, en.onbPrivacyEstimates);
     expect(_primary(tester, 'I agree').onPressed, isNotNull);
   });
 

@@ -21,6 +21,7 @@ class AppData {
     this.logHidden = const [],
     this.customPills = const [],
     this.reminders = const ReminderSettings(),
+    this.localeCode,
     this.cycleLength = 28,
     this.periodLength = 5,
     this.periodStarts = const [],
@@ -60,6 +61,9 @@ class AppData {
 
   /// Reminders the user turned on (all off by default).
   final ReminderSettings reminders;
+
+  /// Language chosen in Settings (en, fr…); null follows the phone.
+  final String? localeCode;
   final int cycleLength;
   final int periodLength;
   final List<DateTime> periodStarts;

@@ -1,0 +1,348 @@
+{
+ "advTitle": {
+  "en": "Daily advice",
+  "fr": "Conseils du jour",
+  "es": "Consejos del día",
+  "de": "Tägliche Tipps",
+  "it": "Consigli del giorno",
+  "nb": "Dagens råd",
+  "ar": "نصائح يومية"
+ },
+ "advSubtitle": {
+  "en": "Short, plain reads about your cycle and your body.",
+  "fr": "Des lectures courtes et claires sur votre cycle et votre corps.",
+  "es": "Lecturas cortas y claras sobre tu ciclo y tu cuerpo.",
+  "de": "Kurze, klare Texte über deinen Zyklus und deinen Körper.",
+  "it": "Letture brevi e chiare sul tuo ciclo e sul tuo corpo.",
+  "nb": "Korte, enkle tekster om syklusen og kroppen din.",
+  "ar": "قراءات قصيرة وواضحة عن دورتك وجسمك."
+ },
+ "advSearchHint": {
+  "en": "Search articles",
+  "fr": "Rechercher un article",
+  "es": "Buscar artículos",
+  "de": "Artikel suchen",
+  "it": "Cerca articoli",
+  "nb": "Søk i artikler",
+  "ar": "ابحثي في المقالات"
+ },
+ "advClearSearch": {
+  "en": "Clear search",
+  "fr": "Effacer la recherche",
+  "es": "Borrar búsqueda",
+  "de": "Suche löschen",
+  "it": "Cancella ricerca",
+  "nb": "Tøm søket",
+  "ar": "مسح البحث"
+ },
+ "advAll": {
+  "en": "All",
+  "fr": "Tous",
+  "es": "Todos",
+  "de": "Alle",
+  "it": "Tutti",
+  "nb": "Alle",
+  "ar": "الكل"
+ },
+ "advSaved": {
+  "en": "Saved",
+  "fr": "Enregistrés",
+  "es": "Guardados",
+  "de": "Gespeichert",
+  "it": "Salvati",
+  "nb": "Lagret",
+  "ar": "المحفوظة"
+ },
+ "advGettingStarted": {
+  "en": "Getting started",
+  "fr": "Pour bien commencer",
+  "es": "Primeros pasos",
+  "de": "Erste Schritte",
+  "it": "Per iniziare",
+  "nb": "Kom i gang",
+  "ar": "البداية"
+ },
+ "advSeeAll": {
+  "en": "See all",
+  "fr": "Tout voir",
+  "es": "Ver todo",
+  "de": "Alle ansehen",
+  "it": "Vedi tutti",
+  "nb": "Se alle",
+  "ar": "عرض الكل"
+ },
+ "advSeeAllIn": {
+  "en": "See all in {section}",
+  "fr": "Tout voir dans {section}",
+  "es": "Ver todo en {section}",
+  "de": "Alle in {section} ansehen",
+  "it": "Vedi tutti in {section}",
+  "nb": "Se alle i {section}",
+  "ar": "عرض الكل في {section}",
+  "@": {
+   "placeholders": {
+    "section": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "advFeatured": {
+  "en": "Featured · {category}",
+  "fr": "À la une · {category}",
+  "es": "Destacado · {category}",
+  "de": "Empfohlen · {category}",
+  "it": "In evidenza · {category}",
+  "nb": "Utvalgt · {category}",
+  "ar": "مميز · {category}",
+  "@": {
+   "placeholders": {
+    "category": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "advFeaturedLabel": {
+  "en": "Featured: {title}",
+  "fr": "À la une : {title}",
+  "es": "Destacado: {title}",
+  "de": "Empfohlen: {title}",
+  "it": "In evidenza: {title}",
+  "nb": "Utvalgt: {title}",
+  "ar": "مميز: {title}",
+  "@": {
+   "placeholders": {
+    "title": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "advRead": {
+  "en": "Read",
+  "fr": "Lire",
+  "es": "Leer",
+  "de": "Lesen",
+  "it": "Leggi",
+  "nb": "Les",
+  "ar": "اقرئي"
+ },
+ "advReadingTime": {
+  "en": "{minutes, plural, other{{minutes} min read}}",
+  "fr": "{minutes, plural, other{{minutes} min de lecture}}",
+  "es": "{minutes, plural, other{{minutes} min de lectura}}",
+  "de": "{minutes, plural, other{{minutes} Min. Lesezeit}}",
+  "it": "{minutes, plural, other{{minutes} min di lettura}}",
+  "nb": "{minutes, plural, other{{minutes} min lesing}}",
+  "ar": "{minutes, plural, zero{قراءة أقل من دقيقة} one{قراءة دقيقة واحدة} two{قراءة دقيقتين} few{قراءة {minutes} دقائق} many{قراءة {minutes} دقيقة} other{قراءة {minutes} دقيقة}}",
+  "@": {
+   "placeholders": {
+    "minutes": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "advReadingTimeLong": {
+  "en": "{minutes, plural, =1{1 minute read} other{{minutes} minute read}}",
+  "fr": "{minutes, plural, =1{1 minute de lecture} other{{minutes} minutes de lecture}}",
+  "es": "{minutes, plural, =1{1 minuto de lectura} other{{minutes} minutos de lectura}}",
+  "de": "{minutes, plural, =1{1 Minute Lesezeit} other{{minutes} Minuten Lesezeit}}",
+  "it": "{minutes, plural, =1{1 minuto di lettura} other{{minutes} minuti di lettura}}",
+  "nb": "{minutes, plural, =1{1 minutts lesing} other{{minutes} minutters lesing}}",
+  "ar": "{minutes, plural, zero{قراءة أقل من دقيقة} one{قراءة دقيقة واحدة} two{قراءة دقيقتين} few{قراءة {minutes} دقائق} many{قراءة {minutes} دقيقة} other{قراءة {minutes} دقيقة}}",
+  "@": {
+   "placeholders": {
+    "minutes": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "advArticleCount": {
+  "en": "{count, plural, =1{1 article} other{{count} articles}}",
+  "fr": "{count, plural, =0{0 article} =1{1 article} other{{count} articles}}",
+  "es": "{count, plural, =1{1 artículo} other{{count} artículos}}",
+  "de": "{count, plural, =1{1 Artikel} other{{count} Artikel}}",
+  "it": "{count, plural, =1{1 articolo} other{{count} articoli}}",
+  "nb": "{count, plural, =1{1 artikkel} other{{count} artikler}}",
+  "ar": "{count, plural, zero{لا توجد مقالات} one{مقال واحد} two{مقالان} few{{count} مقالات} many{{count} مقالًا} other{{count} مقال}}",
+  "@": {
+   "placeholders": {
+    "count": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "advNoMatchTitle": {
+  "en": "No articles match \"{query}\".",
+  "fr": "Aucun article ne correspond à « {query} ».",
+  "es": "Ningún artículo coincide con «{query}».",
+  "de": "Kein Artikel passt zu „{query}“.",
+  "it": "Nessun articolo corrisponde a «{query}».",
+  "nb": "Ingen artikler passer til «{query}».",
+  "ar": "لا توجد مقالات تطابق «{query}».",
+  "@": {
+   "placeholders": {
+    "query": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "advNoMatchHint": {
+  "en": "Try another word, like cramps, sleep or ovulation.",
+  "fr": "Essayez un autre mot, comme crampes, sommeil ou ovulation.",
+  "es": "Prueba otra palabra, como cólicos, sueño u ovulación.",
+  "de": "Versuch ein anderes Wort, zum Beispiel Krämpfe, Schlaf oder Eisprung.",
+  "it": "Prova un'altra parola, come crampi, sonno o ovulazione.",
+  "nb": "Prøv et annet ord, for eksempel kramper, søvn eller eggløsning.",
+  "ar": "جرّبي كلمة أخرى، مثل التقلصات أو النوم أو الإباضة."
+ },
+ "advSavedEmptyTitle": {
+  "en": "Nothing saved yet.",
+  "fr": "Rien d’enregistré pour l’instant.",
+  "es": "Aún no has guardado nada.",
+  "de": "Noch nichts gespeichert.",
+  "it": "Ancora niente di salvato.",
+  "nb": "Ingenting lagret ennå.",
+  "ar": "لا يوجد شيء محفوظ بعد."
+ },
+ "advSavedEmptyHint": {
+  "en": "Tap the bookmark at the top of any article to keep it here for later.",
+  "fr": "Touchez le marque-page en haut d’un article pour le garder ici et le lire plus tard.",
+  "es": "Toca el marcador en la parte superior de cualquier artículo para guardarlo aquí para después.",
+  "de": "Tippe oben in einem Artikel auf das Lesezeichen, um ihn hier für später aufzuheben.",
+  "it": "Tocca il segnalibro in alto in un articolo per tenerlo qui per dopo.",
+  "nb": "Trykk på bokmerket øverst i en artikkel for å ta vare på den her til senere.",
+  "ar": "اضغطي على علامة الحفظ أعلى أي مقال لتجديه هنا لاحقًا."
+ },
+ "advSaveArticle": {
+  "en": "Save article",
+  "fr": "Enregistrer l’article",
+  "es": "Guardar artículo",
+  "de": "Artikel speichern",
+  "it": "Salva articolo",
+  "nb": "Lagre artikkel",
+  "ar": "حفظ المقال"
+ },
+ "advRemoveSaved": {
+  "en": "Remove from saved",
+  "fr": "Retirer des enregistrés",
+  "es": "Quitar de guardados",
+  "de": "Aus Gespeichert entfernen",
+  "it": "Rimuovi dai salvati",
+  "nb": "Fjern fra lagret",
+  "ar": "إزالة من المحفوظة"
+ },
+ "advDoctorTitle": {
+  "en": "When to see a doctor",
+  "fr": "Quand consulter un médecin",
+  "es": "Cuándo ir al médico",
+  "de": "Wann du ärztlichen Rat suchen solltest",
+  "it": "Quando rivolgersi a un medico",
+  "nb": "Når du bør gå til lege",
+  "ar": "متى تراجعين الطبيب"
+ },
+ "advSources": {
+  "en": "Sources",
+  "fr": "Sources",
+  "es": "Fuentes",
+  "de": "Quellen",
+  "it": "Fonti",
+  "nb": "Kilder",
+  "ar": "المصادر"
+ },
+ "advEducationNote": {
+  "en": "Education only, not medical advice. If something worries you, talk to a doctor or nurse.",
+  "fr": "Information uniquement, pas un avis médical. Si quelque chose vous inquiète, parlez-en à un médecin ou à une infirmière.",
+  "es": "Solo educativo, no es consejo médico. Si algo te preocupa, habla con un médico o una enfermera.",
+  "de": "Nur zur Information, keine ärztliche Beratung. Wenn dich etwas beunruhigt, sprich mit einer Ärztin, einem Arzt oder einer Pflegekraft.",
+  "it": "Solo a scopo informativo, non è un consiglio medico. Se qualcosa ti preoccupa, parlane con un medico o un'infermiera.",
+  "nb": "Kun til informasjon, ikke medisinske råd. Hvis noe bekymrer deg, snakk med lege eller sykepleier.",
+  "ar": "للتثقيف فقط، وليست نصيحة طبية. إذا كان هناك ما يقلقك، تحدثي إلى طبيب أو ممرضة."
+ },
+ "advKeepReading": {
+  "en": "Keep reading",
+  "fr": "À lire aussi",
+  "es": "Sigue leyendo",
+  "de": "Weiterlesen",
+  "it": "Continua a leggere",
+  "nb": "Les videre",
+  "ar": "تابعي القراءة"
+ },
+ "advCatCycle": {
+  "en": "Your cycle",
+  "fr": "Votre cycle",
+  "es": "Tu ciclo",
+  "de": "Dein Zyklus",
+  "it": "Il tuo ciclo",
+  "nb": "Syklusen din",
+  "ar": "دورتك"
+ },
+ "advCatPeriods": {
+  "en": "Periods",
+  "fr": "Règles",
+  "es": "La regla",
+  "de": "Periode",
+  "it": "Mestruazioni",
+  "nb": "Mens",
+  "ar": "الدورة الشهرية"
+ },
+ "advCatSymptoms": {
+  "en": "Symptoms & body",
+  "fr": "Symptômes et corps",
+  "es": "Síntomas y cuerpo",
+  "de": "Symptome & Körper",
+  "it": "Sintomi e corpo",
+  "nb": "Symptomer og kropp",
+  "ar": "الأعراض والجسم"
+ },
+ "advCatFertility": {
+  "en": "Fertility & trying",
+  "fr": "Fertilité et projet bébé",
+  "es": "Fertilidad y buscar embarazo",
+  "de": "Fruchtbarkeit & Kinderwunsch",
+  "it": "Fertilità e concepimento",
+  "nb": "Fruktbarhet og barneønske",
+  "ar": "الخصوبة ومحاولة الحمل"
+ },
+ "advCatPregnancy": {
+  "en": "Pregnancy basics",
+  "fr": "Grossesse : l’essentiel",
+  "es": "Embarazo: lo básico",
+  "de": "Schwangerschaft: Grundlagen",
+  "it": "Gravidanza: le basi",
+  "nb": "Graviditet: det grunnleggende",
+  "ar": "أساسيات الحمل"
+ },
+ "advCatMind": {
+  "en": "Mind & mood",
+  "fr": "Esprit et humeur",
+  "es": "Mente y ánimo",
+  "de": "Kopf & Stimmung",
+  "it": "Mente e umore",
+  "nb": "Sinn og humør",
+  "ar": "النفس والمزاج"
+ },
+ "advCatNutrition": {
+  "en": "Nutrition & movement",
+  "fr": "Alimentation et mouvement",
+  "es": "Nutrición y movimiento",
+  "de": "Ernährung & Bewegung",
+  "it": "Alimentazione e movimento",
+  "nb": "Kosthold og bevegelse",
+  "ar": "التغذية والحركة"
+ },
+ "advCatApp": {
+  "en": "Using LUMA",
+  "fr": "Utiliser LUMA",
+  "es": "Cómo usar LUMA",
+  "de": "LUMA nutzen",
+  "it": "Usare LUMA",
+  "nb": "Bruke LUMA",
+  "ar": "استخدام LUMA"
+ }
+}

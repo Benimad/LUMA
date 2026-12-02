@@ -7,9 +7,12 @@ import 'package:table_calendar/table_calendar.dart';
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/core/widgets/luma_widgets.dart';
-import 'package:cycle_app/domain/entities/day_log.dart';
+import 'package:cycle_app/core/theme/phase_copy.dart';
+import 'package:cycle_app/domain/entities/day_log.dart' hide moodLabel;
 import 'package:cycle_app/domain/services/cycle_engine.dart';
 import 'package:cycle_app/features/day_log/presentation/day_sheet.dart';
+import 'package:cycle_app/l10n/l10n.dart'
+    show AppLocalizations, flowLabel, moodLabel, symptomLabel, testLabel;
 
 // Calendar v2 (DESIGN.md 19). Ranges are continuous capsules, ovulation a
 // lilac disc, today a wine ring, the chosen day a wine disc. Shapes differ
@@ -55,16 +58,14 @@ class _CalendarScreenState extends State<CalendarScreen> {
       await _s.replacePeriodDays(_periodDraft!);
       if (!mounted) return;
       setState(() => _periodDraft = null);
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Predictions updated')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10nOf(context).calPredictionsUpdated)),
+      );
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text("Couldn't save your period days. Try again."),
-          ),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10nOf(context).calSaveError)));
       }
     } finally {
       if (mounted) setState(() => _savingPeriod = false);
@@ -72,6 +73,12 @@ class _CalendarScreenState extends State<CalendarScreen> {
   }
 
   AppState get _s => widget.state;
+
+  AppLocalizations get _l => l10nOf(context);
+
+  // Phosphor icons mirror themselves in RTL (matchTextDirection).
+  static const _prevIcon = PhosphorIconsRegular.caretLeft;
+  static const _nextIcon = PhosphorIconsRegular.caretRight;
 
   _Band _band(CycleEngine e, PeriodWindow? w, DateTime day) {
     if (_s.energyMode) {
@@ -167,19 +174,19 @@ class _CalendarScreenState extends State<CalendarScreen> {
         color: _roseSoft,
         borderRadius: BorderRadius.circular(12),
       ),
-      child: Row(children: [seg('Month', false), seg('Year', true)]),
+      child: Row(children: [seg(_l.calMonth, false), seg(_l.calYear, true)]),
     );
   }
 
   Widget _monthHeader() {
-    final title = DateFormat('MMMM yyyy').format(_focused);
+    final title = DateFormat.yMMMM().format(_focused);
     return Padding(
       padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
       child: Row(
         children: [
           LumaIconButton(
-            icon: PhosphorIconsRegular.caretLeft,
-            semanticLabel: 'Previous month',
+            icon: _prevIcon,
+            semanticLabel: _l.calPrevMonth,
             onPressed: _focused.year == 2020 && _focused.month == 1
                 ? null
                 : () => setState(
@@ -199,8 +206,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
             ),
           ),
           LumaIconButton(
-            icon: PhosphorIconsRegular.caretRight,
-            semanticLabel: 'Next month',
+            icon: _nextIcon,
+            semanticLabel: _l.calNextMonth,
             onPressed:
                 DateTime(_focused.year, _focused.month + 1).isAfter(
                   _periodDraft != null
@@ -229,8 +236,10 @@ class _CalendarScreenState extends State<CalendarScreen> {
         final future = dateOnly(day).isAfter(today);
         return Semantics(
           key: ValueKey('period-edit-${dateKey(day)}'),
-          label:
-              '${DateFormat('EEEE d MMMM yyyy').format(day)}${future ? ', unavailable' : ''}',
+          label: [
+            DateFormat.yMMMMEEEEd().format(day),
+            if (future) _l.calSemUnavailable,
+          ].join(_l.calSemSeparator),
           checked: checked,
           enabled: !future && !_savingPeriod,
           button: true,
@@ -279,7 +288,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
         );
       }
       final band = _band(e, w, day);
-      final col = day.weekday - 1; // Monday first
+      // Monday first. Capsules join within a week row only; in RTL the row
+      // is mirrored, which the painter handles (start/end, not left/right).
+      final col = day.weekday - 1;
       final prev = col == 0 ? _Band.none : _band(e, w, addDays(day, -1));
       final next = col == 6 ? _Band.none : _band(e, w, addDays(day, 1));
       bool joins(_Band a, _Band b) =>
@@ -289,8 +300,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
       return _DayCell(
         day: day,
         band: band,
-        joinLeft: band != _Band.none && joins(band, prev),
-        joinRight: band != _Band.none && joins(band, next),
+        joinStart: band != _Band.none && joins(band, prev),
+        joinEnd: band != _Band.none && joins(band, next),
         isToday: isSameDay(day, today),
         isSelected: isSameDay(day, _selected),
         hasLog: _s.logFor(day) != null,
@@ -318,8 +329,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
           color: _body,
           fontWeight: FontWeight.w600,
         ),
-        dowTextFormatter: (d, locale) =>
-            DateFormat.E(locale).format(d).substring(0, 1),
+        // The locale's narrow weekday (M, L, ن…), never a cut-off word.
+        dowTextFormatter: (d, _) => DateFormat('EEEEE').format(d),
       ),
       calendarStyle: const CalendarStyle(cellMargin: EdgeInsets.zero),
       onPageChanged: (d) => setState(() => _focused = d),
@@ -354,10 +365,10 @@ class _CalendarScreenState extends State<CalendarScreen> {
         Row(
           children: [
             Tooltip(
-              message: 'Previous year',
+              message: _l.calPrevYear,
               child: LumaIconButton(
-                icon: PhosphorIconsRegular.caretLeft,
-                semanticLabel: 'Previous year',
+                icon: _prevIcon,
+                semanticLabel: _l.calPrevYear,
                 onPressed: year > 2020
                     ? () => setState(() => _focused = DateTime(year - 1))
                     : null,
@@ -371,10 +382,10 @@ class _CalendarScreenState extends State<CalendarScreen> {
               ),
             ),
             Tooltip(
-              message: 'Next year',
+              message: _l.calNextYear,
               child: LumaIconButton(
-                icon: PhosphorIconsRegular.caretRight,
-                semanticLabel: 'Next year',
+                icon: _nextIcon,
+                semanticLabel: _l.calNextYear,
                 onPressed: year < last.year
                     ? () => setState(() => _focused = DateTime(year + 1))
                     : null,
@@ -400,7 +411,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                   return Opacity(
                     opacity: enabled ? 1 : 0.4,
                     child: LumaPressable(
-                      semanticLabel: DateFormat('MMMM yyyy').format(date),
+                      semanticLabel: DateFormat.yMMMM().format(date),
                       pressedScale: 0.95,
                       onPressed: enabled
                           ? () => setState(() {
@@ -423,6 +434,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                           children: [
                             Text(
                               DateFormat.MMM().format(date),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                               style: AppText.label.copyWith(
                                 color: _title,
                                 fontWeight: FontWeight.w600,
@@ -469,12 +482,13 @@ class _CalendarScreenState extends State<CalendarScreen> {
         ),
       ],
     );
+    final l = _l;
     final items = [
-      item(_Band.period, 'Period'),
-      item(_Band.predicted, 'Predicted period'),
-      item(_Band.fertile, 'Fertile window (estimate)'),
-      item(_Band.ovulation, 'Ovulation (estimate)'),
-      if (showPossible) item(_Band.possible, 'May start (wide window)'),
+      item(_Band.period, l.phasePeriod),
+      item(_Band.predicted, l.calLegendPredicted),
+      item(_Band.fertile, l.phaseFertile),
+      item(_Band.ovulation, l.phaseOvulation),
+      if (showPossible) item(_Band.possible, l.calLegendPossible),
     ];
     return LayoutBuilder(
       builder: (context, c) {
@@ -491,6 +505,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
   // Selected day -----------------------------------------------------------
 
   Widget _dayCard(DateTime today) {
+    final l = _l;
     final e = _s.engine;
     final log = _s.logFor(_selected);
     final starts = _s.periodStarts.where((s) => !s.isAfter(_selected));
@@ -501,32 +516,35 @@ class _CalendarScreenState extends State<CalendarScreen> {
     final phase = _s.energyMode || future ? null : e.phase(_selected);
     final type = _s.energyMode ? DayType.none : e.typeOf(_selected);
     final estimateNote = switch (type) {
-      DayType.predictedPeriod => 'Predicted period (estimate)',
-      DayType.fertile => 'Fertile window (estimate)',
-      DayType.ovulation => 'Ovulation (estimate)',
+      DayType.predictedPeriod => l.calPredictedEst,
+      DayType.fertile => l.phaseFertile,
+      DayType.ovulation => l.phaseOvulation,
       _ => null,
     };
     final entries = <(IconData, String)>[
       if (_s.isPeriodStart(_selected))
-        (PhosphorIconsFill.drop, 'Period started'),
+        (PhosphorIconsFill.drop, l.calPeriodStarted),
       if ((log?.flow ?? 0) > 0)
-        (PhosphorIconsRegular.drop, 'Flow: ${flowLabels[log!.flow]}'),
+        (
+          PhosphorIconsRegular.drop,
+          l.calFlow(flowLabel(l, flowLabels[log!.flow])),
+        ),
       for (final m in log?.moods ?? const <String>{})
-        (PhosphorIconsRegular.smiley, moodLabel(m)),
+        (PhosphorIconsRegular.smiley, moodLabel(l, m)),
       for (final s in log?.symptoms ?? const <String>{})
-        (PhosphorIconsRegular.bandaids, s),
+        (PhosphorIconsRegular.bandaids, symptomLabel(l, s)),
       if (log?.ovulationTest != null)
         (
           PhosphorIconsRegular.testTube,
-          'Ovulation test: ${log!.ovulationTest}',
+          l.calOvulationTest(testLabel(l, log!.ovulationTest!)),
         ),
       if (log?.pregnancyTest != null)
         (
           PhosphorIconsRegular.testTube,
-          'Pregnancy test: ${log!.pregnancyTest}',
+          l.calPregnancyTest(testLabel(l, log!.pregnancyTest!)),
         ),
       if ((log?.water ?? 0) > 0)
-        (PhosphorIconsRegular.drop, '${log!.water} glasses of water'),
+        (PhosphorIconsRegular.drop, l.calWater(log!.water)),
       if (log?.weightKg != null)
         (
           PhosphorIconsRegular.scales,
@@ -567,8 +585,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                     children: [
                       Text(
                         isToday
-                            ? 'Today'
-                            : DateFormat('EEE, MMMM d').format(_selected),
+                            ? l.commonToday
+                            : DateFormat.MMMMEEEEd().format(_selected),
                         style: AppText.title.copyWith(color: _title),
                       ),
                       if (cycleDay != null || isToday)
@@ -576,9 +594,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                           padding: const EdgeInsets.only(top: 2),
                           child: Text(
                             [
-                              if (isToday)
-                                DateFormat('EEE d MMM').format(_selected),
-                              if (cycleDay != null) 'Cycle day $cycleDay',
+                              if (isToday) DateFormat.MMMEd().format(_selected),
+                              if (cycleDay != null) l.calCycleDay(cycleDay),
                             ].join(' · '),
                             style: AppText.bodySmall.copyWith(color: _body),
                           ),
@@ -586,7 +603,15 @@ class _CalendarScreenState extends State<CalendarScreen> {
                     ],
                   ),
                 ),
-                if (phase != null) PhaseBadge(phase: phase),
+                if (phase != null) ...[
+                  const SizedBox(width: 8),
+                  // Long names ("Fruchtbares Fenster (Schätzung)") wrap
+                  // inside the pill instead of squeezing the date line.
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 150),
+                    child: PhaseBadge(phase: phase),
+                  ),
+                ],
               ],
             ),
             if (estimateNote != null && phase == null) ...[
@@ -600,9 +625,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
             const SizedBox(height: 12),
             if (entries.isEmpty && note.isEmpty)
               Text(
-                future
-                    ? 'You can log this day when it comes.'
-                    : 'No symptoms or activities logged.',
+                future ? l.calFutureEmpty : l.calNothingLogged,
                 style: AppText.bodySmall.copyWith(color: _body),
               )
             else ...[
@@ -631,8 +654,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
               const SizedBox(height: 14),
               LumaButton(
                 label: entries.isEmpty && note.isEmpty
-                    ? 'Log this day'
-                    : 'Edit this day',
+                    ? l.calLogDay
+                    : l.calEditDay,
                 arrow: false,
                 onPressed: () => showDaySheet(context, _s, _selected),
               ),
@@ -689,10 +712,10 @@ class _CalendarScreenState extends State<CalendarScreen> {
     );
     return Row(
       children: [
-        tile('Period days logged', '$periodDays', PhosphorIconsFill.drop),
+        tile(_l.calStatPeriodDays, '$periodDays', PhosphorIconsFill.drop),
         const SizedBox(width: 12),
         tile(
-          'Cycles tracked',
+          _l.calStatCycles,
           '${e.cycleLengths.length}',
           PhosphorIconsRegular.arrowsClockwise,
         ),
@@ -702,6 +725,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l = _l;
     final today = dateOnly(DateTime.now());
     final noData = _s.periodStarts.isEmpty;
     final w = _s.goal == 'Follow my pregnancy' ? null : _s.engine.nextWindow;
@@ -723,13 +747,13 @@ class _CalendarScreenState extends State<CalendarScreen> {
               child: Semantics(
                 header: true,
                 child: Text(
-                  'Calendar',
+                  l.shellCalendar,
                   style: AppText.headline.copyWith(color: _title),
                 ),
               ),
             ),
             LumaPressable(
-              semanticLabel: 'Go to today',
+              semanticLabel: l.calGoToday,
               onPressed: () => setState(() {
                 HapticFeedback.selectionClick();
                 _focused = _selected = today;
@@ -742,7 +766,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                 ),
                 decoration: lumaFrost(radius: 20),
                 child: Text(
-                  'Today',
+                  l.commonToday,
                   style: AppText.label.copyWith(
                     color: _wine,
                     fontWeight: FontWeight.w700,
@@ -757,7 +781,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
         if (_periodDraft == null && noData && !_s.energyMode) ...[
           const SizedBox(height: AppSpacing.md),
           Container(
-            padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 8, 12),
             decoration: lumaFrost(radius: 20),
             child: Row(
               children: [
@@ -765,17 +789,17 @@ class _CalendarScreenState extends State<CalendarScreen> {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    'Log your last period to see predictions.',
+                    l.calNoDataBanner,
                     style: AppText.bodySmall.copyWith(color: _title),
                   ),
                 ),
                 LumaPressable(
-                  semanticLabel: 'Log period start',
+                  semanticLabel: l.todayLogPeriodStart,
                   onPressed: () => pickPeriodStart(context, _s),
                   child: Padding(
                     padding: const EdgeInsets.all(8),
                     child: Text(
-                      'Log period start',
+                      l.todayLogPeriodStart,
                       style: AppText.label.copyWith(
                         color: _rose,
                         fontWeight: FontWeight.w700,
@@ -795,9 +819,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
             children: [
               if (!_yearView && _periodDraft == null)
                 Align(
-                  alignment: Alignment.centerRight,
+                  alignment: AlignmentDirectional.centerEnd,
                   child: LumaButton.text(
-                    label: 'Edit period',
+                    label: l.todayEditPeriod,
                     onPressed: _editPeriod,
                   ),
                 ),
@@ -816,24 +840,24 @@ class _CalendarScreenState extends State<CalendarScreen> {
               if (_periodDraft != null) ...[
                 const SizedBox(height: 12),
                 Text(
-                  'Tap the days you had your period.',
+                  l.calTapDays,
                   textAlign: TextAlign.center,
                   style: AppText.bodySmall.copyWith(color: _body),
                 ),
                 const SizedBox(height: 5),
                 Text(
-                  '${_periodDraft!.length} ${_periodDraft!.length == 1 ? 'day' : 'days'} selected',
+                  l.calDaysSelected(_periodDraft!.length),
                   textAlign: TextAlign.center,
                   style: AppText.caption.copyWith(color: _body),
                 ),
                 const SizedBox(height: 14),
                 LumaButton(
-                  label: _savingPeriod ? 'Saving…' : 'Done',
+                  label: _savingPeriod ? l.calSaving : l.commonDone,
                   arrow: false,
                   onPressed: _savingPeriod ? null : _savePeriod,
                 ),
                 LumaButton.text(
-                  label: 'Cancel',
+                  label: l.commonCancel,
                   onPressed: _savingPeriod
                       ? null
                       : () => setState(() => _periodDraft = null),
@@ -862,7 +886,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
         ],
         if (_periodDraft == null)
           Text(
-            "Tap a day to edit it. Future days can't be logged yet.",
+            l.calFooterHint,
             textAlign: TextAlign.center,
             style: AppText.caption.copyWith(color: _body),
           ),
@@ -882,7 +906,7 @@ class _Chip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(9, 5, 11, 5),
+      padding: const EdgeInsetsDirectional.fromSTEB(9, 5, 11, 5),
       decoration: BoxDecoration(
         color: soft ? _lilac : _roseSoft,
         borderRadius: AppRadii.pillBorder,
@@ -892,11 +916,13 @@ class _Chip extends StatelessWidget {
         children: [
           Icon(icon, size: 13, color: soft ? _iris : _wine),
           const SizedBox(width: 5),
-          Text(
-            label,
-            style: AppText.caption.copyWith(
-              color: _title,
-              fontWeight: FontWeight.w600,
+          Flexible(
+            child: Text(
+              label,
+              style: AppText.caption.copyWith(
+                color: _title,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],
@@ -911,8 +937,8 @@ class _DayCell extends StatelessWidget {
   const _DayCell({
     required this.day,
     required this.band,
-    required this.joinLeft,
-    required this.joinRight,
+    required this.joinStart,
+    required this.joinEnd,
     required this.isToday,
     required this.isSelected,
     required this.hasLog,
@@ -921,8 +947,10 @@ class _DayCell extends StatelessWidget {
 
   final DateTime day;
   final _Band band;
-  final bool joinLeft;
-  final bool joinRight;
+
+  /// Joins the day before / after (in reading order) in the same week row.
+  final bool joinStart;
+  final bool joinEnd;
   final bool isToday;
   final bool isSelected;
   final bool hasLog;
@@ -937,28 +965,34 @@ class _DayCell extends StatelessWidget {
       _ => _title,
     };
     final color = isSelected ? Colors.white : onBand;
-    final label = switch (band) {
-      _Band.period => ', logged period',
-      _Band.predicted => ', predicted period',
-      _Band.possible => ', period may start',
-      _Band.fertile => ', estimated fertile window',
-      _Band.ovulation => ', estimated ovulation',
-      _Band.none => '',
+    final l = l10nOf(context);
+    final bandWords = switch (band) {
+      _Band.period => l.calSemLogged,
+      _Band.predicted => l.calSemPredicted,
+      _Band.possible => l.calSemPossible,
+      _Band.fertile => l.calSemFertile,
+      _Band.ovulation => l.calSemOvulation,
+      _Band.none => null,
     };
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     return Semantics(
       button: true,
       selected: isSelected,
-      label:
-          '${DateFormat('EEEE d MMMM').format(day)}$label'
-          '${isToday ? ', today' : ''}${hasLog ? ', has a log' : ''}',
+      label: [
+        DateFormat.MMMMEEEEd().format(day),
+        ?bandWords,
+        if (isToday) l.calSemToday,
+        if (hasLog) l.calSemHasLog,
+      ].join(l.calSemSeparator),
       excludeSemantics: true,
       child: Opacity(
         opacity: outside ? 0.35 : 1,
         child: CustomPaint(
           painter: _BandPainter(
             band: band,
-            joinLeft: joinLeft,
-            joinRight: joinRight,
+            // The week row is mirrored in RTL: the next day sits on the left.
+            joinLeft: rtl ? joinEnd : joinStart,
+            joinRight: rtl ? joinStart : joinEnd,
           ),
           child: Center(
             child: AnimatedContainer(
@@ -1043,9 +1077,8 @@ class _BandPainter extends CustomPainter {
         c,
         18,
         Paint()
-          ..shader = const RadialGradient(
-            colors: [Color(0xFFB394DB), _iris],
-          ).createShader(Rect.fromCircle(center: c, radius: 18)),
+          ..shader = const RadialGradient(colors: [Color(0xFFB394DB), _iris])
+              .createShader(Rect.fromCircle(center: c, radius: 18)),
       );
       return;
     }

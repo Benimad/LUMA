@@ -1,0 +1,3887 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_ar.dart';
+import 'app_localizations_de.dart';
+import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_it.dart';
+import 'app_localizations_nb.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'generated/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
+    Locale('de'),
+    Locale('en'),
+    Locale('es'),
+    Locale('fr'),
+    Locale('it'),
+    Locale('nb'),
+  ];
+
+  /// No description provided for @advTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily advice'**
+  String get advTitle;
+
+  /// No description provided for @advSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Short, plain reads about your cycle and your body.'**
+  String get advSubtitle;
+
+  /// No description provided for @advSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search articles'**
+  String get advSearchHint;
+
+  /// No description provided for @advClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get advClearSearch;
+
+  /// No description provided for @advAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get advAll;
+
+  /// No description provided for @advSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get advSaved;
+
+  /// No description provided for @advGettingStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting started'**
+  String get advGettingStarted;
+
+  /// No description provided for @advSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get advSeeAll;
+
+  /// No description provided for @advSeeAllIn.
+  ///
+  /// In en, this message translates to:
+  /// **'See all in {section}'**
+  String advSeeAllIn(String section);
+
+  /// No description provided for @advFeatured.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured · {category}'**
+  String advFeatured(String category);
+
+  /// No description provided for @advFeaturedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured: {title}'**
+  String advFeaturedLabel(String title);
+
+  /// No description provided for @advRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get advRead;
+
+  /// No description provided for @advReadingTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, other{{minutes} min read}}'**
+  String advReadingTime(int minutes);
+
+  /// No description provided for @advReadingTimeLong.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, =1{1 minute read} other{{minutes} minute read}}'**
+  String advReadingTimeLong(int minutes);
+
+  /// No description provided for @advArticleCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 article} other{{count} articles}}'**
+  String advArticleCount(int count);
+
+  /// No description provided for @advNoMatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No articles match \"{query}\".'**
+  String advNoMatchTitle(String query);
+
+  /// No description provided for @advNoMatchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another word, like cramps, sleep or ovulation.'**
+  String get advNoMatchHint;
+
+  /// No description provided for @advSavedEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing saved yet.'**
+  String get advSavedEmptyTitle;
+
+  /// No description provided for @advSavedEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the bookmark at the top of any article to keep it here for later.'**
+  String get advSavedEmptyHint;
+
+  /// No description provided for @advSaveArticle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save article'**
+  String get advSaveArticle;
+
+  /// No description provided for @advRemoveSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from saved'**
+  String get advRemoveSaved;
+
+  /// No description provided for @advDoctorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When to see a doctor'**
+  String get advDoctorTitle;
+
+  /// No description provided for @advSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources'**
+  String get advSources;
+
+  /// No description provided for @advEducationNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Education only, not medical advice. If something worries you, talk to a doctor or nurse.'**
+  String get advEducationNote;
+
+  /// No description provided for @advKeepReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep reading'**
+  String get advKeepReading;
+
+  /// No description provided for @advCatCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cycle'**
+  String get advCatCycle;
+
+  /// No description provided for @advCatPeriods.
+  ///
+  /// In en, this message translates to:
+  /// **'Periods'**
+  String get advCatPeriods;
+
+  /// No description provided for @advCatSymptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptoms & body'**
+  String get advCatSymptoms;
+
+  /// No description provided for @advCatFertility.
+  ///
+  /// In en, this message translates to:
+  /// **'Fertility & trying'**
+  String get advCatFertility;
+
+  /// No description provided for @advCatPregnancy.
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnancy basics'**
+  String get advCatPregnancy;
+
+  /// No description provided for @advCatMind.
+  ///
+  /// In en, this message translates to:
+  /// **'Mind & mood'**
+  String get advCatMind;
+
+  /// No description provided for @advCatNutrition.
+  ///
+  /// In en, this message translates to:
+  /// **'Nutrition & movement'**
+  String get advCatNutrition;
+
+  /// No description provided for @advCatApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Using LUMA'**
+  String get advCatApp;
+
+  /// No description provided for @appName.
+  ///
+  /// In en, this message translates to:
+  /// **'LUMA'**
+  String get appName;
+
+  /// No description provided for @commonContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get commonContinue;
+
+  /// No description provided for @commonDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get commonDone;
+
+  /// No description provided for @commonCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get commonCancel;
+
+  /// No description provided for @commonSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get commonSave;
+
+  /// No description provided for @commonBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get commonBack;
+
+  /// No description provided for @commonClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get commonClose;
+
+  /// No description provided for @commonSkipForNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get commonSkipForNow;
+
+  /// No description provided for @commonGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get commonGotIt;
+
+  /// No description provided for @commonTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again.'**
+  String get commonTryAgain;
+
+  /// No description provided for @commonToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get commonToday;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsLanguageSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone language'**
+  String get settingsLanguageSystem;
+
+  /// No description provided for @settingsLanguageSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your language'**
+  String get settingsLanguageSheetTitle;
+
+  /// No description provided for @settingsLanguageSystemHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Follows your phone: {language}'**
+  String settingsLanguageSystemHint(String language);
+
+  /// No description provided for @logPrevDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous day'**
+  String get logPrevDay;
+
+  /// No description provided for @logNextDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Next day'**
+  String get logNextDay;
+
+  /// No description provided for @logCycleDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle day {day}'**
+  String logCycleDay(int day);
+
+  /// No description provided for @logSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search symptoms, mood, tests…'**
+  String get logSearchHint;
+
+  /// No description provided for @logSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get logSearchClear;
+
+  /// No description provided for @logNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches “{query}”. Try another word.'**
+  String logNoMatch(String query);
+
+  /// No description provided for @logCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get logCategories;
+
+  /// No description provided for @logEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get logEdit;
+
+  /// No description provided for @logEditCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit categories'**
+  String get logEditCategories;
+
+  /// No description provided for @logSaveDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Save day'**
+  String get logSaveDay;
+
+  /// No description provided for @logSavedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved for today.'**
+  String get logSavedToday;
+
+  /// No description provided for @logSavedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved for {date}.'**
+  String logSavedOn(String date);
+
+  /// No description provided for @logSaveDayError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save this day. Try again.'**
+  String get logSaveDayError;
+
+  /// No description provided for @logSaveStorageError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save. Your phone may be out of storage. Free some space and try again.'**
+  String get logSaveStorageError;
+
+  /// No description provided for @logCatPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get logCatPeriod;
+
+  /// No description provided for @logCatMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood'**
+  String get logCatMood;
+
+  /// No description provided for @logCatSymptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptoms'**
+  String get logCatSymptoms;
+
+  /// No description provided for @logCatDischarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Vaginal discharge'**
+  String get logCatDischarge;
+
+  /// No description provided for @logCatSex.
+  ///
+  /// In en, this message translates to:
+  /// **'Sex and sex drive'**
+  String get logCatSex;
+
+  /// No description provided for @logCatActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Physical activity'**
+  String get logCatActivity;
+
+  /// No description provided for @logCatTests.
+  ///
+  /// In en, this message translates to:
+  /// **'Tests'**
+  String get logCatTests;
+
+  /// No description provided for @logCatPills.
+  ///
+  /// In en, this message translates to:
+  /// **'Pills'**
+  String get logCatPills;
+
+  /// No description provided for @logCatWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get logCatWater;
+
+  /// No description provided for @logCatWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get logCatWeight;
+
+  /// No description provided for @logCatTemperature.
+  ///
+  /// In en, this message translates to:
+  /// **'Basal temperature'**
+  String get logCatTemperature;
+
+  /// No description provided for @logCatNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get logCatNotes;
+
+  /// No description provided for @logKwPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'flow started bleeding'**
+  String get logKwPeriod;
+
+  /// No description provided for @logKwWater.
+  ///
+  /// In en, this message translates to:
+  /// **'drink glasses'**
+  String get logKwWater;
+
+  /// No description provided for @logKwWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'kg lb'**
+  String get logKwWeight;
+
+  /// No description provided for @logKwTemperature.
+  ///
+  /// In en, this message translates to:
+  /// **'body temperature'**
+  String get logKwTemperature;
+
+  /// No description provided for @logKwTests.
+  ///
+  /// In en, this message translates to:
+  /// **'ovulation pregnancy test'**
+  String get logKwTests;
+
+  /// No description provided for @logKwPills.
+  ///
+  /// In en, this message translates to:
+  /// **'add pill birth control'**
+  String get logKwPills;
+
+  /// No description provided for @logPeriodStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Period started this day'**
+  String get logPeriodStarted;
+
+  /// No description provided for @logOvulationTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Ovulation test result'**
+  String get logOvulationTest;
+
+  /// No description provided for @logPregnancyTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnancy test result'**
+  String get logPregnancyTest;
+
+  /// No description provided for @logWaterServing.
+  ///
+  /// In en, this message translates to:
+  /// **'1 glass = 250 ml'**
+  String get logWaterServing;
+
+  /// No description provided for @logWaterLess.
+  ///
+  /// In en, this message translates to:
+  /// **'One glass less'**
+  String get logWaterLess;
+
+  /// No description provided for @logWaterMore.
+  ///
+  /// In en, this message translates to:
+  /// **'One glass more'**
+  String get logWaterMore;
+
+  /// No description provided for @logWaterGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'{goal, plural, =1{/ 1 glass} other{/ {goal} glasses}}'**
+  String logWaterGoal(int goal);
+
+  /// No description provided for @logWaterValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{goal, plural, =1{{count} of 1 glass} other{{count} of {goal} glasses}}'**
+  String logWaterValue(int count, int goal);
+
+  /// No description provided for @logWeightPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your weight'**
+  String get logWeightPrompt;
+
+  /// No description provided for @logWeightPicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Your weight'**
+  String get logWeightPicker;
+
+  /// No description provided for @logTempPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your temperature'**
+  String get logTempPrompt;
+
+  /// No description provided for @logClearWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear weight'**
+  String get logClearWeight;
+
+  /// No description provided for @logEditWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit weight'**
+  String get logEditWeight;
+
+  /// No description provided for @logClearTemp.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear basal temperature'**
+  String get logClearTemp;
+
+  /// No description provided for @logEditTemp.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit basal temperature'**
+  String get logEditTemp;
+
+  /// No description provided for @logUnitKg.
+  ///
+  /// In en, this message translates to:
+  /// **'kg'**
+  String get logUnitKg;
+
+  /// No description provided for @logUnitLb.
+  ///
+  /// In en, this message translates to:
+  /// **'lb'**
+  String get logUnitLb;
+
+  /// No description provided for @logBirthControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth control pill'**
+  String get logBirthControl;
+
+  /// No description provided for @logOtherPills.
+  ///
+  /// In en, this message translates to:
+  /// **'Other pills'**
+  String get logOtherPills;
+
+  /// No description provided for @logAddPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Add pill'**
+  String get logAddPill;
+
+  /// No description provided for @logEditPills.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit pills'**
+  String get logEditPills;
+
+  /// No description provided for @logNotesHintToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything else about today?'**
+  String get logNotesHintToday;
+
+  /// No description provided for @logNotesHintDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything else about this day?'**
+  String get logNotesHintDay;
+
+  /// No description provided for @logLayoutHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to reorder. Turn off what you don’t track.'**
+  String get logLayoutHint;
+
+  /// No description provided for @logReorder.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder {category}'**
+  String logReorder(String category);
+
+  /// No description provided for @logAlwaysOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Always on'**
+  String get logAlwaysOn;
+
+  /// No description provided for @logShowCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Show {category}'**
+  String logShowCategory(String category);
+
+  /// No description provided for @logResetDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to default'**
+  String get logResetDefault;
+
+  /// No description provided for @logPillsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Vitamins, iron, pain relief… Add the ones you take, then tick them in your log.'**
+  String get logPillsHint;
+
+  /// No description provided for @logPillName.
+  ///
+  /// In en, this message translates to:
+  /// **'Pill name'**
+  String get logPillName;
+
+  /// No description provided for @logPillDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'This pill is already in your list.'**
+  String get logPillDuplicate;
+
+  /// No description provided for @logNoPills.
+  ///
+  /// In en, this message translates to:
+  /// **'No pills yet.'**
+  String get logNoPills;
+
+  /// No description provided for @logRemovePill.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {pill}'**
+  String logRemovePill(String pill);
+
+  /// No description provided for @lblMoodCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm'**
+  String get lblMoodCalm;
+
+  /// No description provided for @lblMoodHappy.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy'**
+  String get lblMoodHappy;
+
+  /// No description provided for @lblMoodEnergetic.
+  ///
+  /// In en, this message translates to:
+  /// **'Energetic'**
+  String get lblMoodEnergetic;
+
+  /// No description provided for @lblMoodLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get lblMoodLow;
+
+  /// No description provided for @lblMoodIrritable.
+  ///
+  /// In en, this message translates to:
+  /// **'Irritable'**
+  String get lblMoodIrritable;
+
+  /// No description provided for @lblMoodAnxious.
+  ///
+  /// In en, this message translates to:
+  /// **'Anxious'**
+  String get lblMoodAnxious;
+
+  /// No description provided for @lblMoodSensitive.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensitive'**
+  String get lblMoodSensitive;
+
+  /// No description provided for @lblMoodSwings.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood swings'**
+  String get lblMoodSwings;
+
+  /// No description provided for @lblSymNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is fine'**
+  String get lblSymNone;
+
+  /// No description provided for @lblSymCramps.
+  ///
+  /// In en, this message translates to:
+  /// **'Cramps'**
+  String get lblSymCramps;
+
+  /// No description provided for @lblSymHeadache.
+  ///
+  /// In en, this message translates to:
+  /// **'Headache'**
+  String get lblSymHeadache;
+
+  /// No description provided for @lblSymBloating.
+  ///
+  /// In en, this message translates to:
+  /// **'Bloating'**
+  String get lblSymBloating;
+
+  /// No description provided for @lblSymFatigue.
+  ///
+  /// In en, this message translates to:
+  /// **'Fatigue'**
+  String get lblSymFatigue;
+
+  /// No description provided for @lblSymAcne.
+  ///
+  /// In en, this message translates to:
+  /// **'Acne'**
+  String get lblSymAcne;
+
+  /// No description provided for @lblSymBackPain.
+  ///
+  /// In en, this message translates to:
+  /// **'Back pain'**
+  String get lblSymBackPain;
+
+  /// No description provided for @lblSymNausea.
+  ///
+  /// In en, this message translates to:
+  /// **'Nausea'**
+  String get lblSymNausea;
+
+  /// No description provided for @lblSymCravings.
+  ///
+  /// In en, this message translates to:
+  /// **'Cravings'**
+  String get lblSymCravings;
+
+  /// No description provided for @lblSymTenderBreasts.
+  ///
+  /// In en, this message translates to:
+  /// **'Tender breasts'**
+  String get lblSymTenderBreasts;
+
+  /// No description provided for @lblSymAbdominalPain.
+  ///
+  /// In en, this message translates to:
+  /// **'Abdominal pain'**
+  String get lblSymAbdominalPain;
+
+  /// No description provided for @lblSymInsomnia.
+  ///
+  /// In en, this message translates to:
+  /// **'Insomnia'**
+  String get lblSymInsomnia;
+
+  /// No description provided for @lblSymDizziness.
+  ///
+  /// In en, this message translates to:
+  /// **'Dizziness'**
+  String get lblSymDizziness;
+
+  /// No description provided for @lblSymDiarrhea.
+  ///
+  /// In en, this message translates to:
+  /// **'Diarrhea'**
+  String get lblSymDiarrhea;
+
+  /// No description provided for @lblSymConstipation.
+  ///
+  /// In en, this message translates to:
+  /// **'Constipation'**
+  String get lblSymConstipation;
+
+  /// No description provided for @lblSymJointPain.
+  ///
+  /// In en, this message translates to:
+  /// **'Joint pain'**
+  String get lblSymJointPain;
+
+  /// No description provided for @lblFlowNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get lblFlowNone;
+
+  /// No description provided for @lblFlowLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get lblFlowLight;
+
+  /// No description provided for @lblFlowMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get lblFlowMedium;
+
+  /// No description provided for @lblFlowHeavy.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy'**
+  String get lblFlowHeavy;
+
+  /// No description provided for @lblDisNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No discharge'**
+  String get lblDisNone;
+
+  /// No description provided for @lblDisCreamy.
+  ///
+  /// In en, this message translates to:
+  /// **'Creamy'**
+  String get lblDisCreamy;
+
+  /// No description provided for @lblDisWatery.
+  ///
+  /// In en, this message translates to:
+  /// **'Watery'**
+  String get lblDisWatery;
+
+  /// No description provided for @lblDisSticky.
+  ///
+  /// In en, this message translates to:
+  /// **'Sticky'**
+  String get lblDisSticky;
+
+  /// No description provided for @lblDisEggWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'Egg white'**
+  String get lblDisEggWhite;
+
+  /// No description provided for @lblDisSpotting.
+  ///
+  /// In en, this message translates to:
+  /// **'Spotting'**
+  String get lblDisSpotting;
+
+  /// No description provided for @lblDisUnusual.
+  ///
+  /// In en, this message translates to:
+  /// **'Unusual'**
+  String get lblDisUnusual;
+
+  /// No description provided for @lblSexNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Didn’t have sex'**
+  String get lblSexNone;
+
+  /// No description provided for @lblSexProtected.
+  ///
+  /// In en, this message translates to:
+  /// **'Protected sex'**
+  String get lblSexProtected;
+
+  /// No description provided for @lblSexUnprotected.
+  ///
+  /// In en, this message translates to:
+  /// **'Unprotected sex'**
+  String get lblSexUnprotected;
+
+  /// No description provided for @lblSexMasturbation.
+  ///
+  /// In en, this message translates to:
+  /// **'Masturbation'**
+  String get lblSexMasturbation;
+
+  /// No description provided for @lblSexHighDrive.
+  ///
+  /// In en, this message translates to:
+  /// **'High sex drive'**
+  String get lblSexHighDrive;
+
+  /// No description provided for @lblSexNeutralDrive.
+  ///
+  /// In en, this message translates to:
+  /// **'Neutral sex drive'**
+  String get lblSexNeutralDrive;
+
+  /// No description provided for @lblSexLowDrive.
+  ///
+  /// In en, this message translates to:
+  /// **'Low sex drive'**
+  String get lblSexLowDrive;
+
+  /// No description provided for @lblActNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Didn’t exercise'**
+  String get lblActNone;
+
+  /// No description provided for @lblActWalking.
+  ///
+  /// In en, this message translates to:
+  /// **'Walking'**
+  String get lblActWalking;
+
+  /// No description provided for @lblActYoga.
+  ///
+  /// In en, this message translates to:
+  /// **'Yoga'**
+  String get lblActYoga;
+
+  /// No description provided for @lblActGym.
+  ///
+  /// In en, this message translates to:
+  /// **'Gym'**
+  String get lblActGym;
+
+  /// No description provided for @lblActRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get lblActRunning;
+
+  /// No description provided for @lblActCycling.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycling'**
+  String get lblActCycling;
+
+  /// No description provided for @lblActSwimming.
+  ///
+  /// In en, this message translates to:
+  /// **'Swimming'**
+  String get lblActSwimming;
+
+  /// No description provided for @lblActDancing.
+  ///
+  /// In en, this message translates to:
+  /// **'Dancing'**
+  String get lblActDancing;
+
+  /// No description provided for @lblActTeamSports.
+  ///
+  /// In en, this message translates to:
+  /// **'Team sports'**
+  String get lblActTeamSports;
+
+  /// No description provided for @lblPillOnTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken on time'**
+  String get lblPillOnTime;
+
+  /// No description provided for @lblPillLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken late'**
+  String get lblPillLate;
+
+  /// No description provided for @lblPillMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get lblPillMissed;
+
+  /// No description provided for @lblTestPositive.
+  ///
+  /// In en, this message translates to:
+  /// **'Positive'**
+  String get lblTestPositive;
+
+  /// No description provided for @lblTestNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Negative'**
+  String get lblTestNegative;
+
+  /// No description provided for @lblTestUnclear.
+  ///
+  /// In en, this message translates to:
+  /// **'Unclear'**
+  String get lblTestUnclear;
+
+  /// No description provided for @lblTestFaintLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Faint line'**
+  String get lblTestFaintLine;
+
+  /// No description provided for @lblGoalTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Track my cycle'**
+  String get lblGoalTrack;
+
+  /// No description provided for @lblGoalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Understand my energy'**
+  String get lblGoalBody;
+
+  /// No description provided for @lblGoalTrying.
+  ///
+  /// In en, this message translates to:
+  /// **'Trying to conceive'**
+  String get lblGoalTrying;
+
+  /// No description provided for @lblGoalPregnancy.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow my pregnancy'**
+  String get lblGoalPregnancy;
+
+  /// No description provided for @lblHealthTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Track my cycle'**
+  String get lblHealthTrack;
+
+  /// No description provided for @lblHealthSymptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Understand my symptoms'**
+  String get lblHealthSymptoms;
+
+  /// No description provided for @lblHealthLearn.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn about my health'**
+  String get lblHealthLearn;
+
+  /// No description provided for @lblHealthPregnancy.
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnancy planning'**
+  String get lblHealthPregnancy;
+
+  /// No description provided for @lblFocusCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle Tracking'**
+  String get lblFocusCycle;
+
+  /// No description provided for @lblFocusSymptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptom Insights'**
+  String get lblFocusSymptoms;
+
+  /// No description provided for @lblFocusPregnancy.
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnancy Journey'**
+  String get lblFocusPregnancy;
+
+  /// No description provided for @lblPatternRegular.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular'**
+  String get lblPatternRegular;
+
+  /// No description provided for @lblPatternIrregular.
+  ///
+  /// In en, this message translates to:
+  /// **'Irregular'**
+  String get lblPatternIrregular;
+
+  /// No description provided for @lblPatternNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No periods right now'**
+  String get lblPatternNone;
+
+  /// No description provided for @onbGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started'**
+  String get onbGetStarted;
+
+  /// No description provided for @onbIAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree'**
+  String get onbIAgree;
+
+  /// No description provided for @onbGoToDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to My Dashboard'**
+  String get onbGoToDashboard;
+
+  /// No description provided for @onbSkipDontRemember.
+  ///
+  /// In en, this message translates to:
+  /// **'I don\'t remember'**
+  String get onbSkipDontRemember;
+
+  /// No description provided for @onbSkipNotSure.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m not sure'**
+  String get onbSkipNotSure;
+
+  /// No description provided for @onbSkipFeelGood.
+  ///
+  /// In en, this message translates to:
+  /// **'I feel good today'**
+  String get onbSkipFeelGood;
+
+  /// No description provided for @onbSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save your answers. Try again.'**
+  String get onbSaveError;
+
+  /// No description provided for @onbWelcomeTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Know your body.\nLove your journey.'**
+  String get onbWelcomeTagline;
+
+  /// No description provided for @onbWelcomeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Track your cycle, understand\nyour health, and feel your best.'**
+  String get onbWelcomeSubtitle;
+
+  /// No description provided for @onbPrivacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your body.\nYour data.'**
+  String get onbPrivacyTitle;
+
+  /// No description provided for @onbPrivacySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'LUMA is private by design.'**
+  String get onbPrivacySubtitle;
+
+  /// No description provided for @onbPrivacyFactPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your entries are saved on this phone.'**
+  String get onbPrivacyFactPhone;
+
+  /// No description provided for @onbPrivacyFactShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is shared unless you ask the assistant, and we ask you first.'**
+  String get onbPrivacyFactShare;
+
+  /// No description provided for @onbPrivacyFactDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete everything anytime in Settings.'**
+  String get onbPrivacyFactDelete;
+
+  /// No description provided for @onbPrivacyData.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree that LUMA processes my health data (periods, symptoms and notes) to run the app for me.'**
+  String get onbPrivacyData;
+
+  /// No description provided for @onbPrivacyEstimates.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand that predictions are estimates, not medical advice or a method of contraception.'**
+  String get onbPrivacyEstimates;
+
+  /// No description provided for @onbAcceptAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept all'**
+  String get onbAcceptAll;
+
+  /// No description provided for @onbNameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What should we\ncall you?'**
+  String get onbNameTitle;
+
+  /// No description provided for @onbNameSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. Your name stays inside the app.'**
+  String get onbNameSubtitle;
+
+  /// No description provided for @onbNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'First name or nickname'**
+  String get onbNameHint;
+
+  /// No description provided for @onbGreet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nice to meet you,\n{name}!'**
+  String onbGreet(String name);
+
+  /// No description provided for @onbFocusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you\nlike to focus on?'**
+  String get onbFocusTitle;
+
+  /// No description provided for @onbFocusSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You can always change this later.'**
+  String get onbFocusSubtitle;
+
+  /// No description provided for @onbFocusCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle\nTracking'**
+  String get onbFocusCycle;
+
+  /// No description provided for @onbFocusSymptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptom\nInsights'**
+  String get onbFocusSymptoms;
+
+  /// No description provided for @onbFocusPregnancy.
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnancy\nJourney'**
+  String get onbFocusPregnancy;
+
+  /// No description provided for @onbGoalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What are your\nhealth goals?'**
+  String get onbGoalsTitle;
+
+  /// No description provided for @onbGoalsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what matters to you.'**
+  String get onbGoalsSubtitle;
+
+  /// No description provided for @onbGoalTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Track my\ncycle'**
+  String get onbGoalTrack;
+
+  /// No description provided for @onbGoalSymptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Understand\nmy symptoms'**
+  String get onbGoalSymptoms;
+
+  /// No description provided for @onbGoalLearn.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn about\nmy health'**
+  String get onbGoalLearn;
+
+  /// No description provided for @onbGoalPregnancy.
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnancy\nplanning'**
+  String get onbGoalPregnancy;
+
+  /// No description provided for @onbFeelingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you feel\nabout trying?'**
+  String get onbFeelingTitle;
+
+  /// No description provided for @onbFeelingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Any answer is okay. It helps us\nchoose the right tone.'**
+  String get onbFeelingSubtitle;
+
+  /// No description provided for @onbFeelingExcited.
+  ///
+  /// In en, this message translates to:
+  /// **'Excited'**
+  String get onbFeelingExcited;
+
+  /// No description provided for @onbFeelingExcitedDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Lovely. We will show your fertile window estimates and explain each phase as you go.'**
+  String get onbFeelingExcitedDetail;
+
+  /// No description provided for @onbFeelingUnsure.
+  ///
+  /// In en, this message translates to:
+  /// **'A little unsure'**
+  String get onbFeelingUnsure;
+
+  /// No description provided for @onbFeelingUnsureDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'That is very common. We will keep things simple and explain what each day of your cycle means.'**
+  String get onbFeelingUnsureDetail;
+
+  /// No description provided for @onbFeelingWorried.
+  ///
+  /// In en, this message translates to:
+  /// **'Worried or stressed'**
+  String get onbFeelingWorried;
+
+  /// No description provided for @onbFeelingWorriedDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not alone. Stress is common when trying. LUMA keeps the focus on calm, clear information.'**
+  String get onbFeelingWorriedDetail;
+
+  /// No description provided for @onbFeelingMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'A mix of feelings'**
+  String get onbFeelingMixed;
+
+  /// No description provided for @onbFeelingMixedDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'All of it is valid. You can log how you feel each day and see how it changes with your cycle.'**
+  String get onbFeelingMixedDetail;
+
+  /// No description provided for @onbTimingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When would you\nlike to conceive?'**
+  String get onbTimingTitle;
+
+  /// No description provided for @onbTimingAsap.
+  ///
+  /// In en, this message translates to:
+  /// **'As soon as possible'**
+  String get onbTimingAsap;
+
+  /// No description provided for @onbTimingNoRush.
+  ///
+  /// In en, this message translates to:
+  /// **'No rush, just learning'**
+  String get onbTimingNoRush;
+
+  /// No description provided for @onbDurationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How long have\nyou been trying?'**
+  String get onbDurationTitle;
+
+  /// No description provided for @onbDurationStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'Just starting'**
+  String get onbDurationStarting;
+
+  /// No description provided for @onbDurationUnder3.
+  ///
+  /// In en, this message translates to:
+  /// **'Under 3 months'**
+  String get onbDurationUnder3;
+
+  /// No description provided for @onbDuration3to6.
+  ///
+  /// In en, this message translates to:
+  /// **'3 to 6 months'**
+  String get onbDuration3to6;
+
+  /// No description provided for @onbDuration6to12.
+  ///
+  /// In en, this message translates to:
+  /// **'6 to 12 months'**
+  String get onbDuration6to12;
+
+  /// No description provided for @onbDurationOverYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Over a year'**
+  String get onbDurationOverYear;
+
+  /// No description provided for @onbDueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When is your\ndue date?'**
+  String get onbDueTitle;
+
+  /// No description provided for @onbDueSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The date your doctor or midwife\ngave you.'**
+  String get onbDueSubtitle;
+
+  /// No description provided for @onbDuePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your due date'**
+  String get onbDuePlaceholder;
+
+  /// No description provided for @onbDueSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your due date'**
+  String get onbDueSheetTitle;
+
+  /// No description provided for @onbRegularTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Is your cycle\nregular?'**
+  String get onbRegularTitle;
+
+  /// No description provided for @onbRegularSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This changes how much we\ntrust the estimates.'**
+  String get onbRegularSubtitle;
+
+  /// No description provided for @onbRegularRegularHint.
+  ///
+  /// In en, this message translates to:
+  /// **'About the same length each time'**
+  String get onbRegularRegularHint;
+
+  /// No description provided for @onbRegularRegularDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Great. We can estimate your next period from your cycle length, and the estimate improves as you log.'**
+  String get onbRegularRegularDetail;
+
+  /// No description provided for @onbRegularIrregularHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The length changes by more than a few days'**
+  String get onbRegularIrregularHint;
+
+  /// No description provided for @onbRegularIrregularDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'We will hold back on predictions at first and learn your rhythm from the periods you log.'**
+  String get onbRegularIrregularDetail;
+
+  /// No description provided for @onbRegularNoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example after giving birth, or on some medicines'**
+  String get onbRegularNoneHint;
+
+  /// No description provided for @onbRegularNoneDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'No problem. You can still log how you feel, and add a period whenever one comes.'**
+  String get onbRegularNoneDetail;
+
+  /// No description provided for @onbLastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When did your\nlast period start?'**
+  String get onbLastTitle;
+
+  /// No description provided for @onbLastSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This helps us predict your next\nperiod accurately.'**
+  String get onbLastSubtitle;
+
+  /// No description provided for @onbLastPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get onbLastPlaceholder;
+
+  /// No description provided for @onbLastSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'First day of your last period'**
+  String get onbLastSheetTitle;
+
+  /// No description provided for @onbPeriodLengthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How long does\nyour period last?'**
+  String get onbPeriodLengthTitle;
+
+  /// No description provided for @onbPeriodLengthSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Count the days with any bleeding.'**
+  String get onbPeriodLengthSubtitle;
+
+  /// No description provided for @onbCycleLengthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How long is\nyour cycle?'**
+  String get onbCycleLengthTitle;
+
+  /// No description provided for @onbCycleLengthSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'On average, a cycle lasts\nbetween 21 and 35 days.'**
+  String get onbCycleLengthSubtitle;
+
+  /// No description provided for @onbFeelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you\nfeel today?'**
+  String get onbFeelTitle;
+
+  /// No description provided for @onbFeelTitleNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, how do\nyou feel today?'**
+  String onbFeelTitleNamed(String name);
+
+  /// No description provided for @onbFeelSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick any. This becomes your first log.'**
+  String get onbFeelSubtitle;
+
+  /// No description provided for @onbRemindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Would you like\ngentle reminders?'**
+  String get onbRemindersTitle;
+
+  /// No description provided for @onbRemindersSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay informed about your cycle\nand daily wellness.'**
+  String get onbRemindersSubtitle;
+
+  /// No description provided for @onbRemindersToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable Notifications'**
+  String get onbRemindersToggle;
+
+  /// No description provided for @onbRemindersFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this anytime\nin settings.'**
+  String get onbRemindersFooter;
+
+  /// No description provided for @onbAssistantTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your health questions,\nanswered with care.'**
+  String get onbAssistantTitle;
+
+  /// No description provided for @onbAssistantSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get personalized insights\nand trusted information.'**
+  String get onbAssistantSubtitle;
+
+  /// No description provided for @onbAskTry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try asking:'**
+  String get onbAskTry;
+
+  /// No description provided for @onbAskTired.
+  ///
+  /// In en, this message translates to:
+  /// **'“Why am I feeling tired?”'**
+  String get onbAskTired;
+
+  /// No description provided for @onbAskNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'“What’s normal during my cycle?”'**
+  String get onbAskNormal;
+
+  /// No description provided for @onbAllSetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re all set!'**
+  String get onbAllSetTitle;
+
+  /// No description provided for @onbAllSetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to LUMA.\nLet’s take care of your health\ntogether.'**
+  String get onbAllSetBody;
+
+  /// No description provided for @onbStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String onbStepOf(int step, int total);
+
+  /// No description provided for @onbFewerDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer days'**
+  String get onbFewerDays;
+
+  /// No description provided for @onbMoreDays.
+  ///
+  /// In en, this message translates to:
+  /// **'More days'**
+  String get onbMoreDays;
+
+  /// No description provided for @onbDaysUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{day} other{days}}'**
+  String onbDaysUnit(int count);
+
+  /// No description provided for @onbDaysCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String onbDaysCount(int count);
+
+  /// No description provided for @onbSplashOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'LUMA is opening'**
+  String get onbSplashOpening;
+
+  /// No description provided for @onbSplashTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cycle, explained.'**
+  String get onbSplashTagline;
+
+  /// No description provided for @onbSplashErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open LUMA'**
+  String get onbSplashErrorTitle;
+
+  /// No description provided for @onbSplashErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your entries are still saved on this phone. Try again, and if it keeps happening, restart your phone.'**
+  String get onbSplashErrorBody;
+
+  /// No description provided for @onbSplashTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get onbSplashTryAgain;
+
+  /// No description provided for @setTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get setTitle;
+
+  /// No description provided for @setPremiumActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get setPremiumActive;
+
+  /// No description provided for @setPremiumSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon · Tracking stays free'**
+  String get setPremiumSoon;
+
+  /// No description provided for @setManageSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage subscription'**
+  String get setManageSubscription;
+
+  /// No description provided for @setPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get setPrivacyPolicy;
+
+  /// No description provided for @setTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get setTerms;
+
+  /// No description provided for @setDefaultCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Default cycle length'**
+  String get setDefaultCycle;
+
+  /// No description provided for @setPeriodLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Period length'**
+  String get setPeriodLength;
+
+  /// No description provided for @setLengthsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Used until you have logged 2 or more cycles. Then your real average is used.'**
+  String get setLengthsHint;
+
+  /// No description provided for @setDailyPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily plan'**
+  String get setDailyPlan;
+
+  /// No description provided for @setTrackingGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking goal'**
+  String get setTrackingGoal;
+
+  /// No description provided for @setGoalRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Build a daily routine'**
+  String get setGoalRoutine;
+
+  /// No description provided for @setTimeToMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to move'**
+  String get setTimeToMove;
+
+  /// No description provided for @setMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String setMinutes(int minutes);
+
+  /// No description provided for @setFoodPreference.
+  ///
+  /// In en, this message translates to:
+  /// **'Food preference'**
+  String get setFoodPreference;
+
+  /// No description provided for @setFoodEverything.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything'**
+  String get setFoodEverything;
+
+  /// No description provided for @setFoodVegetarian.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegetarian'**
+  String get setFoodVegetarian;
+
+  /// No description provided for @setFoodVegan.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegan'**
+  String get setFoodVegan;
+
+  /// No description provided for @setEnergyMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy mode'**
+  String get setEnergyMode;
+
+  /// No description provided for @setEnergyModeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan around your daily check-in and pause cycle estimates.'**
+  String get setEnergyModeHint;
+
+  /// No description provided for @setRemindersAllOff.
+  ///
+  /// In en, this message translates to:
+  /// **'All off'**
+  String get setRemindersAllOff;
+
+  /// No description provided for @setRemindersOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} on'**
+  String setRemindersOn(int count);
+
+  /// No description provided for @setUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Units'**
+  String get setUnits;
+
+  /// No description provided for @setUnitsImperial.
+  ///
+  /// In en, this message translates to:
+  /// **'lb and °F'**
+  String get setUnitsImperial;
+
+  /// No description provided for @setUnitsMetric.
+  ///
+  /// In en, this message translates to:
+  /// **'kg and °C'**
+  String get setUnitsMetric;
+
+  /// No description provided for @setDataLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data stays on this phone'**
+  String get setDataLocal;
+
+  /// No description provided for @setDataLocalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is uploaded or shared.'**
+  String get setDataLocalHint;
+
+  /// No description provided for @setExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export my data'**
+  String get setExport;
+
+  /// No description provided for @setExportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A spreadsheet (CSV) and a full copy (JSON).'**
+  String get setExportHint;
+
+  /// No description provided for @setExportEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to export yet. Log a day first.'**
+  String get setExportEmpty;
+
+  /// No description provided for @setExportSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'My LUMA data'**
+  String get setExportSubject;
+
+  /// No description provided for @setExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open sharing. Try again.'**
+  String get setExportFailed;
+
+  /// No description provided for @setDeleteAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all my data'**
+  String get setDeleteAll;
+
+  /// No description provided for @setDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete everything?'**
+  String get setDeleteTitle;
+
+  /// No description provided for @setDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes all periods, logs and settings from this phone. It can\'t be undone.'**
+  String get setDeleteBody;
+
+  /// No description provided for @setDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete everything'**
+  String get setDeleteConfirm;
+
+  /// No description provided for @setFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'LUMA {version} · Your entries are stored on this device.'**
+  String setFooter(String version);
+
+  /// No description provided for @remTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get remTitle;
+
+  /// No description provided for @remIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the ones you turn on. No ads, no marketing, ever.'**
+  String get remIntro;
+
+  /// No description provided for @remBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for LUMA. Turn them on in your phone’s Settings → LUMA → Notifications, then try again.'**
+  String get remBlocked;
+
+  /// No description provided for @remSectionCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cycle'**
+  String get remSectionCycle;
+
+  /// No description provided for @remPregnancyPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle reminders are paused while you follow your pregnancy.'**
+  String get remPregnancyPaused;
+
+  /// No description provided for @remPeriodSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Period coming soon'**
+  String get remPeriodSoon;
+
+  /// No description provided for @remPeriodSoonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day before it may start} other{{days} days before it may start}}'**
+  String remPeriodSoonHint(int days);
+
+  /// No description provided for @remPeriodStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Did your period start?'**
+  String get remPeriodStart;
+
+  /// No description provided for @remPeriodStartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On the most likely day'**
+  String get remPeriodStartHint;
+
+  /// No description provided for @remFertile.
+  ///
+  /// In en, this message translates to:
+  /// **'Fertile window'**
+  String get remFertile;
+
+  /// No description provided for @remFertileOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs estimates (energy mode is on)'**
+  String get remFertileOff;
+
+  /// No description provided for @remFertileHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When it may start (estimate)'**
+  String get remFertileHint;
+
+  /// No description provided for @remCycleAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle reminders at'**
+  String get remCycleAt;
+
+  /// No description provided for @remSectionDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get remSectionDaily;
+
+  /// No description provided for @remDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily check-in'**
+  String get remDaily;
+
+  /// No description provided for @remAt.
+  ///
+  /// In en, this message translates to:
+  /// **'At {time}'**
+  String remAt(String time);
+
+  /// No description provided for @remTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get remTime;
+
+  /// No description provided for @remPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Pill reminder'**
+  String get remPill;
+
+  /// No description provided for @remSectionPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get remSectionPrivacy;
+
+  /// No description provided for @remDiscreet.
+  ///
+  /// In en, this message translates to:
+  /// **'Discreet text'**
+  String get remDiscreet;
+
+  /// No description provided for @remDiscreetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The lock screen never says “period”.'**
+  String get remDiscreetHint;
+
+  /// No description provided for @remFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders are scheduled on this phone. Nothing is sent to a server.'**
+  String get remFooter;
+
+  /// No description provided for @remPickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me at'**
+  String get remPickTitle;
+
+  /// No description provided for @remChangeTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} {time}. Change'**
+  String remChangeTime(String label, String time);
+
+  /// No description provided for @remDaysBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Days before'**
+  String get remDaysBefore;
+
+  /// No description provided for @remOneLess.
+  ///
+  /// In en, this message translates to:
+  /// **'One day less'**
+  String get remOneLess;
+
+  /// No description provided for @remOneMore.
+  ///
+  /// In en, this message translates to:
+  /// **'One day more'**
+  String get remOneMore;
+
+  /// No description provided for @remPreviewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock screen preview: {title}. {body}'**
+  String remPreviewLabel(String title, String body);
+
+  /// No description provided for @remNow.
+  ///
+  /// In en, this message translates to:
+  /// **'now'**
+  String get remNow;
+
+  /// No description provided for @notifDailyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you feel today?'**
+  String get notifDailyTitle;
+
+  /// No description provided for @notifDailyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A 10-second check-in helps LUMA learn your patterns.'**
+  String get notifDailyBody;
+
+  /// No description provided for @notifDailyQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Time for your check-in.'**
+  String get notifDailyQuiet;
+
+  /// No description provided for @notifPillTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pill reminder'**
+  String get notifPillTitle;
+
+  /// No description provided for @notifPillBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to take your pill.'**
+  String get notifPillBody;
+
+  /// No description provided for @notifPillQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your daily reminder.'**
+  String get notifPillQuiet;
+
+  /// No description provided for @notifPeriodSoonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your period may start soon'**
+  String get notifPeriodSoonTitle;
+
+  /// No description provided for @notifPeriodSoonBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{It may start in about 1 day. An estimate based on your cycles.} other{It may start in about {days} days. An estimate based on your cycles.}}'**
+  String notifPeriodSoonBody(int days);
+
+  /// No description provided for @notifGentle.
+  ///
+  /// In en, this message translates to:
+  /// **'A gentle reminder from LUMA.'**
+  String get notifGentle;
+
+  /// No description provided for @notifPeriodStartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Has your period started?'**
+  String get notifPeriodStartTitle;
+
+  /// No description provided for @notifPeriodStartBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Log it in LUMA and your estimates update right away.'**
+  String get notifPeriodStartBody;
+
+  /// No description provided for @notifQuickCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Time for a quick check-in.'**
+  String get notifQuickCheckIn;
+
+  /// No description provided for @notifFertileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your fertile window may start today'**
+  String get notifFertileTitle;
+
+  /// No description provided for @notifFertileBody.
+  ///
+  /// In en, this message translates to:
+  /// **'An estimate, not a method of contraception.'**
+  String get notifFertileBody;
+
+  /// No description provided for @notifTrialTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your free trial ends in 2 days'**
+  String get notifTrialTitle;
+
+  /// No description provided for @notifTrialBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your free trial ends in 2 days. You won\'t be charged if you cancel before.'**
+  String get notifTrialBody;
+
+  /// No description provided for @notifTrialQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'A reminder about your account. Open LUMA for details.'**
+  String get notifTrialQuiet;
+
+  /// No description provided for @premTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'LUMA Premium'**
+  String get premTitle;
+
+  /// No description provided for @premClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close Premium'**
+  String get premClose;
+
+  /// No description provided for @premHeadlineActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Your space for more insight'**
+  String get premHeadlineActive;
+
+  /// No description provided for @premHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'A little more insight,\nwith LUMA Premium'**
+  String get premHeadline;
+
+  /// No description provided for @premFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cycle tracking stays free. Always.'**
+  String get premFree;
+
+  /// No description provided for @premBenefitAi.
+  ///
+  /// In en, this message translates to:
+  /// **'More room for your questions'**
+  String get premBenefitAi;
+
+  /// No description provided for @premBenefitAiDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Expanded AI conversations · Coming soon'**
+  String get premBenefitAiDetail;
+
+  /// No description provided for @premBenefitInsights.
+  ///
+  /// In en, this message translates to:
+  /// **'A closer look at your patterns'**
+  String get premBenefitInsights;
+
+  /// No description provided for @premBenefitInsightsDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced insights · Coming soon'**
+  String get premBenefitInsightsDetail;
+
+  /// No description provided for @premBenefitReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to reflect on your week'**
+  String get premBenefitReport;
+
+  /// No description provided for @premBenefitReportDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly AI reports · Coming soon'**
+  String get premBenefitReportDetail;
+
+  /// No description provided for @premPlannedUsd.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned plans · USD'**
+  String get premPlannedUsd;
+
+  /// No description provided for @premPlannedTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned · USD'**
+  String get premPlannedTag;
+
+  /// No description provided for @premYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get premYearly;
+
+  /// No description provided for @premMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get premMonthly;
+
+  /// No description provided for @premPerYear.
+  ///
+  /// In en, this message translates to:
+  /// **'{price}/year'**
+  String premPerYear(String price);
+
+  /// No description provided for @premPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{price}/month'**
+  String premPerMonth(String price);
+
+  /// No description provided for @premAboutMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'about {price}/month'**
+  String premAboutMonthly(String price);
+
+  /// No description provided for @premTrialYear.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}-day free trial, then {price}/year. Cancel anytime in Settings.'**
+  String premTrialYear(int days, String price);
+
+  /// No description provided for @premRenewYear.
+  ///
+  /// In en, this message translates to:
+  /// **'{price}/year. Renews automatically. Cancel anytime in Settings.'**
+  String premRenewYear(String price);
+
+  /// No description provided for @premTrialMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}-day free trial, then {price}/month. Cancel anytime in Settings.'**
+  String premTrialMonth(int days, String price);
+
+  /// No description provided for @premRenewMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{price}/month. Renews automatically. Cancel anytime in Settings.'**
+  String premRenewMonth(String price);
+
+  /// No description provided for @premPlannedOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned annual offer: 7-day free trial, then {price}/year. Cancel anytime in Settings. Eligibility is confirmed by the store.'**
+  String premPlannedOffer(String price);
+
+  /// No description provided for @premSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium is coming soon. Purchases are not available yet.'**
+  String get premSoon;
+
+  /// No description provided for @premActiveNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium is active on your account.'**
+  String get premActiveNote;
+
+  /// No description provided for @premActiveButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium active'**
+  String get premActiveButton;
+
+  /// No description provided for @premStartTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Start free trial'**
+  String get premStartTrial;
+
+  /// No description provided for @premContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Premium'**
+  String get premContinue;
+
+  /// No description provided for @premRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get premRestore;
+
+  /// No description provided for @premRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases restored.'**
+  String get premRestored;
+
+  /// No description provided for @premNoSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'No active subscription found.'**
+  String get premNoSubscription;
+
+  /// No description provided for @premTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms'**
+  String get premTerms;
+
+  /// No description provided for @premPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get premPrivacy;
+
+  /// No description provided for @premLinkUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This page is not available yet. Please try again later.'**
+  String get premLinkUnavailable;
+
+  /// No description provided for @premErrProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Your purchase is still processing. Try restoring purchases shortly.'**
+  String get premErrProcessing;
+
+  /// No description provided for @premErrNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No active Premium subscription was found for this store account.'**
+  String get premErrNotFound;
+
+  /// No description provided for @premErrUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach the store. Check your connection and try again.'**
+  String get premErrUnreachable;
+
+  /// No description provided for @premErrPurchaseFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t complete the purchase. Try again.'**
+  String get premErrPurchaseFailed;
+
+  /// No description provided for @premErrRestoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t restore purchases. Check your connection and try again.'**
+  String get premErrRestoreFailed;
+
+  /// No description provided for @premErrUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases are not available on this device yet. Try again later.'**
+  String get premErrUnavailable;
+
+  /// No description provided for @coreEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate'**
+  String get coreEstimate;
+
+  /// No description provided for @corePhasePeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get corePhasePeriod;
+
+  /// No description provided for @corePhaseFollicular.
+  ///
+  /// In en, this message translates to:
+  /// **'Follicular phase'**
+  String get corePhaseFollicular;
+
+  /// No description provided for @corePhaseFertile.
+  ///
+  /// In en, this message translates to:
+  /// **'Fertile window (estimate)'**
+  String get corePhaseFertile;
+
+  /// No description provided for @corePhaseOvulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Ovulation (estimate)'**
+  String get corePhaseOvulation;
+
+  /// No description provided for @corePhaseLuteal.
+  ///
+  /// In en, this message translates to:
+  /// **'Luteal phase'**
+  String get corePhaseLuteal;
+
+  /// No description provided for @corePeriodStartQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'When did your period start?'**
+  String get corePeriodStartQuestion;
+
+  /// No description provided for @coreSavedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Period start saved for today.'**
+  String get coreSavedToday;
+
+  /// No description provided for @coreSavedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Period start saved for {date}.'**
+  String coreSavedOn(String date);
+
+  /// No description provided for @coreSavedOnTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. Right on the estimated day. Predictions updated.'**
+  String get coreSavedOnTime;
+
+  /// No description provided for @coreSavedEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Saved. It came 1 day earlier than estimated. Predictions updated.} other{Saved. It came {days} days earlier than estimated. Predictions updated.}}'**
+  String coreSavedEarlier(int days);
+
+  /// No description provided for @coreSavedLater.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Saved. It came 1 day later than estimated. Predictions updated.} other{Saved. It came {days} days later than estimated. Predictions updated.}}'**
+  String coreSavedLater(int days);
+
+  /// No description provided for @coreSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save. Try again.'**
+  String get coreSaveFailed;
+
+  /// No description provided for @coreChooseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get coreChooseDate;
+
+  /// No description provided for @coreDateChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Date, {date}. Change'**
+  String coreDateChange(String date);
+
+  /// No description provided for @corePrevMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get corePrevMonth;
+
+  /// No description provided for @coreNextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get coreNextMonth;
+
+  /// No description provided for @coreProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get coreProgress;
+
+  /// No description provided for @coreStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String coreStep(int current, int total);
+
+  /// No description provided for @corePart.
+  ///
+  /// In en, this message translates to:
+  /// **'Part {current} of {total}'**
+  String corePart(int current, int total);
+
+  /// No description provided for @coreDaysUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{day} other{days}}'**
+  String coreDaysUnit(int count);
+
+  /// No description provided for @coreDaysCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String coreDaysCount(int count);
+
+  /// No description provided for @shellToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get shellToday;
+
+  /// No description provided for @shellCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get shellCalendar;
+
+  /// No description provided for @shellInsights.
+  ///
+  /// In en, this message translates to:
+  /// **'Insights'**
+  String get shellInsights;
+
+  /// No description provided for @shellAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Advice'**
+  String get shellAdvice;
+
+  /// No description provided for @shellMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get shellMessages;
+
+  /// No description provided for @phasePeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get phasePeriod;
+
+  /// No description provided for @phaseFollicular.
+  ///
+  /// In en, this message translates to:
+  /// **'Follicular phase'**
+  String get phaseFollicular;
+
+  /// No description provided for @phaseFertile.
+  ///
+  /// In en, this message translates to:
+  /// **'Fertile window (estimate)'**
+  String get phaseFertile;
+
+  /// No description provided for @phaseOvulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Ovulation (estimate)'**
+  String get phaseOvulation;
+
+  /// No description provided for @phaseLuteal.
+  ///
+  /// In en, this message translates to:
+  /// **'Luteal phase'**
+  String get phaseLuteal;
+
+  /// No description provided for @phaseShortFertile.
+  ///
+  /// In en, this message translates to:
+  /// **'Fertile window'**
+  String get phaseShortFertile;
+
+  /// No description provided for @phaseShortOvulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Ovulation'**
+  String get phaseShortOvulation;
+
+  /// No description provided for @phaseHintMenstruation.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy is often lower during a period. Rest and warmth can ease cramps.'**
+  String get phaseHintMenstruation;
+
+  /// No description provided for @phaseHintFollicular.
+  ///
+  /// In en, this message translates to:
+  /// **'Many people feel more energy now as estrogen rises.'**
+  String get phaseHintFollicular;
+
+  /// No description provided for @phaseHintFertile.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your estimated fertile window. Not a method of contraception.'**
+  String get phaseHintFertile;
+
+  /// No description provided for @phaseHintOvulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Ovulation may happen around today. This is an estimate, not a method of contraception.'**
+  String get phaseHintOvulation;
+
+  /// No description provided for @phaseHintLuteal.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy often dips in the days before a period. Earlier nights can help.'**
+  String get phaseHintLuteal;
+
+  /// No description provided for @todayStatusEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan around your energy'**
+  String get todayStatusEnergy;
+
+  /// No description provided for @todayStatusNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your last period to see your cycle'**
+  String get todayStatusNoData;
+
+  /// No description provided for @todayStatusPeriodDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Period day {day}'**
+  String todayStatusPeriodDay(int day);
+
+  /// No description provided for @todayStatusRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{to, plural, =1{Period may start in {from}–{to} day} other{Period may start in {from}–{to} days}}'**
+  String todayStatusRange(int from, int to);
+
+  /// No description provided for @todayStatusInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Period may start in 1 day} other{Period may start in {days} days}}'**
+  String todayStatusInDays(int days);
+
+  /// No description provided for @todaySubEstimatedFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated for {date}'**
+  String todaySubEstimatedFor(String date);
+
+  /// No description provided for @todaySubVaries.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cycles vary, so this is a window, not a date.'**
+  String get todaySubVaries;
+
+  /// No description provided for @todayStatusTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Period may start tomorrow'**
+  String get todayStatusTomorrow;
+
+  /// No description provided for @todayStatusToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Period expected today'**
+  String get todayStatusToday;
+
+  /// No description provided for @todaySubExpectedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'This is an estimate. Log it when it starts.'**
+  String get todaySubExpectedToday;
+
+  /// No description provided for @todayStatusAnyDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Period may start any day now'**
+  String get todayStatusAnyDay;
+
+  /// No description provided for @todaySubPastEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day past the estimate, still within your usual window.} other{{days} days past the estimate, still within your usual window.}}'**
+  String todaySubPastEstimate(int days);
+
+  /// No description provided for @todayStatusLate.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Period is 1 day later than estimated} other{Period is {days} days later than estimated}}'**
+  String todayStatusLate(int days);
+
+  /// No description provided for @todaySubLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Stress, travel or illness can delay a period. If you could be pregnant, a test can tell you.'**
+  String get todaySubLate;
+
+  /// No description provided for @todayEditPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit period'**
+  String get todayEditPeriod;
+
+  /// No description provided for @todayLogPeriodStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Log period start'**
+  String get todayLogPeriodStart;
+
+  /// No description provided for @todayLogFeels.
+  ///
+  /// In en, this message translates to:
+  /// **'Log how today feels'**
+  String get todayLogFeels;
+
+  /// No description provided for @todaySymptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptoms'**
+  String get todaySymptoms;
+
+  /// No description provided for @todayLogTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Log test'**
+  String get todayLogTest;
+
+  /// No description provided for @todayDailyInsights.
+  ///
+  /// In en, this message translates to:
+  /// **'My daily insights'**
+  String get todayDailyInsights;
+
+  /// No description provided for @todayDailyGuides.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily guides'**
+  String get todayDailyGuides;
+
+  /// No description provided for @todayJournal.
+  ///
+  /// In en, this message translates to:
+  /// **'My journal'**
+  String get todayJournal;
+
+  /// No description provided for @todayPatterns.
+  ///
+  /// In en, this message translates to:
+  /// **'My patterns'**
+  String get todayPatterns;
+
+  /// No description provided for @todayCycleHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle history'**
+  String get todayCycleHistory;
+
+  /// No description provided for @todayRingDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get todayRingDay;
+
+  /// No description provided for @todaySettingsTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get todaySettingsTooltip;
+
+  /// No description provided for @todayOpenCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Open calendar'**
+  String get todayOpenCalendar;
+
+  /// No description provided for @todayEnergyToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy today'**
+  String get todayEnergyToday;
+
+  /// No description provided for @todayFutureSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'You can log today or earlier days.'**
+  String get todayFutureSnack;
+
+  /// No description provided for @todayFertileEst.
+  ///
+  /// In en, this message translates to:
+  /// **'Fertile window (est.)'**
+  String get todayFertileEst;
+
+  /// No description provided for @todayOvulationEst.
+  ///
+  /// In en, this message translates to:
+  /// **'Ovulation (est.)'**
+  String get todayOvulationEst;
+
+  /// No description provided for @todayEstimatesOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimates only. Not a method of contraception.'**
+  String get todayEstimatesOnly;
+
+  /// No description provided for @todayDayCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day} other{{days} days}}'**
+  String todayDayCount(int days);
+
+  /// No description provided for @todayConfLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning'**
+  String get todayConfLearning;
+
+  /// No description provided for @todayConfLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low confidence'**
+  String get todayConfLow;
+
+  /// No description provided for @todayConfGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good confidence'**
+  String get todayConfGood;
+
+  /// No description provided for @todayConfHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High confidence'**
+  String get todayConfHigh;
+
+  /// No description provided for @todayNextPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Next period'**
+  String get todayNextPeriod;
+
+  /// No description provided for @todayMostLikely.
+  ///
+  /// In en, this message translates to:
+  /// **'Most likely {date}'**
+  String todayMostLikely(String date);
+
+  /// No description provided for @todayNextSem.
+  ///
+  /// In en, this message translates to:
+  /// **'Next period likely between {from} and {to}, most likely {likely}. {confidence}.'**
+  String todayNextSem(String from, String to, String likely, String confidence);
+
+  /// No description provided for @todayEnergyModeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy mode is on, so Today shows no single date.'**
+  String get todayEnergyModeNote;
+
+  /// No description provided for @todayHowEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'How we estimate'**
+  String get todayHowEstimate;
+
+  /// No description provided for @todayHowLumaEstimates.
+  ///
+  /// In en, this message translates to:
+  /// **'How LUMA estimates'**
+  String get todayHowLumaEstimates;
+
+  /// No description provided for @todayWhyLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Based on your cycle length setting (1 day). Log your next period and LUMA starts learning your rhythm.} other{Based on your cycle length setting ({days} days). Log your next period and LUMA starts learning your rhythm.}}'**
+  String todayWhyLearning(int days);
+
+  /// No description provided for @todaySpanRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{to, plural, =1{{from}–{to} day} other{{from}–{to} days}}'**
+  String todaySpanRange(int from, int to);
+
+  /// No description provided for @todayWhyVaries.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Your last cycle was {span}, so the window is wider. That is common, and it gets sharper as you log.} other{Your last {n} cycles were {span}, so the window is wider. That is common, and it gets sharper as you log.}}'**
+  String todayWhyVaries(int n, String span);
+
+  /// No description provided for @todayWhyFewBased.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Based on 1 logged cycle ({span}).} other{Based on {n} logged cycles ({span}).}}'**
+  String todayWhyFewBased(int n, String span);
+
+  /// No description provided for @todayWhyFewMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{more, plural, =1{Log 1 more to sharpen it.} other{Log {more} more to sharpen it.}}'**
+  String todayWhyFewMore(int more);
+
+  /// No description provided for @todayWhySteady.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Based on your last cycle ({span}).} other{Based on your last {n} cycles ({span}).}}'**
+  String todayWhySteady(int n, String span);
+
+  /// No description provided for @todayExpOwnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'From your own periods'**
+  String get todayExpOwnTitle;
+
+  /// No description provided for @todayExpOwnBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We average your last 6 cycles. Before that, we use the cycle length you chose.'**
+  String get todayExpOwnBody;
+
+  /// No description provided for @todayExpWindowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A window, not one day'**
+  String get todayExpWindowTitle;
+
+  /// No description provided for @todayExpWindowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycles move by a few days, so we show the days your period is likely to start. The more your cycles vary, the wider it is.'**
+  String get todayExpWindowBody;
+
+  /// No description provided for @todayExpSureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How sure we are'**
+  String get todayExpSureTitle;
+
+  /// No description provided for @todayExpSureBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning: no full cycle yet. Low: 1–2 cycles or cycles that vary a lot. Good and High: 3 or more steady cycles.'**
+  String get todayExpSureBody;
+
+  /// No description provided for @todayExpLearnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'It learns as you log'**
+  String get todayExpLearnTitle;
+
+  /// No description provided for @todayExpLearnBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Each period you log updates the window right away.'**
+  String get todayExpLearnBody;
+
+  /// No description provided for @todayExpDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimates only, not medical advice or a method of contraception.'**
+  String get todayExpDisclaimer;
+
+  /// No description provided for @todayPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your daily plan'**
+  String get todayPlanTitle;
+
+  /// No description provided for @todayPlanEnergyQ.
+  ///
+  /// In en, this message translates to:
+  /// **'How is your energy?'**
+  String get todayPlanEnergyQ;
+
+  /// No description provided for @todayPlanLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get todayPlanLow;
+
+  /// No description provided for @todayPlanSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'Steady'**
+  String get todayPlanSteady;
+
+  /// No description provided for @todayPlanHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get todayPlanHigh;
+
+  /// No description provided for @todayPlanMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move · {minutes} min'**
+  String todayPlanMove(int minutes);
+
+  /// No description provided for @todayPlanMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal idea'**
+  String get todayPlanMeal;
+
+  /// No description provided for @todayPlanCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Self-care'**
+  String get todayPlanCare;
+
+  /// No description provided for @todayPlanSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap {title}'**
+  String todayPlanSwap(String title);
+
+  /// No description provided for @todayPlanStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop if anything hurts.'**
+  String get todayPlanStop;
+
+  /// No description provided for @todayPlanUndone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as unfinished'**
+  String get todayPlanUndone;
+
+  /// No description provided for @todayPlanDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark done'**
+  String get todayPlanDone;
+
+  /// No description provided for @todayIdeaMoveStrollTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'An easy outdoor stroll'**
+  String get todayIdeaMoveStrollTitle;
+
+  /// No description provided for @todayIdeaMoveStrollSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a flat route. Walk at a relaxed pace, then ease back for the last few minutes.'**
+  String get todayIdeaMoveStrollSteps;
+
+  /// No description provided for @todayIdeaMoveChairTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle chair mobility'**
+  String get todayIdeaMoveChairTitle;
+
+  /// No description provided for @todayIdeaMoveChairSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Sit comfortably, roll your shoulders and circle your ankles. Alternate slow seated marches with breaks.'**
+  String get todayIdeaMoveChairSteps;
+
+  /// No description provided for @todayIdeaMoveLoopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your neighborhood loop'**
+  String get todayIdeaMoveLoopTitle;
+
+  /// No description provided for @todayIdeaMoveLoopSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with an easy walk. Pick up the pace until it feels comfortable, then finish slowly.'**
+  String get todayIdeaMoveLoopSteps;
+
+  /// No description provided for @todayIdeaMoveStretchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A standing stretch break'**
+  String get todayIdeaMoveStretchTitle;
+
+  /// No description provided for @todayIdeaMoveStretchSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'March gently in place. Alternate side reaches and gentle calf stretches, pausing between movements.'**
+  String get todayIdeaMoveStretchSteps;
+
+  /// No description provided for @todayIdeaMoveBriskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Brisk walking intervals'**
+  String get todayIdeaMoveBriskTitle;
+
+  /// No description provided for @todayIdeaMoveBriskSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk easily to warm up. Alternate a minute of brisk walking with a minute at an easy pace. Cool down slowly.'**
+  String get todayIdeaMoveBriskSteps;
+
+  /// No description provided for @todayIdeaMoveCircuitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A living-room circuit'**
+  String get todayIdeaMoveCircuitTitle;
+
+  /// No description provided for @todayIdeaMoveCircuitSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm up with easy marching. Alternate chair sit-to-stands, wall push-ups and side steps, resting between rounds.'**
+  String get todayIdeaMoveCircuitSteps;
+
+  /// No description provided for @todayIdeaMealChickpeaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lemon chickpea bowl'**
+  String get todayIdeaMealChickpeaTitle;
+
+  /// No description provided for @todayIdeaMealChickpeaSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Rinse chickpeas and slice cucumber. Toss with cooked rice, lemon juice and olive oil.'**
+  String get todayIdeaMealChickpeaSteps;
+
+  /// No description provided for @todayIdeaMealOatsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Peanut butter oats'**
+  String get todayIdeaMealOatsTitle;
+
+  /// No description provided for @todayIdeaMealOatsSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Simmer rolled oats in water until soft. Stir in peanut butter and top with sliced banana.'**
+  String get todayIdeaMealOatsSteps;
+
+  /// No description provided for @todayIdeaMealLentilTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomato lentil toast'**
+  String get todayIdeaMealLentilTitle;
+
+  /// No description provided for @todayIdeaMealLentilSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm cooked lentils with chopped tomatoes. Spoon over toasted bread and add fresh herbs.'**
+  String get todayIdeaMealLentilSteps;
+
+  /// No description provided for @todayIdeaMealAvocadoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Avocado lime toast'**
+  String get todayIdeaMealAvocadoTitle;
+
+  /// No description provided for @todayIdeaMealAvocadoSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Mash avocado with lime juice. Spread onto toast and top with sliced tomatoes.'**
+  String get todayIdeaMealAvocadoSteps;
+
+  /// No description provided for @todayIdeaMealYogurtTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Yogurt and berry bowl'**
+  String get todayIdeaMealYogurtTitle;
+
+  /// No description provided for @todayIdeaMealYogurtSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Spoon plain yogurt into a bowl. Add berries, oats and a sprinkle of cinnamon.'**
+  String get todayIdeaMealYogurtSteps;
+
+  /// No description provided for @todayIdeaMealTunaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuna and cucumber wrap'**
+  String get todayIdeaMealTunaTitle;
+
+  /// No description provided for @todayIdeaMealTunaSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Mix canned tuna with lemon juice and olive oil. Add sliced cucumber and roll in a tortilla.'**
+  String get todayIdeaMealTunaSteps;
+
+  /// No description provided for @todayIdeaCareOutsideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A quiet minute outside'**
+  String get todayIdeaCareOutsideTitle;
+
+  /// No description provided for @todayIdeaCareOutsideSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Step outside or sit by a window. Notice three sounds around you and let your shoulders relax.'**
+  String get todayIdeaCareOutsideSteps;
+
+  /// No description provided for @todayIdeaCareEveningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up a restful evening'**
+  String get todayIdeaCareEveningTitle;
+
+  /// No description provided for @todayIdeaCareEveningSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a wind-down time. Set aside something comforting to read and dim a nearby light.'**
+  String get todayIdeaCareEveningSteps;
+
+  /// No description provided for @todayIdeaCarePauseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause between tasks'**
+  String get todayIdeaCarePauseTitle;
+
+  /// No description provided for @todayIdeaCarePauseSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Put your phone aside, take a comfortable seat and give yourself a minute before starting your next task.'**
+  String get todayIdeaCarePauseSteps;
+
+  /// No description provided for @todayPregJournal.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pregnancy journal'**
+  String get todayPregJournal;
+
+  /// No description provided for @todayPregDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Your due date is today'**
+  String get todayPregDueToday;
+
+  /// No description provided for @todayPregTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pregnancy timeline'**
+  String get todayPregTimeline;
+
+  /// No description provided for @todayPregDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day until your due date} other{{days} days until your due date}}'**
+  String todayPregDaysLeft(int days);
+
+  /// No description provided for @todayPregDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated due date · {date}'**
+  String todayPregDueDate(String date);
+
+  /// No description provided for @todayPregDueHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated due date'**
+  String get todayPregDueHelp;
+
+  /// No description provided for @todayPregAddDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Add estimated due date'**
+  String get todayPregAddDue;
+
+  /// No description provided for @todayPregEditDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit due date'**
+  String get todayPregEditDue;
+
+  /// No description provided for @todayPregClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear date'**
+  String get todayPregClear;
+
+  /// No description provided for @calGoToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to today'**
+  String get calGoToday;
+
+  /// No description provided for @calMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get calMonth;
+
+  /// No description provided for @calYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get calYear;
+
+  /// No description provided for @calPrevMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get calPrevMonth;
+
+  /// No description provided for @calNextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get calNextMonth;
+
+  /// No description provided for @calPrevYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous year'**
+  String get calPrevYear;
+
+  /// No description provided for @calNextYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Next year'**
+  String get calNextYear;
+
+  /// No description provided for @calPredictionsUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Predictions updated'**
+  String get calPredictionsUpdated;
+
+  /// No description provided for @calSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save your period days. Try again.'**
+  String get calSaveError;
+
+  /// No description provided for @calLegendPredicted.
+  ///
+  /// In en, this message translates to:
+  /// **'Predicted period'**
+  String get calLegendPredicted;
+
+  /// No description provided for @calLegendPossible.
+  ///
+  /// In en, this message translates to:
+  /// **'May start (wide window)'**
+  String get calLegendPossible;
+
+  /// No description provided for @calPredictedEst.
+  ///
+  /// In en, this message translates to:
+  /// **'Predicted period (estimate)'**
+  String get calPredictedEst;
+
+  /// No description provided for @calCycleDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle day {day}'**
+  String calCycleDay(int day);
+
+  /// No description provided for @calPeriodStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Period started'**
+  String get calPeriodStarted;
+
+  /// No description provided for @calFlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Flow: {flow}'**
+  String calFlow(String flow);
+
+  /// No description provided for @calOvulationTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Ovulation test: {result}'**
+  String calOvulationTest(String result);
+
+  /// No description provided for @calPregnancyTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnancy test: {result}'**
+  String calPregnancyTest(String result);
+
+  /// No description provided for @calWater.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 glass of water} other{{count} glasses of water}}'**
+  String calWater(int count);
+
+  /// No description provided for @calFutureEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You can log this day when it comes.'**
+  String get calFutureEmpty;
+
+  /// No description provided for @calNothingLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'No symptoms or activities logged.'**
+  String get calNothingLogged;
+
+  /// No description provided for @calLogDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Log this day'**
+  String get calLogDay;
+
+  /// No description provided for @calEditDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit this day'**
+  String get calEditDay;
+
+  /// No description provided for @calStatPeriodDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Period days logged'**
+  String get calStatPeriodDays;
+
+  /// No description provided for @calStatCycles.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycles tracked'**
+  String get calStatCycles;
+
+  /// No description provided for @calNoDataBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your last period to see predictions.'**
+  String get calNoDataBanner;
+
+  /// No description provided for @calTapDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the days you had your period.'**
+  String get calTapDays;
+
+  /// No description provided for @calDaysSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day selected} other{{count} days selected}}'**
+  String calDaysSelected(int count);
+
+  /// No description provided for @calSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get calSaving;
+
+  /// No description provided for @calFooterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a day to edit it. Future days can\'t be logged yet.'**
+  String get calFooterHint;
+
+  /// No description provided for @calSemSeparator.
+  ///
+  /// In en, this message translates to:
+  /// **', '**
+  String get calSemSeparator;
+
+  /// No description provided for @calSemLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'logged period'**
+  String get calSemLogged;
+
+  /// No description provided for @calSemPredicted.
+  ///
+  /// In en, this message translates to:
+  /// **'predicted period'**
+  String get calSemPredicted;
+
+  /// No description provided for @calSemPossible.
+  ///
+  /// In en, this message translates to:
+  /// **'period may start'**
+  String get calSemPossible;
+
+  /// No description provided for @calSemFertile.
+  ///
+  /// In en, this message translates to:
+  /// **'estimated fertile window'**
+  String get calSemFertile;
+
+  /// No description provided for @calSemOvulation.
+  ///
+  /// In en, this message translates to:
+  /// **'estimated ovulation'**
+  String get calSemOvulation;
+
+  /// No description provided for @calSemToday.
+  ///
+  /// In en, this message translates to:
+  /// **'today'**
+  String get calSemToday;
+
+  /// No description provided for @calSemHasLog.
+  ///
+  /// In en, this message translates to:
+  /// **'has a log'**
+  String get calSemHasLog;
+
+  /// No description provided for @calSemUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'unavailable'**
+  String get calSemUnavailable;
+
+  /// No description provided for @insNeeds3.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs 3 cycles'**
+  String get insNeeds3;
+
+  /// No description provided for @insVeryRegular.
+  ///
+  /// In en, this message translates to:
+  /// **'Very regular'**
+  String get insVeryRegular;
+
+  /// No description provided for @insFairlyRegular.
+  ///
+  /// In en, this message translates to:
+  /// **'Fairly regular'**
+  String get insFairlyRegular;
+
+  /// No description provided for @insIrregular.
+  ///
+  /// In en, this message translates to:
+  /// **'Irregular'**
+  String get insIrregular;
+
+  /// No description provided for @insAvgCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Average cycle'**
+  String get insAvgCycle;
+
+  /// No description provided for @insPeriodSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Period length (setting)'**
+  String get insPeriodSetting;
+
+  /// No description provided for @insAvgPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Average period'**
+  String get insAvgPeriod;
+
+  /// No description provided for @insCyclesLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycles logged'**
+  String get insCyclesLogged;
+
+  /// No description provided for @insRegularity.
+  ///
+  /// In en, this message translates to:
+  /// **'Regularity'**
+  String get insRegularity;
+
+  /// No description provided for @insUnitDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{day} other{days}}'**
+  String insUnitDays(int count);
+
+  /// No description provided for @insLog2.
+  ///
+  /// In en, this message translates to:
+  /// **'Log 2 periods to see your cycle length.'**
+  String get insLog2;
+
+  /// No description provided for @insUntilThen.
+  ///
+  /// In en, this message translates to:
+  /// **'Until then, the numbers above come from your settings.'**
+  String get insUntilThen;
+
+  /// No description provided for @insTopSymptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Most logged symptoms'**
+  String get insTopSymptoms;
+
+  /// No description provided for @insSymptomsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your symptoms for a few days to see patterns.'**
+  String get insSymptomsEmpty;
+
+  /// No description provided for @insTopMoods.
+  ///
+  /// In en, this message translates to:
+  /// **'Most logged moods'**
+  String get insTopMoods;
+
+  /// No description provided for @insMoodsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your mood for a few days to see patterns.'**
+  String get insMoodsEmpty;
+
+  /// No description provided for @insDaySoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} so far'**
+  String insDaySoFar(int day);
+
+  /// No description provided for @insYourCycles.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cycles'**
+  String get insYourCycles;
+
+  /// No description provided for @insShowFewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Show fewer'**
+  String get insShowFewer;
+
+  /// No description provided for @insSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get insSeeAll;
+
+  /// No description provided for @insDashHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each dash is one day. Dark pink dashes are period days.'**
+  String get insDashHint;
+
+  /// No description provided for @insSemPeriodDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 period day} other{{count} period days}}'**
+  String insSemPeriodDays(int count);
+
+  /// No description provided for @insPeriodLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Period length'**
+  String get insPeriodLength;
+
+  /// No description provided for @insPeriodsLast.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Your periods last 1 day on average} other{Your periods last {days} days on average}}'**
+  String insPeriodsLast(int days);
+
+  /// No description provided for @msgReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review your entry'**
+  String get msgReview;
+
+  /// No description provided for @msgReviewSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the mood and symptoms you recorded today.'**
+  String get msgReviewSub;
+
+  /// No description provided for @msgCheckin.
+  ///
+  /// In en, this message translates to:
+  /// **'Your daily check-in'**
+  String get msgCheckin;
+
+  /// No description provided for @msgCheckinSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Record how you feel today.'**
+  String get msgCheckinSub;
+
+  /// No description provided for @msgCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cycle calendar'**
+  String get msgCalendar;
+
+  /// No description provided for @msgCalendarSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse previous days and edit an entry.'**
+  String get msgCalendarSub;
+
+  /// No description provided for @msgGuides.
+  ///
+  /// In en, this message translates to:
+  /// **'Guides for your day'**
+  String get msgGuides;
+
+  /// No description provided for @msgGuidesSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Read about your calendar, movement and meals.'**
+  String get msgGuidesSub;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) => <String>[
+    'ar',
+    'de',
+    'en',
+    'es',
+    'fr',
+    'it',
+    'nb',
+  ].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'de':
+      return AppLocalizationsDe();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'it':
+      return AppLocalizationsIt();
+    case 'nb':
+      return AppLocalizationsNb();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

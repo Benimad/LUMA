@@ -1,0 +1,2314 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Norwegian Bokmål (`nb`).
+class AppLocalizationsNb extends AppLocalizations {
+  AppLocalizationsNb([String locale = 'nb']) : super(locale);
+
+  @override
+  String get advTitle => 'Dagens råd';
+
+  @override
+  String get advSubtitle => 'Korte, enkle tekster om syklusen og kroppen din.';
+
+  @override
+  String get advSearchHint => 'Søk i artikler';
+
+  @override
+  String get advClearSearch => 'Tøm søket';
+
+  @override
+  String get advAll => 'Alle';
+
+  @override
+  String get advSaved => 'Lagret';
+
+  @override
+  String get advGettingStarted => 'Kom i gang';
+
+  @override
+  String get advSeeAll => 'Se alle';
+
+  @override
+  String advSeeAllIn(String section) {
+    return 'Se alle i $section';
+  }
+
+  @override
+  String advFeatured(String category) {
+    return 'Utvalgt · $category';
+  }
+
+  @override
+  String advFeaturedLabel(String title) {
+    return 'Utvalgt: $title';
+  }
+
+  @override
+  String get advRead => 'Les';
+
+  @override
+  String advReadingTime(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes min lesing',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String advReadingTimeLong(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutters lesing',
+      one: '1 minutts lesing',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String advArticleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count artikler',
+      one: '1 artikkel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String advNoMatchTitle(String query) {
+    return 'Ingen artikler passer til «$query».';
+  }
+
+  @override
+  String get advNoMatchHint =>
+      'Prøv et annet ord, for eksempel kramper, søvn eller eggløsning.';
+
+  @override
+  String get advSavedEmptyTitle => 'Ingenting lagret ennå.';
+
+  @override
+  String get advSavedEmptyHint =>
+      'Trykk på bokmerket øverst i en artikkel for å ta vare på den her til senere.';
+
+  @override
+  String get advSaveArticle => 'Lagre artikkel';
+
+  @override
+  String get advRemoveSaved => 'Fjern fra lagret';
+
+  @override
+  String get advDoctorTitle => 'Når du bør gå til lege';
+
+  @override
+  String get advSources => 'Kilder';
+
+  @override
+  String get advEducationNote =>
+      'Kun til informasjon, ikke medisinske råd. Hvis noe bekymrer deg, snakk med lege eller sykepleier.';
+
+  @override
+  String get advKeepReading => 'Les videre';
+
+  @override
+  String get advCatCycle => 'Syklusen din';
+
+  @override
+  String get advCatPeriods => 'Mens';
+
+  @override
+  String get advCatSymptoms => 'Symptomer og kropp';
+
+  @override
+  String get advCatFertility => 'Fruktbarhet og barneønske';
+
+  @override
+  String get advCatPregnancy => 'Graviditet: det grunnleggende';
+
+  @override
+  String get advCatMind => 'Sinn og humør';
+
+  @override
+  String get advCatNutrition => 'Kosthold og bevegelse';
+
+  @override
+  String get advCatApp => 'Bruke LUMA';
+
+  @override
+  String get appName => 'LUMA';
+
+  @override
+  String get commonContinue => 'Fortsett';
+
+  @override
+  String get commonDone => 'Ferdig';
+
+  @override
+  String get commonCancel => 'Avbryt';
+
+  @override
+  String get commonSave => 'Lagre';
+
+  @override
+  String get commonBack => 'Tilbake';
+
+  @override
+  String get commonClose => 'Lukk';
+
+  @override
+  String get commonSkipForNow => 'Hopp over nå';
+
+  @override
+  String get commonGotIt => 'Skjønner';
+
+  @override
+  String get commonTryAgain => 'Prøv igjen.';
+
+  @override
+  String get commonToday => 'I dag';
+
+  @override
+  String get settingsLanguage => 'Språk';
+
+  @override
+  String get settingsLanguageSystem => 'Telefonens språk';
+
+  @override
+  String get settingsLanguageSheetTitle => 'Velg språk';
+
+  @override
+  String settingsLanguageSystemHint(String language) {
+    return 'Følger telefonen: $language';
+  }
+
+  @override
+  String get logPrevDay => 'Forrige dag';
+
+  @override
+  String get logNextDay => 'Neste dag';
+
+  @override
+  String logCycleDay(int day) {
+    return 'Syklusdag $day';
+  }
+
+  @override
+  String get logSearchHint => 'Søk i symptomer, humør, tester…';
+
+  @override
+  String get logSearchClear => 'Tøm søket';
+
+  @override
+  String logNoMatch(String query) {
+    return 'Ingen treff for «$query». Prøv et annet ord.';
+  }
+
+  @override
+  String get logCategories => 'Kategorier';
+
+  @override
+  String get logEdit => 'Rediger';
+
+  @override
+  String get logEditCategories => 'Rediger kategorier';
+
+  @override
+  String get logSaveDay => 'Lagre dagen';
+
+  @override
+  String get logSavedToday => 'Lagret for i dag.';
+
+  @override
+  String logSavedOn(String date) {
+    return 'Lagret: $date.';
+  }
+
+  @override
+  String get logSaveDayError => 'Kunne ikke lagre denne dagen. Prøv igjen.';
+
+  @override
+  String get logSaveStorageError =>
+      'Kunne ikke lagre. Telefonen kan være full. Frigjør litt plass og prøv igjen.';
+
+  @override
+  String get logCatPeriod => 'Mens';
+
+  @override
+  String get logCatMood => 'Humør';
+
+  @override
+  String get logCatSymptoms => 'Symptomer';
+
+  @override
+  String get logCatDischarge => 'Utflod';
+
+  @override
+  String get logCatSex => 'Sex og sexlyst';
+
+  @override
+  String get logCatActivity => 'Fysisk aktivitet';
+
+  @override
+  String get logCatTests => 'Tester';
+
+  @override
+  String get logCatPills => 'Piller';
+
+  @override
+  String get logCatWater => 'Vann';
+
+  @override
+  String get logCatWeight => 'Vekt';
+
+  @override
+  String get logCatTemperature => 'Basaltemperatur';
+
+  @override
+  String get logCatNotes => 'Notater';
+
+  @override
+  String get logKwPeriod => 'blødning startet';
+
+  @override
+  String get logKwWater => 'drikke glass';
+
+  @override
+  String get logKwWeight => 'kg lb';
+
+  @override
+  String get logKwTemperature => 'kroppstemperatur temperatur';
+
+  @override
+  String get logKwTests => 'eggløsning graviditet test';
+
+  @override
+  String get logKwPills => 'legg til p-pille';
+
+  @override
+  String get logPeriodStarted => 'Mensen startet denne dagen';
+
+  @override
+  String get logOvulationTest => 'Resultat av eggløsningstest';
+
+  @override
+  String get logPregnancyTest => 'Resultat av graviditetstest';
+
+  @override
+  String get logWaterServing => '1 glass = 250 ml';
+
+  @override
+  String get logWaterLess => 'Ett glass mindre';
+
+  @override
+  String get logWaterMore => 'Ett glass mer';
+
+  @override
+  String logWaterGoal(int goal) {
+    String _temp0 = intl.Intl.pluralLogic(
+      goal,
+      locale: localeName,
+      other: '/ $goal glass',
+      one: '/ 1 glass',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String logWaterValue(int count, int goal) {
+    String _temp0 = intl.Intl.pluralLogic(
+      goal,
+      locale: localeName,
+      other: '$count av $goal glass',
+      one: '$count av 1 glass',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get logWeightPrompt => 'Registrer vekten din';
+
+  @override
+  String get logWeightPicker => 'Vekten din';
+
+  @override
+  String get logTempPrompt => 'Registrer temperaturen din';
+
+  @override
+  String get logClearWeight => 'Fjern vekten';
+
+  @override
+  String get logEditWeight => 'Endre vekten';
+
+  @override
+  String get logClearTemp => 'Fjern basaltemperaturen';
+
+  @override
+  String get logEditTemp => 'Endre basaltemperaturen';
+
+  @override
+  String get logUnitKg => 'kg';
+
+  @override
+  String get logUnitLb => 'lb';
+
+  @override
+  String get logBirthControl => 'P-pille';
+
+  @override
+  String get logOtherPills => 'Andre piller';
+
+  @override
+  String get logAddPill => 'Legg til pille';
+
+  @override
+  String get logEditPills => 'Rediger piller';
+
+  @override
+  String get logNotesHintToday => 'Noe mer om i dag?';
+
+  @override
+  String get logNotesHintDay => 'Noe mer om denne dagen?';
+
+  @override
+  String get logLayoutHint =>
+      'Dra for å endre rekkefølgen. Slå av det du ikke følger med på.';
+
+  @override
+  String logReorder(String category) {
+    return 'Flytt $category';
+  }
+
+  @override
+  String get logAlwaysOn => 'Alltid på';
+
+  @override
+  String logShowCategory(String category) {
+    return 'Vis $category';
+  }
+
+  @override
+  String get logResetDefault => 'Tilbakestill';
+
+  @override
+  String get logPillsHint =>
+      'Vitaminer, jern, smertestillende… Legg til dem du tar, og huk dem av i loggen.';
+
+  @override
+  String get logPillName => 'Navn på pillen';
+
+  @override
+  String get logPillDuplicate => 'Denne pillen er allerede i listen din.';
+
+  @override
+  String get logNoPills => 'Ingen piller ennå.';
+
+  @override
+  String logRemovePill(String pill) {
+    return 'Fjern $pill';
+  }
+
+  @override
+  String get lblMoodCalm => 'Rolig';
+
+  @override
+  String get lblMoodHappy => 'Glad';
+
+  @override
+  String get lblMoodEnergetic => 'Energisk';
+
+  @override
+  String get lblMoodLow => 'Nedfor';
+
+  @override
+  String get lblMoodIrritable => 'Irritabel';
+
+  @override
+  String get lblMoodAnxious => 'Engstelig';
+
+  @override
+  String get lblMoodSensitive => 'Sårbar';
+
+  @override
+  String get lblMoodSwings => 'Humørsvingninger';
+
+  @override
+  String get lblSymNone => 'Alt er fint';
+
+  @override
+  String get lblSymCramps => 'Kramper';
+
+  @override
+  String get lblSymHeadache => 'Hodepine';
+
+  @override
+  String get lblSymBloating => 'Oppblåsthet';
+
+  @override
+  String get lblSymFatigue => 'Tretthet';
+
+  @override
+  String get lblSymAcne => 'Akne';
+
+  @override
+  String get lblSymBackPain => 'Ryggsmerter';
+
+  @override
+  String get lblSymNausea => 'Kvalme';
+
+  @override
+  String get lblSymCravings => 'Søtsug';
+
+  @override
+  String get lblSymTenderBreasts => 'Ømme bryster';
+
+  @override
+  String get lblSymAbdominalPain => 'Magesmerter';
+
+  @override
+  String get lblSymInsomnia => 'Søvnløshet';
+
+  @override
+  String get lblSymDizziness => 'Svimmelhet';
+
+  @override
+  String get lblSymDiarrhea => 'Diaré';
+
+  @override
+  String get lblSymConstipation => 'Forstoppelse';
+
+  @override
+  String get lblSymJointPain => 'Leddsmerter';
+
+  @override
+  String get lblFlowNone => 'Ingen';
+
+  @override
+  String get lblFlowLight => 'Lett';
+
+  @override
+  String get lblFlowMedium => 'Middels';
+
+  @override
+  String get lblFlowHeavy => 'Kraftig';
+
+  @override
+  String get lblDisNone => 'Ingen utflod';
+
+  @override
+  String get lblDisCreamy => 'Kremet';
+
+  @override
+  String get lblDisWatery => 'Vannaktig';
+
+  @override
+  String get lblDisSticky => 'Klissete';
+
+  @override
+  String get lblDisEggWhite => 'Eggehvite';
+
+  @override
+  String get lblDisSpotting => 'Sporblødning';
+
+  @override
+  String get lblDisUnusual => 'Uvanlig';
+
+  @override
+  String get lblSexNone => 'Ingen sex';
+
+  @override
+  String get lblSexProtected => 'Beskyttet sex';
+
+  @override
+  String get lblSexUnprotected => 'Ubeskyttet sex';
+
+  @override
+  String get lblSexMasturbation => 'Onani';
+
+  @override
+  String get lblSexHighDrive => 'Høy sexlyst';
+
+  @override
+  String get lblSexNeutralDrive => 'Normal sexlyst';
+
+  @override
+  String get lblSexLowDrive => 'Lav sexlyst';
+
+  @override
+  String get lblActNone => 'Ingen trening';
+
+  @override
+  String get lblActWalking => 'Gåtur';
+
+  @override
+  String get lblActYoga => 'Yoga';
+
+  @override
+  String get lblActGym => 'Treningssenter';
+
+  @override
+  String get lblActRunning => 'Løping';
+
+  @override
+  String get lblActCycling => 'Sykling';
+
+  @override
+  String get lblActSwimming => 'Svømming';
+
+  @override
+  String get lblActDancing => 'Dans';
+
+  @override
+  String get lblActTeamSports => 'Lagidrett';
+
+  @override
+  String get lblPillOnTime => 'Tatt i tide';
+
+  @override
+  String get lblPillLate => 'Tatt sent';
+
+  @override
+  String get lblPillMissed => 'Glemt';
+
+  @override
+  String get lblTestPositive => 'Positiv';
+
+  @override
+  String get lblTestNegative => 'Negativ';
+
+  @override
+  String get lblTestUnclear => 'Uklart';
+
+  @override
+  String get lblTestFaintLine => 'Svak strek';
+
+  @override
+  String get lblGoalTrack => 'Følge syklusen min';
+
+  @override
+  String get lblGoalBody => 'Forstå energien min';
+
+  @override
+  String get lblGoalTrying => 'Prøver å bli gravid';
+
+  @override
+  String get lblGoalPregnancy => 'Følge svangerskapet';
+
+  @override
+  String get lblHealthTrack => 'Følge syklusen min';
+
+  @override
+  String get lblHealthSymptoms => 'Forstå symptomene mine';
+
+  @override
+  String get lblHealthLearn => 'Lære om helsen min';
+
+  @override
+  String get lblHealthPregnancy => 'Planlegge graviditet';
+
+  @override
+  String get lblFocusCycle => 'Syklussporing';
+
+  @override
+  String get lblFocusSymptoms => 'Innsikt i symptomer';
+
+  @override
+  String get lblFocusPregnancy => 'Svangerskapet mitt';
+
+  @override
+  String get lblPatternRegular => 'Regelmessig';
+
+  @override
+  String get lblPatternIrregular => 'Uregelmessig';
+
+  @override
+  String get lblPatternNone => 'Ingen mens nå';
+
+  @override
+  String get onbGetStarted => 'Kom i gang';
+
+  @override
+  String get onbIAgree => 'Jeg godtar';
+
+  @override
+  String get onbGoToDashboard => 'Gå til oversikten min';
+
+  @override
+  String get onbSkipDontRemember => 'Jeg husker ikke';
+
+  @override
+  String get onbSkipNotSure => 'Jeg er usikker';
+
+  @override
+  String get onbSkipFeelGood => 'Jeg har det bra i dag';
+
+  @override
+  String get onbSaveError => 'Kunne ikke lagre svarene dine. Prøv igjen.';
+
+  @override
+  String get onbWelcomeTagline => 'Kjenn kroppen din.\nElsk reisen din.';
+
+  @override
+  String get onbWelcomeSubtitle =>
+      'Følg syklusen din, forstå\nhelsen din og kjenn deg vel.';
+
+  @override
+  String get onbPrivacyTitle => 'Din kropp.\nDine data.';
+
+  @override
+  String get onbPrivacySubtitle => 'LUMA er laget med personvern i fokus.';
+
+  @override
+  String get onbPrivacyFactPhone =>
+      'Det du registrerer, lagres på denne telefonen.';
+
+  @override
+  String get onbPrivacyFactShare =>
+      'Ingenting deles med mindre du spør assistenten, og vi spør deg først.';
+
+  @override
+  String get onbPrivacyFactDelete => 'Slett alt når som helst i Innstillinger.';
+
+  @override
+  String get onbPrivacyData =>
+      'Jeg godtar at LUMA behandler helsedataene mine (mens, symptomer og notater) for at appen skal fungere for meg.';
+
+  @override
+  String get onbPrivacyEstimates =>
+      'Jeg forstår at prognosene er anslag, ikke medisinske råd eller en prevensjonsmetode.';
+
+  @override
+  String get onbAcceptAll => 'Godta alt';
+
+  @override
+  String get onbNameTitle => 'Hva skal vi\nkalle deg?';
+
+  @override
+  String get onbNameSubtitle => 'Valgfritt. Navnet ditt blir i appen.';
+
+  @override
+  String get onbNameHint => 'Fornavn eller kallenavn';
+
+  @override
+  String onbGreet(String name) {
+    return 'Hyggelig å møte deg,\n$name!';
+  }
+
+  @override
+  String get onbFocusTitle => 'Hva vil du\nfokusere på?';
+
+  @override
+  String get onbFocusSubtitle => 'Du kan alltid endre dette senere.';
+
+  @override
+  String get onbFocusCycle => 'Syklus-\nsporing';
+
+  @override
+  String get onbFocusSymptoms => 'Symptom-\ninnsikt';
+
+  @override
+  String get onbFocusPregnancy => 'Svanger-\nskap';
+
+  @override
+  String get onbGoalsTitle => 'Hva er\nhelsemålene dine?';
+
+  @override
+  String get onbGoalsSubtitle => 'Velg det som betyr noe for deg.';
+
+  @override
+  String get onbGoalTrack => 'Følge\nsyklusen min';
+
+  @override
+  String get onbGoalSymptoms => 'Forstå\nsymptomene mine';
+
+  @override
+  String get onbGoalLearn => 'Lære om\nhelsen min';
+
+  @override
+  String get onbGoalPregnancy => 'Planlegge\ngraviditet';
+
+  @override
+  String get onbFeelingTitle => 'Hvordan har du det\nmed å prøve?';
+
+  @override
+  String get onbFeelingSubtitle =>
+      'Alle svar er greit. Det hjelper oss å velge riktig tone.';
+
+  @override
+  String get onbFeelingExcited => 'Spent og glad';
+
+  @override
+  String get onbFeelingExcitedDetail =>
+      'Så fint. Vi viser anslag for det fruktbare vinduet ditt og forklarer hver fase underveis.';
+
+  @override
+  String get onbFeelingUnsure => 'Litt usikker';
+
+  @override
+  String get onbFeelingUnsureDetail =>
+      'Det er helt vanlig. Vi holder det enkelt og forklarer hva hver dag i syklusen betyr.';
+
+  @override
+  String get onbFeelingWorried => 'Bekymret eller stresset';
+
+  @override
+  String get onbFeelingWorriedDetail =>
+      'Du er ikke alene. Stress er vanlig når man prøver. LUMA holder fokus på rolig og tydelig informasjon.';
+
+  @override
+  String get onbFeelingMixed => 'Blandede følelser';
+
+  @override
+  String get onbFeelingMixedDetail =>
+      'Alt sammen er gyldig. Du kan registrere hvordan du har det hver dag og se hvordan det endrer seg med syklusen.';
+
+  @override
+  String get onbTimingTitle => 'Når vil du\nbli gravid?';
+
+  @override
+  String get onbTimingAsap => 'Så snart som mulig';
+
+  @override
+  String get onbTimingNoRush => 'Ingen hast, jeg vil bare lære';
+
+  @override
+  String get onbDurationTitle => 'Hvor lenge har\ndu prøvd?';
+
+  @override
+  String get onbDurationStarting => 'Har akkurat begynt';
+
+  @override
+  String get onbDurationUnder3 => 'Under 3 måneder';
+
+  @override
+  String get onbDuration3to6 => '3 til 6 måneder';
+
+  @override
+  String get onbDuration6to12 => '6 til 12 måneder';
+
+  @override
+  String get onbDurationOverYear => 'Over ett år';
+
+  @override
+  String get onbDueTitle => 'Når er\ntermindatoen din?';
+
+  @override
+  String get onbDueSubtitle => 'Datoen du har fått\nav lege eller jordmor.';
+
+  @override
+  String get onbDuePlaceholder => 'Velg termindato';
+
+  @override
+  String get onbDueSheetTitle => 'Termindatoen din';
+
+  @override
+  String get onbRegularTitle => 'Er syklusen din\nregelmessig?';
+
+  @override
+  String get onbRegularSubtitle =>
+      'Dette avgjør hvor mye\nvi stoler på anslagene.';
+
+  @override
+  String get onbRegularRegularHint => 'Omtrent like lang hver gang';
+
+  @override
+  String get onbRegularRegularDetail =>
+      'Flott. Vi kan anslå neste mens ut fra sykluslengden din, og anslaget blir bedre jo mer du registrerer.';
+
+  @override
+  String get onbRegularIrregularHint =>
+      'Lengden varierer med mer enn noen dager';
+
+  @override
+  String get onbRegularIrregularDetail =>
+      'Vi venter litt med prognoser i starten og lærer rytmen din fra mensen du registrerer.';
+
+  @override
+  String get onbRegularNoneHint =>
+      'For eksempel etter fødsel eller med enkelte medisiner';
+
+  @override
+  String get onbRegularNoneDetail =>
+      'Helt i orden. Du kan fortsatt registrere hvordan du har det og legge til mens når den kommer.';
+
+  @override
+  String get onbLastTitle => 'Når begynte\nforrige mens?';
+
+  @override
+  String get onbLastSubtitle => 'Det hjelper oss å anslå\nneste mens.';
+
+  @override
+  String get onbLastPlaceholder => 'Velg en dato';
+
+  @override
+  String get onbLastSheetTitle => 'Første dag av forrige mens';
+
+  @override
+  String get onbPeriodLengthTitle => 'Hvor lenge varer\nmensen din?';
+
+  @override
+  String get onbPeriodLengthSubtitle =>
+      'Tell dagene med blødning, uansett mengde.';
+
+  @override
+  String get onbCycleLengthTitle => 'Hvor lang er\nsyklusen din?';
+
+  @override
+  String get onbCycleLengthSubtitle =>
+      'En syklus varer i snitt\nmellom 21 og 35 dager.';
+
+  @override
+  String get onbFeelTitle => 'Hvordan har du\ndet i dag?';
+
+  @override
+  String onbFeelTitleNamed(String name) {
+    return '$name, hvordan har\ndu det i dag?';
+  }
+
+  @override
+  String get onbFeelSubtitle =>
+      'Velg så mange du vil. Dette blir din første logg.';
+
+  @override
+  String get onbRemindersTitle => 'Vil du ha vennlige\npåminnelser?';
+
+  @override
+  String get onbRemindersSubtitle =>
+      'Hold deg oppdatert om syklusen\nog den daglige trivselen din.';
+
+  @override
+  String get onbRemindersToggle => 'Slå på varsler';
+
+  @override
+  String get onbRemindersFooter =>
+      'Du kan endre dette når som helst\ni Innstillinger.';
+
+  @override
+  String get onbAssistantTitle =>
+      'Helsespørsmålene dine,\nbesvart med omtanke.';
+
+  @override
+  String get onbAssistantSubtitle =>
+      'Få personlig innsikt\nog pålitelig informasjon.';
+
+  @override
+  String get onbAskTry => 'Prøv å spørre:';
+
+  @override
+  String get onbAskTired => '«Hvorfor er jeg så sliten?»';
+
+  @override
+  String get onbAskNormal => '«Hva er normalt i løpet av syklusen?»';
+
+  @override
+  String get onbAllSetTitle => 'Alt er klart!';
+
+  @override
+  String get onbAllSetBody =>
+      'Velkommen til LUMA.\nLa oss ta vare på helsen din\nsammen.';
+
+  @override
+  String onbStepOf(int step, int total) {
+    return 'Steg $step av $total';
+  }
+
+  @override
+  String get onbFewerDays => 'Færre dager';
+
+  @override
+  String get onbMoreDays => 'Flere dager';
+
+  @override
+  String onbDaysUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'dager',
+      one: 'dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String onbDaysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dager',
+      one: '1 dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onbSplashOpening => 'LUMA åpnes';
+
+  @override
+  String get onbSplashTagline => 'Syklusen din, forklart.';
+
+  @override
+  String get onbSplashErrorTitle => 'Kunne ikke åpne LUMA';
+
+  @override
+  String get onbSplashErrorBody =>
+      'Det du har registrert, er fortsatt lagret på denne telefonen. Prøv igjen, og start telefonen på nytt hvis det fortsetter.';
+
+  @override
+  String get onbSplashTryAgain => 'Prøv igjen';
+
+  @override
+  String get setTitle => 'Innstillinger';
+
+  @override
+  String get setPremiumActive => 'Aktiv';
+
+  @override
+  String get setPremiumSoon => 'Kommer snart · Sporingen er fortsatt gratis';
+
+  @override
+  String get setManageSubscription => 'Administrer abonnement';
+
+  @override
+  String get setPrivacyPolicy => 'Personvernerklæring';
+
+  @override
+  String get setTerms => 'Vilkår for bruk';
+
+  @override
+  String get setDefaultCycle => 'Standard sykluslengde';
+
+  @override
+  String get setPeriodLength => 'Menslengde';
+
+  @override
+  String get setLengthsHint =>
+      'Brukes til du har registrert 2 eller flere sykluser. Deretter brukes ditt faktiske snitt.';
+
+  @override
+  String get setDailyPlan => 'Dagsplan';
+
+  @override
+  String get setTrackingGoal => 'Mål med sporingen';
+
+  @override
+  String get setGoalRoutine => 'Bygge en daglig rutine';
+
+  @override
+  String get setTimeToMove => 'Tid til bevegelse';
+
+  @override
+  String setMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get setFoodPreference => 'Kosthold';
+
+  @override
+  String get setFoodEverything => 'Alt';
+
+  @override
+  String get setFoodVegetarian => 'Vegetar';
+
+  @override
+  String get setFoodVegan => 'Vegan';
+
+  @override
+  String get setEnergyMode => 'Energimodus';
+
+  @override
+  String get setEnergyModeHint =>
+      'Planlegg etter den daglige innsjekken og sett syklusanslagene på pause.';
+
+  @override
+  String get setRemindersAllOff => 'Alle av';
+
+  @override
+  String setRemindersOn(int count) {
+    return '$count på';
+  }
+
+  @override
+  String get setUnits => 'Enheter';
+
+  @override
+  String get setUnitsImperial => 'lb og °F';
+
+  @override
+  String get setUnitsMetric => 'kg og °C';
+
+  @override
+  String get setDataLocal => 'Dataene dine blir på denne telefonen';
+
+  @override
+  String get setDataLocalHint => 'Ingenting lastes opp eller deles.';
+
+  @override
+  String get setExport => 'Eksporter dataene mine';
+
+  @override
+  String get setExportHint => 'Et regneark (CSV) og en full kopi (JSON).';
+
+  @override
+  String get setExportEmpty =>
+      'Ingenting å eksportere ennå. Registrer en dag først.';
+
+  @override
+  String get setExportSubject => 'Mine LUMA-data';
+
+  @override
+  String get setExportFailed => 'Kunne ikke åpne deling. Prøv igjen.';
+
+  @override
+  String get setDeleteAll => 'Slett alle dataene mine';
+
+  @override
+  String get setDeleteTitle => 'Slette alt?';
+
+  @override
+  String get setDeleteBody =>
+      'Dette fjerner alle mensdata, logger og innstillinger fra denne telefonen. Det kan ikke angres.';
+
+  @override
+  String get setDeleteConfirm => 'Slett alt';
+
+  @override
+  String setFooter(String version) {
+    return 'LUMA $version · Oppføringene dine lagres på denne enheten.';
+  }
+
+  @override
+  String get remTitle => 'Påminnelser';
+
+  @override
+  String get remIntro =>
+      'Bare de du slår på. Aldri reklame eller markedsføring.';
+
+  @override
+  String get remBlocked =>
+      'Varsler er slått av for LUMA. Slå dem på i telefonens Innstillinger → LUMA → Varsler, og prøv igjen.';
+
+  @override
+  String get remSectionCycle => 'Syklusen din';
+
+  @override
+  String get remPregnancyPaused =>
+      'Syklusvarsler er satt på pause mens du følger svangerskapet.';
+
+  @override
+  String get remPeriodSoon => 'Mens snart';
+
+  @override
+  String remPeriodSoonHint(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dager før den kan starte',
+      one: '1 dag før den kan starte',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get remPeriodStart => 'Har mensen startet?';
+
+  @override
+  String get remPeriodStartHint => 'På den mest sannsynlige dagen';
+
+  @override
+  String get remFertile => 'Fruktbart vindu';
+
+  @override
+  String get remFertileOff => 'Krever anslag (energimodus er på)';
+
+  @override
+  String get remFertileHint => 'Når det kan starte (anslag)';
+
+  @override
+  String get remCycleAt => 'Syklusvarsler kl.';
+
+  @override
+  String get remSectionDaily => 'Hver dag';
+
+  @override
+  String get remDaily => 'Daglig innsjekk';
+
+  @override
+  String remAt(String time) {
+    return 'Kl. $time';
+  }
+
+  @override
+  String get remTime => 'Tid';
+
+  @override
+  String get remPill => 'Pillepåminnelse';
+
+  @override
+  String get remSectionPrivacy => 'Personvern';
+
+  @override
+  String get remDiscreet => 'Diskret tekst';
+
+  @override
+  String get remDiscreetHint => 'Låseskjermen sier aldri «mens».';
+
+  @override
+  String get remFooter =>
+      'Påminnelsene planlegges på denne telefonen. Ingenting sendes til en server.';
+
+  @override
+  String get remPickTitle => 'Minn meg på kl.';
+
+  @override
+  String remChangeTime(String label, String time) {
+    return '$label $time. Endre';
+  }
+
+  @override
+  String get remDaysBefore => 'Dager før';
+
+  @override
+  String get remOneLess => 'Én dag mindre';
+
+  @override
+  String get remOneMore => 'Én dag mer';
+
+  @override
+  String remPreviewLabel(String title, String body) {
+    return 'Forhåndsvisning av låseskjermen: $title. $body';
+  }
+
+  @override
+  String get remNow => 'nå';
+
+  @override
+  String get notifDailyTitle => 'Hvordan har du det i dag?';
+
+  @override
+  String get notifDailyBody =>
+      'En innsjekk på 10 sekunder hjelper LUMA å lære mønstrene dine.';
+
+  @override
+  String get notifDailyQuiet => 'Tid for innsjekk.';
+
+  @override
+  String get notifPillTitle => 'Pillepåminnelse';
+
+  @override
+  String get notifPillBody => 'På tide å ta p-pillen.';
+
+  @override
+  String get notifPillQuiet => 'Din daglige påminnelse.';
+
+  @override
+  String get notifPeriodSoonTitle => 'Mensen kan starte snart';
+
+  @override
+  String notifPeriodSoonBody(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other:
+          'Den kan starte om omtrent $days dager. Et anslag basert på syklusene dine.',
+      one: 'Den kan starte om omtrent 1 dag. Et anslag basert på syklusene dine.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifGentle => 'En vennlig påminnelse fra LUMA.';
+
+  @override
+  String get notifPeriodStartTitle => 'Har mensen startet?';
+
+  @override
+  String get notifPeriodStartBody =>
+      'Registrer det i LUMA, så oppdateres anslagene med en gang.';
+
+  @override
+  String get notifQuickCheckIn => 'Tid for en rask innsjekk.';
+
+  @override
+  String get notifFertileTitle => 'Det fruktbare vinduet ditt kan starte i dag';
+
+  @override
+  String get notifFertileBody => 'Et anslag, ikke en prevensjonsmetode.';
+
+  @override
+  String get notifTrialTitle =>
+      'Den gratis prøveperioden din slutter om 2 dager';
+
+  @override
+  String get notifTrialBody =>
+      'Den gratis prøveperioden din slutter om 2 dager. Du blir ikke belastet hvis du avslutter før.';
+
+  @override
+  String get notifTrialQuiet =>
+      'En påminnelse om kontoen din. Åpne LUMA for detaljer.';
+
+  @override
+  String get premTitle => 'LUMA Premium';
+
+  @override
+  String get premClose => 'Lukk Premium';
+
+  @override
+  String get premHeadlineActive => 'Ditt rom for mer innsikt';
+
+  @override
+  String get premHeadline => 'Litt mer innsikt,\nmed LUMA Premium';
+
+  @override
+  String get premFree => 'Sporingen av syklusen din er gratis. Alltid.';
+
+  @override
+  String get premBenefitAi => 'Mer rom for spørsmålene dine';
+
+  @override
+  String get premBenefitAiDetail => 'Utvidede KI-samtaler · Kommer snart';
+
+  @override
+  String get premBenefitInsights => 'Et nærmere blikk på mønstrene dine';
+
+  @override
+  String get premBenefitInsightsDetail => 'Utvidet innsikt · Kommer snart';
+
+  @override
+  String get premBenefitReport => 'Tid til å se tilbake på uken';
+
+  @override
+  String get premBenefitReportDetail => 'Ukentlige KI-rapporter · Kommer snart';
+
+  @override
+  String get premPlannedUsd => 'Planlagte abonnementer · USD';
+
+  @override
+  String get premPlannedTag => 'Planlagt · USD';
+
+  @override
+  String get premYearly => 'Årlig';
+
+  @override
+  String get premMonthly => 'Månedlig';
+
+  @override
+  String premPerYear(String price) {
+    return '$price/år';
+  }
+
+  @override
+  String premPerMonth(String price) {
+    return '$price/mnd.';
+  }
+
+  @override
+  String premAboutMonthly(String price) {
+    return 'omtrent $price/mnd.';
+  }
+
+  @override
+  String premTrialYear(int days, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dager',
+      one: '1 dag',
+    );
+    return '$_temp0 gratis prøveperiode, deretter $price/år. Avslutt når som helst i Innstillinger.';
+  }
+
+  @override
+  String premRenewYear(String price) {
+    return '$price/år. Fornyes automatisk. Avslutt når som helst i Innstillinger.';
+  }
+
+  @override
+  String premTrialMonth(int days, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dager',
+      one: '1 dag',
+    );
+    return '$_temp0 gratis prøveperiode, deretter $price/mnd.. Avslutt når som helst i Innstillinger.';
+  }
+
+  @override
+  String premRenewMonth(String price) {
+    return '$price/mnd.. Fornyes automatisk. Avslutt når som helst i Innstillinger.';
+  }
+
+  @override
+  String premPlannedOffer(String price) {
+    return 'Planlagt årstilbud: 7 dager gratis prøveperiode, deretter $price/år. Avslutt når som helst i Innstillinger. Butikken bekrefter om du har rett på tilbudet.';
+  }
+
+  @override
+  String get premSoon =>
+      'Premium kommer snart. Kjøp er ikke tilgjengelig ennå.';
+
+  @override
+  String get premActiveNote => 'Premium er aktivt på kontoen din.';
+
+  @override
+  String get premActiveButton => 'Premium aktivt';
+
+  @override
+  String get premStartTrial => 'Start gratis prøveperiode';
+
+  @override
+  String get premContinue => 'Fortsett med Premium';
+
+  @override
+  String get premRestore => 'Gjenopprett kjøp';
+
+  @override
+  String get premRestored => 'Kjøp gjenopprettet.';
+
+  @override
+  String get premNoSubscription => 'Fant ingen aktive abonnementer.';
+
+  @override
+  String get premTerms => 'Vilkår';
+
+  @override
+  String get premPrivacy => 'Personvern';
+
+  @override
+  String get premLinkUnavailable =>
+      'Denne siden er ikke tilgjengelig ennå. Prøv igjen senere.';
+
+  @override
+  String get premErrProcessing =>
+      'Kjøpet ditt behandles fortsatt. Prøv å gjenopprette kjøp om litt.';
+
+  @override
+  String get premErrNotFound =>
+      'Fant ikke noe aktivt Premium-abonnement for denne butikkontoen.';
+
+  @override
+  String get premErrUnreachable =>
+      'Fikk ikke kontakt med butikken. Sjekk tilkoblingen og prøv igjen.';
+
+  @override
+  String get premErrPurchaseFailed => 'Kunne ikke fullføre kjøpet. Prøv igjen.';
+
+  @override
+  String get premErrRestoreFailed =>
+      'Kunne ikke gjenopprette kjøp. Sjekk tilkoblingen og prøv igjen.';
+
+  @override
+  String get premErrUnavailable =>
+      'Kjøp er ikke tilgjengelig på denne enheten ennå. Prøv igjen senere.';
+
+  @override
+  String get coreEstimate => 'Anslag';
+
+  @override
+  String get corePhasePeriod => 'Mens';
+
+  @override
+  String get corePhaseFollicular => 'Follikkelfase';
+
+  @override
+  String get corePhaseFertile => 'Fruktbart vindu (anslag)';
+
+  @override
+  String get corePhaseOvulation => 'Eggløsning (anslag)';
+
+  @override
+  String get corePhaseLuteal => 'Lutealfase';
+
+  @override
+  String get corePeriodStartQuestion => 'Når startet mensen?';
+
+  @override
+  String get coreSavedToday => 'Mensstart lagret for i dag.';
+
+  @override
+  String coreSavedOn(String date) {
+    return 'Mensstart lagret for $date.';
+  }
+
+  @override
+  String get coreSavedOnTime =>
+      'Lagret. Akkurat på den anslåtte dagen. Prognosene er oppdatert.';
+
+  @override
+  String coreSavedEarlier(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other:
+          'Lagret. Den kom $days dager tidligere enn anslått. Prognosene er oppdatert.',
+      one: 'Lagret. Den kom 1 dag tidligere enn anslått. Prognosene er oppdatert.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coreSavedLater(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other:
+          'Lagret. Den kom $days dager senere enn anslått. Prognosene er oppdatert.',
+      one: 'Lagret. Den kom 1 dag senere enn anslått. Prognosene er oppdatert.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get coreSaveFailed => 'Kunne ikke lagre. Prøv igjen.';
+
+  @override
+  String get coreChooseDate => 'Velg en dato';
+
+  @override
+  String coreDateChange(String date) {
+    return 'Dato, $date. Endre';
+  }
+
+  @override
+  String get corePrevMonth => 'Forrige måned';
+
+  @override
+  String get coreNextMonth => 'Neste måned';
+
+  @override
+  String get coreProgress => 'Fremdrift';
+
+  @override
+  String coreStep(int current, int total) {
+    return 'Steg $current av $total';
+  }
+
+  @override
+  String corePart(int current, int total) {
+    return 'Del $current av $total';
+  }
+
+  @override
+  String coreDaysUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'dager',
+      one: 'dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coreDaysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dager',
+      one: '1 dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shellToday => 'I dag';
+
+  @override
+  String get shellCalendar => 'Kalender';
+
+  @override
+  String get shellInsights => 'Innsikt';
+
+  @override
+  String get shellAdvice => 'Råd';
+
+  @override
+  String get shellMessages => 'Meldinger';
+
+  @override
+  String get phasePeriod => 'Mens';
+
+  @override
+  String get phaseFollicular => 'Follikkelfase';
+
+  @override
+  String get phaseFertile => 'Fruktbart vindu (anslag)';
+
+  @override
+  String get phaseOvulation => 'Eggløsning (anslag)';
+
+  @override
+  String get phaseLuteal => 'Lutealfase';
+
+  @override
+  String get phaseShortFertile => 'Fruktbart vindu';
+
+  @override
+  String get phaseShortOvulation => 'Eggløsning';
+
+  @override
+  String get phaseHintMenstruation =>
+      'Energien er ofte lavere under mensen. Hvile og varme kan lindre kramper.';
+
+  @override
+  String get phaseHintFollicular =>
+      'Mange kjenner mer energi nå som østrogenet stiger.';
+
+  @override
+  String get phaseHintFertile =>
+      'Dette er ditt anslåtte fruktbare vindu. Ikke en prevensjonsmetode.';
+
+  @override
+  String get phaseHintOvulation =>
+      'Eggløsningen kan skje rundt i dag. Dette er et anslag, ikke en prevensjonsmetode.';
+
+  @override
+  String get phaseHintLuteal =>
+      'Energien faller ofte i dagene før mensen. Å legge seg tidligere kan hjelpe.';
+
+  @override
+  String get todayStatusEnergy => 'Planlegg etter energien din';
+
+  @override
+  String get todayStatusNoData => 'Legg inn siste mens for å se syklusen din';
+
+  @override
+  String todayStatusPeriodDay(int day) {
+    return 'Mensdag $day';
+  }
+
+  @override
+  String todayStatusRange(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: 'Mensen kan starte om $from–$to dager',
+      one: 'Mensen kan starte om $from–$to dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayStatusInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Mensen kan starte om $days dager',
+      one: 'Mensen kan starte om 1 dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todaySubEstimatedFor(String date) {
+    return 'Anslag: $date';
+  }
+
+  @override
+  String get todaySubVaries =>
+      'Syklusene dine varierer, så dette er et vindu, ikke en dato.';
+
+  @override
+  String get todayStatusTomorrow => 'Mensen kan starte i morgen';
+
+  @override
+  String get todayStatusToday => 'Mensen ventes i dag';
+
+  @override
+  String get todaySubExpectedToday =>
+      'Dette er et anslag. Registrer den når den starter.';
+
+  @override
+  String get todayStatusAnyDay => 'Mensen kan komme når som helst nå';
+
+  @override
+  String todaySubPastEstimate(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other:
+          '$days dager etter anslaget, fortsatt innenfor ditt vanlige vindu.',
+      one: '1 dag etter anslaget, fortsatt innenfor ditt vanlige vindu.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayStatusLate(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Mensen er $days dager senere enn anslått',
+      one: 'Mensen er 1 dag senere enn anslått',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todaySubLate =>
+      'Stress, reiser eller sykdom kan forsinke mensen. Hvis du kan være gravid, kan en test gi svar.';
+
+  @override
+  String get todayEditPeriod => 'Endre mens';
+
+  @override
+  String get todayLogPeriodStart => 'Registrer mensstart';
+
+  @override
+  String get todayLogFeels => 'Registrer hvordan du har det';
+
+  @override
+  String get todaySymptoms => 'Symptomer';
+
+  @override
+  String get todayLogTest => 'Registrer test';
+
+  @override
+  String get todayDailyInsights => 'Mine daglige innsikter';
+
+  @override
+  String get todayDailyGuides => 'Daglige guider';
+
+  @override
+  String get todayJournal => 'Min dagbok';
+
+  @override
+  String get todayPatterns => 'Mine mønstre';
+
+  @override
+  String get todayCycleHistory => 'Syklushistorikk';
+
+  @override
+  String get todayRingDay => 'Dag';
+
+  @override
+  String get todaySettingsTooltip => 'Innstillinger';
+
+  @override
+  String get todayOpenCalendar => 'Åpne kalender';
+
+  @override
+  String get todayEnergyToday => 'Energi i dag';
+
+  @override
+  String get todayFutureSnack =>
+      'Du kan registrere i dag eller tidligere dager.';
+
+  @override
+  String get todayFertileEst => 'Fruktbart vindu (anslag)';
+
+  @override
+  String get todayOvulationEst => 'Eggløsning (anslag)';
+
+  @override
+  String get todayEstimatesOnly => 'Kun anslag. Ikke en prevensjonsmetode.';
+
+  @override
+  String todayDayCount(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dager',
+      one: '1 dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayConfLearning => 'Lærer';
+
+  @override
+  String get todayConfLow => 'Lav sikkerhet';
+
+  @override
+  String get todayConfGood => 'God sikkerhet';
+
+  @override
+  String get todayConfHigh => 'Høy sikkerhet';
+
+  @override
+  String get todayNextPeriod => 'Neste mens';
+
+  @override
+  String todayMostLikely(String date) {
+    return 'Mest sannsynlig: $date';
+  }
+
+  @override
+  String todayNextSem(
+    String from,
+    String to,
+    String likely,
+    String confidence,
+  ) {
+    return 'Neste mens sannsynligvis mellom $from og $to, mest sannsynlig $likely. $confidence.';
+  }
+
+  @override
+  String get todayEnergyModeNote =>
+      'Energimodus er på, så I dag viser ingen enkelt dato.';
+
+  @override
+  String get todayHowEstimate => 'Slik anslår vi';
+
+  @override
+  String get todayHowLumaEstimates => 'Slik anslår LUMA';
+
+  @override
+  String todayWhyLearning(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other:
+          'Basert på sykluslengden du har valgt ($days dager). Registrer neste mens, så begynner LUMA å lære rytmen din.',
+      one: 'Basert på sykluslengden du har valgt (1 dag). Registrer neste mens, så begynner LUMA å lære rytmen din.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todaySpanRange(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to dager',
+      one: '$from–$to dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayWhyVaries(int n, String span) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          'De siste $n syklusene dine varte $span, så vinduet er bredere. Det er vanlig, og det blir skarpere jo mer du registrerer.',
+      one:
+          'Den siste syklusen din varte $span, så vinduet er bredere. Det er vanlig, og det blir skarpere jo mer du registrerer.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayWhyFewBased(int n, String span) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Basert på $n registrerte sykluser ($span).',
+      one: 'Basert på 1 registrert syklus ($span).',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayWhyFewMore(int more) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: 'Registrer $more til for å gjøre den skarpere.',
+      one: 'Registrer 1 til for å gjøre den skarpere.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayWhySteady(int n, String span) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Basert på de siste $n syklusene dine ($span).',
+      one: 'Basert på den siste syklusen din ($span).',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayExpOwnTitle => 'Fra din egen mens';
+
+  @override
+  String get todayExpOwnBody =>
+      'Vi tar snittet av de siste 6 syklusene dine. Før det bruker vi sykluslengden du valgte.';
+
+  @override
+  String get todayExpWindowTitle => 'Et vindu, ikke én dag';
+
+  @override
+  String get todayExpWindowBody =>
+      'Sykluser flytter seg noen dager, så vi viser dagene mensen sannsynligvis starter. Jo mer syklusene varierer, desto bredere blir vinduet.';
+
+  @override
+  String get todayExpSureTitle => 'Hvor sikre vi er';
+
+  @override
+  String get todayExpSureBody =>
+      'Lærer: ingen hel syklus ennå. Lav: 1–2 sykluser eller sykluser som varierer mye. God og høy: 3 eller flere jevne sykluser.';
+
+  @override
+  String get todayExpLearnTitle => 'Den lærer mens du registrerer';
+
+  @override
+  String get todayExpLearnBody =>
+      'Hver mens du registrerer oppdaterer vinduet med en gang.';
+
+  @override
+  String get todayExpDisclaimer =>
+      'Kun anslag, ikke medisinske råd eller en prevensjonsmetode.';
+
+  @override
+  String get todayPlanTitle => 'Dagsplanen din';
+
+  @override
+  String get todayPlanEnergyQ => 'Hvordan er energien din?';
+
+  @override
+  String get todayPlanLow => 'Lav';
+
+  @override
+  String get todayPlanSteady => 'Jevn';
+
+  @override
+  String get todayPlanHigh => 'Høy';
+
+  @override
+  String todayPlanMove(int minutes) {
+    return 'Bevegelse · $minutes min';
+  }
+
+  @override
+  String get todayPlanMeal => 'Måltidsidé';
+
+  @override
+  String get todayPlanCare => 'Egenomsorg';
+
+  @override
+  String todayPlanSwap(String title) {
+    return 'Bytt: $title';
+  }
+
+  @override
+  String get todayPlanStop => 'Stopp hvis noe gjør vondt.';
+
+  @override
+  String get todayPlanUndone => 'Merk som ikke ferdig';
+
+  @override
+  String get todayPlanDone => 'Merk som ferdig';
+
+  @override
+  String get todayIdeaMoveStrollTitle => 'En rolig tur ute';
+
+  @override
+  String get todayIdeaMoveStrollSteps =>
+      'Velg en flat rute. Gå i rolig tempo, og senk farten de siste minuttene.';
+
+  @override
+  String get todayIdeaMoveChairTitle => 'Rolig bevegelse på stol';
+
+  @override
+  String get todayIdeaMoveChairSteps =>
+      'Sitt godt, rull skuldrene og drei anklene. Veksle mellom rolig marsj sittende og pauser.';
+
+  @override
+  String get todayIdeaMoveLoopTitle => 'En runde i nabolaget';
+
+  @override
+  String get todayIdeaMoveLoopSteps =>
+      'Start med en rolig gåtur. Øk tempoet til det kjennes behagelig, og avslutt rolig.';
+
+  @override
+  String get todayIdeaMoveStretchTitle => 'En strekkpause stående';
+
+  @override
+  String get todayIdeaMoveStretchSteps =>
+      'Marsjer rolig på stedet. Veksle mellom sidestrekk og rolige leggstrekk, med pauser mellom bevegelsene.';
+
+  @override
+  String get todayIdeaMoveBriskTitle => 'Intervaller med rask gange';
+
+  @override
+  String get todayIdeaMoveBriskSteps =>
+      'Gå rolig for å varme opp. Veksle mellom ett minutt rask gange og ett minutt rolig tempo. Ro ned sakte.';
+
+  @override
+  String get todayIdeaMoveCircuitTitle => 'En runde i stua';
+
+  @override
+  String get todayIdeaMoveCircuitSteps =>
+      'Varm opp med rolig marsj. Veksle mellom å reise deg fra stolen, push-ups mot veggen og sidesteg, med hvile mellom rundene.';
+
+  @override
+  String get todayIdeaMealChickpeaTitle => 'Kikertbolle med sitron';
+
+  @override
+  String get todayIdeaMealChickpeaSteps =>
+      'Skyll kikertene og skjær agurk i skiver. Bland med kokt ris, sitronsaft og olivenolje.';
+
+  @override
+  String get todayIdeaMealOatsTitle => 'Havregrøt med peanøttsmør';
+
+  @override
+  String get todayIdeaMealOatsSteps =>
+      'Kok havregryn i vann til de er myke. Rør inn peanøttsmør og topp med bananskiver.';
+
+  @override
+  String get todayIdeaMealLentilTitle => 'Toast med linser og tomat';
+
+  @override
+  String get todayIdeaMealLentilSteps =>
+      'Varm kokte linser med hakkede tomater. Legg over ristet brød og strø over friske urter.';
+
+  @override
+  String get todayIdeaMealAvocadoTitle => 'Avokadotoast med lime';
+
+  @override
+  String get todayIdeaMealAvocadoSteps =>
+      'Mos avokado med limesaft. Smør på toast og topp med tomatskiver.';
+
+  @override
+  String get todayIdeaMealYogurtTitle => 'Yoghurtbolle med bær';
+
+  @override
+  String get todayIdeaMealYogurtSteps =>
+      'Ha naturell yoghurt i en bolle. Tilsett bær, havregryn og litt kanel.';
+
+  @override
+  String get todayIdeaMealTunaTitle => 'Wrap med tunfisk og agurk';
+
+  @override
+  String get todayIdeaMealTunaSteps =>
+      'Bland hermetisk tunfisk med sitronsaft og olivenolje. Legg på agurkskiver og rull inn i en tortilla.';
+
+  @override
+  String get todayIdeaCareOutsideTitle => 'Et rolig minutt ute';
+
+  @override
+  String get todayIdeaCareOutsideSteps =>
+      'Gå ut eller sett deg ved et vindu. Legg merke til tre lyder rundt deg og la skuldrene slappe av.';
+
+  @override
+  String get todayIdeaCareEveningTitle => 'Legg til rette for en rolig kveld';
+
+  @override
+  String get todayIdeaCareEveningSteps =>
+      'Velg et tidspunkt for å roe ned. Finn frem noe koselig å lese og demp et lys i nærheten.';
+
+  @override
+  String get todayIdeaCarePauseTitle => 'En pause mellom oppgaver';
+
+  @override
+  String get todayIdeaCarePauseSteps =>
+      'Legg bort telefonen, sett deg godt til rette og gi deg selv et minutt før neste oppgave.';
+
+  @override
+  String get todayPregJournal => 'Svangerskapsdagboken din';
+
+  @override
+  String get todayPregDueToday => 'Termindatoen din er i dag';
+
+  @override
+  String get todayPregTimeline => 'Svangerskapet ditt over tid';
+
+  @override
+  String todayPregDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dager til termin',
+      one: '1 dag til termin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayPregDueDate(String date) {
+    return 'Anslått termin · $date';
+  }
+
+  @override
+  String get todayPregDueHelp => 'Anslått termin';
+
+  @override
+  String get todayPregAddDue => 'Legg til anslått termin';
+
+  @override
+  String get todayPregEditDue => 'Endre termin';
+
+  @override
+  String get todayPregClear => 'Fjern dato';
+
+  @override
+  String get calGoToday => 'Gå til i dag';
+
+  @override
+  String get calMonth => 'Måned';
+
+  @override
+  String get calYear => 'År';
+
+  @override
+  String get calPrevMonth => 'Forrige måned';
+
+  @override
+  String get calNextMonth => 'Neste måned';
+
+  @override
+  String get calPrevYear => 'Forrige år';
+
+  @override
+  String get calNextYear => 'Neste år';
+
+  @override
+  String get calPredictionsUpdated => 'Prognosene er oppdatert';
+
+  @override
+  String get calSaveError => 'Kunne ikke lagre mensdagene dine. Prøv igjen.';
+
+  @override
+  String get calLegendPredicted => 'Forventet mens';
+
+  @override
+  String get calLegendPossible => 'Kan starte (bredt vindu)';
+
+  @override
+  String get calPredictedEst => 'Forventet mens (anslag)';
+
+  @override
+  String calCycleDay(int day) {
+    return 'Syklusdag $day';
+  }
+
+  @override
+  String get calPeriodStarted => 'Mensen startet';
+
+  @override
+  String calFlow(String flow) {
+    return 'Blødning: $flow';
+  }
+
+  @override
+  String calOvulationTest(String result) {
+    return 'Eggløsningstest: $result';
+  }
+
+  @override
+  String calPregnancyTest(String result) {
+    return 'Graviditetstest: $result';
+  }
+
+  @override
+  String calWater(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count glass vann',
+      one: '1 glass vann',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get calFutureEmpty => 'Du kan registrere denne dagen når den kommer.';
+
+  @override
+  String get calNothingLogged =>
+      'Ingen symptomer eller aktiviteter registrert.';
+
+  @override
+  String get calLogDay => 'Registrer denne dagen';
+
+  @override
+  String get calEditDay => 'Endre denne dagen';
+
+  @override
+  String get calStatPeriodDays => 'Registrerte mensdager';
+
+  @override
+  String get calStatCycles => 'Sykluser fulgt';
+
+  @override
+  String get calNoDataBanner => 'Registrer siste mens for å se prognoser.';
+
+  @override
+  String get calTapDays => 'Trykk på dagene du hadde mens.';
+
+  @override
+  String calDaysSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dager valgt',
+      one: '1 dag valgt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get calSaving => 'Lagrer…';
+
+  @override
+  String get calFooterHint =>
+      'Trykk på en dag for å endre den. Fremtidige dager kan ikke registreres ennå.';
+
+  @override
+  String get calSemSeparator => ', ';
+
+  @override
+  String get calSemLogged => 'registrert mens';
+
+  @override
+  String get calSemPredicted => 'forventet mens';
+
+  @override
+  String get calSemPossible => 'mensen kan starte';
+
+  @override
+  String get calSemFertile => 'anslått fruktbart vindu';
+
+  @override
+  String get calSemOvulation => 'anslått eggløsning';
+
+  @override
+  String get calSemToday => 'i dag';
+
+  @override
+  String get calSemHasLog => 'har en registrering';
+
+  @override
+  String get calSemUnavailable => 'ikke tilgjengelig';
+
+  @override
+  String get insNeeds3 => 'Trenger 3 sykluser';
+
+  @override
+  String get insVeryRegular => 'Svært regelmessig';
+
+  @override
+  String get insFairlyRegular => 'Ganske regelmessig';
+
+  @override
+  String get insIrregular => 'Uregelmessig';
+
+  @override
+  String get insAvgCycle => 'Snitt syklus';
+
+  @override
+  String get insPeriodSetting => 'Menslengde (innstilling)';
+
+  @override
+  String get insAvgPeriod => 'Snitt menslengde';
+
+  @override
+  String get insCyclesLogged => 'Registrerte sykluser';
+
+  @override
+  String get insRegularity => 'Regelmessighet';
+
+  @override
+  String insUnitDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'dager',
+      one: 'dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insLog2 => 'Registrer 2 menser for å se sykluslengden din.';
+
+  @override
+  String get insUntilThen =>
+      'Inntil da kommer tallene over fra innstillingene dine.';
+
+  @override
+  String get insTopSymptoms => 'Mest registrerte symptomer';
+
+  @override
+  String get insSymptomsEmpty =>
+      'Registrer symptomene dine i noen dager for å se mønstre.';
+
+  @override
+  String get insTopMoods => 'Mest registrerte humør';
+
+  @override
+  String get insMoodsEmpty =>
+      'Registrer humøret ditt i noen dager for å se mønstre.';
+
+  @override
+  String insDaySoFar(int day) {
+    return 'Dag $day så langt';
+  }
+
+  @override
+  String get insYourCycles => 'Syklusene dine';
+
+  @override
+  String get insShowFewer => 'Vis færre';
+
+  @override
+  String get insSeeAll => 'Se alle';
+
+  @override
+  String get insDashHint =>
+      'Hver strek er én dag. Mørkerosa streker er mensdager.';
+
+  @override
+  String insSemPeriodDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mensdager',
+      one: '1 mensdag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insPeriodLength => 'Menslengde';
+
+  @override
+  String insPeriodsLast(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Mensen din varer i snitt $days dager',
+      one: 'Mensen din varer i snitt 1 dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get msgReview => 'Se registreringen din';
+
+  @override
+  String get msgReviewSub => 'Åpne humøret og symptomene du registrerte i dag.';
+
+  @override
+  String get msgCheckin => 'Din daglige innsjekk';
+
+  @override
+  String get msgCheckinSub => 'Registrer hvordan du har det i dag.';
+
+  @override
+  String get msgCalendar => 'Sykluskalenderen din';
+
+  @override
+  String get msgCalendarSub =>
+      'Bla gjennom tidligere dager og endre en registrering.';
+
+  @override
+  String get msgGuides => 'Guider for dagen din';
+
+  @override
+  String get msgGuidesSub => 'Les om kalenderen, bevegelse og måltider.';
+}

@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 
+import 'package:cycle_app/core/design_system/core_l10n.dart';
 import 'package:cycle_app/core/theme/app_theme.dart';
 import 'package:cycle_app/core/design_system/glass.dart';
 import 'package:cycle_app/core/design_system/pressable.dart';
@@ -15,7 +16,7 @@ class LumaProgressBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'Progress',
+      label: coreL10n(context).coreProgress,
       value: '${(value * 100).round()}%',
       child: ClipRRect(
         borderRadius: AppRadii.pillBorder,
@@ -30,7 +31,7 @@ class LumaProgressBar extends StatelessWidget {
                 duration: const Duration(milliseconds: 420),
                 curve: Curves.easeOutCubic,
                 builder: (context, v, _) => FractionallySizedBox(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   widthFactor: v,
                   child: const DecoratedBox(
                     decoration: BoxDecoration(

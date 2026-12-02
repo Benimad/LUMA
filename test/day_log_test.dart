@@ -97,7 +97,8 @@ void main() {
       await _tapChip(tester, 'Headache');
       expect(_selected(tester, noSymptoms), isFalse);
       await _tapChip(tester, 'Gym');
-      await _tapChip(tester, noActivity);
+      // Shown with a typographic apostrophe; stored as noActivity.
+      await _tapChip(tester, 'Didn’t exercise');
       expect(_selected(tester, 'Gym'), isFalse);
     },
   );

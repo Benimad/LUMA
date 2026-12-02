@@ -1,0 +1,650 @@
+{
+ "lblMoodCalm": {
+  "en": "Calm",
+  "fr": "Calme",
+  "es": "Tranquila",
+  "de": "Ruhig",
+  "it": "Calma",
+  "nb": "Rolig",
+  "ar": "هادئة"
+ },
+ "lblMoodHappy": {
+  "en": "Happy",
+  "fr": "Heureuse",
+  "es": "Feliz",
+  "de": "Glücklich",
+  "it": "Felice",
+  "nb": "Glad",
+  "ar": "سعيدة"
+ },
+ "lblMoodEnergetic": {
+  "en": "Energetic",
+  "fr": "Pleine d’énergie",
+  "es": "Con energía",
+  "de": "Energiegeladen",
+  "it": "Piena di energia",
+  "nb": "Energisk",
+  "ar": "نشيطة"
+ },
+ "lblMoodLow": {
+  "en": "Low",
+  "fr": "Déprimée",
+  "es": "Decaída",
+  "de": "Niedergeschlagen",
+  "it": "Giù di morale",
+  "nb": "Nedfor",
+  "ar": "محبطة"
+ },
+ "lblMoodIrritable": {
+  "en": "Irritable",
+  "fr": "Irritable",
+  "es": "Irritable",
+  "de": "Gereizt",
+  "it": "Irritabile",
+  "nb": "Irritabel",
+  "ar": "متوترة"
+ },
+ "lblMoodAnxious": {
+  "en": "Anxious",
+  "fr": "Anxieuse",
+  "es": "Ansiosa",
+  "de": "Ängstlich",
+  "it": "Ansiosa",
+  "nb": "Engstelig",
+  "ar": "قلقة"
+ },
+ "lblMoodSensitive": {
+  "en": "Sensitive",
+  "fr": "Sensible",
+  "es": "Sensible",
+  "de": "Empfindlich",
+  "it": "Sensibile",
+  "nb": "Sårbar",
+  "ar": "حساسة"
+ },
+ "lblMoodSwings": {
+  "en": "Mood swings",
+  "fr": "Sautes d’humeur",
+  "es": "Cambios de humor",
+  "de": "Stimmungsschwankungen",
+  "it": "Sbalzi d’umore",
+  "nb": "Humørsvingninger",
+  "ar": "تقلبات مزاجية"
+ },
+ "lblSymNone": {
+  "en": "Everything is fine",
+  "fr": "Tout va bien",
+  "es": "Todo bien",
+  "de": "Alles in Ordnung",
+  "it": "Tutto bene",
+  "nb": "Alt er fint",
+  "ar": "كل شيء بخير"
+ },
+ "lblSymCramps": {
+  "en": "Cramps",
+  "fr": "Crampes",
+  "es": "Calambres",
+  "de": "Krämpfe",
+  "it": "Crampi",
+  "nb": "Kramper",
+  "ar": "تقلصات"
+ },
+ "lblSymHeadache": {
+  "en": "Headache",
+  "fr": "Mal de tête",
+  "es": "Dolor de cabeza",
+  "de": "Kopfschmerzen",
+  "it": "Mal di testa",
+  "nb": "Hodepine",
+  "ar": "صداع"
+ },
+ "lblSymBloating": {
+  "en": "Bloating",
+  "fr": "Ballonnements",
+  "es": "Hinchazón",
+  "de": "Blähungen",
+  "it": "Gonfiore",
+  "nb": "Oppblåsthet",
+  "ar": "انتفاخ"
+ },
+ "lblSymFatigue": {
+  "en": "Fatigue",
+  "fr": "Fatigue",
+  "es": "Cansancio",
+  "de": "Müdigkeit",
+  "it": "Stanchezza",
+  "nb": "Tretthet",
+  "ar": "إرهاق"
+ },
+ "lblSymAcne": {
+  "en": "Acne",
+  "fr": "Acné",
+  "es": "Acné",
+  "de": "Akne",
+  "it": "Acne",
+  "nb": "Akne",
+  "ar": "حب الشباب"
+ },
+ "lblSymBackPain": {
+  "en": "Back pain",
+  "fr": "Mal de dos",
+  "es": "Dolor de espalda",
+  "de": "Rückenschmerzen",
+  "it": "Mal di schiena",
+  "nb": "Ryggsmerter",
+  "ar": "ألم الظهر"
+ },
+ "lblSymNausea": {
+  "en": "Nausea",
+  "fr": "Nausées",
+  "es": "Náuseas",
+  "de": "Übelkeit",
+  "it": "Nausea",
+  "nb": "Kvalme",
+  "ar": "غثيان"
+ },
+ "lblSymCravings": {
+  "en": "Cravings",
+  "fr": "Fringales",
+  "es": "Antojos",
+  "de": "Heißhunger",
+  "it": "Voglie",
+  "nb": "Søtsug",
+  "ar": "رغبة في الأكل"
+ },
+ "lblSymTenderBreasts": {
+  "en": "Tender breasts",
+  "fr": "Seins sensibles",
+  "es": "Pechos sensibles",
+  "de": "Empfindliche Brüste",
+  "it": "Seno dolorante",
+  "nb": "Ømme bryster",
+  "ar": "ألم الثدي"
+ },
+ "lblSymAbdominalPain": {
+  "en": "Abdominal pain",
+  "fr": "Douleur abdominale",
+  "es": "Dolor abdominal",
+  "de": "Bauchschmerzen",
+  "it": "Dolore addominale",
+  "nb": "Magesmerter",
+  "ar": "ألم البطن"
+ },
+ "lblSymInsomnia": {
+  "en": "Insomnia",
+  "fr": "Insomnie",
+  "es": "Insomnio",
+  "de": "Schlaflosigkeit",
+  "it": "Insonnia",
+  "nb": "Søvnløshet",
+  "ar": "أرق"
+ },
+ "lblSymDizziness": {
+  "en": "Dizziness",
+  "fr": "Vertiges",
+  "es": "Mareos",
+  "de": "Schwindel",
+  "it": "Vertigini",
+  "nb": "Svimmelhet",
+  "ar": "دوخة"
+ },
+ "lblSymDiarrhea": {
+  "en": "Diarrhea",
+  "fr": "Diarrhée",
+  "es": "Diarrea",
+  "de": "Durchfall",
+  "it": "Diarrea",
+  "nb": "Diaré",
+  "ar": "إسهال"
+ },
+ "lblSymConstipation": {
+  "en": "Constipation",
+  "fr": "Constipation",
+  "es": "Estreñimiento",
+  "de": "Verstopfung",
+  "it": "Stitichezza",
+  "nb": "Forstoppelse",
+  "ar": "إمساك"
+ },
+ "lblSymJointPain": {
+  "en": "Joint pain",
+  "fr": "Douleurs articulaires",
+  "es": "Dolor articular",
+  "de": "Gelenkschmerzen",
+  "it": "Dolori articolari",
+  "nb": "Leddsmerter",
+  "ar": "ألم المفاصل"
+ },
+ "lblFlowNone": {
+  "en": "None",
+  "fr": "Aucun",
+  "es": "Nada",
+  "de": "Keine",
+  "it": "Nessuno",
+  "nb": "Ingen",
+  "ar": "لا شيء"
+ },
+ "lblFlowLight": {
+  "en": "Light",
+  "fr": "Léger",
+  "es": "Ligero",
+  "de": "Leicht",
+  "it": "Leggero",
+  "nb": "Lett",
+  "ar": "خفيف"
+ },
+ "lblFlowMedium": {
+  "en": "Medium",
+  "fr": "Moyen",
+  "es": "Medio",
+  "de": "Mittel",
+  "it": "Medio",
+  "nb": "Middels",
+  "ar": "متوسط"
+ },
+ "lblFlowHeavy": {
+  "en": "Heavy",
+  "fr": "Abondant",
+  "es": "Abundante",
+  "de": "Stark",
+  "it": "Abbondante",
+  "nb": "Kraftig",
+  "ar": "غزير"
+ },
+ "lblDisNone": {
+  "en": "No discharge",
+  "fr": "Pas de pertes",
+  "es": "Sin flujo",
+  "de": "Kein Ausfluss",
+  "it": "Nessuna perdita",
+  "nb": "Ingen utflod",
+  "ar": "لا إفرازات"
+ },
+ "lblDisCreamy": {
+  "en": "Creamy",
+  "fr": "Crémeuses",
+  "es": "Cremoso",
+  "de": "Cremig",
+  "it": "Cremose",
+  "nb": "Kremet",
+  "ar": "كريمية"
+ },
+ "lblDisWatery": {
+  "en": "Watery",
+  "fr": "Aqueuses",
+  "es": "Acuoso",
+  "de": "Wässrig",
+  "it": "Acquose",
+  "nb": "Vannaktig",
+  "ar": "مائية"
+ },
+ "lblDisSticky": {
+  "en": "Sticky",
+  "fr": "Collantes",
+  "es": "Pegajoso",
+  "de": "Klebrig",
+  "it": "Appiccicose",
+  "nb": "Klissete",
+  "ar": "لزجة"
+ },
+ "lblDisEggWhite": {
+  "en": "Egg white",
+  "fr": "Blanc d’œuf",
+  "es": "Clara de huevo",
+  "de": "Eiweißartig",
+  "it": "Albume d’uovo",
+  "nb": "Eggehvite",
+  "ar": "مثل بياض البيض"
+ },
+ "lblDisSpotting": {
+  "en": "Spotting",
+  "fr": "Spotting",
+  "es": "Manchado",
+  "de": "Schmierblutung",
+  "it": "Spotting",
+  "nb": "Sporblødning",
+  "ar": "تبقيع"
+ },
+ "lblDisUnusual": {
+  "en": "Unusual",
+  "fr": "Inhabituelles",
+  "es": "Inusual",
+  "de": "Ungewöhnlich",
+  "it": "Insolite",
+  "nb": "Uvanlig",
+  "ar": "غير معتادة"
+ },
+ "lblSexNone": {
+  "en": "Didn’t have sex",
+  "fr": "Pas de rapport",
+  "es": "Sin relaciones",
+  "de": "Kein Sex",
+  "it": "Nessun rapporto",
+  "nb": "Ingen sex",
+  "ar": "لا علاقة"
+ },
+ "lblSexProtected": {
+  "en": "Protected sex",
+  "fr": "Rapport protégé",
+  "es": "Sexo con protección",
+  "de": "Geschützter Sex",
+  "it": "Rapporto protetto",
+  "nb": "Beskyttet sex",
+  "ar": "علاقة محمية"
+ },
+ "lblSexUnprotected": {
+  "en": "Unprotected sex",
+  "fr": "Rapport non protégé",
+  "es": "Sexo sin protección",
+  "de": "Ungeschützter Sex",
+  "it": "Rapporto non protetto",
+  "nb": "Ubeskyttet sex",
+  "ar": "علاقة غير محمية"
+ },
+ "lblSexMasturbation": {
+  "en": "Masturbation",
+  "fr": "Masturbation",
+  "es": "Masturbación",
+  "de": "Selbstbefriedigung",
+  "it": "Masturbazione",
+  "nb": "Onani",
+  "ar": "استمناء"
+ },
+ "lblSexHighDrive": {
+  "en": "High sex drive",
+  "fr": "Libido élevée",
+  "es": "Libido alta",
+  "de": "Hohe Libido",
+  "it": "Libido alta",
+  "nb": "Høy sexlyst",
+  "ar": "رغبة مرتفعة"
+ },
+ "lblSexNeutralDrive": {
+  "en": "Neutral sex drive",
+  "fr": "Libido normale",
+  "es": "Libido normal",
+  "de": "Normale Libido",
+  "it": "Libido nella norma",
+  "nb": "Normal sexlyst",
+  "ar": "رغبة عادية"
+ },
+ "lblSexLowDrive": {
+  "en": "Low sex drive",
+  "fr": "Libido faible",
+  "es": "Libido baja",
+  "de": "Niedrige Libido",
+  "it": "Libido bassa",
+  "nb": "Lav sexlyst",
+  "ar": "رغبة منخفضة"
+ },
+ "lblActNone": {
+  "en": "Didn’t exercise",
+  "fr": "Pas de sport",
+  "es": "Sin ejercicio",
+  "de": "Kein Sport",
+  "it": "Nessuno sport",
+  "nb": "Ingen trening",
+  "ar": "لا رياضة"
+ },
+ "lblActWalking": {
+  "en": "Walking",
+  "fr": "Marche",
+  "es": "Caminar",
+  "de": "Gehen",
+  "it": "Camminata",
+  "nb": "Gåtur",
+  "ar": "مشي"
+ },
+ "lblActYoga": {
+  "en": "Yoga",
+  "fr": "Yoga",
+  "es": "Yoga",
+  "de": "Yoga",
+  "it": "Yoga",
+  "nb": "Yoga",
+  "ar": "يوغا"
+ },
+ "lblActGym": {
+  "en": "Gym",
+  "fr": "Salle de sport",
+  "es": "Gimnasio",
+  "de": "Fitnessstudio",
+  "it": "Palestra",
+  "nb": "Treningssenter",
+  "ar": "نادي رياضي"
+ },
+ "lblActRunning": {
+  "en": "Running",
+  "fr": "Course",
+  "es": "Correr",
+  "de": "Laufen",
+  "it": "Corsa",
+  "nb": "Løping",
+  "ar": "جري"
+ },
+ "lblActCycling": {
+  "en": "Cycling",
+  "fr": "Vélo",
+  "es": "Ciclismo",
+  "de": "Radfahren",
+  "it": "Ciclismo",
+  "nb": "Sykling",
+  "ar": "ركوب الدراجة"
+ },
+ "lblActSwimming": {
+  "en": "Swimming",
+  "fr": "Natation",
+  "es": "Natación",
+  "de": "Schwimmen",
+  "it": "Nuoto",
+  "nb": "Svømming",
+  "ar": "سباحة"
+ },
+ "lblActDancing": {
+  "en": "Dancing",
+  "fr": "Danse",
+  "es": "Baile",
+  "de": "Tanzen",
+  "it": "Danza",
+  "nb": "Dans",
+  "ar": "رقص"
+ },
+ "lblActTeamSports": {
+  "en": "Team sports",
+  "fr": "Sports collectifs",
+  "es": "Deportes de equipo",
+  "de": "Mannschaftssport",
+  "it": "Sport di squadra",
+  "nb": "Lagidrett",
+  "ar": "رياضات جماعية"
+ },
+ "lblPillOnTime": {
+  "en": "Taken on time",
+  "fr": "Prise à l’heure",
+  "es": "Tomada a tiempo",
+  "de": "Pünktlich genommen",
+  "it": "Presa in orario",
+  "nb": "Tatt i tide",
+  "ar": "في الوقت"
+ },
+ "lblPillLate": {
+  "en": "Taken late",
+  "fr": "Prise en retard",
+  "es": "Tomada tarde",
+  "de": "Zu spät genommen",
+  "it": "Presa in ritardo",
+  "nb": "Tatt sent",
+  "ar": "متأخرة"
+ },
+ "lblPillMissed": {
+  "en": "Missed",
+  "fr": "Oubliée",
+  "es": "Olvidada",
+  "de": "Vergessen",
+  "it": "Dimenticata",
+  "nb": "Glemt",
+  "ar": "فائتة"
+ },
+ "lblTestPositive": {
+  "en": "Positive",
+  "fr": "Positif",
+  "es": "Positivo",
+  "de": "Positiv",
+  "it": "Positivo",
+  "nb": "Positiv",
+  "ar": "إيجابي"
+ },
+ "lblTestNegative": {
+  "en": "Negative",
+  "fr": "Négatif",
+  "es": "Negativo",
+  "de": "Negativ",
+  "it": "Negativo",
+  "nb": "Negativ",
+  "ar": "سلبي"
+ },
+ "lblTestUnclear": {
+  "en": "Unclear",
+  "fr": "Incertain",
+  "es": "No claro",
+  "de": "Unklar",
+  "it": "Non chiaro",
+  "nb": "Uklart",
+  "ar": "غير واضح"
+ },
+ "lblTestFaintLine": {
+  "en": "Faint line",
+  "fr": "Ligne pâle",
+  "es": "Línea tenue",
+  "de": "Schwache Linie",
+  "it": "Linea debole",
+  "nb": "Svak strek",
+  "ar": "خط باهت"
+ },
+ "lblGoalTrack": {
+  "en": "Track my cycle",
+  "fr": "Suivre mon cycle",
+  "es": "Seguir mi ciclo",
+  "de": "Meinen Zyklus verfolgen",
+  "it": "Seguire il mio ciclo",
+  "nb": "Følge syklusen min",
+  "ar": "متابعة دورتي"
+ },
+ "lblGoalBody": {
+  "en": "Understand my energy",
+  "fr": "Comprendre mon énergie",
+  "es": "Entender mi energía",
+  "de": "Meine Energie verstehen",
+  "it": "Capire la mia energia",
+  "nb": "Forstå energien min",
+  "ar": "فهم طاقتي"
+ },
+ "lblGoalTrying": {
+  "en": "Trying to conceive",
+  "fr": "Essayer de concevoir",
+  "es": "Buscando embarazo",
+  "de": "Kinderwunsch",
+  "it": "Cerco una gravidanza",
+  "nb": "Prøver å bli gravid",
+  "ar": "محاولة الحمل"
+ },
+ "lblGoalPregnancy": {
+  "en": "Follow my pregnancy",
+  "fr": "Suivre ma grossesse",
+  "es": "Seguir mi embarazo",
+  "de": "Meine Schwangerschaft begleiten",
+  "it": "Seguire la mia gravidanza",
+  "nb": "Følge svangerskapet",
+  "ar": "متابعة حملي"
+ },
+ "lblHealthTrack": {
+  "en": "Track my cycle",
+  "fr": "Suivre mon cycle",
+  "es": "Seguir mi ciclo",
+  "de": "Meinen Zyklus verfolgen",
+  "it": "Seguire il mio ciclo",
+  "nb": "Følge syklusen min",
+  "ar": "متابعة دورتي"
+ },
+ "lblHealthSymptoms": {
+  "en": "Understand my symptoms",
+  "fr": "Comprendre mes symptômes",
+  "es": "Entender mis síntomas",
+  "de": "Meine Symptome verstehen",
+  "it": "Capire i miei sintomi",
+  "nb": "Forstå symptomene mine",
+  "ar": "فهم أعراضي"
+ },
+ "lblHealthLearn": {
+  "en": "Learn about my health",
+  "fr": "En savoir plus sur ma santé",
+  "es": "Aprender sobre mi salud",
+  "de": "Mehr über meine Gesundheit",
+  "it": "Conoscere la mia salute",
+  "nb": "Lære om helsen min",
+  "ar": "التعرف على صحتي"
+ },
+ "lblHealthPregnancy": {
+  "en": "Pregnancy planning",
+  "fr": "Projet de grossesse",
+  "es": "Planificar un embarazo",
+  "de": "Schwangerschaft planen",
+  "it": "Pianificare una gravidanza",
+  "nb": "Planlegge graviditet",
+  "ar": "التخطيط للحمل"
+ },
+ "lblFocusCycle": {
+  "en": "Cycle Tracking",
+  "fr": "Suivi du cycle",
+  "es": "Seguimiento del ciclo",
+  "de": "Zyklus-Tracking",
+  "it": "Monitoraggio del ciclo",
+  "nb": "Syklussporing",
+  "ar": "متابعة الدورة"
+ },
+ "lblFocusSymptoms": {
+  "en": "Symptom Insights",
+  "fr": "Comprendre mes symptômes",
+  "es": "Análisis de síntomas",
+  "de": "Symptom-Einblicke",
+  "it": "Analisi dei sintomi",
+  "nb": "Innsikt i symptomer",
+  "ar": "فهم الأعراض"
+ },
+ "lblFocusPregnancy": {
+  "en": "Pregnancy Journey",
+  "fr": "Ma grossesse",
+  "es": "Mi embarazo",
+  "de": "Meine Schwangerschaft",
+  "it": "La mia gravidanza",
+  "nb": "Svangerskapet mitt",
+  "ar": "رحلة الحمل"
+ },
+ "lblPatternRegular": {
+  "en": "Regular",
+  "fr": "Régulier",
+  "es": "Regular",
+  "de": "Regelmäßig",
+  "it": "Regolare",
+  "nb": "Regelmessig",
+  "ar": "منتظمة"
+ },
+ "lblPatternIrregular": {
+  "en": "Irregular",
+  "fr": "Irrégulier",
+  "es": "Irregular",
+  "de": "Unregelmäßig",
+  "it": "Irregolare",
+  "nb": "Uregelmessig",
+  "ar": "غير منتظمة"
+ },
+ "lblPatternNone": {
+  "en": "No periods right now",
+  "fr": "Pas de règles en ce moment",
+  "es": "Sin regla por ahora",
+  "de": "Gerade keine Periode",
+  "it": "Niente ciclo al momento",
+  "nb": "Ingen mens nå",
+  "ar": "لا دورة حالياً"
+ }
+}

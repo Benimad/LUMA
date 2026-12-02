@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:g1455/g1455.dart' as g;
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' show DateFormat, NumberFormat;
 import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
-import 'package:cycle_app/domain/entities/day_log.dart';
+import 'package:cycle_app/domain/entities/day_log.dart' hide moodLabel;
 import 'package:cycle_app/domain/services/cycle_engine.dart';
 import 'package:cycle_app/features/day_log/presentation/log_widgets.dart';
+import 'package:cycle_app/l10n/l10n.dart';
 
 /// Opens the daily log (DESIGN.md 17). [moodFirst] puts the mood card on top
 /// (Today dock, "Log how today feels"); [testFirst] the tests card.
@@ -68,6 +69,33 @@ class _DaySheetState extends State<DaySheet> {
 
   AppState get _s => widget.state;
   DateTime get _today => dateOnly(DateTime.now());
+  AppLocalizations get _l => logL10n(context);
+
+  /// Category id -> title in the app language.
+  Map<String, String> get _titles => {
+    for (final id in logCategories.keys) id: _title(id),
+  };
+
+  String _title(String id) => switch (id) {
+    'period' => _l.logCatPeriod,
+    'mood' => _l.logCatMood,
+    'symptoms' => _l.logCatSymptoms,
+    'discharge' => _l.logCatDischarge,
+    'sex' => _l.logCatSex,
+    'activity' => _l.logCatActivity,
+    'tests' => _l.logCatTests,
+    'pills' => _l.logCatPills,
+    'water' => _l.logCatWater,
+    'weight' => _l.logCatWeight,
+    'temperature' => _l.logCatTemperature,
+    'notes' => _l.logCatNotes,
+    _ => logCategories[id] ?? id,
+  };
+
+  /// Words the search matches for a card: its title (shown and English) and
+  /// a few extra [keywords].
+  String _words(String id, [String keywords = '']) =>
+      '${_title(id)} ${logCategories[id] ?? ''} $keywords';
 
   @override
   void initState() {
@@ -120,7 +148,7 @@ class _DaySheetState extends State<DaySheet> {
       try {
         await _write();
       } catch (_) {
-        _snack("Couldn't save this day. Try again.");
+        _snack(_l.logSaveDayError);
         return;
       }
     }
@@ -132,19 +160,19 @@ class _DaySheetState extends State<DaySheet> {
     if (_saving) return;
     setState(() => _saving = true);
     final isToday = _day == _today;
-    final when = isToday ? 'today' : DateFormat('EEE d MMM').format(_day);
+    final l = _l;
+    final saved = isToday
+        ? l.logSavedToday
+        : l.logSavedOn(DateFormat.MMMEd().format(_day));
     final navigator = Navigator.of(context);
     try {
       await _write();
       HapticFeedback.lightImpact();
       navigator.pop();
-      _snack('Saved for $when.');
+      _snack(saved);
     } catch (_) {
       if (mounted) setState(() => _saving = false);
-      _snack(
-        "Couldn't save. Your phone may be out of storage. "
-        'Free some space and try again.',
-      );
+      _snack(l.logSaveStorageError);
     }
   }
 
@@ -160,32 +188,38 @@ class _DaySheetState extends State<DaySheet> {
   bool _matches(String text) =>
       _query.isEmpty || text.toLowerCase().contains(_query);
 
-  /// Options of a card that match the search (all of them when the card
-  /// title matches).
-  List<String> _visible(String title, List<String> options) =>
-      _matches(title) ? options : options.where(_matches).toList();
+  /// Stored options of a card whose shown [label] (or stored value)
+  /// matches the search; all of them when the card [words] match.
+  List<String> _visible(
+    String words,
+    List<String> options,
+    String Function(AppLocalizations, String) label,
+  ) => _matches(words)
+      ? options
+      : options.where((o) => _matches(label(_l, o)) || _matches(o)).toList();
 
   // Chip helpers -----------------------------------------------------------
 
   /// One choice (tap again to clear).
   Widget _single(
-    String title,
+    String id,
     IconData icon,
     List<String> options,
     String? value,
     ValueChanged<String?> onChanged, {
+    required String Function(AppLocalizations, String) label,
     Map<String, IconData> icons = const {},
   }) {
-    final shown = _visible(title, options);
+    final shown = _visible(_words(id), options, label);
     if (shown.isEmpty) return const SizedBox.shrink();
     return LogCard(
-      title: title,
+      title: _title(id),
       icon: icon,
       child: LogChips(
         children: [
           for (final o in shown)
             LogChip(
-              label: o,
+              label: label(_l, o),
               icon: icons[o],
               selected: value == o,
               onTap: () => _edit(() => onChanged(value == o ? null : o)),
@@ -197,41 +231,40 @@ class _DaySheetState extends State<DaySheet> {
 
   /// Several choices; [exclusive] clears the others (and is cleared by them).
   Widget _multi(
-    String title,
+    String id,
     IconData icon,
     List<String> options,
     Set<String> values, {
+    required String Function(AppLocalizations, String) label,
     String? exclusive,
     Map<String, IconData> icons = const {},
-    String Function(String)? label,
   }) {
-    final shown = _visible(title, options.map(label ?? (o) => o).toList());
+    final shown = _visible(_words(id), options, label);
     if (shown.isEmpty) return const SizedBox.shrink();
     return LogCard(
-      title: title,
+      title: _title(id),
       icon: icon,
       child: LogChips(
         children: [
-          for (final o in options)
-            if (shown.contains((label ?? (o) => o)(o)))
-              LogChip(
-                label: (label ?? (o) => o)(o),
-                icon: icons[o],
-                selected: values.contains(o),
-                onTap: () => _edit(() {
-                  if (values.contains(o)) {
-                    values.remove(o);
-                  } else if (o == exclusive) {
-                    values
-                      ..clear()
-                      ..add(o);
-                  } else {
-                    values
-                      ..remove(exclusive)
-                      ..add(o);
-                  }
-                }),
-              ),
+          for (final o in shown)
+            LogChip(
+              label: label(_l, o),
+              icon: icons[o],
+              selected: values.contains(o),
+              onTap: () => _edit(() {
+                if (values.contains(o)) {
+                  values.remove(o);
+                } else if (o == exclusive) {
+                  values
+                    ..clear()
+                    ..add(o);
+                } else {
+                  values
+                    ..remove(exclusive)
+                    ..add(o);
+                }
+              }),
+            ),
         ],
       ),
     );
@@ -240,11 +273,16 @@ class _DaySheetState extends State<DaySheet> {
   // Cards ----------------------------------------------------------------
 
   Widget _periodCard() {
-    if (!_matches('Period flow started bleeding')) {
+    final l = _l;
+    final flows = [for (final f in flowLabels) flowLabel(l, f)];
+    if (!_matches(
+      '${_words('period', l.logKwPeriod)} flow started bleeding '
+      '${flows.join(' ')} ${flowLabels.join(' ')}',
+    )) {
       return const SizedBox.shrink();
     }
     return LogCard(
-      title: 'Period',
+      title: l.logCatPeriod,
       icon: PhosphorIconsFill.drop,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -253,7 +291,7 @@ class _DaySheetState extends State<DaySheet> {
             children: [
               for (var i = 0; i < flowLabels.length; i++)
                 LogChip(
-                  label: flowLabels[i],
+                  label: flows[i],
                   selected: _log.flow == i,
                   leading: i == 0
                       ? null
@@ -278,7 +316,7 @@ class _DaySheetState extends State<DaySheet> {
               children: [
                 Expanded(
                   child: Text(
-                    'Period started this day',
+                    l.logPeriodStarted,
                     style: AppText.label.copyWith(
                       color: const Color(0xFF5A1F3D),
                     ),
@@ -287,7 +325,7 @@ class _DaySheetState extends State<DaySheet> {
                 g.GlassSwitch(
                   value: _periodStart,
                   activeColor: const Color(0xFFE07A98),
-                  semanticLabel: 'Period started this day',
+                  semanticLabel: l.logPeriodStarted,
                   onChanged: (v) => _edit(() => _periodStart = v),
                 ),
               ],
@@ -299,7 +337,7 @@ class _DaySheetState extends State<DaySheet> {
   }
 
   Widget _moodCard() => _multi(
-    'Mood',
+    'mood',
     PhosphorIconsRegular.smiley,
     moods.keys.toList(),
     _log.moods,
@@ -317,18 +355,19 @@ class _DaySheetState extends State<DaySheet> {
   );
 
   Widget _testsCard() {
-    final title = 'Tests';
+    final l = _l;
+    final words = _words('tests', '${l.logKwTests} ovulation pregnancy test');
     final ov = _visible(
-      '$title ovulation',
+      '$words ${l.logOvulationTest}',
       ovulationTestOptions,
-    ).map((o) => 'Ovulation: $o');
+      testLabel,
+    );
     final pr = _visible(
-      '$title pregnancy',
+      '$words ${l.logPregnancyTest}',
       pregnancyTestOptions,
-    ).map((o) => 'Pregnancy: $o');
-    if (ov.isEmpty && pr.isEmpty && !_matches('ovulation pregnancy test')) {
-      return const SizedBox.shrink();
-    }
+      testLabel,
+    );
+    if (ov.isEmpty && pr.isEmpty) return const SizedBox.shrink();
     Widget row(
       String name,
       List<String> options,
@@ -346,7 +385,7 @@ class _DaySheetState extends State<DaySheet> {
           children: [
             for (final o in options)
               LogChip(
-                label: o,
+                label: testLabel(l, o),
                 selected: value == o,
                 onTap: () => _edit(() => set(value == o ? null : o)),
               ),
@@ -355,20 +394,20 @@ class _DaySheetState extends State<DaySheet> {
       ],
     );
     return LogCard(
-      title: title,
+      title: l.logCatTests,
       icon: PhosphorIconsRegular.testTube,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           row(
-            'Ovulation test result',
+            l.logOvulationTest,
             ovulationTestOptions,
             _log.ovulationTest,
             (v) => _log.ovulationTest = v,
           ),
           const SizedBox(height: 12),
           row(
-            'Pregnancy test result',
+            l.logPregnancyTest,
             pregnancyTestOptions,
             _log.pregnancyTest,
             (v) => _log.pregnancyTest = v,
@@ -379,33 +418,36 @@ class _DaySheetState extends State<DaySheet> {
   }
 
   Widget _waterCard() {
-    if (!_matches('Water drink glasses')) return const SizedBox.shrink();
+    final l = _l;
+    if (!_matches(_words('water', '${l.logKwWater} drink glasses'))) {
+      return const SizedBox.shrink();
+    }
     return LogCard(
-      title: 'Water',
+      title: l.logCatWater,
       icon: PhosphorIconsRegular.drop,
-      subtitle: '1 glass = 250 ml',
+      subtitle: l.logWaterServing,
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           LogRoundButton(
             icon: PhosphorIconsBold.minus,
-            label: 'One glass less',
+            label: l.logWaterLess,
             onPressed: _log.water > 0 ? () => _edit(() => _log.water--) : null,
           ),
           const SizedBox(width: 8),
           LogRoundButton(
             icon: PhosphorIconsBold.plus,
-            label: 'One glass more',
+            label: l.logWaterMore,
             onPressed: _log.water < 30 ? () => _edit(() => _log.water++) : null,
           ),
         ],
       ),
       child: Semantics(
-        value: '${_log.water} of $waterGoal glasses',
+        value: l.logWaterValue(_log.water, waterGoal),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            LogValue(value: '${_log.water}', unit: '/ $waterGoal glasses'),
+            LogValue(value: '${_log.water}', unit: l.logWaterGoal(waterGoal)),
             const SizedBox(height: 8),
             ClipRRect(
               borderRadius: AppRadii.pillBorder,
@@ -429,28 +471,36 @@ class _DaySheetState extends State<DaySheet> {
 
   bool get _imperial => _s.imperialUnits;
 
-  String _fmt(double v) => v.toStringAsFixed(1);
+  /// One decimal, with the app language's separator ("60.0", "60,0").
+  String _fmt(double v) => NumberFormat('0.0').format(v);
 
   Widget _weightCard() {
-    if (!_matches('Weight kg lb')) return const SizedBox.shrink();
+    final l = _l;
+    if (!_matches(_words('weight', '${l.logKwWeight} kg lb'))) {
+      return const SizedBox.shrink();
+    }
     final kg = _log.weightKg;
     final lb = kg == null ? null : kgToLb(kg);
+    final kgUnit = l.logUnitKg;
+    final lbUnit = l.logUnitLb;
     return LogMeasureCard(
-      title: 'Weight',
+      title: l.logCatWeight,
       icon: PhosphorIconsRegular.scales,
-      prompt: 'Log your weight',
+      prompt: l.logWeightPrompt,
+      clearLabel: l.logClearWeight,
+      editLabel: l.logEditWeight,
       value: kg == null ? null : _fmt(_imperial ? lb! : kg),
-      unit: _imperial ? 'lb' : 'kg',
+      unit: _imperial ? lbUnit : kgUnit,
       secondary: kg == null
           ? null
-          : (_imperial ? '${_fmt(kg)} kg' : '${_fmt(lb!)} lb'),
+          : (_imperial ? '${_fmt(kg)} $kgUnit' : '${_fmt(lb!)} $lbUnit'),
       onClear: () => _edit(() => _log.weightKg = null),
       onEdit: () async {
         final r = await showMeasurePicker(
           context,
-          title: 'Your weight',
-          first: (label: 'kg', min: 30, max: 200),
-          second: (label: 'lb', min: 66, max: 440),
+          title: l.logWeightPicker,
+          first: (label: kgUnit, min: 30, max: 200),
+          second: (label: lbUnit, min: 66, max: 440),
           useSecond: _imperial,
           metric: kg ?? _lastWeight() ?? 60,
           toSecond: kgToLb,
@@ -473,13 +523,18 @@ class _DaySheetState extends State<DaySheet> {
   }
 
   Widget _temperatureCard() {
-    if (!_matches('Basal body temperature')) return const SizedBox.shrink();
+    final l = _l;
+    if (!_matches(_words('temperature', '${l.logKwTemperature} body'))) {
+      return const SizedBox.shrink();
+    }
     final c = _log.temperatureC;
     final f = c == null ? null : cToF(c);
     return LogMeasureCard(
-      title: 'Basal temperature',
+      title: l.logCatTemperature,
       icon: PhosphorIconsRegular.thermometerSimple,
-      prompt: 'Log your temperature',
+      prompt: l.logTempPrompt,
+      clearLabel: l.logClearTemp,
+      editLabel: l.logEditTemp,
       value: c == null ? null : _fmt(_imperial ? f! : c),
       unit: _imperial ? '°F' : '°C',
       secondary: c == null
@@ -489,7 +544,7 @@ class _DaySheetState extends State<DaySheet> {
       onEdit: () async {
         final r = await showMeasurePicker(
           context,
-          title: 'Basal temperature',
+          title: l.logCatTemperature,
           first: (label: '°C', min: 34, max: 41),
           second: (label: '°F', min: 93, max: 106),
           useSecond: _imperial,
@@ -505,10 +560,20 @@ class _DaySheetState extends State<DaySheet> {
   }
 
   Widget _pillsCard() {
+    final l = _l;
     final custom = _s.customPills;
-    final ocShown = _visible('Birth control pill', pillOptions);
-    final otherShown = _visible('Other pills', custom);
-    if (ocShown.isEmpty && otherShown.isEmpty && !_matches('Pills add pill')) {
+    final words = _words('pills', '${l.logKwPills} add pill');
+    final ocShown = _visible(
+      '$words ${l.logBirthControl} birth control pill',
+      pillOptions,
+      pillLabel,
+    );
+    final otherShown = _visible(
+      '$words ${l.logOtherPills} other pills',
+      custom,
+      (_, p) => p,
+    );
+    if (ocShown.isEmpty && otherShown.isEmpty) {
       return const SizedBox.shrink();
     }
     const caption = TextStyle(
@@ -517,18 +582,18 @@ class _DaySheetState extends State<DaySheet> {
       color: Color(0xFF654A5A),
     );
     return LogCard(
-      title: 'Pills',
+      title: l.logCatPills,
       icon: PhosphorIconsRegular.pill,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Birth control pill', style: caption),
+          Text(l.logBirthControl, style: caption),
           const SizedBox(height: 6),
           LogChips(
             children: [
               for (final o in pillOptions)
                 LogChip(
-                  label: o,
+                  label: pillLabel(l, o),
                   selected: _log.pill == o,
                   onTap: () =>
                       _edit(() => _log.pill = _log.pill == o ? null : o),
@@ -536,7 +601,7 @@ class _DaySheetState extends State<DaySheet> {
             ],
           ),
           const SizedBox(height: 12),
-          const Text('Other pills', style: caption),
+          Text(l.logOtherPills, style: caption),
           const SizedBox(height: 6),
           LogChips(
             children: [
@@ -552,7 +617,7 @@ class _DaySheetState extends State<DaySheet> {
                   ),
                 ),
               LogChip(
-                label: custom.isEmpty ? 'Add pill' : 'Edit pills',
+                label: custom.isEmpty ? l.logAddPill : l.logEditPills,
                 icon: custom.isEmpty
                     ? PhosphorIconsBold.plus
                     : PhosphorIconsRegular.pencilSimple,
@@ -578,9 +643,9 @@ class _DaySheetState extends State<DaySheet> {
   }
 
   Widget _notesCard() {
-    if (!_matches('Notes')) return const SizedBox.shrink();
+    if (!_matches(_words('notes'))) return const SizedBox.shrink();
     return LogCard(
-      title: 'Notes',
+      title: _l.logCatNotes,
       icon: PhosphorIconsRegular.notePencil,
       child: TextField(
         controller: _note,
@@ -591,9 +656,7 @@ class _DaySheetState extends State<DaySheet> {
         style: AppText.body.copyWith(color: const Color(0xFF5A1F3D)),
         cursorColor: const Color(0xFFE07A98),
         decoration: InputDecoration(
-          hintText: _day == _today
-              ? 'Anything else about today?'
-              : 'Anything else about this day?',
+          hintText: _day == _today ? _l.logNotesHintToday : _l.logNotesHintDay,
           counterText: '',
           filled: false,
           isDense: true,
@@ -611,11 +674,12 @@ class _DaySheetState extends State<DaySheet> {
     'mood' => _moodCard(),
     'symptoms' => _symptomsCard(),
     'discharge' => _single(
-      'Vaginal discharge',
+      'discharge',
       PhosphorIconsRegular.dropHalf,
       dischargeOptions,
       _log.discharge,
       (v) => _log.discharge = v,
+      label: dischargeLabel,
     ),
     'sex' => _sexCard(),
     'activity' => _activityCard(),
@@ -649,7 +713,7 @@ class _DaySheetState extends State<DaySheet> {
   Future<void> _editLayout() async {
     final r = await showLogLayoutEditor(
       context,
-      titles: logCategories,
+      titles: _titles,
       order: resolveLogOrder(_s.logOrder),
       hidden: _s.logHidden.toSet(),
       locked: lockedLogCategory,
@@ -660,10 +724,11 @@ class _DaySheetState extends State<DaySheet> {
   }
 
   Widget _symptomsCard() => _multi(
-    'Symptoms',
+    'symptoms',
     PhosphorIconsRegular.bandaids,
     allSymptoms,
     _log.symptoms,
+    label: symptomLabel,
     exclusive: noSymptoms,
     icons: const {
       noSymptoms: PhosphorIconsRegular.handHeart,
@@ -686,10 +751,11 @@ class _DaySheetState extends State<DaySheet> {
   );
 
   Widget _sexCard() => _multi(
-    'Sex and sex drive',
+    'sex',
     PhosphorIconsRegular.heartStraight,
     sexOptions,
     _log.sex,
+    label: sexLabel,
     exclusive: noSex,
     icons: const {
       noSex: PhosphorIconsRegular.prohibit,
@@ -703,10 +769,11 @@ class _DaySheetState extends State<DaySheet> {
   );
 
   Widget _activityCard() => _multi(
-    'Physical activity',
+    'activity',
     PhosphorIconsRegular.personSimpleRun,
     activityOptions,
     _log.activity,
+    label: activityLabel,
     exclusive: noActivity,
     icons: const {
       noActivity: PhosphorIconsRegular.prohibit,
@@ -723,6 +790,7 @@ class _DaySheetState extends State<DaySheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l = _l;
     final isToday = _day == _today;
     final cycleDay = _s.engine.cycleDay(_day);
     final cards = _cards();
@@ -736,9 +804,11 @@ class _DaySheetState extends State<DaySheet> {
             padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
             child: Row(
               children: [
+                // The Row mirrors in Arabic (previous day on the right), so
+                // the carets swap to keep pointing outwards.
                 LumaIconButton(
                   icon: PhosphorIconsRegular.caretLeft,
-                  semanticLabel: 'Previous day',
+                  semanticLabel: l.logPrevDay,
                   onPressed: () => _shift(-1),
                 ),
                 Expanded(
@@ -751,8 +821,8 @@ class _DaySheetState extends State<DaySheet> {
                           duration: const Duration(milliseconds: 200),
                           child: Text(
                             isToday
-                                ? 'Today'
-                                : DateFormat('EEEE, d MMMM').format(_day),
+                                ? l.commonToday
+                                : DateFormat.MMMMEEEEd().format(_day),
                             key: ValueKey(_day),
                             style: AppText.title.copyWith(
                               color: const Color(0xFF5A1F3D),
@@ -762,7 +832,7 @@ class _DaySheetState extends State<DaySheet> {
                         ),
                         if (cycleDay != null)
                           Text(
-                            'Cycle day $cycleDay',
+                            l.logCycleDay(cycleDay),
                             style: AppText.caption.copyWith(
                               color: const Color(0xFF654A5A),
                             ),
@@ -775,7 +845,7 @@ class _DaySheetState extends State<DaySheet> {
                   opacity: isToday ? 0.35 : 1,
                   child: LumaIconButton(
                     icon: PhosphorIconsRegular.caretRight,
-                    semanticLabel: 'Next day',
+                    semanticLabel: l.logNextDay,
                     onPressed: isToday ? null : () => _shift(1),
                   ),
                 ),
@@ -803,8 +873,8 @@ class _DaySheetState extends State<DaySheet> {
                       textInputAction: TextInputAction.search,
                       style: AppText.body,
                       cursorColor: const Color(0xFFE07A98),
-                      decoration: const InputDecoration(
-                        hintText: 'Search symptoms, mood, tests…',
+                      decoration: InputDecoration(
+                        hintText: l.logSearchHint,
                         isDense: true,
                         filled: false,
                         border: InputBorder.none,
@@ -815,7 +885,7 @@ class _DaySheetState extends State<DaySheet> {
                   ),
                   if (_query.isNotEmpty)
                     LumaPressable(
-                      semanticLabel: 'Clear search',
+                      semanticLabel: l.logSearchClear,
                       onPressed: _search.clear,
                       child: const Icon(
                         PhosphorIconsFill.xCircle,
@@ -833,8 +903,7 @@ class _DaySheetState extends State<DaySheet> {
                     child: Padding(
                       padding: const EdgeInsets.all(32),
                       child: Text(
-                        'Nothing matches “${_search.text.trim()}”. '
-                        'Try another word.',
+                        l.logNoMatch(_search.text.trim()),
                         textAlign: TextAlign.center,
                         style: AppText.body.copyWith(
                           color: const Color(0xFF654A5A),
@@ -849,28 +918,33 @@ class _DaySheetState extends State<DaySheet> {
                     children: [
                       if (_query.isEmpty)
                         Padding(
-                          padding: const EdgeInsets.fromLTRB(4, 0, 0, 6),
+                          padding: const EdgeInsetsDirectional.fromSTEB(
+                            4,
+                            0,
+                            0,
+                            6,
+                          ),
                           child: Row(
                             children: [
                               Expanded(
                                 child: Text(
-                                  'Categories',
+                                  l.logCategories,
                                   style: AppText.titleSmall.copyWith(
                                     color: const Color(0xFF5A1F3D),
                                   ),
                                 ),
                               ),
                               LumaPressable(
-                                semanticLabel: 'Edit categories',
+                                semanticLabel: l.logEditCategories,
                                 onPressed: _editLayout,
-                                child: const Padding(
-                                  padding: EdgeInsets.symmetric(
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
                                     horizontal: 8,
                                     vertical: 10,
                                   ),
                                   child: Text(
-                                    'Edit',
-                                    style: TextStyle(
+                                    l.logEdit,
+                                    style: const TextStyle(
                                       fontFamily: AppFonts.body,
                                       fontWeight: FontWeight.w700,
                                       fontSize: 15,
@@ -893,7 +967,7 @@ class _DaySheetState extends State<DaySheet> {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
               child: LumaButton(
-                label: 'Save day',
+                label: l.logSaveDay,
                 arrow: false,
                 loading: _saving,
                 onPressed: _save,

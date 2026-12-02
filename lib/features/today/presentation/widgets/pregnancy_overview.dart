@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/domain/services/cycle_engine.dart';
 import 'package:cycle_app/core/theme/app_theme.dart';
+import 'package:cycle_app/core/theme/phase_copy.dart' show l10nOf;
 
 class PregnancyOverview extends StatelessWidget {
   const PregnancyOverview({super.key, required this.state});
@@ -10,15 +11,15 @@ class PregnancyOverview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = l10nOf(context);
     final today = dateOnly(DateTime.now());
     final due = state.dueDate;
     final remaining = due == null ? null : diffDays(due, today);
     final title = switch (remaining) {
-      null => 'Your pregnancy journal',
-      0 => 'Your due date is today',
-      < 0 => 'Your pregnancy timeline',
-      1 => '1 day until your due date',
-      _ => '$remaining days until your due date',
+      null => l.todayPregJournal,
+      0 => l.todayPregDueToday,
+      < 0 => l.todayPregTimeline,
+      _ => l.todayPregDaysLeft(remaining),
     };
     return Container(
       decoration: BoxDecoration(
@@ -31,7 +32,10 @@ class PregnancyOverview extends StatelessWidget {
           Image.asset('assets/images/onboarding_ready.png', height: 100),
           Text(title, textAlign: TextAlign.center, style: AppText.title),
           if (due != null)
-            Text('Estimated due date · ${DateFormat.yMMMd().format(due)}'),
+            Text(
+              l.todayPregDueDate(DateFormat.yMMMd().format(due)),
+              textAlign: TextAlign.center,
+            ),
           const SizedBox(height: 12),
           Wrap(
             alignment: WrapAlignment.center,
@@ -47,18 +51,18 @@ class PregnancyOverview extends StatelessWidget {
                     firstDate: today,
                     lastDate: last,
                     initialDate: initial.isAfter(last) ? last : initial,
-                    helpText: 'Estimated due date',
+                    helpText: l.todayPregDueHelp,
                   );
                   if (chosen != null) await state.updateDueDate(chosen);
                 },
                 child: Text(
-                  due == null ? 'Add estimated due date' : 'Edit due date',
+                  due == null ? l.todayPregAddDue : l.todayPregEditDue,
                 ),
               ),
               if (due != null)
                 TextButton(
                   onPressed: () => state.updateDueDate(null),
-                  child: const Text('Clear date'),
+                  child: Text(l.todayPregClear),
                 ),
             ],
           ),

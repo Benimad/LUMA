@@ -6,14 +6,15 @@ PlannedReminder? planTrialReminder({
   required bool allowed,
   required bool discreet,
   required DateTime now,
+  ReminderTexts texts = ReminderTexts.english,
 }) {
   if (!allowed || trialEndsAt == null) return null;
   final at = trialEndsAt.subtract(const Duration(days: 2)).toLocal();
   if (!at.isAfter(now)) return null;
   return PlannedReminder(
     id: 20,
-    title: discreet ? 'LUMA' : 'Your free trial ends in 2 days',
-    body: discreet ? 'A reminder about your account. Open LUMA for details.' : "Your free trial ends in 2 days. You won't be charged if you cancel before.",
+    title: discreet ? texts.brand : texts.trialTitle,
+    body: discreet ? texts.trialQuiet : texts.trialBody,
     at: at,
   );
 }

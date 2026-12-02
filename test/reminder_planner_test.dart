@@ -1,7 +1,27 @@
 import 'package:cycle_app/domain/entities/reminder_settings.dart';
 import 'package:cycle_app/domain/services/cycle_engine.dart';
 import 'package:cycle_app/domain/services/reminder_planner.dart';
+import 'package:cycle_app/application/reminder_sync.dart';
+import 'package:cycle_app/l10n/l10n.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
+
+/// Words a discreet lock screen must never show, per language.
+final discreetForbidden = {
+  'en': RegExp('period|fertile|pill|ovulat|menstru', caseSensitive: false),
+  'fr': RegExp('règles|fertil|pilule|ovulat|menstru', caseSensitive: false),
+  'es': RegExp(
+    'regla|fértil|fertil|píldora|pastilla|ovulac|menstru',
+    caseSensitive: false,
+  ),
+  'de': RegExp(
+    'period|fruchtbar|pille|eisprung|menstru|blutung',
+    caseSensitive: false,
+  ),
+  'it': RegExp('mestru|fertil|pillola|ovulaz|ciclo', caseSensitive: false),
+  'nb': RegExp(r'\bmens|fruktbar|pille|eggløsning', caseSensitive: false),
+  'ar': RegExp('الدورة|دورت|الخصوبة|حبوب|حبت|حبة|الإباضة|حيض|الطمث'),
+};
 
 final _now = DateTime(2026, 12, 1, 12);
 
@@ -20,12 +40,14 @@ List<PlannedReminder> _plan(
   CycleEngine? engine,
   String goal = 'Track my cycle',
   bool energyMode = false,
+  ReminderTexts texts = ReminderTexts.english,
 }) => planReminders(
   settings: s,
   engine: engine ?? _engine(),
   goal: goal,
   energyMode: energyMode,
   now: _now,
+  texts: texts,
 );
 
 void main() {
@@ -118,6 +140,34 @@ void main() {
     expect(discreet, hasLength(5));
     for (final r in discreet) {
       expect(words.hasMatch('${r.title} ${r.body}'), isFalse, reason: '$r');
+    }
+  });
+
+  test('discreet text never names the period in any language', () {
+    const all = ReminderSettings(
+      periodSoon: true,
+      periodStart: true,
+      fertile: true,
+      pill: true,
+      dailyLog: true,
+    );
+    for (final code in supportedLanguageCodes) {
+      final texts = reminderTextsOf(lookupAppLocalizations(Locale(code)));
+      final words = discreetForbidden[code]!;
+      final discreet = _plan(all, engine: _engine(ago: 2), texts: texts);
+      expect(discreet, hasLength(5), reason: code);
+      for (final r in discreet) {
+        expect(r.title, 'LUMA', reason: '$code $r');
+        expect(words.hasMatch(r.body), isFalse, reason: '$code $r');
+      }
+      // The explicit wording does name it, so the check has teeth.
+      final explicit = _plan(
+        const ReminderSettings(periodSoon: true, discreet: false),
+        engine: _engine(ago: 2),
+        texts: texts,
+      ).single;
+      expect(words.hasMatch(explicit.title), isTrue, reason: code);
+      expect(texts.trialQuiet, isNot(contains(texts.trialTitle)));
     }
   });
 

@@ -1,0 +1,646 @@
+{
+ "logPrevDay": {
+  "en": "Previous day",
+  "fr": "Jour précédent",
+  "es": "Día anterior",
+  "de": "Vorheriger Tag",
+  "it": "Giorno precedente",
+  "nb": "Forrige dag",
+  "ar": "اليوم السابق"
+ },
+ "logNextDay": {
+  "en": "Next day",
+  "fr": "Jour suivant",
+  "es": "Día siguiente",
+  "de": "Nächster Tag",
+  "it": "Giorno successivo",
+  "nb": "Neste dag",
+  "ar": "اليوم التالي"
+ },
+ "logCycleDay": {
+  "en": "Cycle day {day}",
+  "fr": "Jour {day} du cycle",
+  "es": "Día {day} del ciclo",
+  "de": "Zyklustag {day}",
+  "it": "Giorno {day} del ciclo",
+  "nb": "Syklusdag {day}",
+  "ar": "اليوم {day} من الدورة",
+  "@": {
+   "placeholders": {
+    "day": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "logSearchHint": {
+  "en": "Search symptoms, mood, tests…",
+  "fr": "Rechercher symptômes, humeur, tests…",
+  "es": "Buscar síntomas, ánimo, pruebas…",
+  "de": "Symptome, Stimmung, Tests suchen…",
+  "it": "Cerca sintomi, umore, test…",
+  "nb": "Søk i symptomer, humør, tester…",
+  "ar": "ابحثي عن الأعراض، المزاج، الاختبارات…"
+ },
+ "logSearchClear": {
+  "en": "Clear search",
+  "fr": "Effacer la recherche",
+  "es": "Borrar búsqueda",
+  "de": "Suche löschen",
+  "it": "Cancella ricerca",
+  "nb": "Tøm søket",
+  "ar": "مسح البحث"
+ },
+ "logNoMatch": {
+  "en": "Nothing matches “{query}”. Try another word.",
+  "fr": "Aucun résultat pour « {query} ». Essayez un autre mot.",
+  "es": "Nada coincide con «{query}». Prueba otra palabra.",
+  "de": "Nichts passt zu „{query}“. Versuch ein anderes Wort.",
+  "it": "Nessun risultato per «{query}». Prova un’altra parola.",
+  "nb": "Ingen treff for «{query}». Prøv et annet ord.",
+  "ar": "لا نتائج لـ «{query}». جرّبي كلمة أخرى.",
+  "@": {
+   "placeholders": {
+    "query": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "logCategories": {
+  "en": "Categories",
+  "fr": "Catégories",
+  "es": "Categorías",
+  "de": "Kategorien",
+  "it": "Categorie",
+  "nb": "Kategorier",
+  "ar": "الفئات"
+ },
+ "logEdit": {
+  "en": "Edit",
+  "fr": "Modifier",
+  "es": "Editar",
+  "de": "Bearbeiten",
+  "it": "Modifica",
+  "nb": "Rediger",
+  "ar": "تعديل"
+ },
+ "logEditCategories": {
+  "en": "Edit categories",
+  "fr": "Modifier les catégories",
+  "es": "Editar categorías",
+  "de": "Kategorien bearbeiten",
+  "it": "Modifica categorie",
+  "nb": "Rediger kategorier",
+  "ar": "تعديل الفئات"
+ },
+ "logSaveDay": {
+  "en": "Save day",
+  "fr": "Enregistrer la journée",
+  "es": "Guardar el día",
+  "de": "Tag speichern",
+  "it": "Salva la giornata",
+  "nb": "Lagre dagen",
+  "ar": "حفظ اليوم"
+ },
+ "logSavedToday": {
+  "en": "Saved for today.",
+  "fr": "Enregistré pour aujourd’hui.",
+  "es": "Guardado para hoy.",
+  "de": "Für heute gespeichert.",
+  "it": "Salvato per oggi.",
+  "nb": "Lagret for i dag.",
+  "ar": "تم الحفظ لليوم."
+ },
+ "logSavedOn": {
+  "en": "Saved for {date}.",
+  "fr": "Enregistré : {date}.",
+  "es": "Guardado: {date}.",
+  "de": "Gespeichert: {date}.",
+  "it": "Salvato: {date}.",
+  "nb": "Lagret: {date}.",
+  "ar": "تم الحفظ: {date}.",
+  "@": {
+   "placeholders": {
+    "date": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "logSaveDayError": {
+  "en": "Couldn't save this day. Try again.",
+  "fr": "Impossible d’enregistrer cette journée. Réessayez.",
+  "es": "No se pudo guardar este día. Inténtalo de nuevo.",
+  "de": "Dieser Tag konnte nicht gespeichert werden. Versuch es noch einmal.",
+  "it": "Impossibile salvare questa giornata. Riprova.",
+  "nb": "Kunne ikke lagre denne dagen. Prøv igjen.",
+  "ar": "تعذّر حفظ هذا اليوم. حاولي مرة أخرى."
+ },
+ "logSaveStorageError": {
+  "en": "Couldn't save. Your phone may be out of storage. Free some space and try again.",
+  "fr": "Impossible d’enregistrer. Votre téléphone manque peut-être d’espace. Libérez de la place et réessayez.",
+  "es": "No se pudo guardar. Puede que tu teléfono no tenga espacio. Libera algo de espacio e inténtalo de nuevo.",
+  "de": "Speichern fehlgeschlagen. Vielleicht ist dein Speicher voll. Gib etwas Platz frei und versuch es noch einmal.",
+  "it": "Impossibile salvare. Forse il telefono ha poco spazio. Libera un po’ di spazio e riprova.",
+  "nb": "Kunne ikke lagre. Telefonen kan være full. Frigjør litt plass og prøv igjen.",
+  "ar": "تعذّر الحفظ. ربما امتلأت مساحة هاتفك. وفّري بعض المساحة ثم حاولي مرة أخرى."
+ },
+ "logCatPeriod": {
+  "en": "Period",
+  "fr": "Règles",
+  "es": "Regla",
+  "de": "Periode",
+  "it": "Mestruazioni",
+  "nb": "Mens",
+  "ar": "الدورة الشهرية"
+ },
+ "logCatMood": {
+  "en": "Mood",
+  "fr": "Humeur",
+  "es": "Estado de ánimo",
+  "de": "Stimmung",
+  "it": "Umore",
+  "nb": "Humør",
+  "ar": "المزاج"
+ },
+ "logCatSymptoms": {
+  "en": "Symptoms",
+  "fr": "Symptômes",
+  "es": "Síntomas",
+  "de": "Symptome",
+  "it": "Sintomi",
+  "nb": "Symptomer",
+  "ar": "الأعراض"
+ },
+ "logCatDischarge": {
+  "en": "Vaginal discharge",
+  "fr": "Pertes vaginales",
+  "es": "Flujo vaginal",
+  "de": "Ausfluss",
+  "it": "Perdite vaginali",
+  "nb": "Utflod",
+  "ar": "الإفرازات المهبلية"
+ },
+ "logCatSex": {
+  "en": "Sex and sex drive",
+  "fr": "Sexualité et libido",
+  "es": "Sexo y deseo sexual",
+  "de": "Sex und Libido",
+  "it": "Sesso e desiderio",
+  "nb": "Sex og sexlyst",
+  "ar": "العلاقة الحميمة والرغبة"
+ },
+ "logCatActivity": {
+  "en": "Physical activity",
+  "fr": "Activité physique",
+  "es": "Actividad física",
+  "de": "Bewegung",
+  "it": "Attività fisica",
+  "nb": "Fysisk aktivitet",
+  "ar": "النشاط البدني"
+ },
+ "logCatTests": {
+  "en": "Tests",
+  "fr": "Tests",
+  "es": "Pruebas",
+  "de": "Tests",
+  "it": "Test",
+  "nb": "Tester",
+  "ar": "الاختبارات"
+ },
+ "logCatPills": {
+  "en": "Pills",
+  "fr": "Pilules",
+  "es": "Pastillas",
+  "de": "Tabletten",
+  "it": "Pillole",
+  "nb": "Piller",
+  "ar": "الحبوب"
+ },
+ "logCatWater": {
+  "en": "Water",
+  "fr": "Eau",
+  "es": "Agua",
+  "de": "Wasser",
+  "it": "Acqua",
+  "nb": "Vann",
+  "ar": "الماء"
+ },
+ "logCatWeight": {
+  "en": "Weight",
+  "fr": "Poids",
+  "es": "Peso",
+  "de": "Gewicht",
+  "it": "Peso",
+  "nb": "Vekt",
+  "ar": "الوزن"
+ },
+ "logCatTemperature": {
+  "en": "Basal temperature",
+  "fr": "Température basale",
+  "es": "Temperatura basal",
+  "de": "Basaltemperatur",
+  "it": "Temperatura basale",
+  "nb": "Basaltemperatur",
+  "ar": "حرارة الجسم القاعدية"
+ },
+ "logCatNotes": {
+  "en": "Notes",
+  "fr": "Notes",
+  "es": "Notas",
+  "de": "Notizen",
+  "it": "Note",
+  "nb": "Notater",
+  "ar": "ملاحظات"
+ },
+ "logKwPeriod": {
+  "en": "flow started bleeding",
+  "fr": "flux début saignement",
+  "es": "flujo inicio sangrado",
+  "de": "Blutung Beginn",
+  "it": "flusso inizio sanguinamento ciclo",
+  "nb": "blødning startet",
+  "ar": "النزيف بداية"
+ },
+ "logKwWater": {
+  "en": "drink glasses",
+  "fr": "boire verres",
+  "es": "beber vasos",
+  "de": "trinken Gläser",
+  "it": "bere bicchieri",
+  "nb": "drikke glass",
+  "ar": "شرب أكواب"
+ },
+ "logKwWeight": {
+  "en": "kg lb",
+  "fr": "kg lb",
+  "es": "kg lb",
+  "de": "kg lb",
+  "it": "kg lb",
+  "nb": "kg lb",
+  "ar": "كغ رطل"
+ },
+ "logKwTemperature": {
+  "en": "body temperature",
+  "fr": "température corporelle",
+  "es": "temperatura corporal",
+  "de": "Körpertemperatur Temperatur",
+  "it": "temperatura corporea",
+  "nb": "kroppstemperatur temperatur",
+  "ar": "حرارة الجسم"
+ },
+ "logKwTests": {
+  "en": "ovulation pregnancy test",
+  "fr": "ovulation grossesse test",
+  "es": "ovulación embarazo prueba",
+  "de": "Eisprung Schwangerschaft Test",
+  "it": "ovulazione gravidanza test",
+  "nb": "eggløsning graviditet test",
+  "ar": "الإباضة الحمل اختبار"
+ },
+ "logKwPills": {
+  "en": "add pill birth control",
+  "fr": "ajouter pilule contraceptive",
+  "es": "añadir píldora anticonceptiva",
+  "de": "Pille hinzufügen Verhütung",
+  "it": "aggiungi pillola anticoncezionale",
+  "nb": "legg til p-pille",
+  "ar": "إضافة حبة منع الحمل"
+ },
+ "logPeriodStarted": {
+  "en": "Period started this day",
+  "fr": "Les règles ont commencé ce jour",
+  "es": "La regla empezó este día",
+  "de": "Periode hat an diesem Tag begonnen",
+  "it": "Mestruazioni iniziate in questo giorno",
+  "nb": "Mensen startet denne dagen",
+  "ar": "بدأت الدورة في هذا اليوم"
+ },
+ "logOvulationTest": {
+  "en": "Ovulation test result",
+  "fr": "Résultat du test d’ovulation",
+  "es": "Resultado de la prueba de ovulación",
+  "de": "Ergebnis Ovulationstest",
+  "it": "Risultato del test di ovulazione",
+  "nb": "Resultat av eggløsningstest",
+  "ar": "نتيجة اختبار الإباضة"
+ },
+ "logPregnancyTest": {
+  "en": "Pregnancy test result",
+  "fr": "Résultat du test de grossesse",
+  "es": "Resultado de la prueba de embarazo",
+  "de": "Ergebnis Schwangerschaftstest",
+  "it": "Risultato del test di gravidanza",
+  "nb": "Resultat av graviditetstest",
+  "ar": "نتيجة اختبار الحمل"
+ },
+ "logWaterServing": {
+  "en": "1 glass = 250 ml",
+  "fr": "1 verre = 250 ml",
+  "es": "1 vaso = 250 ml",
+  "de": "1 Glas = 250 ml",
+  "it": "1 bicchiere = 250 ml",
+  "nb": "1 glass = 250 ml",
+  "ar": "كوب واحد = 250 مل"
+ },
+ "logWaterLess": {
+  "en": "One glass less",
+  "fr": "Un verre de moins",
+  "es": "Un vaso menos",
+  "de": "Ein Glas weniger",
+  "it": "Un bicchiere in meno",
+  "nb": "Ett glass mindre",
+  "ar": "كوب أقل"
+ },
+ "logWaterMore": {
+  "en": "One glass more",
+  "fr": "Un verre de plus",
+  "es": "Un vaso más",
+  "de": "Ein Glas mehr",
+  "it": "Un bicchiere in più",
+  "nb": "Ett glass mer",
+  "ar": "كوب إضافي"
+ },
+ "logWaterGoal": {
+  "en": "{goal, plural, =1{/ 1 glass} other{/ {goal} glasses}}",
+  "fr": "{goal, plural, =1{/ 1 verre} other{/ {goal} verres}}",
+  "es": "{goal, plural, =1{/ 1 vaso} other{/ {goal} vasos}}",
+  "de": "{goal, plural, =1{/ 1 Glas} other{/ {goal} Gläser}}",
+  "it": "{goal, plural, =1{/ 1 bicchiere} other{/ {goal} bicchieri}}",
+  "nb": "{goal, plural, =1{/ 1 glass} other{/ {goal} glass}}",
+  "ar": "{goal, plural, =0{/ 0 كوب} =1{/ كوب واحد} =2{/ كوبان} few{/ {goal} أكواب} many{/ {goal} كوبًا} other{/ {goal} كوب}}",
+  "@": {
+   "placeholders": {
+    "goal": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "logWaterValue": {
+  "en": "{goal, plural, =1{{count} of 1 glass} other{{count} of {goal} glasses}}",
+  "fr": "{goal, plural, =1{{count} sur 1 verre} other{{count} sur {goal} verres}}",
+  "es": "{goal, plural, =1{{count} de 1 vaso} other{{count} de {goal} vasos}}",
+  "de": "{goal, plural, =1{{count} von 1 Glas} other{{count} von {goal} Gläsern}}",
+  "it": "{goal, plural, =1{{count} su 1 bicchiere} other{{count} su {goal} bicchieri}}",
+  "nb": "{goal, plural, =1{{count} av 1 glass} other{{count} av {goal} glass}}",
+  "ar": "{goal, plural, =0{{count} من 0 كوب} =1{{count} من كوب واحد} =2{{count} من كوبين} few{{count} من {goal} أكواب} many{{count} من {goal} كوبًا} other{{count} من {goal} كوب}}",
+  "@": {
+   "placeholders": {
+    "count": {
+     "type": "int"
+    },
+    "goal": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "logWeightPrompt": {
+  "en": "Log your weight",
+  "fr": "Noter votre poids",
+  "es": "Registra tu peso",
+  "de": "Gewicht eintragen",
+  "it": "Registra il tuo peso",
+  "nb": "Registrer vekten din",
+  "ar": "سجّلي وزنك"
+ },
+ "logWeightPicker": {
+  "en": "Your weight",
+  "fr": "Votre poids",
+  "es": "Tu peso",
+  "de": "Dein Gewicht",
+  "it": "Il tuo peso",
+  "nb": "Vekten din",
+  "ar": "وزنك"
+ },
+ "logTempPrompt": {
+  "en": "Log your temperature",
+  "fr": "Noter votre température",
+  "es": "Registra tu temperatura",
+  "de": "Temperatur eintragen",
+  "it": "Registra la tua temperatura",
+  "nb": "Registrer temperaturen din",
+  "ar": "سجّلي حرارتك"
+ },
+ "logClearWeight": {
+  "en": "Clear weight",
+  "fr": "Effacer le poids",
+  "es": "Borrar el peso",
+  "de": "Gewicht löschen",
+  "it": "Cancella il peso",
+  "nb": "Fjern vekten",
+  "ar": "مسح الوزن"
+ },
+ "logEditWeight": {
+  "en": "Edit weight",
+  "fr": "Modifier le poids",
+  "es": "Editar el peso",
+  "de": "Gewicht bearbeiten",
+  "it": "Modifica il peso",
+  "nb": "Endre vekten",
+  "ar": "تعديل الوزن"
+ },
+ "logClearTemp": {
+  "en": "Clear basal temperature",
+  "fr": "Effacer la température basale",
+  "es": "Borrar la temperatura basal",
+  "de": "Basaltemperatur löschen",
+  "it": "Cancella la temperatura basale",
+  "nb": "Fjern basaltemperaturen",
+  "ar": "مسح حرارة الجسم القاعدية"
+ },
+ "logEditTemp": {
+  "en": "Edit basal temperature",
+  "fr": "Modifier la température basale",
+  "es": "Editar la temperatura basal",
+  "de": "Basaltemperatur bearbeiten",
+  "it": "Modifica la temperatura basale",
+  "nb": "Endre basaltemperaturen",
+  "ar": "تعديل حرارة الجسم القاعدية"
+ },
+ "logUnitKg": {
+  "en": "kg",
+  "fr": "kg",
+  "es": "kg",
+  "de": "kg",
+  "it": "kg",
+  "nb": "kg",
+  "ar": "كغ"
+ },
+ "logUnitLb": {
+  "en": "lb",
+  "fr": "lb",
+  "es": "lb",
+  "de": "lb",
+  "it": "lb",
+  "nb": "lb",
+  "ar": "رطل"
+ },
+ "logBirthControl": {
+  "en": "Birth control pill",
+  "fr": "Pilule contraceptive",
+  "es": "Píldora anticonceptiva",
+  "de": "Antibabypille",
+  "it": "Pillola anticoncezionale",
+  "nb": "P-pille",
+  "ar": "حبوب منع الحمل"
+ },
+ "logOtherPills": {
+  "en": "Other pills",
+  "fr": "Autres pilules",
+  "es": "Otras pastillas",
+  "de": "Andere Tabletten",
+  "it": "Altre pillole",
+  "nb": "Andre piller",
+  "ar": "حبوب أخرى"
+ },
+ "logAddPill": {
+  "en": "Add pill",
+  "fr": "Ajouter une pilule",
+  "es": "Añadir pastilla",
+  "de": "Tablette hinzufügen",
+  "it": "Aggiungi pillola",
+  "nb": "Legg til pille",
+  "ar": "إضافة حبة"
+ },
+ "logEditPills": {
+  "en": "Edit pills",
+  "fr": "Modifier les pilules",
+  "es": "Editar pastillas",
+  "de": "Tabletten bearbeiten",
+  "it": "Modifica pillole",
+  "nb": "Rediger piller",
+  "ar": "تعديل الحبوب"
+ },
+ "logNotesHintToday": {
+  "en": "Anything else about today?",
+  "fr": "Autre chose à noter aujourd’hui ?",
+  "es": "¿Algo más sobre hoy?",
+  "de": "Sonst noch etwas zu heute?",
+  "it": "Qualcos’altro su oggi?",
+  "nb": "Noe mer om i dag?",
+  "ar": "هل من شيء آخر عن اليوم؟"
+ },
+ "logNotesHintDay": {
+  "en": "Anything else about this day?",
+  "fr": "Autre chose à noter sur ce jour ?",
+  "es": "¿Algo más sobre este día?",
+  "de": "Sonst noch etwas zu diesem Tag?",
+  "it": "Qualcos’altro su questo giorno?",
+  "nb": "Noe mer om denne dagen?",
+  "ar": "هل من شيء آخر عن هذا اليوم؟"
+ },
+ "logLayoutHint": {
+  "en": "Drag to reorder. Turn off what you don’t track.",
+  "fr": "Faites glisser pour réorganiser. Désactivez ce que vous ne suivez pas.",
+  "es": "Arrastra para reordenar. Desactiva lo que no registres.",
+  "de": "Zum Sortieren ziehen. Schalte aus, was du nicht erfasst.",
+  "it": "Trascina per riordinare. Disattiva ciò che non registri.",
+  "nb": "Dra for å endre rekkefølgen. Slå av det du ikke følger med på.",
+  "ar": "اسحبي لإعادة الترتيب. أوقفي ما لا تتابعينه."
+ },
+ "logReorder": {
+  "en": "Reorder {category}",
+  "fr": "Déplacer {category}",
+  "es": "Mover {category}",
+  "de": "{category} verschieben",
+  "it": "Sposta {category}",
+  "nb": "Flytt {category}",
+  "ar": "نقل {category}",
+  "@": {
+   "placeholders": {
+    "category": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "logAlwaysOn": {
+  "en": "Always on",
+  "fr": "Toujours affiché",
+  "es": "Siempre visible",
+  "de": "Immer an",
+  "it": "Sempre attivo",
+  "nb": "Alltid på",
+  "ar": "مفعّل دائمًا"
+ },
+ "logShowCategory": {
+  "en": "Show {category}",
+  "fr": "Afficher {category}",
+  "es": "Mostrar {category}",
+  "de": "{category} anzeigen",
+  "it": "Mostra {category}",
+  "nb": "Vis {category}",
+  "ar": "إظهار {category}",
+  "@": {
+   "placeholders": {
+    "category": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "logResetDefault": {
+  "en": "Reset to default",
+  "fr": "Rétablir l’ordre par défaut",
+  "es": "Restablecer el orden",
+  "de": "Standard wiederherstellen",
+  "it": "Ripristina l’ordine",
+  "nb": "Tilbakestill",
+  "ar": "استعادة الترتيب الافتراضي"
+ },
+ "logPillsHint": {
+  "en": "Vitamins, iron, pain relief… Add the ones you take, then tick them in your log.",
+  "fr": "Vitamines, fer, antidouleurs… Ajoutez ce que vous prenez, puis cochez-le dans votre journal.",
+  "es": "Vitaminas, hierro, analgésicos… Añade los que tomas y márcalos en tu registro.",
+  "de": "Vitamine, Eisen, Schmerzmittel… Füge hinzu, was du nimmst, und hake es im Tageseintrag ab.",
+  "it": "Vitamine, ferro, antidolorifici… Aggiungi quelli che prendi, poi spuntali nel diario.",
+  "nb": "Vitaminer, jern, smertestillende… Legg til dem du tar, og huk dem av i loggen.",
+  "ar": "فيتامينات، حديد، مسكّنات… أضيفي ما تتناولينه، ثم حدّديه في سجلك."
+ },
+ "logPillName": {
+  "en": "Pill name",
+  "fr": "Nom de la pilule",
+  "es": "Nombre de la pastilla",
+  "de": "Name der Tablette",
+  "it": "Nome della pillola",
+  "nb": "Navn på pillen",
+  "ar": "اسم الحبة"
+ },
+ "logPillDuplicate": {
+  "en": "This pill is already in your list.",
+  "fr": "Cette pilule est déjà dans votre liste.",
+  "es": "Esta pastilla ya está en tu lista.",
+  "de": "Diese Tablette ist schon in deiner Liste.",
+  "it": "Questa pillola è già nella tua lista.",
+  "nb": "Denne pillen er allerede i listen din.",
+  "ar": "هذه الحبة موجودة في قائمتك."
+ },
+ "logNoPills": {
+  "en": "No pills yet.",
+  "fr": "Aucune pilule pour l’instant.",
+  "es": "Aún no hay pastillas.",
+  "de": "Noch keine Tabletten.",
+  "it": "Ancora nessuna pillola.",
+  "nb": "Ingen piller ennå.",
+  "ar": "لا توجد حبوب بعد."
+ },
+ "logRemovePill": {
+  "en": "Remove {pill}",
+  "fr": "Retirer {pill}",
+  "es": "Quitar {pill}",
+  "de": "{pill} entfernen",
+  "it": "Rimuovi {pill}",
+  "nb": "Fjern {pill}",
+  "ar": "إزالة {pill}",
+  "@": {
+   "placeholders": {
+    "pill": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 import 'package:cycle_app/core/design_system/design_system.dart';
+import 'package:cycle_app/l10n/l10n.dart';
 
 /// The launch animation (design/DESIGN.md 8.0): the wash fades in, the
 /// LUMA mark turns into place while its petals open one by one, the lavender
@@ -11,9 +12,13 @@ import 'package:cycle_app/core/design_system/design_system.dart';
 /// Calls [onCompleted] once, when the last frame is on screen. With reduce
 /// motion on, it draws the final frame and completes at once.
 class SplashBloom extends StatefulWidget {
-  const SplashBloom({super.key, required this.onCompleted});
+  const SplashBloom({super.key, required this.onCompleted, this.l10n});
 
   final VoidCallback onCompleted;
+
+  /// Strings to show. The launch layer sits above MaterialApp, so it passes
+  /// them in; when null, the nearest [Localizations] are used.
+  final AppLocalizations? l10n;
 
   static const duration = Duration(milliseconds: _totalMs);
   static const _totalMs = 1700;
@@ -62,6 +67,7 @@ class _SplashBloomState extends State<SplashBloom>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = widget.l10n ?? context.l10n;
     return AnimatedBuilder(
       animation: _c,
       builder: (context, _) {
@@ -83,7 +89,7 @@ class _SplashBloomState extends State<SplashBloom>
               alignment: const Alignment(0, -0.1),
               child: Semantics(
                 container: true,
-                label: 'LUMA is opening',
+                label: l10n.onbSplashOpening,
                 child: ExcludeSemantics(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -111,7 +117,7 @@ class _SplashBloomState extends State<SplashBloom>
                       Opacity(
                         opacity: tagline,
                         child: Text(
-                          'Your cycle, explained.',
+                          l10n.onbSplashTagline,
                           style: AppText.onGlass(AppText.bodySmall),
                         ),
                       ),

@@ -1,0 +1,1993 @@
+{
+ "shellToday": {
+  "en": "Today",
+  "fr": "Aujourd’hui",
+  "es": "Hoy",
+  "de": "Heute",
+  "it": "Oggi",
+  "nb": "I dag",
+  "ar": "اليوم"
+ },
+ "shellCalendar": {
+  "en": "Calendar",
+  "fr": "Calendrier",
+  "es": "Calendario",
+  "de": "Kalender",
+  "it": "Calendario",
+  "nb": "Kalender",
+  "ar": "التقويم"
+ },
+ "shellInsights": {
+  "en": "Insights",
+  "fr": "Analyses",
+  "es": "Análisis",
+  "de": "Einblicke",
+  "it": "Analisi",
+  "nb": "Innsikt",
+  "ar": "الإحصاءات"
+ },
+ "shellAdvice": {
+  "en": "Advice",
+  "fr": "Conseils",
+  "es": "Consejos",
+  "de": "Ratgeber",
+  "it": "Consigli",
+  "nb": "Råd",
+  "ar": "نصائح"
+ },
+ "shellMessages": {
+  "en": "Messages",
+  "fr": "Messages",
+  "es": "Mensajes",
+  "de": "Nachrichten",
+  "it": "Messaggi",
+  "nb": "Meldinger",
+  "ar": "الرسائل"
+ },
+ "phasePeriod": {
+  "en": "Period",
+  "fr": "Règles",
+  "es": "Regla",
+  "de": "Periode",
+  "it": "Mestruazioni",
+  "nb": "Mens",
+  "ar": "الدورة الشهرية"
+ },
+ "phaseFollicular": {
+  "en": "Follicular phase",
+  "fr": "Phase folliculaire",
+  "es": "Fase folicular",
+  "de": "Follikelphase",
+  "it": "Fase follicolare",
+  "nb": "Follikkelfase",
+  "ar": "المرحلة الجريبية"
+ },
+ "phaseFertile": {
+  "en": "Fertile window (estimate)",
+  "fr": "Fenêtre fertile (estimation)",
+  "es": "Ventana fértil (estimación)",
+  "de": "Fruchtbares Fenster (Schätzung)",
+  "it": "Finestra fertile (stima)",
+  "nb": "Fruktbart vindu (anslag)",
+  "ar": "فترة الخصوبة (تقدير)"
+ },
+ "phaseOvulation": {
+  "en": "Ovulation (estimate)",
+  "fr": "Ovulation (estimation)",
+  "es": "Ovulación (estimación)",
+  "de": "Eisprung (Schätzung)",
+  "it": "Ovulazione (stima)",
+  "nb": "Eggløsning (anslag)",
+  "ar": "الإباضة (تقدير)"
+ },
+ "phaseLuteal": {
+  "en": "Luteal phase",
+  "fr": "Phase lutéale",
+  "es": "Fase lútea",
+  "de": "Lutealphase",
+  "it": "Fase luteale",
+  "nb": "Lutealfase",
+  "ar": "المرحلة الأصفرية"
+ },
+ "phaseShortFertile": {
+  "en": "Fertile window",
+  "fr": "Fenêtre fertile",
+  "es": "Ventana fértil",
+  "de": "Fruchtbares Fenster",
+  "it": "Finestra fertile",
+  "nb": "Fruktbart vindu",
+  "ar": "فترة الخصوبة"
+ },
+ "phaseShortOvulation": {
+  "en": "Ovulation",
+  "fr": "Ovulation",
+  "es": "Ovulación",
+  "de": "Eisprung",
+  "it": "Ovulazione",
+  "nb": "Eggløsning",
+  "ar": "الإباضة"
+ },
+ "phaseHintMenstruation": {
+  "en": "Energy is often lower during a period. Rest and warmth can ease cramps.",
+  "fr": "L’énergie est souvent plus basse pendant les règles. Le repos et la chaleur peuvent soulager les crampes.",
+  "es": "La energía suele bajar durante la regla. El descanso y el calor pueden aliviar los cólicos.",
+  "de": "Während der Periode ist die Energie oft niedriger. Ruhe und Wärme können Krämpfe lindern.",
+  "it": "Durante le mestruazioni l'energia è spesso più bassa. Riposo e calore possono alleviare i crampi.",
+  "nb": "Energien er ofte lavere under mensen. Hvile og varme kan lindre kramper.",
+  "ar": "غالبًا ما تنخفض الطاقة أثناء الدورة الشهرية. الراحة والدفء قد يخففان التقلصات."
+ },
+ "phaseHintFollicular": {
+  "en": "Many people feel more energy now as estrogen rises.",
+  "fr": "Beaucoup de personnes ont plus d’énergie en ce moment, car les œstrogènes augmentent.",
+  "es": "Muchas personas sienten más energía ahora que sube el estrógeno.",
+  "de": "Viele spüren jetzt mehr Energie, weil das Östrogen steigt.",
+  "it": "Molte persone sentono più energia ora che gli estrogeni aumentano.",
+  "nb": "Mange kjenner mer energi nå som østrogenet stiger.",
+  "ar": "تشعر كثيرات بطاقة أكبر الآن مع ارتفاع هرمون الإستروجين."
+ },
+ "phaseHintFertile": {
+  "en": "This is your estimated fertile window. Not a method of contraception.",
+  "fr": "Voici votre fenêtre fertile estimée. Ce n’est pas une méthode de contraception.",
+  "es": "Esta es tu ventana fértil estimada. No es un método anticonceptivo.",
+  "de": "Das ist dein geschätztes fruchtbares Fenster. Keine Verhütungsmethode.",
+  "it": "Questa è la tua finestra fertile stimata. Non è un metodo contraccettivo.",
+  "nb": "Dette er ditt anslåtte fruktbare vindu. Ikke en prevensjonsmetode.",
+  "ar": "هذه فترة خصوبتك المقدّرة. ليست وسيلة لمنع الحمل."
+ },
+ "phaseHintOvulation": {
+  "en": "Ovulation may happen around today. This is an estimate, not a method of contraception.",
+  "fr": "L’ovulation pourrait avoir lieu autour d’aujourd’hui. C’est une estimation, pas une méthode de contraception.",
+  "es": "La ovulación podría ocurrir alrededor de hoy. Es una estimación, no un método anticonceptivo.",
+  "de": "Der Eisprung könnte um heute herum stattfinden. Das ist eine Schätzung, keine Verhütungsmethode.",
+  "it": "L'ovulazione potrebbe avvenire intorno a oggi. È una stima, non un metodo contraccettivo.",
+  "nb": "Eggløsningen kan skje rundt i dag. Dette er et anslag, ikke en prevensjonsmetode.",
+  "ar": "قد تحدث الإباضة في حدود اليوم. هذا تقدير، وليس وسيلة لمنع الحمل."
+ },
+ "phaseHintLuteal": {
+  "en": "Energy often dips in the days before a period. Earlier nights can help.",
+  "fr": "L’énergie baisse souvent dans les jours qui précèdent les règles. Se coucher plus tôt peut aider.",
+  "es": "La energía suele bajar en los días antes de la regla. Acostarte antes puede ayudarte.",
+  "de": "In den Tagen vor der Periode sinkt die Energie oft. Früher schlafen gehen kann helfen.",
+  "it": "L'energia spesso cala nei giorni prima delle mestruazioni. Andare a letto prima può aiutare.",
+  "nb": "Energien faller ofte i dagene før mensen. Å legge seg tidligere kan hjelpe.",
+  "ar": "غالبًا ما تنخفض الطاقة في الأيام التي تسبق الدورة. النوم مبكرًا قد يساعدك."
+ },
+ "todayStatusEnergy": {
+  "en": "Plan around your energy",
+  "fr": "Organisez-vous selon votre énergie",
+  "es": "Organízate según tu energía",
+  "de": "Plane nach deiner Energie",
+  "it": "Organizzati in base alla tua energia",
+  "nb": "Planlegg etter energien din",
+  "ar": "خطّطي حسب طاقتك"
+ },
+ "todayStatusNoData": {
+  "en": "Add your last period to see your cycle",
+  "fr": "Ajoutez vos dernières règles pour voir votre cycle",
+  "es": "Añade tu última regla para ver tu ciclo",
+  "de": "Trag deine letzte Periode ein, um deinen Zyklus zu sehen",
+  "it": "Aggiungi le tue ultime mestruazioni per vedere il tuo ciclo",
+  "nb": "Legg inn siste mens for å se syklusen din",
+  "ar": "أضيفي آخر دورة شهرية لتري دورتك"
+ },
+ "todayStatusPeriodDay": {
+  "en": "Period day {day}",
+  "fr": "Jour {day} des règles",
+  "es": "Día {day} de la regla",
+  "de": "Periodentag {day}",
+  "it": "Giorno {day} delle mestruazioni",
+  "nb": "Mensdag {day}",
+  "ar": "اليوم {day} من الدورة الشهرية",
+  "@": {
+   "placeholders": {
+    "day": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "todayStatusRange": {
+  "en": "{to, plural, =1{Period may start in {from}–{to} day} other{Period may start in {from}–{to} days}}",
+  "fr": "{to, plural, =1{Vos règles pourraient commencer dans {from} à {to} jour} other{Vos règles pourraient commencer dans {from} à {to} jours}}",
+  "es": "{to, plural, =1{Tu regla podría empezar en {from}–{to} día} other{Tu regla podría empezar en {from}–{to} días}}",
+  "de": "{to, plural, =1{Deine Periode könnte in {from}–{to} Tag beginnen} other{Deine Periode könnte in {from}–{to} Tagen beginnen}}",
+  "it": "{to, plural, =1{Le mestruazioni potrebbero iniziare tra {from} e {to} giorno} other{Le mestruazioni potrebbero iniziare tra {from} e {to} giorni}}",
+  "nb": "{to, plural, =1{Mensen kan starte om {from}–{to} dag} other{Mensen kan starte om {from}–{to} dager}}",
+  "ar": "{to, plural, zero{قد تبدأ الدورة الشهرية خلال {from} إلى {to} يوم} one{قد تبدأ الدورة الشهرية خلال {from} إلى {to} يوم} two{قد تبدأ الدورة الشهرية خلال {from} إلى {to} يوم} few{قد تبدأ الدورة الشهرية خلال {from} إلى {to} أيام} many{قد تبدأ الدورة الشهرية خلال {from} إلى {to} يومًا} other{قد تبدأ الدورة الشهرية خلال {from} إلى {to} يوم}}",
+  "@": {
+   "placeholders": {
+    "from": {
+     "type": "int"
+    },
+    "to": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "todayStatusInDays": {
+  "en": "{days, plural, =1{Period may start in 1 day} other{Period may start in {days} days}}",
+  "fr": "{days, plural, =1{Vos règles pourraient commencer dans 1 jour} other{Vos règles pourraient commencer dans {days} jours}}",
+  "es": "{days, plural, =1{Tu regla podría empezar en 1 día} other{Tu regla podría empezar en {days} días}}",
+  "de": "{days, plural, =1{Deine Periode könnte in 1 Tag beginnen} other{Deine Periode könnte in {days} Tagen beginnen}}",
+  "it": "{days, plural, =1{Le mestruazioni potrebbero iniziare tra 1 giorno} other{Le mestruazioni potrebbero iniziare tra {days} giorni}}",
+  "nb": "{days, plural, =1{Mensen kan starte om 1 dag} other{Mensen kan starte om {days} dager}}",
+  "ar": "{days, plural, zero{قد تبدأ الدورة الشهرية اليوم} one{قد تبدأ الدورة الشهرية خلال يوم واحد} two{قد تبدأ الدورة الشهرية خلال يومين} few{قد تبدأ الدورة الشهرية خلال {days} أيام} many{قد تبدأ الدورة الشهرية خلال {days} يومًا} other{قد تبدأ الدورة الشهرية خلال {days} يوم}}",
+  "@": {
+   "placeholders": {
+    "days": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "todaySubEstimatedFor": {
+  "en": "Estimated for {date}",
+  "fr": "Estimation : {date}",
+  "es": "Estimación: {date}",
+  "de": "Schätzung: {date}",
+  "it": "Stima: {date}",
+  "nb": "Anslag: {date}",
+  "ar": "التقدير: {date}",
+  "@": {
+   "placeholders": {
+    "date": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "todaySubVaries": {
+  "en": "Your cycles vary, so this is a window, not a date.",
+  "fr": "Vos cycles varient : c’est donc une fenêtre, pas une date précise.",
+  "es": "Tus ciclos varían, así que es una ventana, no una fecha.",
+  "de": "Deine Zyklen schwanken, deshalb ist das ein Zeitfenster, kein Datum.",
+  "it": "I tuoi cicli variano, quindi è una finestra, non una data.",
+  "nb": "Syklusene dine varierer, så dette er et vindu, ikke en dato.",
+  "ar": "دوراتك متفاوتة، لذا هذه فترة وليست تاريخًا محددًا."
+ },
+ "todayStatusTomorrow": {
+  "en": "Period may start tomorrow",
+  "fr": "Vos règles pourraient commencer demain",
+  "es": "Tu regla podría empezar mañana",
+  "de": "Deine Periode könnte morgen beginnen",
+  "it": "Le mestruazioni potrebbero iniziare domani",
+  "nb": "Mensen kan starte i morgen",
+  "ar": "قد تبدأ الدورة الشهرية غدًا"
+ },
+ "todayStatusToday": {
+  "en": "Period expected today",
+  "fr": "Règles prévues aujourd’hui",
+  "es": "Regla prevista para hoy",
+  "de": "Periode heute erwartet",
+  "it": "Mestruazioni previste per oggi",
+  "nb": "Mensen ventes i dag",
+  "ar": "الدورة الشهرية متوقعة اليوم"
+ },
+ "todaySubExpectedToday": {
+  "en": "This is an estimate. Log it when it starts.",
+  "fr": "C’est une estimation. Notez-les quand elles commencent.",
+  "es": "Es una estimación. Regístrala cuando empiece.",
+  "de": "Das ist eine Schätzung. Trag sie ein, wenn sie beginnt.",
+  "it": "È una stima. Registrale quando iniziano.",
+  "nb": "Dette er et anslag. Registrer den når den starter.",
+  "ar": "هذا تقدير. سجّليها عندما تبدأ."
+ },
+ "todayStatusAnyDay": {
+  "en": "Period may start any day now",
+  "fr": "Vos règles peuvent arriver d’un jour à l’autre",
+  "es": "Tu regla puede llegar cualquier día",
+  "de": "Deine Periode kann jeden Tag beginnen",
+  "it": "Le mestruazioni possono arrivare da un giorno all'altro",
+  "nb": "Mensen kan komme når som helst nå",
+  "ar": "قد تبدأ الدورة الشهرية في أي يوم الآن"
+ },
+ "todaySubPastEstimate": {
+  "en": "{days, plural, =1{1 day past the estimate, still within your usual window.} other{{days} days past the estimate, still within your usual window.}}",
+  "fr": "{days, plural, =1{1 jour après l’estimation, toujours dans votre fenêtre habituelle.} other{{days} jours après l’estimation, toujours dans votre fenêtre habituelle.}}",
+  "es": "{days, plural, =1{1 día después de la estimación, aún dentro de tu ventana habitual.} other{{days} días después de la estimación, aún dentro de tu ventana habitual.}}",
+  "de": "{days, plural, =1{1 Tag nach der Schätzung, noch in deinem üblichen Fenster.} other{{days} Tage nach der Schätzung, noch in deinem üblichen Fenster.}}",
+  "it": "{days, plural, =1{1 giorno dopo la stima, ancora nella tua finestra abituale.} other{{days} giorni dopo la stima, ancora nella tua finestra abituale.}}",
+  "nb": "{days, plural, =1{1 dag etter anslaget, fortsatt innenfor ditt vanlige vindu.} other{{days} dager etter anslaget, fortsatt innenfor ditt vanlige vindu.}}",
+  "ar": "{days, plural, zero{{days} يوم بعد التقدير، وما زلتِ ضمن فترتك المعتادة.} one{يوم واحد بعد التقدير، وما زلتِ ضمن فترتك المعتادة.} two{يومان بعد التقدير، وما زلتِ ضمن فترتك المعتادة.} few{{days} أيام بعد التقدير، وما زلتِ ضمن فترتك المعتادة.} many{{days} يومًا بعد التقدير، وما زلتِ ضمن فترتك المعتادة.} other{{days} يوم بعد التقدير، وما زلتِ ضمن فترتك المعتادة.}}",
+  "@": {
+   "placeholders": {
+    "days": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "todayStatusLate": {
+  "en": "{days, plural, =1{Period is 1 day later than estimated} other{Period is {days} days later than estimated}}",
+  "fr": "{days, plural, =1{Vos règles ont 1 jour de retard sur l’estimation} other{Vos règles ont {days} jours de retard sur l’estimation}}",
+  "es": "{days, plural, =1{Tu regla lleva 1 día de retraso sobre la estimación} other{Tu regla lleva {days} días de retraso sobre la estimación}}",
+  "de": "{days, plural, =1{Deine Periode ist 1 Tag später als geschätzt} other{Deine Periode ist {days} Tage später als geschätzt}}",
+  "it": "{days, plural, =1{Le mestruazioni sono in ritardo di 1 giorno sulla stima} other{Le mestruazioni sono in ritardo di {days} giorni sulla stima}}",
+  "nb": "{days, plural, =1{Mensen er 1 dag senere enn anslått} other{Mensen er {days} dager senere enn anslått}}",
+  "ar": "{days, plural, zero{تأخرت الدورة الشهرية {days} يوم عن التقدير} one{تأخرت الدورة الشهرية يومًا واحدًا عن التقدير} two{تأخرت الدورة الشهرية يومين عن التقدير} few{تأخرت الدورة الشهرية {days} أيام عن التقدير} many{تأخرت الدورة الشهرية {days} يومًا عن التقدير} other{تأخرت الدورة الشهرية {days} يوم عن التقدير}}",
+  "@": {
+   "placeholders": {
+    "days": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "todaySubLate": {
+  "en": "Stress, travel or illness can delay a period. If you could be pregnant, a test can tell you.",
+  "fr": "Le stress, un voyage ou une maladie peuvent retarder les règles. Si vous pouvez être enceinte, un test vous le dira.",
+  "es": "El estrés, los viajes o una enfermedad pueden retrasar la regla. Si podrías estar embarazada, un test te lo dirá.",
+  "de": "Stress, Reisen oder Krankheit können die Periode verzögern. Wenn du schwanger sein könntest, gibt ein Test Klarheit.",
+  "it": "Stress, viaggi o malattie possono ritardare le mestruazioni. Se potresti essere incinta, un test può dirtelo.",
+  "nb": "Stress, reiser eller sykdom kan forsinke mensen. Hvis du kan være gravid, kan en test gi svar.",
+  "ar": "قد يؤخر التوتر أو السفر أو المرض الدورة الشهرية. إن كان هناك احتمال للحمل، يمكن لاختبار أن يخبرك."
+ },
+ "todayEditPeriod": {
+  "en": "Edit period",
+  "fr": "Modifier les règles",
+  "es": "Editar regla",
+  "de": "Periode bearbeiten",
+  "it": "Modifica mestruazioni",
+  "nb": "Endre mens",
+  "ar": "عدّلي الدورة"
+ },
+ "todayLogPeriodStart": {
+  "en": "Log period start",
+  "fr": "Noter le début des règles",
+  "es": "Registrar inicio de regla",
+  "de": "Periodenbeginn eintragen",
+  "it": "Registra l'inizio",
+  "nb": "Registrer mensstart",
+  "ar": "سجّلي بداية الدورة"
+ },
+ "todayLogFeels": {
+  "en": "Log how today feels",
+  "fr": "Noter votre ressenti",
+  "es": "Registrar cómo te sientes",
+  "de": "Befinden eintragen",
+  "it": "Registra come ti senti",
+  "nb": "Registrer hvordan du har det",
+  "ar": "سجّلي شعورك اليوم"
+ },
+ "todaySymptoms": {
+  "en": "Symptoms",
+  "fr": "Symptômes",
+  "es": "Síntomas",
+  "de": "Symptome",
+  "it": "Sintomi",
+  "nb": "Symptomer",
+  "ar": "الأعراض"
+ },
+ "todayLogTest": {
+  "en": "Log test",
+  "fr": "Noter un test",
+  "es": "Registrar test",
+  "de": "Test eintragen",
+  "it": "Registra test",
+  "nb": "Registrer test",
+  "ar": "سجّلي اختبارًا"
+ },
+ "todayDailyInsights": {
+  "en": "My daily insights",
+  "fr": "Mes repères du jour",
+  "es": "Mis claves del día",
+  "de": "Meine Tagesimpulse",
+  "it": "I miei spunti del giorno",
+  "nb": "Mine daglige innsikter",
+  "ar": "ملاحظاتي اليومية"
+ },
+ "todayDailyGuides": {
+  "en": "Daily guides",
+  "fr": "Guides du jour",
+  "es": "Guías diarias",
+  "de": "Tägliche Ratgeber",
+  "it": "Guide quotidiane",
+  "nb": "Daglige guider",
+  "ar": "أدلة يومية"
+ },
+ "todayJournal": {
+  "en": "My journal",
+  "fr": "Mon journal",
+  "es": "Mi diario",
+  "de": "Mein Tagebuch",
+  "it": "Il mio diario",
+  "nb": "Min dagbok",
+  "ar": "يومياتي"
+ },
+ "todayPatterns": {
+  "en": "My patterns",
+  "fr": "Mes tendances",
+  "es": "Mis patrones",
+  "de": "Meine Muster",
+  "it": "I miei schemi",
+  "nb": "Mine mønstre",
+  "ar": "أنماطي"
+ },
+ "todayCycleHistory": {
+  "en": "Cycle history",
+  "fr": "Historique des cycles",
+  "es": "Historial de ciclos",
+  "de": "Zyklusverlauf",
+  "it": "Storico dei cicli",
+  "nb": "Syklushistorikk",
+  "ar": "سجل الدورات"
+ },
+ "todayRingDay": {
+  "en": "Day",
+  "fr": "Jour",
+  "es": "Día",
+  "de": "Tag",
+  "it": "Giorno",
+  "nb": "Dag",
+  "ar": "يوم"
+ },
+ "todaySettingsTooltip": {
+  "en": "Settings",
+  "fr": "Réglages",
+  "es": "Ajustes",
+  "de": "Einstellungen",
+  "it": "Impostazioni",
+  "nb": "Innstillinger",
+  "ar": "الإعدادات"
+ },
+ "todayOpenCalendar": {
+  "en": "Open calendar",
+  "fr": "Ouvrir le calendrier",
+  "es": "Abrir calendario",
+  "de": "Kalender öffnen",
+  "it": "Apri calendario",
+  "nb": "Åpne kalender",
+  "ar": "افتحي التقويم"
+ },
+ "todayEnergyToday": {
+  "en": "Energy today",
+  "fr": "Énergie du jour",
+  "es": "Energía de hoy",
+  "de": "Energie heute",
+  "it": "Energia di oggi",
+  "nb": "Energi i dag",
+  "ar": "طاقة اليوم"
+ },
+ "todayFutureSnack": {
+  "en": "You can log today or earlier days.",
+  "fr": "Vous pouvez noter aujourd’hui ou les jours passés.",
+  "es": "Puedes registrar hoy o días anteriores.",
+  "de": "Du kannst heute oder frühere Tage eintragen.",
+  "it": "Puoi registrare oggi o i giorni precedenti.",
+  "nb": "Du kan registrere i dag eller tidligere dager.",
+  "ar": "يمكنك التسجيل لليوم أو للأيام السابقة."
+ },
+ "todayFertileEst": {
+  "en": "Fertile window (est.)",
+  "fr": "Fenêtre fertile (est.)",
+  "es": "Ventana fértil (est.)",
+  "de": "Fruchtbares Fenster (ca.)",
+  "it": "Finestra fertile (stima)",
+  "nb": "Fruktbart vindu (anslag)",
+  "ar": "فترة الخصوبة (تقدير)"
+ },
+ "todayOvulationEst": {
+  "en": "Ovulation (est.)",
+  "fr": "Ovulation (est.)",
+  "es": "Ovulación (est.)",
+  "de": "Eisprung (ca.)",
+  "it": "Ovulazione (stima)",
+  "nb": "Eggløsning (anslag)",
+  "ar": "الإباضة (تقدير)"
+ },
+ "todayEstimatesOnly": {
+  "en": "Estimates only. Not a method of contraception.",
+  "fr": "Estimations uniquement. Pas une méthode de contraception.",
+  "es": "Solo estimaciones. No es un método anticonceptivo.",
+  "de": "Nur Schätzungen. Keine Verhütungsmethode.",
+  "it": "Solo stime. Non è un metodo contraccettivo.",
+  "nb": "Kun anslag. Ikke en prevensjonsmetode.",
+  "ar": "تقديرات فقط. ليست وسيلة لمنع الحمل."
+ },
+ "todayDayCount": {
+  "en": "{days, plural, =1{1 day} other{{days} days}}",
+  "fr": "{days, plural, =1{1 jour} other{{days} jours}}",
+  "es": "{days, plural, =1{1 día} other{{days} días}}",
+  "de": "{days, plural, =1{1 Tag} other{{days} Tage}}",
+  "it": "{days, plural, =1{1 giorno} other{{days} giorni}}",
+  "nb": "{days, plural, =1{1 dag} other{{days} dager}}",
+  "ar": "{days, plural, zero{{days} يوم} one{يوم واحد} two{يومان} few{{days} أيام} many{{days} يومًا} other{{days} يوم}}",
+  "@": {
+   "placeholders": {
+    "days": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "todayConfLearning": {
+  "en": "Learning",
+  "fr": "En apprentissage",
+  "es": "Aprendiendo",
+  "de": "Lernt noch",
+  "it": "In apprendimento",
+  "nb": "Lærer",
+  "ar": "قيد التعلّم"
+ },
+ "todayConfLow": {
+  "en": "Low confidence",
+  "fr": "Confiance faible",
+  "es": "Confianza baja",
+  "de": "Geringe Sicherheit",
+  "it": "Affidabilità bassa",
+  "nb": "Lav sikkerhet",
+  "ar": "ثقة منخفضة"
+ },
+ "todayConfGood": {
+  "en": "Good confidence",
+  "fr": "Bonne confiance",
+  "es": "Confianza buena",
+  "de": "Gute Sicherheit",
+  "it": "Affidabilità buona",
+  "nb": "God sikkerhet",
+  "ar": "ثقة جيدة"
+ },
+ "todayConfHigh": {
+  "en": "High confidence",
+  "fr": "Confiance élevée",
+  "es": "Confianza alta",
+  "de": "Hohe Sicherheit",
+  "it": "Affidabilità alta",
+  "nb": "Høy sikkerhet",
+  "ar": "ثقة عالية"
+ },
+ "todayNextPeriod": {
+  "en": "Next period",
+  "fr": "Prochaines règles",
+  "es": "Próxima regla",
+  "de": "Nächste Periode",
+  "it": "Prossime mestruazioni",
+  "nb": "Neste mens",
+  "ar": "الدورة الشهرية القادمة"
+ },
+ "todayMostLikely": {
+  "en": "Most likely {date}",
+  "fr": "Plus probable : {date}",
+  "es": "Lo más probable: {date}",
+  "de": "Am wahrscheinlichsten: {date}",
+  "it": "Più probabile: {date}",
+  "nb": "Mest sannsynlig: {date}",
+  "ar": "الأرجح: {date}",
+  "@": {
+   "placeholders": {
+    "date": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "todayNextSem": {
+  "en": "Next period likely between {from} and {to}, most likely {likely}. {confidence}.",
+  "fr": "Prochaines règles probables entre le {from} et le {to}, plus probablement le {likely}. {confidence}.",
+  "es": "Próxima regla probable entre el {from} y el {to}, lo más probable el {likely}. {confidence}.",
+  "de": "Nächste Periode wahrscheinlich zwischen {from} und {to}, am wahrscheinlichsten {likely}. {confidence}.",
+  "it": "Prossime mestruazioni probabili tra il {from} e il {to}, più probabilmente il {likely}. {confidence}.",
+  "nb": "Neste mens sannsynligvis mellom {from} og {to}, mest sannsynlig {likely}. {confidence}.",
+  "ar": "الدورة الشهرية القادمة محتملة بين {from} و{to}، والأرجح {likely}. {confidence}.",
+  "@": {
+   "placeholders": {
+    "from": {
+     "type": "String"
+    },
+    "to": {
+     "type": "String"
+    },
+    "likely": {
+     "type": "String"
+    },
+    "confidence": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "todayEnergyModeNote": {
+  "en": "Energy mode is on, so Today shows no single date.",
+  "fr": "Le mode énergie est activé : Aujourd’hui n’affiche donc pas de date précise.",
+  "es": "El modo energía está activado, así que Hoy no muestra una fecha concreta.",
+  "de": "Der Energiemodus ist an, daher zeigt Heute kein einzelnes Datum.",
+  "it": "La modalità energia è attiva, quindi Oggi non mostra una data precisa.",
+  "nb": "Energimodus er på, så I dag viser ingen enkelt dato.",
+  "ar": "وضع الطاقة مفعّل، لذا لا تعرض صفحة اليوم تاريخًا محددًا."
+ },
+ "todayHowEstimate": {
+  "en": "How we estimate",
+  "fr": "Comment nous estimons",
+  "es": "Cómo lo calculamos",
+  "de": "So schätzen wir",
+  "it": "Come facciamo la stima",
+  "nb": "Slik anslår vi",
+  "ar": "كيف نقدّر"
+ },
+ "todayHowLumaEstimates": {
+  "en": "How LUMA estimates",
+  "fr": "Comment LUMA estime",
+  "es": "Cómo calcula LUMA",
+  "de": "So schätzt LUMA",
+  "it": "Come stima LUMA",
+  "nb": "Slik anslår LUMA",
+  "ar": "كيف تقدّر LUMA"
+ },
+ "todayWhyLearning": {
+  "en": "{days, plural, =1{Based on your cycle length setting (1 day). Log your next period and LUMA starts learning your rhythm.} other{Based on your cycle length setting ({days} days). Log your next period and LUMA starts learning your rhythm.}}",
+  "fr": "{days, plural, =1{D’après la durée de cycle choisie (1 jour). Notez vos prochaines règles et LUMA commencera à apprendre votre rythme.} other{D’après la durée de cycle choisie ({days} jours). Notez vos prochaines règles et LUMA commencera à apprendre votre rythme.}}",
+  "es": "{days, plural, =1{Según la duración de ciclo que elegiste (1 día). Registra tu próxima regla y LUMA empezará a aprender tu ritmo.} other{Según la duración de ciclo que elegiste ({days} días). Registra tu próxima regla y LUMA empezará a aprender tu ritmo.}}",
+  "de": "{days, plural, =1{Basierend auf deiner eingestellten Zykluslänge (1 Tag). Trag deine nächste Periode ein, dann lernt LUMA deinen Rhythmus.} other{Basierend auf deiner eingestellten Zykluslänge ({days} Tage). Trag deine nächste Periode ein, dann lernt LUMA deinen Rhythmus.}}",
+  "it": "{days, plural, =1{In base alla durata del ciclo impostata (1 giorno). Registra le prossime mestruazioni e LUMA inizierà a imparare il tuo ritmo.} other{In base alla durata del ciclo impostata ({days} giorni). Registra le prossime mestruazioni e LUMA inizierà a imparare il tuo ritmo.}}",
+  "nb": "{days, plural, =1{Basert på sykluslengden du har valgt (1 dag). Registrer neste mens, så begynner LUMA å lære rytmen din.} other{Basert på sykluslengden du har valgt ({days} dager). Registrer neste mens, så begynner LUMA å lære rytmen din.}}",
+  "ar": "{days, plural, zero{بناءً على طول الدورة الذي اخترتِه ({days} يوم). سجّلي دورتك القادمة وستبدأ LUMA بتعلّم إيقاعك.} one{بناءً على طول الدورة الذي اخترتِه (يوم واحد). سجّلي دورتك القادمة وستبدأ LUMA بتعلّم إيقاعك.} two{بناءً على طول الدورة الذي اخترتِه (يومان). سجّلي دورتك القادمة وستبدأ LUMA بتعلّم إيقاعك.} few{بناءً على طول الدورة الذي اخترتِه ({days} أيام). سجّلي دورتك القادمة وستبدأ LUMA بتعلّم إيقاعك.} many{بناءً على طول الدورة الذي اخترتِه ({days} يومًا). سجّلي دورتك القادمة وستبدأ LUMA بتعلّم إيقاعك.} other{بناءً على طول الدورة الذي اخترتِه ({days} يوم). سجّلي دورتك القادمة وستبدأ LUMA بتعلّم إيقاعك.}}",
+  "@": {
+   "placeholders": {
+    "days": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "todaySpanRange": {
+  "en": "{to, plural, =1{{from}–{to} day} other{{from}–{to} days}}",
+  "fr": "{to, plural, =1{{from} à {to} jour} other{{from} à {to} jours}}",
+  "es": "{to, plural, =1{{from}–{to} día} other{{from}–{to} días}}",
+  "de": "{to, plural, =1{{from}–{to} Tag} other{{from}–{to} Tage}}",
+  "it": "{to, plural, =1{{from}–{to} giorno} other{{from}–{to} giorni}}",
+  "nb": "{to, plural, =1{{from}–{to} dag} other{{from}–{to} dager}}",
+  "ar": "{to, plural, zero{{from}–{to} يوم} one{{from}–{to} يوم} two{{from}–{to} يوم} few{{from}–{to} أيام} many{{from}–{to} يومًا} other{{from}–{to} يوم}}",
+  "@": {
+   "placeholders": {
+    "from": {
+     "type": "int"
+    },
+    "to": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "todayWhyVaries": {
+  "en": "{n, plural, =1{Your last cycle was {span}, so the window is wider. That is common, and it gets sharper as you log.} other{Your last {n} cycles were {span}, so the window is wider. That is common, and it gets sharper as you log.}}",
+  "fr": "{n, plural, =1{Votre dernier cycle a duré {span} : la fenêtre est donc plus large. C’est courant, et elle s’affinera à mesure que vous notez.} other{Vos {n} derniers cycles ont duré {span} : la fenêtre est donc plus large. C’est courant, et elle s’affinera à mesure que vous notez.}}",
+  "es": "{n, plural, =1{Tu último ciclo duró {span}, así que la ventana es más amplia. Es habitual y se afinará a medida que registres.} other{Tus últimos {n} ciclos duraron {span}, así que la ventana es más amplia. Es habitual y se afinará a medida que registres.}}",
+  "de": "{n, plural, =1{Dein letzter Zyklus dauerte {span}, deshalb ist das Fenster breiter. Das ist häufig und wird genauer, je mehr du einträgst.} other{Deine letzten {n} Zyklen dauerten {span}, deshalb ist das Fenster breiter. Das ist häufig und wird genauer, je mehr du einträgst.}}",
+  "it": "{n, plural, =1{Il tuo ultimo ciclo è durato {span}, quindi la finestra è più ampia. È normale, e diventerà più precisa man mano che registri.} other{I tuoi ultimi {n} cicli sono durati {span}, quindi la finestra è più ampia. È normale, e diventerà più precisa man mano che registri.}}",
+  "nb": "{n, plural, =1{Den siste syklusen din varte {span}, så vinduet er bredere. Det er vanlig, og det blir skarpere jo mer du registrerer.} other{De siste {n} syklusene dine varte {span}, så vinduet er bredere. Det er vanlig, og det blir skarpere jo mer du registrerer.}}",
+  "ar": "{n, plural, zero{استمرت آخر {n} دورة {span}، لذا الفترة أوسع. هذا شائع، وستصبح أدق كلما سجّلتِ.} one{استمرت آخر دورة {span}، لذا الفترة أوسع. هذا شائع، وستصبح أدق كلما سجّلتِ.} two{استمرت آخر دورتين {span}، لذا الفترة أوسع. هذا شائع، وستصبح أدق كلما سجّلتِ.} few{استمرت آخر {n} دورات {span}، لذا الفترة أوسع. هذا شائع، وستصبح أدق كلما سجّلتِ.} many{استمرت آخر {n} دورة {span}، لذا الفترة أوسع. هذا شائع، وستصبح أدق كلما سجّلتِ.} other{استمرت آخر {n} دورة {span}، لذا الفترة أوسع. هذا شائع، وستصبح أدق كلما سجّلتِ.}}",
+  "@": {
+   "placeholders": {
+    "n": {
+     "type": "int"
+    },
+    "span": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "todayWhyFewBased": {
+  "en": "{n, plural, =1{Based on 1 logged cycle ({span}).} other{Based on {n} logged cycles ({span}).}}",
+  "fr": "{n, plural, =1{D’après 1 cycle noté ({span}).} other{D’après {n} cycles notés ({span}).}}",
+  "es": "{n, plural, =1{Según 1 ciclo registrado ({span}).} other{Según {n} ciclos registrados ({span}).}}",
+  "de": "{n, plural, =1{Basierend auf 1 eingetragenen Zyklus ({span}).} other{Basierend auf {n} eingetragenen Zyklen ({span}).}}",
+  "it": "{n, plural, =1{In base a 1 ciclo registrato ({span}).} other{In base a {n} cicli registrati ({span}).}}",
+  "nb": "{n, plural, =1{Basert på 1 registrert syklus ({span}).} other{Basert på {n} registrerte sykluser ({span}).}}",
+  "ar": "{n, plural, zero{بناءً على {n} دورة مسجّلة ({span}).} one{بناءً على دورة واحدة مسجّلة ({span}).} two{بناءً على دورتين مسجّلتين ({span}).} few{بناءً على {n} دورات مسجّلة ({span}).} many{بناءً على {n} دورة مسجّلة ({span}).} other{بناءً على {n} دورة مسجّلة ({span}).}}",
+  "@": {
+   "placeholders": {
+    "n": {
+     "type": "int"
+    },
+    "span": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "todayWhyFewMore": {
+  "en": "{more, plural, =1{Log 1 more to sharpen it.} other{Log {more} more to sharpen it.}}",
+  "fr": "{more, plural, =1{Notez-en encore 1 pour l’affiner.} other{Notez-en encore {more} pour l’affiner.}}",
+  "es": "{more, plural, =1{Registra 1 más para afinarla.} other{Registra {more} más para afinarla.}}",
+  "de": "{more, plural, =1{Trag noch 1 ein, um sie zu schärfen.} other{Trag noch {more} ein, um sie zu schärfen.}}",
+  "it": "{more, plural, =1{Registrane ancora 1 per renderla più precisa.} other{Registrane ancora {more} per renderla più precisa.}}",
+  "nb": "{more, plural, =1{Registrer 1 til for å gjøre den skarpere.} other{Registrer {more} til for å gjøre den skarpere.}}",
+  "ar": "{more, plural, zero{سجّلي {more} دورة أخرى لتصبح أدق.} one{سجّلي دورة أخرى لتصبح أدق.} two{سجّلي دورتين أخريين لتصبح أدق.} few{سجّلي {more} دورات أخرى لتصبح أدق.} many{سجّلي {more} دورة أخرى لتصبح أدق.} other{سجّلي {more} دورة أخرى لتصبح أدق.}}",
+  "@": {
+   "placeholders": {
+    "more": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "todayWhySteady": {
+  "en": "{n, plural, =1{Based on your last cycle ({span}).} other{Based on your last {n} cycles ({span}).}}",
+  "fr": "{n, plural, =1{D’après votre dernier cycle ({span}).} other{D’après vos {n} derniers cycles ({span}).}}",
+  "es": "{n, plural, =1{Según tu último ciclo ({span}).} other{Según tus últimos {n} ciclos ({span}).}}",
+  "de": "{n, plural, =1{Basierend auf deinem letzten Zyklus ({span}).} other{Basierend auf deinen letzten {n} Zyklen ({span}).}}",
+  "it": "{n, plural, =1{In base al tuo ultimo ciclo ({span}).} other{In base ai tuoi ultimi {n} cicli ({span}).}}",
+  "nb": "{n, plural, =1{Basert på den siste syklusen din ({span}).} other{Basert på de siste {n} syklusene dine ({span}).}}",
+  "ar": "{n, plural, zero{بناءً على آخر {n} دورة ({span}).} one{بناءً على آخر دورة ({span}).} two{بناءً على آخر دورتين ({span}).} few{بناءً على آخر {n} دورات ({span}).} many{بناءً على آخر {n} دورة ({span}).} other{بناءً على آخر {n} دورة ({span}).}}",
+  "@": {
+   "placeholders": {
+    "n": {
+     "type": "int"
+    },
+    "span": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "todayExpOwnTitle": {
+  "en": "From your own periods",
+  "fr": "À partir de vos propres règles",
+  "es": "A partir de tus propias reglas",
+  "de": "Aus deinen eigenen Perioden",
+  "it": "Dalle tue mestruazioni",
+  "nb": "Fra din egen mens",
+  "ar": "من دوراتك أنتِ"
+ },
+ "todayExpOwnBody": {
+  "en": "We average your last 6 cycles. Before that, we use the cycle length you chose.",
+  "fr": "Nous faisons la moyenne de vos 6 derniers cycles. Avant cela, nous utilisons la durée de cycle que vous avez choisie.",
+  "es": "Promediamos tus últimos 6 ciclos. Antes de eso, usamos la duración de ciclo que elegiste.",
+  "de": "Wir bilden den Durchschnitt deiner letzten 6 Zyklen. Bis dahin nutzen wir die Zykluslänge, die du gewählt hast.",
+  "it": "Facciamo la media dei tuoi ultimi 6 cicli. Prima di allora, usiamo la durata del ciclo che hai scelto.",
+  "nb": "Vi tar snittet av de siste 6 syklusene dine. Før det bruker vi sykluslengden du valgte.",
+  "ar": "نحسب متوسط آخر 6 دورات لديك. وقبل ذلك، نستخدم طول الدورة الذي اخترتِه."
+ },
+ "todayExpWindowTitle": {
+  "en": "A window, not one day",
+  "fr": "Une fenêtre, pas un seul jour",
+  "es": "Una ventana, no un solo día",
+  "de": "Ein Fenster, kein einzelner Tag",
+  "it": "Una finestra, non un solo giorno",
+  "nb": "Et vindu, ikke én dag",
+  "ar": "فترة، وليست يومًا واحدًا"
+ },
+ "todayExpWindowBody": {
+  "en": "Cycles move by a few days, so we show the days your period is likely to start. The more your cycles vary, the wider it is.",
+  "fr": "Les cycles varient de quelques jours : nous montrons donc les jours où vos règles sont susceptibles de commencer. Plus vos cycles varient, plus la fenêtre est large.",
+  "es": "Los ciclos se mueven unos días, así que mostramos los días en que es probable que empiece tu regla. Cuanto más varían tus ciclos, más amplia es.",
+  "de": "Zyklen verschieben sich um ein paar Tage, deshalb zeigen wir die Tage, an denen deine Periode wahrscheinlich beginnt. Je mehr deine Zyklen schwanken, desto breiter ist das Fenster.",
+  "it": "I cicli si spostano di qualche giorno, quindi mostriamo i giorni in cui è probabile che inizino le mestruazioni. Più i tuoi cicli variano, più la finestra è ampia.",
+  "nb": "Sykluser flytter seg noen dager, så vi viser dagene mensen sannsynligvis starter. Jo mer syklusene varierer, desto bredere blir vinduet.",
+  "ar": "تتغير الدورات ببضعة أيام، لذا نعرض الأيام التي يُرجّح أن تبدأ فيها دورتك. كلما تفاوتت دوراتك، اتسعت الفترة."
+ },
+ "todayExpSureTitle": {
+  "en": "How sure we are",
+  "fr": "Notre niveau de confiance",
+  "es": "Qué tan seguros estamos",
+  "de": "Wie sicher wir sind",
+  "it": "Quanto siamo sicuri",
+  "nb": "Hvor sikre vi er",
+  "ar": "مدى ثقتنا"
+ },
+ "todayExpSureBody": {
+  "en": "Learning: no full cycle yet. Low: 1–2 cycles or cycles that vary a lot. Good and High: 3 or more steady cycles.",
+  "fr": "En apprentissage : pas encore de cycle complet. Faible : 1 ou 2 cycles, ou des cycles très variables. Bonne et élevée : 3 cycles réguliers ou plus.",
+  "es": "Aprendiendo: aún no hay un ciclo completo. Baja: 1–2 ciclos o ciclos muy variables. Buena y alta: 3 o más ciclos estables.",
+  "de": "Lernt noch: noch kein vollständiger Zyklus. Gering: 1–2 Zyklen oder stark schwankende Zyklen. Gut und hoch: 3 oder mehr gleichmäßige Zyklen.",
+  "it": "In apprendimento: nessun ciclo completo. Bassa: 1–2 cicli o cicli molto variabili. Buona e alta: 3 o più cicli regolari.",
+  "nb": "Lærer: ingen hel syklus ennå. Lav: 1–2 sykluser eller sykluser som varierer mye. God og høy: 3 eller flere jevne sykluser.",
+  "ar": "قيد التعلّم: لا توجد دورة كاملة بعد. منخفضة: دورة أو دورتان، أو دورات متفاوتة كثيرًا. جيدة وعالية: 3 دورات منتظمة أو أكثر."
+ },
+ "todayExpLearnTitle": {
+  "en": "It learns as you log",
+  "fr": "Elle apprend à mesure que vous notez",
+  "es": "Aprende a medida que registras",
+  "de": "Es lernt mit jedem Eintrag",
+  "it": "Impara man mano che registri",
+  "nb": "Den lærer mens du registrerer",
+  "ar": "تتعلّم كلما سجّلتِ"
+ },
+ "todayExpLearnBody": {
+  "en": "Each period you log updates the window right away.",
+  "fr": "Chaque fois que vous notez vos règles, la fenêtre se met à jour immédiatement.",
+  "es": "Cada regla que registras actualiza la ventana al instante.",
+  "de": "Jede eingetragene Periode aktualisiert das Fenster sofort.",
+  "it": "Ogni ciclo che registri aggiorna subito la finestra.",
+  "nb": "Hver mens du registrerer oppdaterer vinduet med en gang.",
+  "ar": "كل دورة تسجّلينها تحدّث الفترة فورًا."
+ },
+ "todayExpDisclaimer": {
+  "en": "Estimates only, not medical advice or a method of contraception.",
+  "fr": "Estimations uniquement, ni avis médical ni méthode de contraception.",
+  "es": "Solo estimaciones, no son consejo médico ni un método anticonceptivo.",
+  "de": "Nur Schätzungen, keine medizinische Beratung und keine Verhütungsmethode.",
+  "it": "Solo stime, non sono un consiglio medico né un metodo contraccettivo.",
+  "nb": "Kun anslag, ikke medisinske råd eller en prevensjonsmetode.",
+  "ar": "تقديرات فقط، وليست نصيحة طبية ولا وسيلة لمنع الحمل."
+ },
+ "todayPlanTitle": {
+  "en": "Your daily plan",
+  "fr": "Votre programme du jour",
+  "es": "Tu plan del día",
+  "de": "Dein Tagesplan",
+  "it": "Il tuo piano del giorno",
+  "nb": "Dagsplanen din",
+  "ar": "خطتك اليومية"
+ },
+ "todayPlanEnergyQ": {
+  "en": "How is your energy?",
+  "fr": "Comment est votre énergie ?",
+  "es": "¿Cómo está tu energía?",
+  "de": "Wie ist deine Energie?",
+  "it": "Come va la tua energia?",
+  "nb": "Hvordan er energien din?",
+  "ar": "كيف طاقتك؟"
+ },
+ "todayPlanLow": {
+  "en": "Low",
+  "fr": "Basse",
+  "es": "Baja",
+  "de": "Niedrig",
+  "it": "Bassa",
+  "nb": "Lav",
+  "ar": "منخفضة"
+ },
+ "todayPlanSteady": {
+  "en": "Steady",
+  "fr": "Stable",
+  "es": "Estable",
+  "de": "Stabil",
+  "it": "Stabile",
+  "nb": "Jevn",
+  "ar": "مستقرة"
+ },
+ "todayPlanHigh": {
+  "en": "High",
+  "fr": "Élevée",
+  "es": "Alta",
+  "de": "Hoch",
+  "it": "Alta",
+  "nb": "Høy",
+  "ar": "عالية"
+ },
+ "todayPlanMove": {
+  "en": "Move · {minutes} min",
+  "fr": "Bouger · {minutes} min",
+  "es": "Moverse · {minutes} min",
+  "de": "Bewegung · {minutes} Min.",
+  "it": "Movimento · {minutes} min",
+  "nb": "Bevegelse · {minutes} min",
+  "ar": "حركة · {minutes} دقيقة",
+  "@": {
+   "placeholders": {
+    "minutes": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "todayPlanMeal": {
+  "en": "Meal idea",
+  "fr": "Idée de repas",
+  "es": "Idea de comida",
+  "de": "Essensidee",
+  "it": "Idea per un pasto",
+  "nb": "Måltidsidé",
+  "ar": "فكرة وجبة"
+ },
+ "todayPlanCare": {
+  "en": "Self-care",
+  "fr": "Prendre soin de soi",
+  "es": "Autocuidado",
+  "de": "Selbstfürsorge",
+  "it": "Cura di sé",
+  "nb": "Egenomsorg",
+  "ar": "العناية بنفسك"
+ },
+ "todayPlanSwap": {
+  "en": "Swap {title}",
+  "fr": "Remplacer : {title}",
+  "es": "Cambiar: {title}",
+  "de": "Tauschen: {title}",
+  "it": "Cambia: {title}",
+  "nb": "Bytt: {title}",
+  "ar": "استبدلي: {title}",
+  "@": {
+   "placeholders": {
+    "title": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "todayPlanStop": {
+  "en": "Stop if anything hurts.",
+  "fr": "Arrêtez si quelque chose fait mal.",
+  "es": "Para si algo te duele.",
+  "de": "Hör auf, wenn etwas wehtut.",
+  "it": "Fermati se qualcosa fa male.",
+  "nb": "Stopp hvis noe gjør vondt.",
+  "ar": "توقّفي إذا شعرتِ بأي ألم."
+ },
+ "todayPlanUndone": {
+  "en": "Mark as unfinished",
+  "fr": "Marquer comme non fait",
+  "es": "Marcar como pendiente",
+  "de": "Als offen markieren",
+  "it": "Segna come da fare",
+  "nb": "Merk som ikke ferdig",
+  "ar": "تحديد كغير منجز"
+ },
+ "todayPlanDone": {
+  "en": "Mark done",
+  "fr": "Marquer comme fait",
+  "es": "Marcar como hecho",
+  "de": "Als erledigt markieren",
+  "it": "Segna come fatto",
+  "nb": "Merk som ferdig",
+  "ar": "تحديد كمنجز"
+ },
+ "todayIdeaMoveStrollTitle": {
+  "en": "An easy outdoor stroll",
+  "fr": "Une balade facile en plein air",
+  "es": "Un paseo tranquilo al aire libre",
+  "de": "Ein leichter Spaziergang draußen",
+  "it": "Una passeggiata facile all'aperto",
+  "nb": "En rolig tur ute",
+  "ar": "نزهة سهلة في الهواء الطلق"
+ },
+ "todayIdeaMoveStrollSteps": {
+  "en": "Choose a flat route. Walk at a relaxed pace, then ease back for the last few minutes.",
+  "fr": "Choisissez un parcours plat. Marchez à un rythme détendu, puis ralentissez pendant les dernières minutes.",
+  "es": "Elige una ruta llana. Camina a un ritmo relajado y baja el ritmo en los últimos minutos.",
+  "de": "Wähle eine flache Strecke. Geh in entspanntem Tempo und werde in den letzten Minuten langsamer.",
+  "it": "Scegli un percorso pianeggiante. Cammina a passo rilassato, poi rallenta negli ultimi minuti.",
+  "nb": "Velg en flat rute. Gå i rolig tempo, og senk farten de siste minuttene.",
+  "ar": "اختاري طريقًا مستويًا. امشي بخطى هادئة، ثم خففي السرعة في الدقائق الأخيرة."
+ },
+ "todayIdeaMoveChairTitle": {
+  "en": "Gentle chair mobility",
+  "fr": "Mobilité douce sur une chaise",
+  "es": "Movilidad suave en una silla",
+  "de": "Sanfte Mobilität im Sitzen",
+  "it": "Mobilità dolce sulla sedia",
+  "nb": "Rolig bevegelse på stol",
+  "ar": "حركة لطيفة على الكرسي"
+ },
+ "todayIdeaMoveChairSteps": {
+  "en": "Sit comfortably, roll your shoulders and circle your ankles. Alternate slow seated marches with breaks.",
+  "fr": "Asseyez-vous confortablement, faites rouler vos épaules et tourner vos chevilles. Alternez une marche lente assise et des pauses.",
+  "es": "Siéntate cómoda, gira los hombros y haz círculos con los tobillos. Alterna marchas lentas sentada con pausas.",
+  "de": "Setz dich bequem hin, kreise die Schultern und die Knöchel. Wechsle langsames Marschieren im Sitzen mit Pausen ab.",
+  "it": "Siediti comoda, ruota le spalle e le caviglie. Alterna una marcia lenta da seduta a delle pause.",
+  "nb": "Sitt godt, rull skuldrene og drei anklene. Veksle mellom rolig marsj sittende og pauser.",
+  "ar": "اجلسي براحة، وحرّكي كتفيكِ وكاحليكِ في دوائر. بدّلي بين المشي البطيء جالسةً وفترات راحة."
+ },
+ "todayIdeaMoveLoopTitle": {
+  "en": "Your neighborhood loop",
+  "fr": "Un tour de quartier",
+  "es": "Una vuelta por tu barrio",
+  "de": "Deine Runde durchs Viertel",
+  "it": "Il giro del quartiere",
+  "nb": "En runde i nabolaget",
+  "ar": "جولة في حيّك"
+ },
+ "todayIdeaMoveLoopSteps": {
+  "en": "Start with an easy walk. Pick up the pace until it feels comfortable, then finish slowly.",
+  "fr": "Commencez par une marche tranquille. Accélérez jusqu’à un rythme confortable, puis terminez doucement.",
+  "es": "Empieza caminando tranquila. Acelera hasta un ritmo cómodo y termina despacio.",
+  "de": "Beginne mit einem lockeren Gang. Werde schneller, bis es sich angenehm anfühlt, und lass es langsam ausklingen.",
+  "it": "Inizia con una camminata tranquilla. Aumenta il passo finché ti senti a tuo agio, poi finisci lentamente.",
+  "nb": "Start med en rolig gåtur. Øk tempoet til det kjennes behagelig, og avslutt rolig.",
+  "ar": "ابدئي بمشي خفيف. زيدي السرعة حتى تشعري بالراحة، ثم أنهي ببطء."
+ },
+ "todayIdeaMoveStretchTitle": {
+  "en": "A standing stretch break",
+  "fr": "Une pause étirements debout",
+  "es": "Una pausa para estirar de pie",
+  "de": "Eine Dehnpause im Stehen",
+  "it": "Una pausa di stretching in piedi",
+  "nb": "En strekkpause stående",
+  "ar": "استراحة تمدد وقوفًا"
+ },
+ "todayIdeaMoveStretchSteps": {
+  "en": "March gently in place. Alternate side reaches and gentle calf stretches, pausing between movements.",
+  "fr": "Marchez doucement sur place. Alternez étirements latéraux et étirements doux des mollets, avec une pause entre chaque mouvement.",
+  "es": "Marcha suavemente en el sitio. Alterna estiramientos laterales y estiramientos suaves de gemelos, con pausas entre movimientos.",
+  "de": "Marschiere sanft auf der Stelle. Wechsle Seitdehnungen und sanfte Wadendehnungen ab, mit kurzen Pausen dazwischen.",
+  "it": "Marcia piano sul posto. Alterna allungamenti laterali e allungamenti dolci dei polpacci, con pause tra i movimenti.",
+  "nb": "Marsjer rolig på stedet. Veksle mellom sidestrekk og rolige leggstrekk, med pauser mellom bevegelsene.",
+  "ar": "امشي بلطف في مكانك. بدّلي بين التمدد الجانبي وتمدد خفيف لعضلة الساق، مع استراحة بين الحركات."
+ },
+ "todayIdeaMoveBriskTitle": {
+  "en": "Brisk walking intervals",
+  "fr": "Fractionné de marche rapide",
+  "es": "Intervalos de caminata rápida",
+  "de": "Intervalle mit zügigem Gehen",
+  "it": "Intervalli di camminata veloce",
+  "nb": "Intervaller med rask gange",
+  "ar": "فترات من المشي السريع"
+ },
+ "todayIdeaMoveBriskSteps": {
+  "en": "Walk easily to warm up. Alternate a minute of brisk walking with a minute at an easy pace. Cool down slowly.",
+  "fr": "Marchez tranquillement pour vous échauffer. Alternez une minute de marche rapide et une minute à allure douce. Récupérez lentement.",
+  "es": "Camina suave para calentar. Alterna un minuto de paso rápido con un minuto de paso tranquilo. Enfría despacio.",
+  "de": "Geh locker, um dich aufzuwärmen. Wechsle eine Minute zügiges Gehen mit einer Minute lockerem Tempo ab. Lass es langsam ausklingen.",
+  "it": "Cammina con calma per scaldarti. Alterna un minuto di camminata veloce a un minuto a passo tranquillo. Defaticati lentamente.",
+  "nb": "Gå rolig for å varme opp. Veksle mellom ett minutt rask gange og ett minutt rolig tempo. Ro ned sakte.",
+  "ar": "امشي بهدوء للإحماء. بدّلي بين دقيقة من المشي السريع ودقيقة بخطى هادئة. ثم استرخي تدريجيًا."
+ },
+ "todayIdeaMoveCircuitTitle": {
+  "en": "A living-room circuit",
+  "fr": "Un circuit dans le salon",
+  "es": "Un circuito en el salón",
+  "de": "Ein Zirkel im Wohnzimmer",
+  "it": "Un circuito in soggiorno",
+  "nb": "En runde i stua",
+  "ar": "تمارين متتالية في غرفة المعيشة"
+ },
+ "todayIdeaMoveCircuitSteps": {
+  "en": "Warm up with easy marching. Alternate chair sit-to-stands, wall push-ups and side steps, resting between rounds.",
+  "fr": "Échauffez-vous en marchant tranquillement. Alternez assis-debout sur une chaise, pompes contre le mur et pas chassés, avec du repos entre les tours.",
+  "es": "Calienta marchando suave. Alterna levantarte de una silla, flexiones contra la pared y pasos laterales, descansando entre rondas.",
+  "de": "Wärm dich mit lockerem Marschieren auf. Wechsle Aufstehen vom Stuhl, Liegestütze an der Wand und Seitschritte ab, mit Pausen zwischen den Runden.",
+  "it": "Scaldati marciando con calma. Alterna alzate dalla sedia, piegamenti al muro e passi laterali, riposando tra un giro e l'altro.",
+  "nb": "Varm opp med rolig marsj. Veksle mellom å reise deg fra stolen, push-ups mot veggen og sidesteg, med hvile mellom rundene.",
+  "ar": "ابدئي بالمشي الخفيف في مكانك للإحماء. بدّلي بين الجلوس والوقوف من الكرسي، والضغط على الحائط، والخطوات الجانبية، مع راحة بين الجولات."
+ },
+ "todayIdeaMealChickpeaTitle": {
+  "en": "Lemon chickpea bowl",
+  "fr": "Bol de pois chiches au citron",
+  "es": "Bol de garbanzos al limón",
+  "de": "Zitronen-Kichererbsen-Bowl",
+  "it": "Bowl di ceci al limone",
+  "nb": "Kikertbolle med sitron",
+  "ar": "طبق الحمص بالليمون"
+ },
+ "todayIdeaMealChickpeaSteps": {
+  "en": "Rinse chickpeas and slice cucumber. Toss with cooked rice, lemon juice and olive oil.",
+  "fr": "Rincez les pois chiches et coupez le concombre en tranches. Mélangez avec du riz cuit, du jus de citron et de l’huile d’olive.",
+  "es": "Enjuaga los garbanzos y corta el pepino en rodajas. Mezcla con arroz cocido, zumo de limón y aceite de oliva.",
+  "de": "Spül die Kichererbsen ab und schneide die Gurke in Scheiben. Mit gekochtem Reis, Zitronensaft und Olivenöl vermengen.",
+  "it": "Sciacqua i ceci e affetta il cetriolo. Mescola con riso cotto, succo di limone e olio d'oliva.",
+  "nb": "Skyll kikertene og skjær agurk i skiver. Bland med kokt ris, sitronsaft og olivenolje.",
+  "ar": "اغسلي الحمص وقطّعي الخيار شرائح. اخلطيهما مع أرز مطبوخ وعصير ليمون وزيت زيتون."
+ },
+ "todayIdeaMealOatsTitle": {
+  "en": "Peanut butter oats",
+  "fr": "Flocons d’avoine au beurre de cacahuète",
+  "es": "Avena con crema de cacahuete",
+  "de": "Haferflocken mit Erdnussbutter",
+  "it": "Avena al burro di arachidi",
+  "nb": "Havregrøt med peanøttsmør",
+  "ar": "شوفان بزبدة الفول السوداني"
+ },
+ "todayIdeaMealOatsSteps": {
+  "en": "Simmer rolled oats in water until soft. Stir in peanut butter and top with sliced banana.",
+  "fr": "Faites mijoter les flocons d’avoine dans l’eau jusqu’à ce qu’ils soient tendres. Ajoutez du beurre de cacahuète et des rondelles de banane.",
+  "es": "Cuece la avena en agua a fuego lento hasta que esté suave. Añade crema de cacahuete y plátano en rodajas.",
+  "de": "Haferflocken in Wasser köcheln lassen, bis sie weich sind. Erdnussbutter einrühren und mit Bananenscheiben belegen.",
+  "it": "Cuoci i fiocchi d'avena in acqua finché sono morbidi. Aggiungi burro di arachidi e banana a fette.",
+  "nb": "Kok havregryn i vann til de er myke. Rør inn peanøttsmør og topp med bananskiver.",
+  "ar": "اطهي الشوفان في الماء على نار هادئة حتى يلين. أضيفي زبدة الفول السوداني وزيّنيه بشرائح الموز."
+ },
+ "todayIdeaMealLentilTitle": {
+  "en": "Tomato lentil toast",
+  "fr": "Tartine lentilles et tomates",
+  "es": "Tostada de lentejas y tomate",
+  "de": "Linsen-Tomaten-Toast",
+  "it": "Toast con lenticchie e pomodoro",
+  "nb": "Toast med linser og tomat",
+  "ar": "توست بالعدس والطماطم"
+ },
+ "todayIdeaMealLentilSteps": {
+  "en": "Warm cooked lentils with chopped tomatoes. Spoon over toasted bread and add fresh herbs.",
+  "fr": "Réchauffez des lentilles cuites avec des tomates hachées. Versez sur du pain grillé et ajoutez des herbes fraîches.",
+  "es": "Calienta lentejas cocidas con tomate picado. Sírvelas sobre pan tostado y añade hierbas frescas.",
+  "de": "Gekochte Linsen mit gehackten Tomaten erwärmen. Auf geröstetes Brot geben und frische Kräuter dazu.",
+  "it": "Scalda lenticchie cotte con pomodori tritati. Versale sul pane tostato e aggiungi erbe fresche.",
+  "nb": "Varm kokte linser med hakkede tomater. Legg over ristet brød og strø over friske urter.",
+  "ar": "سخّني العدس المطبوخ مع الطماطم المقطعة. ضعيه على خبز محمّص وأضيفي أعشابًا طازجة."
+ },
+ "todayIdeaMealAvocadoTitle": {
+  "en": "Avocado lime toast",
+  "fr": "Tartine avocat et citron vert",
+  "es": "Tostada de aguacate y lima",
+  "de": "Avocado-Limetten-Toast",
+  "it": "Toast avocado e lime",
+  "nb": "Avokadotoast med lime",
+  "ar": "توست بالأفوكادو والليم"
+ },
+ "todayIdeaMealAvocadoSteps": {
+  "en": "Mash avocado with lime juice. Spread onto toast and top with sliced tomatoes.",
+  "fr": "Écrasez l’avocat avec du jus de citron vert. Étalez sur du pain grillé et ajoutez des tranches de tomate.",
+  "es": "Machaca el aguacate con zumo de lima. Úntalo en una tostada y añade tomate en rodajas.",
+  "de": "Avocado mit Limettensaft zerdrücken. Auf Toast streichen und mit Tomatenscheiben belegen.",
+  "it": "Schiaccia l'avocado con succo di lime. Spalmalo sul pane tostato e aggiungi pomodori a fette.",
+  "nb": "Mos avokado med limesaft. Smør på toast og topp med tomatskiver.",
+  "ar": "اهرسي الأفوكادو مع عصير الليم. افرديه على التوست وزيّنيه بشرائح الطماطم."
+ },
+ "todayIdeaMealYogurtTitle": {
+  "en": "Yogurt and berry bowl",
+  "fr": "Bol de yaourt aux fruits rouges",
+  "es": "Bol de yogur con frutos rojos",
+  "de": "Joghurt-Beeren-Bowl",
+  "it": "Bowl di yogurt e frutti di bosco",
+  "nb": "Yoghurtbolle med bær",
+  "ar": "زبادي بالتوت"
+ },
+ "todayIdeaMealYogurtSteps": {
+  "en": "Spoon plain yogurt into a bowl. Add berries, oats and a sprinkle of cinnamon.",
+  "fr": "Versez du yaourt nature dans un bol. Ajoutez des fruits rouges, des flocons d’avoine et une pincée de cannelle.",
+  "es": "Pon yogur natural en un bol. Añade frutos rojos, avena y un poco de canela.",
+  "de": "Naturjoghurt in eine Schüssel geben. Beeren, Haferflocken und etwas Zimt dazu.",
+  "it": "Metti lo yogurt bianco in una ciotola. Aggiungi frutti di bosco, avena e un pizzico di cannella.",
+  "nb": "Ha naturell yoghurt i en bolle. Tilsett bær, havregryn og litt kanel.",
+  "ar": "ضعي زبادي سادة في وعاء. أضيفي التوت والشوفان ورشة قرفة."
+ },
+ "todayIdeaMealTunaTitle": {
+  "en": "Tuna and cucumber wrap",
+  "fr": "Wrap thon et concombre",
+  "es": "Wrap de atún y pepino",
+  "de": "Thunfisch-Gurken-Wrap",
+  "it": "Wrap tonno e cetriolo",
+  "nb": "Wrap med tunfisk og agurk",
+  "ar": "لفافة التونة والخيار"
+ },
+ "todayIdeaMealTunaSteps": {
+  "en": "Mix canned tuna with lemon juice and olive oil. Add sliced cucumber and roll in a tortilla.",
+  "fr": "Mélangez du thon en boîte avec du jus de citron et de l’huile d’olive. Ajoutez du concombre en tranches et roulez dans une tortilla.",
+  "es": "Mezcla atún en lata con zumo de limón y aceite de oliva. Añade pepino en rodajas y enróllalo en una tortilla.",
+  "de": "Thunfisch aus der Dose mit Zitronensaft und Olivenöl mischen. Gurkenscheiben dazu und in eine Tortilla rollen.",
+  "it": "Mescola il tonno in scatola con succo di limone e olio d'oliva. Aggiungi cetriolo a fette e arrotola in una tortilla.",
+  "nb": "Bland hermetisk tunfisk med sitronsaft og olivenolje. Legg på agurkskiver og rull inn i en tortilla.",
+  "ar": "اخلطي التونة المعلبة مع عصير الليمون وزيت الزيتون. أضيفي شرائح الخيار ولفّيها في خبز التورتيلا."
+ },
+ "todayIdeaCareOutsideTitle": {
+  "en": "A quiet minute outside",
+  "fr": "Une minute au calme dehors",
+  "es": "Un minuto tranquilo al aire libre",
+  "de": "Eine ruhige Minute draußen",
+  "it": "Un minuto di calma all'aperto",
+  "nb": "Et rolig minutt ute",
+  "ar": "دقيقة هادئة في الخارج"
+ },
+ "todayIdeaCareOutsideSteps": {
+  "en": "Step outside or sit by a window. Notice three sounds around you and let your shoulders relax.",
+  "fr": "Sortez ou asseyez-vous près d’une fenêtre. Repérez trois sons autour de vous et laissez vos épaules se détendre.",
+  "es": "Sal fuera o siéntate junto a una ventana. Fíjate en tres sonidos a tu alrededor y relaja los hombros.",
+  "de": "Geh nach draußen oder setz dich ans Fenster. Achte auf drei Geräusche um dich herum und lass die Schultern sinken.",
+  "it": "Esci o siediti vicino a una finestra. Nota tre suoni intorno a te e lascia rilassare le spalle.",
+  "nb": "Gå ut eller sett deg ved et vindu. Legg merke til tre lyder rundt deg og la skuldrene slappe av.",
+  "ar": "اخرجي أو اجلسي قرب نافذة. انتبهي لثلاثة أصوات من حولك ودعي كتفيكِ يسترخيان."
+ },
+ "todayIdeaCareEveningTitle": {
+  "en": "Set up a restful evening",
+  "fr": "Préparez une soirée reposante",
+  "es": "Prepara una noche tranquila",
+  "de": "Plane einen erholsamen Abend",
+  "it": "Prepara una serata rilassante",
+  "nb": "Legg til rette for en rolig kveld",
+  "ar": "حضّري لأمسية مريحة"
+ },
+ "todayIdeaCareEveningSteps": {
+  "en": "Choose a wind-down time. Set aside something comforting to read and dim a nearby light.",
+  "fr": "Choisissez une heure pour décompresser. Prévoyez une lecture réconfortante et tamisez une lumière proche.",
+  "es": "Elige una hora para desconectar. Ten a mano algo reconfortante para leer y baja una luz cercana.",
+  "de": "Wähle eine Zeit zum Runterkommen. Leg dir etwas Wohltuendes zum Lesen bereit und dimme ein Licht in der Nähe.",
+  "it": "Scegli un orario per staccare. Tieni da parte qualcosa di piacevole da leggere e abbassa una luce vicina.",
+  "nb": "Velg et tidspunkt for å roe ned. Finn frem noe koselig å lese og demp et lys i nærheten.",
+  "ar": "اختاري وقتًا للاسترخاء. جهّزي شيئًا مريحًا للقراءة وخففي إضاءة قريبة منك."
+ },
+ "todayIdeaCarePauseTitle": {
+  "en": "Pause between tasks",
+  "fr": "Une pause entre deux tâches",
+  "es": "Una pausa entre tareas",
+  "de": "Eine Pause zwischen Aufgaben",
+  "it": "Una pausa tra un impegno e l'altro",
+  "nb": "En pause mellom oppgaver",
+  "ar": "استراحة بين المهام"
+ },
+ "todayIdeaCarePauseSteps": {
+  "en": "Put your phone aside, take a comfortable seat and give yourself a minute before starting your next task.",
+  "fr": "Posez votre téléphone, installez-vous confortablement et accordez-vous une minute avant la tâche suivante.",
+  "es": "Deja el móvil a un lado, siéntate cómoda y date un minuto antes de empezar la siguiente tarea.",
+  "de": "Leg dein Handy weg, setz dich bequem hin und gönn dir eine Minute, bevor du die nächste Aufgabe beginnst.",
+  "it": "Metti da parte il telefono, siediti comoda e concediti un minuto prima del prossimo impegno.",
+  "nb": "Legg bort telefonen, sett deg godt til rette og gi deg selv et minutt før neste oppgave.",
+  "ar": "ضعي هاتفك جانبًا، واجلسي براحة، وامنحي نفسك دقيقة قبل بدء مهمتك التالية."
+ },
+ "todayPregJournal": {
+  "en": "Your pregnancy journal",
+  "fr": "Votre journal de grossesse",
+  "es": "Tu diario de embarazo",
+  "de": "Dein Schwangerschaftstagebuch",
+  "it": "Il tuo diario della gravidanza",
+  "nb": "Svangerskapsdagboken din",
+  "ar": "مذكرات حملك"
+ },
+ "todayPregDueToday": {
+  "en": "Your due date is today",
+  "fr": "Votre terme est prévu aujourd’hui",
+  "es": "Tu fecha prevista de parto es hoy",
+  "de": "Dein errechneter Termin ist heute",
+  "it": "La data presunta del parto è oggi",
+  "nb": "Termindatoen din er i dag",
+  "ar": "موعد ولادتك المتوقع اليوم"
+ },
+ "todayPregTimeline": {
+  "en": "Your pregnancy timeline",
+  "fr": "Le fil de votre grossesse",
+  "es": "Tu embarazo paso a paso",
+  "de": "Dein Schwangerschaftsverlauf",
+  "it": "La tua gravidanza nel tempo",
+  "nb": "Svangerskapet ditt over tid",
+  "ar": "مسار حملك"
+ },
+ "todayPregDaysLeft": {
+  "en": "{days, plural, =1{1 day until your due date} other{{days} days until your due date}}",
+  "fr": "{days, plural, =1{Plus que 1 jour avant le terme} other{Plus que {days} jours avant le terme}}",
+  "es": "{days, plural, =1{Falta 1 día para tu fecha prevista} other{Faltan {days} días para tu fecha prevista}}",
+  "de": "{days, plural, =1{Noch 1 Tag bis zu deinem Termin} other{Noch {days} Tage bis zu deinem Termin}}",
+  "it": "{days, plural, =1{Manca 1 giorno alla data presunta} other{Mancano {days} giorni alla data presunta}}",
+  "nb": "{days, plural, =1{1 dag til termin} other{{days} dager til termin}}",
+  "ar": "{days, plural, zero{{days} يوم على موعد ولادتك} one{يوم واحد على موعد ولادتك} two{يومان على موعد ولادتك} few{{days} أيام على موعد ولادتك} many{{days} يومًا على موعد ولادتك} other{{days} يوم على موعد ولادتك}}",
+  "@": {
+   "placeholders": {
+    "days": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "todayPregDueDate": {
+  "en": "Estimated due date · {date}",
+  "fr": "Terme estimé · {date}",
+  "es": "Fecha prevista de parto · {date}",
+  "de": "Errechneter Termin · {date}",
+  "it": "Data presunta del parto · {date}",
+  "nb": "Anslått termin · {date}",
+  "ar": "موعد الولادة المتوقع · {date}",
+  "@": {
+   "placeholders": {
+    "date": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "todayPregDueHelp": {
+  "en": "Estimated due date",
+  "fr": "Terme estimé",
+  "es": "Fecha prevista de parto",
+  "de": "Errechneter Termin",
+  "it": "Data presunta del parto",
+  "nb": "Anslått termin",
+  "ar": "موعد الولادة المتوقع"
+ },
+ "todayPregAddDue": {
+  "en": "Add estimated due date",
+  "fr": "Ajouter le terme estimé",
+  "es": "Añadir fecha prevista de parto",
+  "de": "Errechneten Termin hinzufügen",
+  "it": "Aggiungi la data presunta del parto",
+  "nb": "Legg til anslått termin",
+  "ar": "أضيفي موعد الولادة المتوقع"
+ },
+ "todayPregEditDue": {
+  "en": "Edit due date",
+  "fr": "Modifier le terme",
+  "es": "Editar fecha prevista",
+  "de": "Termin bearbeiten",
+  "it": "Modifica la data presunta",
+  "nb": "Endre termin",
+  "ar": "عدّلي موعد الولادة"
+ },
+ "todayPregClear": {
+  "en": "Clear date",
+  "fr": "Effacer la date",
+  "es": "Borrar fecha",
+  "de": "Datum löschen",
+  "it": "Cancella data",
+  "nb": "Fjern dato",
+  "ar": "امسحي التاريخ"
+ },
+ "calGoToday": {
+  "en": "Go to today",
+  "fr": "Aller à aujourd’hui",
+  "es": "Ir a hoy",
+  "de": "Zu heute springen",
+  "it": "Vai a oggi",
+  "nb": "Gå til i dag",
+  "ar": "الانتقال إلى اليوم"
+ },
+ "calMonth": {
+  "en": "Month",
+  "fr": "Mois",
+  "es": "Mes",
+  "de": "Monat",
+  "it": "Mese",
+  "nb": "Måned",
+  "ar": "شهر"
+ },
+ "calYear": {
+  "en": "Year",
+  "fr": "Année",
+  "es": "Año",
+  "de": "Jahr",
+  "it": "Anno",
+  "nb": "År",
+  "ar": "سنة"
+ },
+ "calPrevMonth": {
+  "en": "Previous month",
+  "fr": "Mois précédent",
+  "es": "Mes anterior",
+  "de": "Vorheriger Monat",
+  "it": "Mese precedente",
+  "nb": "Forrige måned",
+  "ar": "الشهر السابق"
+ },
+ "calNextMonth": {
+  "en": "Next month",
+  "fr": "Mois suivant",
+  "es": "Mes siguiente",
+  "de": "Nächster Monat",
+  "it": "Mese successivo",
+  "nb": "Neste måned",
+  "ar": "الشهر التالي"
+ },
+ "calPrevYear": {
+  "en": "Previous year",
+  "fr": "Année précédente",
+  "es": "Año anterior",
+  "de": "Vorheriges Jahr",
+  "it": "Anno precedente",
+  "nb": "Forrige år",
+  "ar": "السنة السابقة"
+ },
+ "calNextYear": {
+  "en": "Next year",
+  "fr": "Année suivante",
+  "es": "Año siguiente",
+  "de": "Nächstes Jahr",
+  "it": "Anno successivo",
+  "nb": "Neste år",
+  "ar": "السنة التالية"
+ },
+ "calPredictionsUpdated": {
+  "en": "Predictions updated",
+  "fr": "Prévisions mises à jour",
+  "es": "Predicciones actualizadas",
+  "de": "Vorhersagen aktualisiert",
+  "it": "Previsioni aggiornate",
+  "nb": "Prognosene er oppdatert",
+  "ar": "تم تحديث التوقعات"
+ },
+ "calSaveError": {
+  "en": "Couldn't save your period days. Try again.",
+  "fr": "Impossible d’enregistrer vos jours de règles. Réessayez.",
+  "es": "No se pudieron guardar los días de tu regla. Inténtalo de nuevo.",
+  "de": "Deine Periodentage konnten nicht gespeichert werden. Versuch es noch einmal.",
+  "it": "Non è stato possibile salvare i giorni delle mestruazioni. Riprova.",
+  "nb": "Kunne ikke lagre mensdagene dine. Prøv igjen.",
+  "ar": "تعذّر حفظ أيام دورتك. حاولي مرة أخرى."
+ },
+ "calLegendPredicted": {
+  "en": "Predicted period",
+  "fr": "Règles prévues",
+  "es": "Regla prevista",
+  "de": "Erwartete Periode",
+  "it": "Mestruazioni previste",
+  "nb": "Forventet mens",
+  "ar": "الدورة المتوقعة"
+ },
+ "calLegendPossible": {
+  "en": "May start (wide window)",
+  "fr": "Début possible (fenêtre large)",
+  "es": "Puede empezar (ventana amplia)",
+  "de": "Möglicher Beginn (breites Fenster)",
+  "it": "Possibile inizio (finestra ampia)",
+  "nb": "Kan starte (bredt vindu)",
+  "ar": "قد تبدأ (فترة واسعة)"
+ },
+ "calPredictedEst": {
+  "en": "Predicted period (estimate)",
+  "fr": "Règles prévues (estimation)",
+  "es": "Regla prevista (estimación)",
+  "de": "Erwartete Periode (Schätzung)",
+  "it": "Mestruazioni previste (stima)",
+  "nb": "Forventet mens (anslag)",
+  "ar": "الدورة المتوقعة (تقدير)"
+ },
+ "calCycleDay": {
+  "en": "Cycle day {day}",
+  "fr": "Jour {day} du cycle",
+  "es": "Día {day} del ciclo",
+  "de": "Zyklustag {day}",
+  "it": "Giorno {day} del ciclo",
+  "nb": "Syklusdag {day}",
+  "ar": "اليوم {day} من الدورة",
+  "@": {
+   "placeholders": {
+    "day": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "calPeriodStarted": {
+  "en": "Period started",
+  "fr": "Début des règles",
+  "es": "Inicio de la regla",
+  "de": "Periode begonnen",
+  "it": "Inizio mestruazioni",
+  "nb": "Mensen startet",
+  "ar": "بدأت الدورة"
+ },
+ "calFlow": {
+  "en": "Flow: {flow}",
+  "fr": "Flux : {flow}",
+  "es": "Flujo: {flow}",
+  "de": "Blutung: {flow}",
+  "it": "Flusso: {flow}",
+  "nb": "Blødning: {flow}",
+  "ar": "النزيف: {flow}",
+  "@": {
+   "placeholders": {
+    "flow": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "calOvulationTest": {
+  "en": "Ovulation test: {result}",
+  "fr": "Test d’ovulation : {result}",
+  "es": "Test de ovulación: {result}",
+  "de": "Ovulationstest: {result}",
+  "it": "Test di ovulazione: {result}",
+  "nb": "Eggløsningstest: {result}",
+  "ar": "اختبار الإباضة: {result}",
+  "@": {
+   "placeholders": {
+    "result": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "calPregnancyTest": {
+  "en": "Pregnancy test: {result}",
+  "fr": "Test de grossesse : {result}",
+  "es": "Test de embarazo: {result}",
+  "de": "Schwangerschaftstest: {result}",
+  "it": "Test di gravidanza: {result}",
+  "nb": "Graviditetstest: {result}",
+  "ar": "اختبار الحمل: {result}",
+  "@": {
+   "placeholders": {
+    "result": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "calWater": {
+  "en": "{count, plural, =1{1 glass of water} other{{count} glasses of water}}",
+  "fr": "{count, plural, =1{1 verre d’eau} other{{count} verres d’eau}}",
+  "es": "{count, plural, =1{1 vaso de agua} other{{count} vasos de agua}}",
+  "de": "{count, plural, =1{1 Glas Wasser} other{{count} Gläser Wasser}}",
+  "it": "{count, plural, =1{1 bicchiere d'acqua} other{{count} bicchieri d'acqua}}",
+  "nb": "{count, plural, =1{1 glass vann} other{{count} glass vann}}",
+  "ar": "{count, plural, zero{{count} كوب ماء} one{كوب ماء واحد} two{كوبا ماء} few{{count} أكواب ماء} many{{count} كوبًا من الماء} other{{count} كوب ماء}}",
+  "@": {
+   "placeholders": {
+    "count": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "calFutureEmpty": {
+  "en": "You can log this day when it comes.",
+  "fr": "Vous pourrez noter ce jour quand il arrivera.",
+  "es": "Podrás registrar este día cuando llegue.",
+  "de": "Du kannst diesen Tag eintragen, wenn er da ist.",
+  "it": "Potrai registrare questo giorno quando arriverà.",
+  "nb": "Du kan registrere denne dagen når den kommer.",
+  "ar": "يمكنك تسجيل هذا اليوم عندما يحين."
+ },
+ "calNothingLogged": {
+  "en": "No symptoms or activities logged.",
+  "fr": "Aucun symptôme ni activité noté.",
+  "es": "No hay síntomas ni actividades registrados.",
+  "de": "Keine Symptome oder Aktivitäten eingetragen.",
+  "it": "Nessun sintomo o attività registrati.",
+  "nb": "Ingen symptomer eller aktiviteter registrert.",
+  "ar": "لا توجد أعراض أو أنشطة مسجّلة."
+ },
+ "calLogDay": {
+  "en": "Log this day",
+  "fr": "Noter ce jour",
+  "es": "Registrar este día",
+  "de": "Diesen Tag eintragen",
+  "it": "Registra questo giorno",
+  "nb": "Registrer denne dagen",
+  "ar": "سجّلي هذا اليوم"
+ },
+ "calEditDay": {
+  "en": "Edit this day",
+  "fr": "Modifier ce jour",
+  "es": "Editar este día",
+  "de": "Diesen Tag bearbeiten",
+  "it": "Modifica questo giorno",
+  "nb": "Endre denne dagen",
+  "ar": "عدّلي هذا اليوم"
+ },
+ "calStatPeriodDays": {
+  "en": "Period days logged",
+  "fr": "Jours de règles notés",
+  "es": "Días de regla registrados",
+  "de": "Eingetragene Periodentage",
+  "it": "Giorni di mestruazioni registrati",
+  "nb": "Registrerte mensdager",
+  "ar": "أيام الدورة المسجّلة"
+ },
+ "calStatCycles": {
+  "en": "Cycles tracked",
+  "fr": "Cycles suivis",
+  "es": "Ciclos registrados",
+  "de": "Erfasste Zyklen",
+  "it": "Cicli monitorati",
+  "nb": "Sykluser fulgt",
+  "ar": "الدورات المتابَعة"
+ },
+ "calNoDataBanner": {
+  "en": "Log your last period to see predictions.",
+  "fr": "Notez vos dernières règles pour voir les prévisions.",
+  "es": "Registra tu última regla para ver las predicciones.",
+  "de": "Trag deine letzte Periode ein, um Vorhersagen zu sehen.",
+  "it": "Registra le ultime mestruazioni per vedere le previsioni.",
+  "nb": "Registrer siste mens for å se prognoser.",
+  "ar": "سجّلي آخر دورة لتري التوقعات."
+ },
+ "calTapDays": {
+  "en": "Tap the days you had your period.",
+  "fr": "Touchez les jours où vous avez eu vos règles.",
+  "es": "Toca los días en que tuviste la regla.",
+  "de": "Tippe auf die Tage, an denen du deine Periode hattest.",
+  "it": "Tocca i giorni in cui hai avuto le mestruazioni.",
+  "nb": "Trykk på dagene du hadde mens.",
+  "ar": "اضغطي على الأيام التي كانت فيها دورتك."
+ },
+ "calDaysSelected": {
+  "en": "{count, plural, =1{1 day selected} other{{count} days selected}}",
+  "fr": "{count, plural, =1{1 jour sélectionné} other{{count} jours sélectionnés}}",
+  "es": "{count, plural, =1{1 día seleccionado} other{{count} días seleccionados}}",
+  "de": "{count, plural, =1{1 Tag ausgewählt} other{{count} Tage ausgewählt}}",
+  "it": "{count, plural, =1{1 giorno selezionato} other{{count} giorni selezionati}}",
+  "nb": "{count, plural, =1{1 dag valgt} other{{count} dager valgt}}",
+  "ar": "{count, plural, zero{لم تحدّدي أي يوم} one{تم تحديد يوم واحد} two{تم تحديد يومين} few{تم تحديد {count} أيام} many{تم تحديد {count} يومًا} other{تم تحديد {count} يوم}}",
+  "@": {
+   "placeholders": {
+    "count": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "calSaving": {
+  "en": "Saving…",
+  "fr": "Enregistrement…",
+  "es": "Guardando…",
+  "de": "Wird gespeichert…",
+  "it": "Salvataggio…",
+  "nb": "Lagrer…",
+  "ar": "جارٍ الحفظ…"
+ },
+ "calFooterHint": {
+  "en": "Tap a day to edit it. Future days can't be logged yet.",
+  "fr": "Touchez un jour pour le modifier. Les jours à venir ne peuvent pas encore être notés.",
+  "es": "Toca un día para editarlo. Los días futuros aún no se pueden registrar.",
+  "de": "Tippe auf einen Tag, um ihn zu bearbeiten. Zukünftige Tage kannst du noch nicht eintragen.",
+  "it": "Tocca un giorno per modificarlo. I giorni futuri non si possono ancora registrare.",
+  "nb": "Trykk på en dag for å endre den. Fremtidige dager kan ikke registreres ennå.",
+  "ar": "اضغطي على يوم لتعديله. لا يمكن تسجيل الأيام القادمة بعد."
+ },
+ "calSemSeparator": {
+  "en": ", ",
+  "fr": ", ",
+  "es": ", ",
+  "de": ", ",
+  "it": ", ",
+  "nb": ", ",
+  "ar": "، "
+ },
+ "calSemLogged": {
+  "en": "logged period",
+  "fr": "règles notées",
+  "es": "regla registrada",
+  "de": "Periode eingetragen",
+  "it": "mestruazioni registrate",
+  "nb": "registrert mens",
+  "ar": "دورة مسجّلة"
+ },
+ "calSemPredicted": {
+  "en": "predicted period",
+  "fr": "règles prévues",
+  "es": "regla prevista",
+  "de": "erwartete Periode",
+  "it": "mestruazioni previste",
+  "nb": "forventet mens",
+  "ar": "دورة متوقعة"
+ },
+ "calSemPossible": {
+  "en": "period may start",
+  "fr": "début des règles possible",
+  "es": "la regla puede empezar",
+  "de": "Periode kann beginnen",
+  "it": "le mestruazioni possono iniziare",
+  "nb": "mensen kan starte",
+  "ar": "قد تبدأ الدورة"
+ },
+ "calSemFertile": {
+  "en": "estimated fertile window",
+  "fr": "fenêtre fertile estimée",
+  "es": "ventana fértil estimada",
+  "de": "geschätztes fruchtbares Fenster",
+  "it": "finestra fertile stimata",
+  "nb": "anslått fruktbart vindu",
+  "ar": "فترة خصوبة مقدّرة"
+ },
+ "calSemOvulation": {
+  "en": "estimated ovulation",
+  "fr": "ovulation estimée",
+  "es": "ovulación estimada",
+  "de": "geschätzter Eisprung",
+  "it": "ovulazione stimata",
+  "nb": "anslått eggløsning",
+  "ar": "إباضة مقدّرة"
+ },
+ "calSemToday": {
+  "en": "today",
+  "fr": "aujourd’hui",
+  "es": "hoy",
+  "de": "heute",
+  "it": "oggi",
+  "nb": "i dag",
+  "ar": "اليوم"
+ },
+ "calSemHasLog": {
+  "en": "has a log",
+  "fr": "jour noté",
+  "es": "con registro",
+  "de": "hat einen Eintrag",
+  "it": "con registrazione",
+  "nb": "har en registrering",
+  "ar": "يوجد تسجيل"
+ },
+ "calSemUnavailable": {
+  "en": "unavailable",
+  "fr": "indisponible",
+  "es": "no disponible",
+  "de": "nicht verfügbar",
+  "it": "non disponibile",
+  "nb": "ikke tilgjengelig",
+  "ar": "غير متاح"
+ },
+ "insNeeds3": {
+  "en": "Needs 3 cycles",
+  "fr": "Il faut 3 cycles",
+  "es": "Faltan 3 ciclos",
+  "de": "Braucht 3 Zyklen",
+  "it": "Servono 3 cicli",
+  "nb": "Trenger 3 sykluser",
+  "ar": "تحتاج إلى 3 دورات"
+ },
+ "insVeryRegular": {
+  "en": "Very regular",
+  "fr": "Très régulier",
+  "es": "Muy regular",
+  "de": "Sehr regelmäßig",
+  "it": "Molto regolare",
+  "nb": "Svært regelmessig",
+  "ar": "منتظمة جدًا"
+ },
+ "insFairlyRegular": {
+  "en": "Fairly regular",
+  "fr": "Plutôt régulier",
+  "es": "Bastante regular",
+  "de": "Ziemlich regelmäßig",
+  "it": "Abbastanza regolare",
+  "nb": "Ganske regelmessig",
+  "ar": "منتظمة إلى حد ما"
+ },
+ "insIrregular": {
+  "en": "Irregular",
+  "fr": "Irrégulier",
+  "es": "Irregular",
+  "de": "Unregelmäßig",
+  "it": "Irregolare",
+  "nb": "Uregelmessig",
+  "ar": "غير منتظمة"
+ },
+ "insAvgCycle": {
+  "en": "Average cycle",
+  "fr": "Cycle moyen",
+  "es": "Ciclo medio",
+  "de": "Ø Zykluslänge",
+  "it": "Ciclo medio",
+  "nb": "Snitt syklus",
+  "ar": "متوسط الدورة"
+ },
+ "insPeriodSetting": {
+  "en": "Period length (setting)",
+  "fr": "Durée des règles (réglage)",
+  "es": "Duración de la regla (ajuste)",
+  "de": "Periodenlänge (Einstellung)",
+  "it": "Durata mestruazioni (impostazione)",
+  "nb": "Menslengde (innstilling)",
+  "ar": "مدة الدورة (الإعداد)"
+ },
+ "insAvgPeriod": {
+  "en": "Average period",
+  "fr": "Durée moyenne des règles",
+  "es": "Duración media de la regla",
+  "de": "Ø Periodenlänge",
+  "it": "Durata media mestruazioni",
+  "nb": "Snitt menslengde",
+  "ar": "متوسط مدة الدورة"
+ },
+ "insCyclesLogged": {
+  "en": "Cycles logged",
+  "fr": "Cycles notés",
+  "es": "Ciclos registrados",
+  "de": "Eingetragene Zyklen",
+  "it": "Cicli registrati",
+  "nb": "Registrerte sykluser",
+  "ar": "الدورات المسجّلة"
+ },
+ "insRegularity": {
+  "en": "Regularity",
+  "fr": "Régularité",
+  "es": "Regularidad",
+  "de": "Regelmäßigkeit",
+  "it": "Regolarità",
+  "nb": "Regelmessighet",
+  "ar": "الانتظام"
+ },
+ "insUnitDays": {
+  "en": "{count, plural, =1{day} other{days}}",
+  "fr": "{count, plural, =1{jour} other{jours}}",
+  "es": "{count, plural, =1{día} other{días}}",
+  "de": "{count, plural, =1{Tag} other{Tage}}",
+  "it": "{count, plural, =1{giorno} other{giorni}}",
+  "nb": "{count, plural, =1{dag} other{dager}}",
+  "ar": "{count, plural, zero{يوم} one{يوم} two{يوم} few{أيام} many{يومًا} other{يوم}}",
+  "@": {
+   "placeholders": {
+    "count": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "insLog2": {
+  "en": "Log 2 periods to see your cycle length.",
+  "fr": "Notez 2 fois vos règles pour voir la durée de votre cycle.",
+  "es": "Registra 2 reglas para ver la duración de tu ciclo.",
+  "de": "Trag 2 Perioden ein, um deine Zykluslänge zu sehen.",
+  "it": "Registra 2 cicli mestruali per vedere la durata del tuo ciclo.",
+  "nb": "Registrer 2 menser for å se sykluslengden din.",
+  "ar": "سجّلي دورتين لتري طول دورتك."
+ },
+ "insUntilThen": {
+  "en": "Until then, the numbers above come from your settings.",
+  "fr": "D’ici là, les chiffres ci-dessus viennent de vos réglages.",
+  "es": "Hasta entonces, las cifras de arriba vienen de tus ajustes.",
+  "de": "Bis dahin stammen die Zahlen oben aus deinen Einstellungen.",
+  "it": "Fino ad allora, i numeri qui sopra vengono dalle tue impostazioni.",
+  "nb": "Inntil da kommer tallene over fra innstillingene dine.",
+  "ar": "حتى ذلك الحين، الأرقام أعلاه مأخوذة من إعداداتك."
+ },
+ "insTopSymptoms": {
+  "en": "Most logged symptoms",
+  "fr": "Symptômes les plus notés",
+  "es": "Síntomas más registrados",
+  "de": "Häufigste Symptome",
+  "it": "Sintomi più registrati",
+  "nb": "Mest registrerte symptomer",
+  "ar": "الأعراض الأكثر تسجيلًا"
+ },
+ "insSymptomsEmpty": {
+  "en": "Log your symptoms for a few days to see patterns.",
+  "fr": "Notez vos symptômes pendant quelques jours pour voir des tendances.",
+  "es": "Registra tus síntomas unos días para ver patrones.",
+  "de": "Trag ein paar Tage lang deine Symptome ein, um Muster zu sehen.",
+  "it": "Registra i tuoi sintomi per qualche giorno per vedere degli schemi.",
+  "nb": "Registrer symptomene dine i noen dager for å se mønstre.",
+  "ar": "سجّلي أعراضك لبضعة أيام لتري الأنماط."
+ },
+ "insTopMoods": {
+  "en": "Most logged moods",
+  "fr": "Humeurs les plus notées",
+  "es": "Estados de ánimo más registrados",
+  "de": "Häufigste Stimmungen",
+  "it": "Umori più registrati",
+  "nb": "Mest registrerte humør",
+  "ar": "الحالات المزاجية الأكثر تسجيلًا"
+ },
+ "insMoodsEmpty": {
+  "en": "Log your mood for a few days to see patterns.",
+  "fr": "Notez votre humeur pendant quelques jours pour voir des tendances.",
+  "es": "Registra tu estado de ánimo unos días para ver patrones.",
+  "de": "Trag ein paar Tage lang deine Stimmung ein, um Muster zu sehen.",
+  "it": "Registra il tuo umore per qualche giorno per vedere degli schemi.",
+  "nb": "Registrer humøret ditt i noen dager for å se mønstre.",
+  "ar": "سجّلي مزاجك لبضعة أيام لتري الأنماط."
+ },
+ "insDaySoFar": {
+  "en": "Day {day} so far",
+  "fr": "Jour {day} pour l’instant",
+  "es": "Día {day} por ahora",
+  "de": "Bisher Tag {day}",
+  "it": "Giorno {day} finora",
+  "nb": "Dag {day} så langt",
+  "ar": "اليوم {day} حتى الآن",
+  "@": {
+   "placeholders": {
+    "day": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "insYourCycles": {
+  "en": "Your cycles",
+  "fr": "Vos cycles",
+  "es": "Tus ciclos",
+  "de": "Deine Zyklen",
+  "it": "I tuoi cicli",
+  "nb": "Syklusene dine",
+  "ar": "دوراتك"
+ },
+ "insShowFewer": {
+  "en": "Show fewer",
+  "fr": "Afficher moins",
+  "es": "Ver menos",
+  "de": "Weniger anzeigen",
+  "it": "Mostra meno",
+  "nb": "Vis færre",
+  "ar": "عرض أقل"
+ },
+ "insSeeAll": {
+  "en": "See all",
+  "fr": "Tout voir",
+  "es": "Ver todo",
+  "de": "Alle anzeigen",
+  "it": "Vedi tutti",
+  "nb": "Se alle",
+  "ar": "عرض الكل"
+ },
+ "insDashHint": {
+  "en": "Each dash is one day. Dark pink dashes are period days.",
+  "fr": "Chaque trait représente un jour. Les traits rose foncé sont les jours de règles.",
+  "es": "Cada raya es un día. Las rayas rosa oscuro son días de regla.",
+  "de": "Jeder Strich ist ein Tag. Dunkelrosa Striche sind Periodentage.",
+  "it": "Ogni trattino è un giorno. I trattini rosa scuro sono i giorni di mestruazioni.",
+  "nb": "Hver strek er én dag. Mørkerosa streker er mensdager.",
+  "ar": "كل شرطة تمثل يومًا. الشرطات الوردية الداكنة هي أيام الدورة."
+ },
+ "insSemPeriodDays": {
+  "en": "{count, plural, =1{1 period day} other{{count} period days}}",
+  "fr": "{count, plural, =1{1 jour de règles} other{{count} jours de règles}}",
+  "es": "{count, plural, =1{1 día de regla} other{{count} días de regla}}",
+  "de": "{count, plural, =1{1 Periodentag} other{{count} Periodentage}}",
+  "it": "{count, plural, =1{1 giorno di mestruazioni} other{{count} giorni di mestruazioni}}",
+  "nb": "{count, plural, =1{1 mensdag} other{{count} mensdager}}",
+  "ar": "{count, plural, zero{{count} يوم من الدورة} one{يوم واحد من الدورة} two{يومان من الدورة} few{{count} أيام من الدورة} many{{count} يومًا من الدورة} other{{count} يوم من الدورة}}",
+  "@": {
+   "placeholders": {
+    "count": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "insPeriodLength": {
+  "en": "Period length",
+  "fr": "Durée des règles",
+  "es": "Duración de la regla",
+  "de": "Periodenlänge",
+  "it": "Durata delle mestruazioni",
+  "nb": "Menslengde",
+  "ar": "مدة الدورة"
+ },
+ "insPeriodsLast": {
+  "en": "{days, plural, =1{Your periods last 1 day on average} other{Your periods last {days} days on average}}",
+  "fr": "{days, plural, =1{Vos règles durent 1 jour en moyenne} other{Vos règles durent {days} jours en moyenne}}",
+  "es": "{days, plural, =1{Tu regla dura 1 día de media} other{Tu regla dura {days} días de media}}",
+  "de": "{days, plural, =1{Deine Periode dauert im Schnitt 1 Tag} other{Deine Periode dauert im Schnitt {days} Tage}}",
+  "it": "{days, plural, =1{Le tue mestruazioni durano in media 1 giorno} other{Le tue mestruazioni durano in media {days} giorni}}",
+  "nb": "{days, plural, =1{Mensen din varer i snitt 1 dag} other{Mensen din varer i snitt {days} dager}}",
+  "ar": "{days, plural, zero{تستمر دورتك {days} يوم في المتوسط} one{تستمر دورتك يومًا واحدًا في المتوسط} two{تستمر دورتك يومين في المتوسط} few{تستمر دورتك {days} أيام في المتوسط} many{تستمر دورتك {days} يومًا في المتوسط} other{تستمر دورتك {days} يوم في المتوسط}}",
+  "@": {
+   "placeholders": {
+    "days": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "msgReview": {
+  "en": "Review your entry",
+  "fr": "Revoir votre saisie",
+  "es": "Revisa tu registro",
+  "de": "Deinen Eintrag ansehen",
+  "it": "Rivedi la tua registrazione",
+  "nb": "Se registreringen din",
+  "ar": "راجعي ما سجّلتِه"
+ },
+ "msgReviewSub": {
+  "en": "Open the mood and symptoms you recorded today.",
+  "fr": "Ouvrez l’humeur et les symptômes notés aujourd’hui.",
+  "es": "Abre el estado de ánimo y los síntomas que registraste hoy.",
+  "de": "Öffne die Stimmung und Symptome, die du heute eingetragen hast.",
+  "it": "Apri l'umore e i sintomi che hai registrato oggi.",
+  "nb": "Åpne humøret og symptomene du registrerte i dag.",
+  "ar": "افتحي المزاج والأعراض التي سجّلتِها اليوم."
+ },
+ "msgCheckin": {
+  "en": "Your daily check-in",
+  "fr": "Votre bilan du jour",
+  "es": "Tu registro diario",
+  "de": "Dein täglicher Check-in",
+  "it": "Il tuo check-in quotidiano",
+  "nb": "Din daglige innsjekk",
+  "ar": "تسجيلك اليومي"
+ },
+ "msgCheckinSub": {
+  "en": "Record how you feel today.",
+  "fr": "Notez comment vous vous sentez aujourd’hui.",
+  "es": "Registra cómo te sientes hoy.",
+  "de": "Trag ein, wie du dich heute fühlst.",
+  "it": "Registra come ti senti oggi.",
+  "nb": "Registrer hvordan du har det i dag.",
+  "ar": "سجّلي شعورك اليوم."
+ },
+ "msgCalendar": {
+  "en": "Your cycle calendar",
+  "fr": "Votre calendrier de cycle",
+  "es": "Tu calendario del ciclo",
+  "de": "Dein Zykluskalender",
+  "it": "Il calendario del tuo ciclo",
+  "nb": "Sykluskalenderen din",
+  "ar": "تقويم دورتك"
+ },
+ "msgCalendarSub": {
+  "en": "Browse previous days and edit an entry.",
+  "fr": "Parcourez les jours passés et modifiez une saisie.",
+  "es": "Consulta días anteriores y edita un registro.",
+  "de": "Sieh dir frühere Tage an und bearbeite einen Eintrag.",
+  "it": "Sfoglia i giorni precedenti e modifica una registrazione.",
+  "nb": "Bla gjennom tidligere dager og endre en registrering.",
+  "ar": "تصفّحي الأيام السابقة وعدّلي أي تسجيل."
+ },
+ "msgGuides": {
+  "en": "Guides for your day",
+  "fr": "Des guides pour votre journée",
+  "es": "Guías para tu día",
+  "de": "Ratgeber für deinen Tag",
+  "it": "Guide per la tua giornata",
+  "nb": "Guider for dagen din",
+  "ar": "أدلة ليومك"
+ },
+ "msgGuidesSub": {
+  "en": "Read about your calendar, movement and meals.",
+  "fr": "Lisez sur votre calendrier, le mouvement et les repas.",
+  "es": "Lee sobre tu calendario, el movimiento y las comidas.",
+  "de": "Lies über deinen Kalender, Bewegung und Mahlzeiten.",
+  "it": "Leggi del tuo calendario, del movimento e dei pasti.",
+  "nb": "Les om kalenderen, bevegelse og måltider.",
+  "ar": "اقرئي عن تقويمك والحركة والوجبات."
+ }
+}

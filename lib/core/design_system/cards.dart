@@ -128,7 +128,7 @@ class LumaPlanCard extends StatelessWidget {
           for (var i = 0; i < rows.length; i++) ...[
             if (i > 0)
               const Padding(
-                padding: EdgeInsets.only(left: 20),
+                padding: EdgeInsetsDirectional.only(start: 20),
                 child: SizedBox(
                   height: 1,
                   width: double.infinity,

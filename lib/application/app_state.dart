@@ -26,7 +26,13 @@ class AppState extends ChangeNotifier {
   BillingStatus billingStatus = const BillingStatus();
   List<BillingPlan> billingPlans = const [];
   bool billingBusy = false;
+
+  /// Diagnostic English text of the last billing problem (store message).
+  /// Screens show [billingIssue] in the user's language instead.
   String? billingError;
+
+  /// What went wrong with the last billing action, for the UI to word.
+  BillingIssue? billingIssue;
   bool _paywallShown = false;
   bool _disposed = false;
   int _billingRevision = 0;
@@ -56,36 +62,43 @@ class AppState extends ChangeNotifier {
     final status = await _billing.purchase(plan);
     if (_disposed) return;
     billingStatus = status;
-    if (!isPremium) {
-      billingError =
-          'Your purchase is still processing. Try restoring purchases shortly.';
-    }
-  });
+    if (!isPremium) _fail(BillingIssue.processing);
+  }, failure: BillingIssue.purchaseFailed);
 
   Future<void> restorePurchases() => _billingAction(() async {
     final status = await _billing.restore();
     if (_disposed) return;
     billingStatus = status;
-    if (!isPremium) {
-      billingError =
-          'No active Premium subscription was found for this store account.';
-    }
-  });
+    if (!isPremium) _fail(BillingIssue.notFound);
+  }, failure: BillingIssue.restoreFailed);
 
-  Future<void> _billingAction(Future<void> Function() action) async {
+  void _fail(BillingIssue issue, [String? detail]) {
+    billingIssue = issue;
+    billingError = detail ?? issue.english;
+  }
+
+  Future<void> _billingAction(
+    Future<void> Function() action, {
+    BillingIssue failure = BillingIssue.unreachable,
+  }) async {
     if (_disposed || billingBusy) return;
     billingBusy = true;
     billingError = null;
+    billingIssue = null;
     notifyListeners();
     try {
       await action();
     } on BillingException catch (e) {
-      if (!_disposed && !e.cancelled) billingError = e.message;
-    } catch (_) {
-      if (!_disposed) {
-        billingError =
-            "Couldn't reach the store. Check your connection and try again.";
+      if (!_disposed && !e.cancelled) {
+        _fail(
+          _billing is UnavailableBillingService
+              ? BillingIssue.unavailable
+              : failure,
+          e.message,
+        );
       }
+    } catch (_) {
+      if (!_disposed) _fail(BillingIssue.unreachable);
     } finally {
       billingBusy = false;
       if (!_disposed) notifyListeners();
@@ -117,6 +130,9 @@ class AppState extends ChangeNotifier {
   List<String> logHidden = [];
   List<String> customPills = [];
   ReminderSettings reminders = const ReminderSettings();
+
+  /// Language chosen in Settings; null follows the phone (see CycleApp).
+  String? localeCode;
   Map<String, dynamic> _plans = {};
 
   Map<String, dynamic> _plan(DateTime day) =>
@@ -207,6 +223,7 @@ class AppState extends ChangeNotifier {
     logHidden = List.of(data.logHidden);
     customPills = List.of(data.customPills);
     reminders = data.reminders;
+    localeCode = data.localeCode;
     _plans = data.plans.map(
       (key, value) => MapEntry(key, Map<String, dynamic>.from(value as Map)),
     );
@@ -247,6 +264,7 @@ class AppState extends ChangeNotifier {
       logHidden: List.of(logHidden),
       customPills: List.of(customPills),
       reminders: reminders,
+      localeCode: localeCode,
       plans: _plans.map(
         (key, value) => MapEntry(key, Map<String, dynamic>.from(value as Map)),
       ),
@@ -407,6 +425,13 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  /// null = follow the phone's language.
+  Future<void> setLocale(String? code) {
+    if (code == localeCode) return Future.value();
+    localeCode = code;
+    return _commit();
+  }
+
   Future<void> setReminders(ReminderSettings value) {
     if (value == reminders) return Future.value();
     reminders = value;
@@ -443,6 +468,7 @@ class AppState extends ChangeNotifier {
 
   Future<void> resetAll() async {
     onboarded = false;
+    localeCode = null;
     displayName = '';
     goal = '';
     tryingDuration = '';
@@ -469,4 +495,24 @@ class AppState extends ChangeNotifier {
     await _repository.clear();
     notifyListeners();
   }
+}
+
+/// Billing problems the screens word in the user's language (AppState holds
+/// no UI text). [english] is only a diagnostic fallback.
+enum BillingIssue {
+  processing(
+    'Your purchase is still processing. Try restoring purchases shortly.',
+  ),
+  notFound('No active Premium subscription was found for this store account.'),
+  unreachable("Couldn't reach the store. Check your connection and try again."),
+  purchaseFailed("Couldn't complete the purchase. Try again."),
+  restoreFailed(
+    "Couldn't restore purchases. Check your connection and try again.",
+  ),
+  unavailable(
+    'Purchases are not available on this device yet. Try again later.',
+  );
+
+  const BillingIssue(this.english);
+  final String english;
 }
