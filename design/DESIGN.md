@@ -836,3 +836,9 @@ typography and glass controls. Future dates cannot be logged.
 - Ranked lists: a 6 px rose bar under each row, proportional to the top item.
 - Report for a doctor and Ask LUMA: white → blush action cards with 3D art and a full-width wine button.
 - Report preview: A4 sheets (595 × 842, white, soft shadow) scaled to the screen; header (mark, LUMA, created date, "Cycle report", name, covered dates); page 1 has the summary tiles, trend chart and cycles table (lengths outside the range in wine with •); page 2 has the most logged symptoms and moods with bars and "N times · cycle days a–b" (10th–90th percentile); each page has a footer disclaimer and "1 of 2". "Share PDF" renders each page at 2.5× and builds an A4 PDF (the `pdf` package) through the share sheet, so every language prints as shown. The page ignores the phone's text size.
+
+## 27. Toasts (2026-12-02)
+
+- One component for every confirmation or warning: `showLumaToast(context, text, kind:)` (or `LumaToaster.of(context)` captured before an `await`). There are no Material snackbars.
+- A frosted pill (white 90 %, blur 20, white rim, wine shadow, radius 22) drops in under the status bar, above sheets, at most 520 wide. On the leading side is a 30 px tinted disc with a Phosphor fill icon: success = check in the success green, info = ⓘ in wine, error = warning in the error red. The label is wine, at most 3 lines.
+- It enters by sliding down with a fade (340 ms easeOutCubic; fade only with reduced motion) and leaves after 2.6 s + 0.12 s per word (6 s max), on tap, or on an upward swipe. A new toast replaces the current one. Haptics: light for success, selection for info, medium for error. It is announced as a live region.

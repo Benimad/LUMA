@@ -48,15 +48,10 @@ class SettingsScreen extends StatelessWidget {
       await _askDueDate(context);
     }
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(
-            context.l10n.svModeChanged(goalLabel(context.l10n, goal)),
-          ),
-        ),
-      );
+    showLumaToast(
+      context,
+      context.l10n.svModeChanged(goalLabel(context.l10n, goal)),
+    );
   }
 
   /// Optional due date when switching to pregnancy (like onboarding).
@@ -327,16 +322,18 @@ class SettingsScreen extends StatelessWidget {
                     if (s.billingBusy) return;
                     await s.restorePurchases();
                     if (!context.mounted) return;
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(
-                          s.billingIssue != null
-                              ? billingIssueText(context.l10n, s.billingIssue!)
-                              : s.isPremium
-                              ? context.l10n.premRestored
-                              : context.l10n.premNoSubscription,
-                        ),
-                      ),
+                    showLumaToast(
+                      context,
+                      s.billingIssue != null
+                          ? billingIssueText(context.l10n, s.billingIssue!)
+                          : s.isPremium
+                          ? context.l10n.premRestored
+                          : context.l10n.premNoSubscription,
+                      kind: s.billingIssue != null
+                          ? ToastKind.error
+                          : s.isPremium
+                          ? ToastKind.success
+                          : ToastKind.info,
                     );
                   },
                 ),

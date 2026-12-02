@@ -58,7 +58,7 @@ class _ReportScreenState extends State<ReportScreen> {
   Future<void> _share() async {
     if (_busy) return;
     final l = context.l10n;
-    final messenger = ScaffoldMessenger.of(context);
+    final toaster = LumaToaster.of(context);
     final box = _shareKey.currentContext?.findRenderObject() as RenderBox?;
     setState(() => _busy = true);
     try {
@@ -84,7 +84,7 @@ class _ReportScreenState extends State<ReportScreen> {
         ),
       );
     } catch (_) {
-      messenger.showSnackBar(SnackBar(content: Text(l.repError)));
+      toaster.show(l.repError, kind: ToastKind.error);
     } finally {
       if (mounted) setState(() => _busy = false);
     }

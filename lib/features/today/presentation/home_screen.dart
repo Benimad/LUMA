@@ -500,13 +500,11 @@ class _WeekStrip extends StatelessWidget {
                   hasLog: state.logFor(day) != null,
                   onTap: () {
                     if (isFuture) {
-                      ScaffoldMessenger.of(context)
-                        ..hideCurrentSnackBar()
-                        ..showSnackBar(
-                          SnackBar(
-                            content: Text(l10nOf(context).todayFutureSnack),
-                          ),
-                        );
+                      showLumaToast(
+                        context,
+                        l10nOf(context).todayFutureSnack,
+                        kind: ToastKind.info,
+                      );
                       return;
                     }
                     showDaySheet(context, state, day);

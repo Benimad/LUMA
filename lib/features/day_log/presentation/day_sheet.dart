@@ -151,7 +151,9 @@ class _DaySheetState extends State<DaySheet> {
       try {
         await _write();
       } catch (_) {
-        _snack(_l.logSaveDayError);
+        if (mounted) {
+          showLumaToast(context, _l.logSaveDayError, kind: ToastKind.error);
+        }
         return;
       }
     }
@@ -168,22 +170,15 @@ class _DaySheetState extends State<DaySheet> {
         ? l.logSavedToday
         : l.logSavedOn(DateFormat.MMMEd().format(_day));
     final navigator = Navigator.of(context);
+    final toaster = LumaToaster.of(context);
     try {
       await _write();
-      HapticFeedback.lightImpact();
       navigator.pop();
-      _snack(saved);
+      toaster.show(saved);
     } catch (_) {
       if (mounted) setState(() => _saving = false);
-      _snack(l.logSaveStorageError);
+      toaster.show(l.logSaveStorageError, kind: ToastKind.error);
     }
-  }
-
-  void _snack(String text) {
-    final messenger = ScaffoldMessenger.maybeOf(context);
-    messenger
-      ?..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(text)));
   }
 
   // Search ---------------------------------------------------------------

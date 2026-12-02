@@ -14,10 +14,10 @@ import 'package:cycle_app/l10n/l10n.dart';
 /// "Export my data": CSV + full JSON through the share sheet.
 Future<void> exportMyData(BuildContext rowContext, AppState s) async {
   final box = rowContext.findRenderObject() as RenderBox?;
-  final messenger = ScaffoldMessenger.of(rowContext);
+  final toaster = LumaToaster.of(rowContext);
   final l = rowContext.l10n;
   if (s.logs.isEmpty && s.periodStarts.isEmpty) {
-    messenger.showSnackBar(SnackBar(content: Text(l.setExportEmpty)));
+    toaster.show(l.setExportEmpty, kind: ToastKind.info);
     return;
   }
   try {
@@ -39,7 +39,7 @@ Future<void> exportMyData(BuildContext rowContext, AppState s) async {
       ),
     );
   } catch (_) {
-    messenger.showSnackBar(SnackBar(content: Text(l.setExportFailed)));
+    toaster.show(l.setExportFailed, kind: ToastKind.error);
   }
 }
 

@@ -159,7 +159,7 @@ Future<void> savePeriodStart(
   AppState state,
   DateTime day,
 ) async {
-  final messenger = ScaffoldMessenger.of(context);
+  final toaster = LumaToaster.of(context);
   final l = coreL10n(context);
   final today = dateOnly(DateTime.now());
   final savedText = diffDays(day, today) == 0
@@ -181,12 +181,8 @@ Future<void> savePeriodStart(
           ? l.coreSavedEarlier(off.abs())
           : l.coreSavedLater(off);
     }
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(text)));
+    toaster.show(text);
   } catch (_) {
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(l.coreSaveFailed)));
+    toaster.show(l.coreSaveFailed, kind: ToastKind.error);
   }
 }

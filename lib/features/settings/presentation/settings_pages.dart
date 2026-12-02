@@ -307,9 +307,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (_name.text.trim() == widget.state.displayName) return;
     await widget.state.setDisplayName(_name.text);
     if (!mounted) return;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(context.l10n.svNameSaved)));
+    showLumaToast(context, context.l10n.svNameSaved);
   }
 
   String _food(AppLocalizations l, String diet) => switch (diet) {
@@ -467,7 +465,7 @@ class _AvatarChoice extends StatelessWidget {
         },
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
-          curve: Curves.easeOutBack,
+          curve: Curves.easeOutCubic,
           padding: const EdgeInsets.all(3),
           decoration: BoxDecoration(
             shape: BoxShape.circle,

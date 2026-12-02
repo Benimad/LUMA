@@ -40,9 +40,11 @@ Future<void> openPremiumLink(BuildContext context, String value) async {
     }
   }
   if (!opened && context.mounted) {
-    ScaffoldMessenger.of(
+    showLumaToast(
       context,
-    ).showSnackBar(SnackBar(content: Text(context.l10n.premLinkUnavailable)));
+      context.l10n.premLinkUnavailable,
+      kind: ToastKind.info,
+    );
   }
 }
 
@@ -242,16 +244,15 @@ class _PremiumScreenState extends State<PremiumScreen> {
                                         await state.restorePurchases();
                                         if (context.mounted &&
                                             state.billingIssue == null) {
-                                          ScaffoldMessenger.of(context)
-                                              .showSnackBar(
-                                                SnackBar(
-                                                  content: Text(
-                                                    state.isPremium
-                                                        ? l.premRestored
-                                                        : l.premNoSubscription,
-                                                  ),
-                                                ),
-                                              );
+                                          showLumaToast(
+                                            context,
+                                            state.isPremium
+                                                ? l.premRestored
+                                                : l.premNoSubscription,
+                                            kind: state.isPremium
+                                                ? ToastKind.success
+                                                : ToastKind.info,
+                                          );
                                         }
                                       },
                               ),

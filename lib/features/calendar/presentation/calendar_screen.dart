@@ -58,14 +58,14 @@ class _CalendarScreenState extends State<CalendarScreen> {
       await _s.replacePeriodDays(_periodDraft!);
       if (!mounted) return;
       setState(() => _periodDraft = null);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10nOf(context).calPredictionsUpdated)),
-      );
+      showLumaToast(context, l10nOf(context).calPredictionsUpdated);
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(
+        showLumaToast(
           context,
-        ).showSnackBar(SnackBar(content: Text(l10nOf(context).calSaveError)));
+          l10nOf(context).calSaveError,
+          kind: ToastKind.error,
+        );
       }
     } finally {
       if (mounted) setState(() => _savingPeriod = false);
@@ -995,9 +995,11 @@ class _DayCell extends StatelessWidget {
             joinRight: rtl ? joinStart : joinEnd,
           ),
           child: Center(
+            // No overshooting curve here: easeOutBack pushes the shadow
+            // lerp past 1 and the blur goes negative (red screen).
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 220),
-              curve: Curves.easeOutBack,
+              curve: Curves.easeOutCubic,
               width: isSelected ? 38 : 36,
               height: isSelected ? 38 : 36,
               decoration: BoxDecoration(
