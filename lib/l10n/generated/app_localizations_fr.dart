@@ -2546,4 +2546,197 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get msgGuidesSub =>
       'Lisez sur votre calendrier, le mouvement et les repas.';
+
+  @override
+  String get tdAskDefault =>
+      'Pourquoi vous sentez-vous ainsi aujourd’hui ? Demandez à LUMA';
+
+  @override
+  String get tdAskPeriodQ =>
+      'Qu’est-ce qui peut m’aider à me sentir mieux pendant mes règles ?';
+
+  @override
+  String get tdLogSymptoms => 'Notez vos symptômes';
+
+  @override
+  String get tdLoggedToday => 'Noté aujourd’hui';
+
+  @override
+  String get tdSymptomsToExpect => 'Symptômes possibles';
+
+  @override
+  String get tdChanceTitle => 'Probabilité de grossesse aujourd’hui';
+
+  @override
+  String get tdChanceLow => 'Faible';
+
+  @override
+  String get tdChanceMedium => 'Moyenne';
+
+  @override
+  String get tdChanceHigh => 'Élevée';
+
+  @override
+  String get tdChanceLowBody =>
+      'Vous êtes en dehors de votre fenêtre fertile estimée. La probabilité est plus faible, mais jamais nulle.';
+
+  @override
+  String get tdChanceHighBody =>
+      'Vous êtes dans votre fenêtre fertile estimée. Les spermatozoïdes vivent jusqu’à 5 jours, l’ovule environ 1 jour après l’ovulation.';
+
+  @override
+  String get tdStEstimateT => 'Seulement une estimation';
+
+  @override
+  String get tdStEstimateB =>
+      'Ces jours sont estimés à partir de vos données et peuvent être faux. LUMA n’est pas un moyen de contraception.';
+
+  @override
+  String get tdStMen1T => 'Pendant vos règles';
+
+  @override
+  String get tdStMen1B =>
+      'Crampes, fatigue et douleurs dans le bas du dos sont fréquentes les premiers jours, quand l’utérus élimine sa muqueuse.';
+
+  @override
+  String get tdStMen2T => 'Ce qui peut aider';
+
+  @override
+  String get tdStMen2B =>
+      'De la chaleur sur le ventre, des mouvements doux, assez d’eau et des aliments riches en fer comme les lentilles ou les épinards.';
+
+  @override
+  String get tdStMen3T => 'Quand consulter';
+
+  @override
+  String get tdStMen3B =>
+      'Si vous remplissez une serviette ou un tampon toutes les heures pendant plusieurs heures, avez très mal ou vous sentez faible, consultez un médecin.';
+
+  @override
+  String get tdStFol1T => 'L’énergie revient';
+
+  @override
+  String get tdStFol1B =>
+      'Les œstrogènes augmentent après les règles. Beaucoup se sentent plus légères, concentrées et sociables.';
+
+  @override
+  String get tdStFol2T => 'Peau et humeur';
+
+  @override
+  String get tdStFol2B =>
+      'La peau est souvent plus nette et l’humeur plus stable pendant cette phase.';
+
+  @override
+  String get tdStFol3T => 'Profitez-en';
+
+  @override
+  String get tdStFol3B =>
+      'Un bon moment pour commencer une habitude ou une séance plus intense, si vous en avez envie.';
+
+  @override
+  String get tdStFer1T => 'Vos jours fertiles';
+
+  @override
+  String get tdStFer1B =>
+      'Les pertes peuvent devenir plus claires et glissantes, et le désir peut augmenter.';
+
+  @override
+  String get tdStFer2T => 'Petits signes';
+
+  @override
+  String get tdStFer2B =>
+      'Certaines ressentent un léger ballonnement, une sensibilité des seins ou un petit tiraillement d’un côté du bas-ventre.';
+
+  @override
+  String get tdStOvu1T => 'Autour de l’ovulation';
+
+  @override
+  String get tdStOvu1B =>
+      'Un ovule est libéré. Certaines ressentent un petit tiraillement d’un côté du bas-ventre.';
+
+  @override
+  String get tdStOvu2T => 'Signes du corps';
+
+  @override
+  String get tdStOvu2B =>
+      'Des pertes claires et filantes sont fréquentes, et la température du corps monte un peu ensuite.';
+
+  @override
+  String get tdStLut1T => 'Avant vos règles';
+
+  @override
+  String get tdStLut1B =>
+      'La progestérone augmente, puis les deux hormones baissent. Ballonnements, fringales, seins sensibles et sautes d’humeur sont fréquents.';
+
+  @override
+  String get tdStLut2T => 'Ce qui peut aider';
+
+  @override
+  String get tdStLut2B =>
+      'Des repas réguliers, moins de sel et de caféine, un bon sommeil et des mouvements doux peuvent apaiser le SPM.';
+
+  @override
+  String get tdStLut3T => 'Quand consulter';
+
+  @override
+  String get tdStLut3B =>
+      'Si les changements d’humeur sont très forts ou gênent votre quotidien, parlez-en à un médecin. Il existe de l’aide.';
+
+  @override
+  String get tdStoryClose => 'Fermer';
+
+  @override
+  String get tdStoryNext => 'Suivant';
+
+  @override
+  String get tdStoryPrev => 'Précédent';
+
+  @override
+  String get tdStoryAsk => 'En parler à LUMA';
+
+  @override
+  String get tdMyCycles => 'Mes cycles';
+
+  @override
+  String get tdPrevCycle => 'Durée du cycle précédent';
+
+  @override
+  String get tdPrevPeriod => 'Durée des règles précédentes';
+
+  @override
+  String get tdNormal => 'Normal';
+
+  @override
+  String get tdOutside => 'Hors de la plage habituelle';
+
+  @override
+  String get tdRangesNote =>
+      'Plages habituelles : cycle de 21 à 35 jours, règles de 2 à 7 jours. Information uniquement, pas un diagnostic.';
+
+  @override
+  String get tdCyclesEmpty =>
+      'Notez deux règles pour voir ici la durée de votre cycle.';
+
+  @override
+  String get tdLogPast => 'Noter des règles passées';
+
+  @override
+  String tdAskSymptom(String symptom) {
+    return '$symptom aujourd’hui ? Demandez à LUMA pourquoi';
+  }
+
+  @override
+  String tdAskSymptomQ(String symptom) {
+    return 'J’ai noté : $symptom aujourd’hui. Pourquoi, et qu’est-ce qui peut aider ?';
+  }
+
+  @override
+  String tdAskPeriod(int day) {
+    return 'Jour $day de vos règles ? Demandez à LUMA ce qui aide';
+  }
+
+  @override
+  String tdStoryOf(int index, int total) {
+    return 'Histoire $index sur $total';
+  }
 }

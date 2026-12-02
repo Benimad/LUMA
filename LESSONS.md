@@ -23,3 +23,4 @@ One line per rule, newest at the top. Format: date - what went wrong - the rule.
 - Changing how period days are stored: every saveLog caller must keep the period (a mood saved without flow must never erase it). Test the direct callers (onboarding first log, Today), not only the day sheet.
 - Phosphor icons mirror themselves in RTL (matchTextDirection: true). Never pick caretLeft/caretRight by text direction: it mirrors twice and the arrow points the wrong way in Arabic.
 - A widget test that opens a glass sheet needs `MaterialApp(builder: (c, child) => GlassHost(child: child!))`, and must unfocus a TextField before `pumpAndSettle` (it never settles under GlassHost).
+- In widget tests on Today, `tester.ensureVisible` can leave a card under the tab bar, so the tap misses silently. Use `Scrollable.ensureVisible(tester.element(f), alignment: 0.5)`, and pass `scrollable: find.byType(Scrollable).first` to `scrollUntilVisible` (Today has horizontal lists).

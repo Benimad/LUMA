@@ -1,0 +1,528 @@
+{
+ "tdAskDefault": {
+  "en": "Why do you feel like this today? Ask LUMA",
+  "fr": "Pourquoi vous sentez-vous ainsi aujourd’hui ? Demandez à LUMA",
+  "es": "¿Por qué te sientes así hoy? Pregunta a LUMA",
+  "de": "Warum fühlst du dich heute so? Frag LUMA",
+  "it": "Perché ti senti così oggi? Chiedi a LUMA",
+  "nb": "Hvorfor føler du deg slik i dag? Spør LUMA",
+  "ar": "لماذا تشعرين هكذا اليوم؟ اسألي LUMA"
+ },
+ "tdAskPeriodQ": {
+  "en": "What can help me feel better during my period?",
+  "fr": "Qu’est-ce qui peut m’aider à me sentir mieux pendant mes règles ?",
+  "es": "¿Qué puede ayudarme a sentirme mejor durante la regla?",
+  "de": "Was hilft mir, mich während meiner Periode besser zu fühlen?",
+  "it": "Cosa può aiutarmi a stare meglio durante il ciclo?",
+  "nb": "Hva kan hjelpe meg å føle meg bedre under mensen?",
+  "ar": "ما الذي يساعدني على الشعور بتحسّن خلال الدورة؟"
+ },
+ "tdLogSymptoms": {
+  "en": "Log your symptoms",
+  "fr": "Notez vos symptômes",
+  "es": "Registra tus síntomas",
+  "de": "Symptome eintragen",
+  "it": "Registra i sintomi",
+  "nb": "Registrer symptomer",
+  "ar": "سجّلي أعراضك"
+ },
+ "tdLoggedToday": {
+  "en": "Logged today",
+  "fr": "Noté aujourd’hui",
+  "es": "Registrado hoy",
+  "de": "Heute eingetragen",
+  "it": "Registrato oggi",
+  "nb": "Registrert i dag",
+  "ar": "سُجّل اليوم"
+ },
+ "tdSymptomsToExpect": {
+  "en": "Symptoms to expect",
+  "fr": "Symptômes possibles",
+  "es": "Síntomas que pueden aparecer",
+  "de": "Mögliche Symptome",
+  "it": "Sintomi possibili",
+  "nb": "Symptomer du kan merke",
+  "ar": "أعراض قد تظهر"
+ },
+ "tdChanceTitle": {
+  "en": "Chance of pregnancy today",
+  "fr": "Probabilité de grossesse aujourd’hui",
+  "es": "Probabilidad de embarazo hoy",
+  "de": "Schwangerschaftschance heute",
+  "it": "Probabilità di gravidanza oggi",
+  "nb": "Sjanse for graviditet i dag",
+  "ar": "احتمال الحمل اليوم"
+ },
+ "tdChanceLow": {
+  "en": "Low",
+  "fr": "Faible",
+  "es": "Baja",
+  "de": "Niedrig",
+  "it": "Bassa",
+  "nb": "Lav",
+  "ar": "منخفض"
+ },
+ "tdChanceMedium": {
+  "en": "Medium",
+  "fr": "Moyenne",
+  "es": "Media",
+  "de": "Mittel",
+  "it": "Media",
+  "nb": "Middels",
+  "ar": "متوسط"
+ },
+ "tdChanceHigh": {
+  "en": "High",
+  "fr": "Élevée",
+  "es": "Alta",
+  "de": "Hoch",
+  "it": "Alta",
+  "nb": "Høy",
+  "ar": "مرتفع"
+ },
+ "tdChanceLowBody": {
+  "en": "You are outside your estimated fertile window. The chance is lower, but never zero.",
+  "fr": "Vous êtes en dehors de votre fenêtre fertile estimée. La probabilité est plus faible, mais jamais nulle.",
+  "es": "Estás fuera de tu ventana fértil estimada. La probabilidad es menor, pero nunca cero.",
+  "de": "Du bist außerhalb deines geschätzten fruchtbaren Fensters. Die Chance ist geringer, aber nie null.",
+  "it": "Sei fuori dalla tua finestra fertile stimata. La probabilità è più bassa, ma mai zero.",
+  "nb": "Du er utenfor det beregnede fruktbare vinduet ditt. Sjansen er lavere, men aldri null.",
+  "ar": "أنتِ خارج نافذة الخصوبة المقدّرة. الاحتمال أقل، لكنه ليس صفراً أبداً."
+ },
+ "tdChanceHighBody": {
+  "en": "You are in your estimated fertile window. Sperm can live up to 5 days, and the egg about 1 day after ovulation.",
+  "fr": "Vous êtes dans votre fenêtre fertile estimée. Les spermatozoïdes vivent jusqu’à 5 jours, l’ovule environ 1 jour après l’ovulation.",
+  "es": "Estás en tu ventana fértil estimada. Los espermatozoides viven hasta 5 días y el óvulo, cerca de 1 día tras la ovulación.",
+  "de": "Du bist in deinem geschätzten fruchtbaren Fenster. Spermien leben bis zu 5 Tage, die Eizelle etwa 1 Tag nach dem Eisprung.",
+  "it": "Sei nella tua finestra fertile stimata. Gli spermatozoi vivono fino a 5 giorni, l’ovulo circa 1 giorno dopo l’ovulazione.",
+  "nb": "Du er i det beregnede fruktbare vinduet ditt. Sædceller kan leve opptil 5 dager, og egget omtrent 1 dag etter eggløsning.",
+  "ar": "أنتِ داخل نافذة الخصوبة المقدّرة. تعيش الحيوانات المنوية حتى 5 أيام، والبويضة نحو يوم واحد بعد الإباضة."
+ },
+ "tdStEstimateT": {
+  "en": "Only an estimate",
+  "fr": "Seulement une estimation",
+  "es": "Solo una estimación",
+  "de": "Nur eine Schätzung",
+  "it": "Solo una stima",
+  "nb": "Bare et anslag",
+  "ar": "مجرد تقدير"
+ },
+ "tdStEstimateB": {
+  "en": "These days are estimated from your own logs and can be wrong. LUMA is not a form of contraception.",
+  "fr": "Ces jours sont estimés à partir de vos données et peuvent être faux. LUMA n’est pas un moyen de contraception.",
+  "es": "Estos días se estiman a partir de tus registros y pueden fallar. LUMA no es un método anticonceptivo.",
+  "de": "Diese Tage werden aus deinen Einträgen geschätzt und können falsch sein. LUMA ist kein Verhütungsmittel.",
+  "it": "Questi giorni sono stimati dai tuoi dati e possono essere sbagliati. LUMA non è un metodo contraccettivo.",
+  "nb": "Disse dagene er beregnet ut fra registreringene dine og kan være feil. LUMA er ikke et prevensjonsmiddel.",
+  "ar": "تُقدَّر هذه الأيام من تسجيلاتك وقد تكون خاطئة. LUMA ليس وسيلة لمنع الحمل."
+ },
+ "tdStMen1T": {
+  "en": "During your period",
+  "fr": "Pendant vos règles",
+  "es": "Durante la regla",
+  "de": "Während deiner Periode",
+  "it": "Durante il ciclo",
+  "nb": "Under mensen",
+  "ar": "خلال الدورة"
+ },
+ "tdStMen1B": {
+  "en": "Cramps, low energy and lower back pain are common in the first days, as the uterus sheds its lining.",
+  "fr": "Crampes, fatigue et douleurs dans le bas du dos sont fréquentes les premiers jours, quand l’utérus élimine sa muqueuse.",
+  "es": "Los cólicos, el cansancio y el dolor lumbar son comunes los primeros días, mientras el útero elimina su revestimiento.",
+  "de": "Krämpfe, wenig Energie und Rückenschmerzen sind in den ersten Tagen häufig, während die Gebärmutter ihre Schleimhaut abstößt.",
+  "it": "Crampi, poca energia e mal di schiena sono comuni nei primi giorni, mentre l’utero elimina il suo rivestimento.",
+  "nb": "Kramper, lite energi og vondt i korsryggen er vanlig de første dagene, mens livmoren støter ut slimhinnen.",
+  "ar": "التقلّصات وانخفاض الطاقة وألم أسفل الظهر شائعة في الأيام الأولى، حين يتخلّص الرحم من بطانته."
+ },
+ "tdStMen2T": {
+  "en": "What can help",
+  "fr": "Ce qui peut aider",
+  "es": "Lo que puede ayudar",
+  "de": "Was helfen kann",
+  "it": "Cosa può aiutare",
+  "nb": "Dette kan hjelpe",
+  "ar": "ما قد يساعد"
+ },
+ "tdStMen2B": {
+  "en": "Warmth on your belly, gentle movement, enough water and iron-rich food like lentils or spinach.",
+  "fr": "De la chaleur sur le ventre, des mouvements doux, assez d’eau et des aliments riches en fer comme les lentilles ou les épinards.",
+  "es": "Calor en el vientre, movimiento suave, suficiente agua y alimentos ricos en hierro como lentejas o espinacas.",
+  "de": "Wärme auf dem Bauch, sanfte Bewegung, genug Wasser und eisenreiche Kost wie Linsen oder Spinat.",
+  "it": "Calore sulla pancia, movimento dolce, acqua a sufficienza e cibi ricchi di ferro come lenticchie o spinaci.",
+  "nb": "Varme på magen, rolig bevegelse, nok vann og jernrik mat som linser eller spinat.",
+  "ar": "الدفء على البطن، والحركة الخفيفة، وشرب ما يكفي من الماء، وأطعمة غنية بالحديد مثل العدس أو السبانخ."
+ },
+ "tdStMen3T": {
+  "en": "When to see a doctor",
+  "fr": "Quand consulter",
+  "es": "Cuándo ir al médico",
+  "de": "Wann zum Arzt",
+  "it": "Quando andare dal medico",
+  "nb": "Når du bør gå til lege",
+  "ar": "متى تستشيرين الطبيب"
+ },
+ "tdStMen3B": {
+  "en": "If you soak a pad or tampon every hour for several hours, have severe pain, or feel faint, talk to a doctor.",
+  "fr": "Si vous remplissez une serviette ou un tampon toutes les heures pendant plusieurs heures, avez très mal ou vous sentez faible, consultez un médecin.",
+  "es": "Si empapas una compresa o un tampón cada hora durante varias horas, tienes un dolor intenso o te mareas, consulta a un médico.",
+  "de": "Wenn du mehrere Stunden lang jede Stunde eine Binde oder einen Tampon durchnässt, starke Schmerzen hast oder dich schwach fühlst, sprich mit einer Ärztin oder einem Arzt.",
+  "it": "Se impregni un assorbente o un tampone ogni ora per diverse ore, hai un dolore forte o ti senti svenire, parla con un medico.",
+  "nb": "Hvis du fyller et bind eller en tampong hver time i flere timer, har sterke smerter eller føler deg svimmel, snakk med en lege.",
+  "ar": "إذا امتلأت الفوطة أو السدادة كل ساعة لعدة ساعات، أو شعرتِ بألم شديد أو دوار، فاستشيري طبيباً."
+ },
+ "tdStFol1T": {
+  "en": "Energy coming back",
+  "fr": "L’énergie revient",
+  "es": "Vuelve la energía",
+  "de": "Die Energie kommt zurück",
+  "it": "Torna l’energia",
+  "nb": "Energien kommer tilbake",
+  "ar": "الطاقة تعود"
+ },
+ "tdStFol1B": {
+  "en": "Estrogen rises after your period. Many people feel lighter, more focused and more social.",
+  "fr": "Les œstrogènes augmentent après les règles. Beaucoup se sentent plus légères, concentrées et sociables.",
+  "es": "El estrógeno sube después de la regla. Muchas personas se sienten más ligeras, centradas y sociables.",
+  "de": "Nach der Periode steigt das Östrogen. Viele fühlen sich leichter, konzentrierter und geselliger.",
+  "it": "Dopo il ciclo gli estrogeni aumentano. Molte persone si sentono più leggere, concentrate e socievoli.",
+  "nb": "Østrogenet stiger etter mensen. Mange føler seg lettere, mer fokusert og mer sosial.",
+  "ar": "يرتفع الإستروجين بعد الدورة. تشعر كثيرات بخفّة أكبر وتركيز أفضل ورغبة في التواصل."
+ },
+ "tdStFol2T": {
+  "en": "Skin and mood",
+  "fr": "Peau et humeur",
+  "es": "Piel y ánimo",
+  "de": "Haut und Stimmung",
+  "it": "Pelle e umore",
+  "nb": "Hud og humør",
+  "ar": "البشرة والمزاج"
+ },
+ "tdStFol2B": {
+  "en": "Skin often looks clearer and mood feels steadier in this phase.",
+  "fr": "La peau est souvent plus nette et l’humeur plus stable pendant cette phase.",
+  "es": "En esta fase la piel suele verse más limpia y el ánimo más estable.",
+  "de": "In dieser Phase wirkt die Haut oft klarer und die Stimmung stabiler.",
+  "it": "In questa fase la pelle appare spesso più luminosa e l’umore più stabile.",
+  "nb": "I denne fasen er huden ofte klarere og humøret jevnere.",
+  "ar": "غالباً ما تبدو البشرة أنقى ويكون المزاج أكثر استقراراً في هذه المرحلة."
+ },
+ "tdStFol3T": {
+  "en": "Make the most of it",
+  "fr": "Profitez-en",
+  "es": "Aprovéchalo",
+  "de": "Nutze die Zeit",
+  "it": "Approfittane",
+  "nb": "Utnytt det",
+  "ar": "استفيدي من ذلك"
+ },
+ "tdStFol3B": {
+  "en": "A good time to start a new habit or a harder workout, if you feel like it.",
+  "fr": "Un bon moment pour commencer une habitude ou une séance plus intense, si vous en avez envie.",
+  "es": "Buen momento para empezar un hábito nuevo o un entrenamiento más intenso, si te apetece.",
+  "de": "Eine gute Zeit für eine neue Gewohnheit oder ein intensiveres Training, wenn dir danach ist.",
+  "it": "Un buon momento per iniziare una nuova abitudine o un allenamento più intenso, se ti va.",
+  "nb": "En fin tid for en ny vane eller en tøffere økt, hvis du har lyst.",
+  "ar": "وقت مناسب لبدء عادة جديدة أو تمرين أقوى، إن رغبتِ في ذلك."
+ },
+ "tdStFer1T": {
+  "en": "Your fertile days",
+  "fr": "Vos jours fertiles",
+  "es": "Tus días fértiles",
+  "de": "Deine fruchtbaren Tage",
+  "it": "I tuoi giorni fertili",
+  "nb": "Dine fruktbare dager",
+  "ar": "أيام خصوبتك"
+ },
+ "tdStFer1B": {
+  "en": "Discharge may become clearer and more slippery, and desire may rise.",
+  "fr": "Les pertes peuvent devenir plus claires et glissantes, et le désir peut augmenter.",
+  "es": "El flujo puede volverse más claro y resbaladizo, y el deseo puede aumentar.",
+  "de": "Der Ausfluss kann klarer und glitschiger werden, und die Lust kann steigen.",
+  "it": "Le perdite possono diventare più chiare e scivolose, e il desiderio può aumentare.",
+  "nb": "Utflod kan bli klarere og glattere, og lysten kan øke.",
+  "ar": "قد تصبح الإفرازات أكثر شفافية وانزلاقاً، وقد تزداد الرغبة."
+ },
+ "tdStFer2T": {
+  "en": "Small signs",
+  "fr": "Petits signes",
+  "es": "Pequeñas señales",
+  "de": "Kleine Zeichen",
+  "it": "Piccoli segnali",
+  "nb": "Små tegn",
+  "ar": "علامات صغيرة"
+ },
+ "tdStFer2B": {
+  "en": "Some feel mild bloating, breast tenderness or a short twinge on one side of the lower belly.",
+  "fr": "Certaines ressentent un léger ballonnement, une sensibilité des seins ou un petit tiraillement d’un côté du bas-ventre.",
+  "es": "Algunas notan una leve hinchazón, sensibilidad en los pechos o una punzada breve a un lado del bajo vientre.",
+  "de": "Manche spüren leichte Blähungen, empfindliche Brüste oder ein kurzes Ziehen auf einer Seite des Unterbauchs.",
+  "it": "Alcune avvertono un leggero gonfiore, seno sensibile o una breve fitta su un lato del basso ventre.",
+  "nb": "Noen kjenner litt oppblåsthet, ømme bryster eller et kort stikk på den ene siden nederst i magen.",
+  "ar": "تشعر بعضهن بانتفاخ خفيف أو حساسية في الثدي أو وخزة قصيرة في جانب واحد أسفل البطن."
+ },
+ "tdStOvu1T": {
+  "en": "Around ovulation",
+  "fr": "Autour de l’ovulation",
+  "es": "Alrededor de la ovulación",
+  "de": "Rund um den Eisprung",
+  "it": "Intorno all’ovulazione",
+  "nb": "Rundt eggløsning",
+  "ar": "حول الإباضة"
+ },
+ "tdStOvu1B": {
+  "en": "An egg is released. Some feel a short twinge on one side of the lower belly.",
+  "fr": "Un ovule est libéré. Certaines ressentent un petit tiraillement d’un côté du bas-ventre.",
+  "es": "Se libera un óvulo. Algunas sienten una punzada breve a un lado del bajo vientre.",
+  "de": "Eine Eizelle wird freigesetzt. Manche spüren ein kurzes Ziehen auf einer Seite des Unterbauchs.",
+  "it": "Viene rilasciato un ovulo. Alcune sentono una breve fitta su un lato del basso ventre.",
+  "nb": "Et egg slippes ut. Noen kjenner et kort stikk på den ene siden nederst i magen.",
+  "ar": "تتحرّر بويضة. تشعر بعضهن بوخزة قصيرة في جانب واحد أسفل البطن."
+ },
+ "tdStOvu2T": {
+  "en": "Body signs",
+  "fr": "Signes du corps",
+  "es": "Señales del cuerpo",
+  "de": "Zeichen des Körpers",
+  "it": "Segnali del corpo",
+  "nb": "Kroppens tegn",
+  "ar": "علامات الجسم"
+ },
+ "tdStOvu2B": {
+  "en": "Clear, stretchy discharge is common, and body temperature rises slightly afterwards.",
+  "fr": "Des pertes claires et filantes sont fréquentes, et la température du corps monte un peu ensuite.",
+  "es": "Es común un flujo claro y elástico, y después la temperatura corporal sube un poco.",
+  "de": "Klarer, dehnbarer Ausfluss ist häufig, danach steigt die Körpertemperatur leicht an.",
+  "it": "Sono comuni perdite chiare ed elastiche, e dopo la temperatura corporea sale un po’.",
+  "nb": "Klar, tøyelig utflod er vanlig, og kroppstemperaturen stiger litt etterpå.",
+  "ar": "الإفرازات الشفافة المطاطية شائعة، وترتفع حرارة الجسم قليلاً بعدها."
+ },
+ "tdStLut1T": {
+  "en": "Before your period",
+  "fr": "Avant vos règles",
+  "es": "Antes de la regla",
+  "de": "Vor deiner Periode",
+  "it": "Prima del ciclo",
+  "nb": "Før mensen",
+  "ar": "قبل الدورة"
+ },
+ "tdStLut1B": {
+  "en": "Progesterone rises, then both hormones drop. Bloating, cravings, tender breasts and mood changes are common.",
+  "fr": "La progestérone augmente, puis les deux hormones baissent. Ballonnements, fringales, seins sensibles et sautes d’humeur sont fréquents.",
+  "es": "La progesterona sube y luego ambas hormonas bajan. Son comunes la hinchazón, los antojos, los pechos sensibles y los cambios de ánimo.",
+  "de": "Progesteron steigt, dann fallen beide Hormone. Blähungen, Heißhunger, empfindliche Brüste und Stimmungsschwankungen sind häufig.",
+  "it": "Il progesterone sale, poi entrambi gli ormoni calano. Gonfiore, voglie, seno sensibile e sbalzi d’umore sono comuni.",
+  "nb": "Progesteronet stiger, så faller begge hormonene. Oppblåsthet, søtsug, ømme bryster og humørsvingninger er vanlig.",
+  "ar": "يرتفع البروجسترون ثم ينخفض الهرمونان معاً. الانتفاخ والرغبة في الأكل وحساسية الثدي وتقلّب المزاج أمور شائعة."
+ },
+ "tdStLut2T": {
+  "en": "What can help",
+  "fr": "Ce qui peut aider",
+  "es": "Lo que puede ayudar",
+  "de": "Was helfen kann",
+  "it": "Cosa può aiutare",
+  "nb": "Dette kan hjelpe",
+  "ar": "ما قد يساعد"
+ },
+ "tdStLut2B": {
+  "en": "Regular meals, less salt and caffeine, good sleep and gentle movement can ease PMS.",
+  "fr": "Des repas réguliers, moins de sel et de caféine, un bon sommeil et des mouvements doux peuvent apaiser le SPM.",
+  "es": "Comidas regulares, menos sal y cafeína, buen descanso y movimiento suave pueden aliviar el SPM.",
+  "de": "Regelmäßige Mahlzeiten, weniger Salz und Koffein, guter Schlaf und sanfte Bewegung können PMS lindern.",
+  "it": "Pasti regolari, meno sale e caffeina, un buon sonno e movimento dolce possono alleviare la sindrome premestruale.",
+  "nb": "Jevne måltider, mindre salt og koffein, god søvn og rolig bevegelse kan lindre PMS.",
+  "ar": "الوجبات المنتظمة، والتقليل من الملح والكافيين، والنوم الجيد، والحركة الخفيفة قد تخفّف متلازمة ما قبل الدورة."
+ },
+ "tdStLut3T": {
+  "en": "When to see a doctor",
+  "fr": "Quand consulter",
+  "es": "Cuándo ir al médico",
+  "de": "Wann zum Arzt",
+  "it": "Quando andare dal medico",
+  "nb": "Når du bør gå til lege",
+  "ar": "متى تستشيرين الطبيب"
+ },
+ "tdStLut3B": {
+  "en": "If mood changes are very strong or get in the way of daily life, talk to a doctor. Help exists.",
+  "fr": "Si les changements d’humeur sont très forts ou gênent votre quotidien, parlez-en à un médecin. Il existe de l’aide.",
+  "es": "Si los cambios de ánimo son muy fuertes o afectan tu día a día, habla con un médico. Hay ayuda.",
+  "de": "Wenn Stimmungsschwankungen sehr stark sind oder deinen Alltag stören, sprich mit einer Ärztin oder einem Arzt. Es gibt Hilfe.",
+  "it": "Se gli sbalzi d’umore sono molto forti o ostacolano la vita quotidiana, parla con un medico. Esiste un aiuto.",
+  "nb": "Hvis humørsvingningene er veldig sterke eller går ut over hverdagen, snakk med en lege. Det finnes hjelp.",
+  "ar": "إذا كانت تقلّبات المزاج قوية جداً أو تعيق حياتك اليومية، فتحدّثي مع طبيب. المساعدة متاحة."
+ },
+ "tdStoryClose": {
+  "en": "Close",
+  "fr": "Fermer",
+  "es": "Cerrar",
+  "de": "Schließen",
+  "it": "Chiudi",
+  "nb": "Lukk",
+  "ar": "إغلاق"
+ },
+ "tdStoryNext": {
+  "en": "Next",
+  "fr": "Suivant",
+  "es": "Siguiente",
+  "de": "Weiter",
+  "it": "Avanti",
+  "nb": "Neste",
+  "ar": "التالي"
+ },
+ "tdStoryPrev": {
+  "en": "Previous",
+  "fr": "Précédent",
+  "es": "Anterior",
+  "de": "Zurück",
+  "it": "Indietro",
+  "nb": "Forrige",
+  "ar": "السابق"
+ },
+ "tdStoryAsk": {
+  "en": "Ask LUMA about it",
+  "fr": "En parler à LUMA",
+  "es": "Preguntar a LUMA",
+  "de": "LUMA dazu fragen",
+  "it": "Chiedi a LUMA",
+  "nb": "Spør LUMA om dette",
+  "ar": "اسألي LUMA عن ذلك"
+ },
+ "tdMyCycles": {
+  "en": "My cycles",
+  "fr": "Mes cycles",
+  "es": "Mis ciclos",
+  "de": "Meine Zyklen",
+  "it": "I miei cicli",
+  "nb": "Syklusene mine",
+  "ar": "دوراتي"
+ },
+ "tdPrevCycle": {
+  "en": "Previous cycle length",
+  "fr": "Durée du cycle précédent",
+  "es": "Duración del ciclo anterior",
+  "de": "Länge des letzten Zyklus",
+  "it": "Durata del ciclo precedente",
+  "nb": "Lengde på forrige syklus",
+  "ar": "طول الدورة السابقة"
+ },
+ "tdPrevPeriod": {
+  "en": "Previous period length",
+  "fr": "Durée des règles précédentes",
+  "es": "Duración de la regla anterior",
+  "de": "Länge der letzten Periode",
+  "it": "Durata del ciclo mestruale precedente",
+  "nb": "Lengde på forrige mens",
+  "ar": "مدة الحيض السابق"
+ },
+ "tdNormal": {
+  "en": "Normal",
+  "fr": "Normal",
+  "es": "Normal",
+  "de": "Normal",
+  "it": "Normale",
+  "nb": "Normal",
+  "ar": "طبيعي"
+ },
+ "tdOutside": {
+  "en": "Outside the usual range",
+  "fr": "Hors de la plage habituelle",
+  "es": "Fuera del rango habitual",
+  "de": "Außerhalb des üblichen Bereichs",
+  "it": "Fuori dall’intervallo abituale",
+  "nb": "Utenfor vanlig område",
+  "ar": "خارج النطاق المعتاد"
+ },
+ "tdRangesNote": {
+  "en": "Usual ranges: cycle 21–35 days, period 2–7 days. Education only, not a diagnosis.",
+  "fr": "Plages habituelles : cycle de 21 à 35 jours, règles de 2 à 7 jours. Information uniquement, pas un diagnostic.",
+  "es": "Rangos habituales: ciclo de 21 a 35 días, regla de 2 a 7 días. Solo información, no un diagnóstico.",
+  "de": "Übliche Bereiche: Zyklus 21–35 Tage, Periode 2–7 Tage. Nur Information, keine Diagnose.",
+  "it": "Intervalli abituali: ciclo di 21–35 giorni, mestruazioni di 2–7 giorni. Solo informazione, non una diagnosi.",
+  "nb": "Vanlige områder: syklus 21–35 dager, mens 2–7 dager. Kun kunnskap, ikke en diagnose.",
+  "ar": "النطاقات المعتادة: الدورة 21–35 يوماً، والحيض 2–7 أيام. للتثقيف فقط، وليس تشخيصاً."
+ },
+ "tdCyclesEmpty": {
+  "en": "Log two periods to see your cycle length here.",
+  "fr": "Notez deux règles pour voir ici la durée de votre cycle.",
+  "es": "Registra dos reglas para ver aquí la duración de tu ciclo.",
+  "de": "Trage zwei Perioden ein, um hier deine Zykluslänge zu sehen.",
+  "it": "Registra due cicli per vedere qui la durata del tuo ciclo.",
+  "nb": "Registrer to menstruasjoner for å se sykluslengden her.",
+  "ar": "سجّلي دورتين لرؤية طول دورتك هنا."
+ },
+ "tdLogPast": {
+  "en": "Log past periods",
+  "fr": "Noter des règles passées",
+  "es": "Registrar reglas pasadas",
+  "de": "Frühere Perioden eintragen",
+  "it": "Registra cicli passati",
+  "nb": "Registrer tidligere mens",
+  "ar": "سجّلي دورات سابقة"
+ },
+ "tdAskSymptom": {
+  "en": "{symptom} today? Ask LUMA why",
+  "fr": "{symptom} aujourd’hui ? Demandez à LUMA pourquoi",
+  "es": "¿{symptom} hoy? Pregunta a LUMA por qué",
+  "de": "{symptom} heute? Frag LUMA, warum",
+  "it": "{symptom} oggi? Chiedi a LUMA perché",
+  "nb": "{symptom} i dag? Spør LUMA hvorfor",
+  "ar": "{symptom} اليوم؟ اسألي LUMA عن السبب",
+  "@": {
+   "placeholders": {
+    "symptom": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "tdAskSymptomQ": {
+  "en": "I logged {symptom} today. Why might that be, and what can help?",
+  "fr": "J’ai noté : {symptom} aujourd’hui. Pourquoi, et qu’est-ce qui peut aider ?",
+  "es": "Hoy registré: {symptom}. ¿Por qué puede ser y qué puede ayudar?",
+  "de": "Ich habe heute {symptom} eingetragen. Woran kann das liegen und was hilft?",
+  "it": "Oggi ho registrato: {symptom}. Perché può succedere e cosa può aiutare?",
+  "nb": "Jeg registrerte {symptom} i dag. Hvorfor kan det være, og hva kan hjelpe?",
+  "ar": "سجّلتُ اليوم: {symptom}. ما السبب المحتمل، وما الذي قد يساعد؟",
+  "@": {
+   "placeholders": {
+    "symptom": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "tdAskPeriod": {
+  "en": "Day {day} of your period? Ask LUMA what helps",
+  "fr": "Jour {day} de vos règles ? Demandez à LUMA ce qui aide",
+  "es": "¿Día {day} de tu regla? Pregunta a LUMA qué ayuda",
+  "de": "Tag {day} deiner Periode? Frag LUMA, was hilft",
+  "it": "Giorno {day} del ciclo? Chiedi a LUMA cosa aiuta",
+  "nb": "Dag {day} av mensen? Spør LUMA hva som hjelper",
+  "ar": "اليوم {day} من دورتك؟ اسألي LUMA عمّا يساعد",
+  "@": {
+   "placeholders": {
+    "day": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "tdStoryOf": {
+  "en": "Story {index} of {total}",
+  "fr": "Histoire {index} sur {total}",
+  "es": "Historia {index} de {total}",
+  "de": "Story {index} von {total}",
+  "it": "Storia {index} di {total}",
+  "nb": "Historie {index} av {total}",
+  "ar": "القصة {index} من {total}",
+  "@": {
+   "placeholders": {
+    "index": {
+     "type": "int"
+    },
+    "total": {
+     "type": "int"
+    }
+   }
+  }
+ }
+}

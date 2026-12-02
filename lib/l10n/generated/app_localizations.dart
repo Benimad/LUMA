@@ -4187,6 +4187,336 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Read about your calendar, movement and meals.'**
   String get msgGuidesSub;
+
+  /// No description provided for @tdAskDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Why do you feel like this today? Ask LUMA'**
+  String get tdAskDefault;
+
+  /// No description provided for @tdAskPeriodQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What can help me feel better during my period?'**
+  String get tdAskPeriodQ;
+
+  /// No description provided for @tdLogSymptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your symptoms'**
+  String get tdLogSymptoms;
+
+  /// No description provided for @tdLoggedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged today'**
+  String get tdLoggedToday;
+
+  /// No description provided for @tdSymptomsToExpect.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptoms to expect'**
+  String get tdSymptomsToExpect;
+
+  /// No description provided for @tdChanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chance of pregnancy today'**
+  String get tdChanceTitle;
+
+  /// No description provided for @tdChanceLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get tdChanceLow;
+
+  /// No description provided for @tdChanceMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get tdChanceMedium;
+
+  /// No description provided for @tdChanceHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get tdChanceHigh;
+
+  /// No description provided for @tdChanceLowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You are outside your estimated fertile window. The chance is lower, but never zero.'**
+  String get tdChanceLowBody;
+
+  /// No description provided for @tdChanceHighBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You are in your estimated fertile window. Sperm can live up to 5 days, and the egg about 1 day after ovulation.'**
+  String get tdChanceHighBody;
+
+  /// No description provided for @tdStEstimateT.
+  ///
+  /// In en, this message translates to:
+  /// **'Only an estimate'**
+  String get tdStEstimateT;
+
+  /// No description provided for @tdStEstimateB.
+  ///
+  /// In en, this message translates to:
+  /// **'These days are estimated from your own logs and can be wrong. LUMA is not a form of contraception.'**
+  String get tdStEstimateB;
+
+  /// No description provided for @tdStMen1T.
+  ///
+  /// In en, this message translates to:
+  /// **'During your period'**
+  String get tdStMen1T;
+
+  /// No description provided for @tdStMen1B.
+  ///
+  /// In en, this message translates to:
+  /// **'Cramps, low energy and lower back pain are common in the first days, as the uterus sheds its lining.'**
+  String get tdStMen1B;
+
+  /// No description provided for @tdStMen2T.
+  ///
+  /// In en, this message translates to:
+  /// **'What can help'**
+  String get tdStMen2T;
+
+  /// No description provided for @tdStMen2B.
+  ///
+  /// In en, this message translates to:
+  /// **'Warmth on your belly, gentle movement, enough water and iron-rich food like lentils or spinach.'**
+  String get tdStMen2B;
+
+  /// No description provided for @tdStMen3T.
+  ///
+  /// In en, this message translates to:
+  /// **'When to see a doctor'**
+  String get tdStMen3T;
+
+  /// No description provided for @tdStMen3B.
+  ///
+  /// In en, this message translates to:
+  /// **'If you soak a pad or tampon every hour for several hours, have severe pain, or feel faint, talk to a doctor.'**
+  String get tdStMen3B;
+
+  /// No description provided for @tdStFol1T.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy coming back'**
+  String get tdStFol1T;
+
+  /// No description provided for @tdStFol1B.
+  ///
+  /// In en, this message translates to:
+  /// **'Estrogen rises after your period. Many people feel lighter, more focused and more social.'**
+  String get tdStFol1B;
+
+  /// No description provided for @tdStFol2T.
+  ///
+  /// In en, this message translates to:
+  /// **'Skin and mood'**
+  String get tdStFol2T;
+
+  /// No description provided for @tdStFol2B.
+  ///
+  /// In en, this message translates to:
+  /// **'Skin often looks clearer and mood feels steadier in this phase.'**
+  String get tdStFol2B;
+
+  /// No description provided for @tdStFol3T.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the most of it'**
+  String get tdStFol3T;
+
+  /// No description provided for @tdStFol3B.
+  ///
+  /// In en, this message translates to:
+  /// **'A good time to start a new habit or a harder workout, if you feel like it.'**
+  String get tdStFol3B;
+
+  /// No description provided for @tdStFer1T.
+  ///
+  /// In en, this message translates to:
+  /// **'Your fertile days'**
+  String get tdStFer1T;
+
+  /// No description provided for @tdStFer1B.
+  ///
+  /// In en, this message translates to:
+  /// **'Discharge may become clearer and more slippery, and desire may rise.'**
+  String get tdStFer1B;
+
+  /// No description provided for @tdStFer2T.
+  ///
+  /// In en, this message translates to:
+  /// **'Small signs'**
+  String get tdStFer2T;
+
+  /// No description provided for @tdStFer2B.
+  ///
+  /// In en, this message translates to:
+  /// **'Some feel mild bloating, breast tenderness or a short twinge on one side of the lower belly.'**
+  String get tdStFer2B;
+
+  /// No description provided for @tdStOvu1T.
+  ///
+  /// In en, this message translates to:
+  /// **'Around ovulation'**
+  String get tdStOvu1T;
+
+  /// No description provided for @tdStOvu1B.
+  ///
+  /// In en, this message translates to:
+  /// **'An egg is released. Some feel a short twinge on one side of the lower belly.'**
+  String get tdStOvu1B;
+
+  /// No description provided for @tdStOvu2T.
+  ///
+  /// In en, this message translates to:
+  /// **'Body signs'**
+  String get tdStOvu2T;
+
+  /// No description provided for @tdStOvu2B.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear, stretchy discharge is common, and body temperature rises slightly afterwards.'**
+  String get tdStOvu2B;
+
+  /// No description provided for @tdStLut1T.
+  ///
+  /// In en, this message translates to:
+  /// **'Before your period'**
+  String get tdStLut1T;
+
+  /// No description provided for @tdStLut1B.
+  ///
+  /// In en, this message translates to:
+  /// **'Progesterone rises, then both hormones drop. Bloating, cravings, tender breasts and mood changes are common.'**
+  String get tdStLut1B;
+
+  /// No description provided for @tdStLut2T.
+  ///
+  /// In en, this message translates to:
+  /// **'What can help'**
+  String get tdStLut2T;
+
+  /// No description provided for @tdStLut2B.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular meals, less salt and caffeine, good sleep and gentle movement can ease PMS.'**
+  String get tdStLut2B;
+
+  /// No description provided for @tdStLut3T.
+  ///
+  /// In en, this message translates to:
+  /// **'When to see a doctor'**
+  String get tdStLut3T;
+
+  /// No description provided for @tdStLut3B.
+  ///
+  /// In en, this message translates to:
+  /// **'If mood changes are very strong or get in the way of daily life, talk to a doctor. Help exists.'**
+  String get tdStLut3B;
+
+  /// No description provided for @tdStoryClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get tdStoryClose;
+
+  /// No description provided for @tdStoryNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get tdStoryNext;
+
+  /// No description provided for @tdStoryPrev.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get tdStoryPrev;
+
+  /// No description provided for @tdStoryAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask LUMA about it'**
+  String get tdStoryAsk;
+
+  /// No description provided for @tdMyCycles.
+  ///
+  /// In en, this message translates to:
+  /// **'My cycles'**
+  String get tdMyCycles;
+
+  /// No description provided for @tdPrevCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous cycle length'**
+  String get tdPrevCycle;
+
+  /// No description provided for @tdPrevPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous period length'**
+  String get tdPrevPeriod;
+
+  /// No description provided for @tdNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get tdNormal;
+
+  /// No description provided for @tdOutside.
+  ///
+  /// In en, this message translates to:
+  /// **'Outside the usual range'**
+  String get tdOutside;
+
+  /// No description provided for @tdRangesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual ranges: cycle 21–35 days, period 2–7 days. Education only, not a diagnosis.'**
+  String get tdRangesNote;
+
+  /// No description provided for @tdCyclesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Log two periods to see your cycle length here.'**
+  String get tdCyclesEmpty;
+
+  /// No description provided for @tdLogPast.
+  ///
+  /// In en, this message translates to:
+  /// **'Log past periods'**
+  String get tdLogPast;
+
+  /// No description provided for @tdAskSymptom.
+  ///
+  /// In en, this message translates to:
+  /// **'{symptom} today? Ask LUMA why'**
+  String tdAskSymptom(String symptom);
+
+  /// No description provided for @tdAskSymptomQ.
+  ///
+  /// In en, this message translates to:
+  /// **'I logged {symptom} today. Why might that be, and what can help?'**
+  String tdAskSymptomQ(String symptom);
+
+  /// No description provided for @tdAskPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} of your period? Ask LUMA what helps'**
+  String tdAskPeriod(int day);
+
+  /// No description provided for @tdStoryOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Story {index} of {total}'**
+  String tdStoryOf(int index, int total);
 }
 
 class _AppLocalizationsDelegate

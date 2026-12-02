@@ -2531,4 +2531,196 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get msgGuidesSub =>
       'Lies über deinen Kalender, Bewegung und Mahlzeiten.';
+
+  @override
+  String get tdAskDefault => 'Warum fühlst du dich heute so? Frag LUMA';
+
+  @override
+  String get tdAskPeriodQ =>
+      'Was hilft mir, mich während meiner Periode besser zu fühlen?';
+
+  @override
+  String get tdLogSymptoms => 'Symptome eintragen';
+
+  @override
+  String get tdLoggedToday => 'Heute eingetragen';
+
+  @override
+  String get tdSymptomsToExpect => 'Mögliche Symptome';
+
+  @override
+  String get tdChanceTitle => 'Schwangerschaftschance heute';
+
+  @override
+  String get tdChanceLow => 'Niedrig';
+
+  @override
+  String get tdChanceMedium => 'Mittel';
+
+  @override
+  String get tdChanceHigh => 'Hoch';
+
+  @override
+  String get tdChanceLowBody =>
+      'Du bist außerhalb deines geschätzten fruchtbaren Fensters. Die Chance ist geringer, aber nie null.';
+
+  @override
+  String get tdChanceHighBody =>
+      'Du bist in deinem geschätzten fruchtbaren Fenster. Spermien leben bis zu 5 Tage, die Eizelle etwa 1 Tag nach dem Eisprung.';
+
+  @override
+  String get tdStEstimateT => 'Nur eine Schätzung';
+
+  @override
+  String get tdStEstimateB =>
+      'Diese Tage werden aus deinen Einträgen geschätzt und können falsch sein. LUMA ist kein Verhütungsmittel.';
+
+  @override
+  String get tdStMen1T => 'Während deiner Periode';
+
+  @override
+  String get tdStMen1B =>
+      'Krämpfe, wenig Energie und Rückenschmerzen sind in den ersten Tagen häufig, während die Gebärmutter ihre Schleimhaut abstößt.';
+
+  @override
+  String get tdStMen2T => 'Was helfen kann';
+
+  @override
+  String get tdStMen2B =>
+      'Wärme auf dem Bauch, sanfte Bewegung, genug Wasser und eisenreiche Kost wie Linsen oder Spinat.';
+
+  @override
+  String get tdStMen3T => 'Wann zum Arzt';
+
+  @override
+  String get tdStMen3B =>
+      'Wenn du mehrere Stunden lang jede Stunde eine Binde oder einen Tampon durchnässt, starke Schmerzen hast oder dich schwach fühlst, sprich mit einer Ärztin oder einem Arzt.';
+
+  @override
+  String get tdStFol1T => 'Die Energie kommt zurück';
+
+  @override
+  String get tdStFol1B =>
+      'Nach der Periode steigt das Östrogen. Viele fühlen sich leichter, konzentrierter und geselliger.';
+
+  @override
+  String get tdStFol2T => 'Haut und Stimmung';
+
+  @override
+  String get tdStFol2B =>
+      'In dieser Phase wirkt die Haut oft klarer und die Stimmung stabiler.';
+
+  @override
+  String get tdStFol3T => 'Nutze die Zeit';
+
+  @override
+  String get tdStFol3B =>
+      'Eine gute Zeit für eine neue Gewohnheit oder ein intensiveres Training, wenn dir danach ist.';
+
+  @override
+  String get tdStFer1T => 'Deine fruchtbaren Tage';
+
+  @override
+  String get tdStFer1B =>
+      'Der Ausfluss kann klarer und glitschiger werden, und die Lust kann steigen.';
+
+  @override
+  String get tdStFer2T => 'Kleine Zeichen';
+
+  @override
+  String get tdStFer2B =>
+      'Manche spüren leichte Blähungen, empfindliche Brüste oder ein kurzes Ziehen auf einer Seite des Unterbauchs.';
+
+  @override
+  String get tdStOvu1T => 'Rund um den Eisprung';
+
+  @override
+  String get tdStOvu1B =>
+      'Eine Eizelle wird freigesetzt. Manche spüren ein kurzes Ziehen auf einer Seite des Unterbauchs.';
+
+  @override
+  String get tdStOvu2T => 'Zeichen des Körpers';
+
+  @override
+  String get tdStOvu2B =>
+      'Klarer, dehnbarer Ausfluss ist häufig, danach steigt die Körpertemperatur leicht an.';
+
+  @override
+  String get tdStLut1T => 'Vor deiner Periode';
+
+  @override
+  String get tdStLut1B =>
+      'Progesteron steigt, dann fallen beide Hormone. Blähungen, Heißhunger, empfindliche Brüste und Stimmungsschwankungen sind häufig.';
+
+  @override
+  String get tdStLut2T => 'Was helfen kann';
+
+  @override
+  String get tdStLut2B =>
+      'Regelmäßige Mahlzeiten, weniger Salz und Koffein, guter Schlaf und sanfte Bewegung können PMS lindern.';
+
+  @override
+  String get tdStLut3T => 'Wann zum Arzt';
+
+  @override
+  String get tdStLut3B =>
+      'Wenn Stimmungsschwankungen sehr stark sind oder deinen Alltag stören, sprich mit einer Ärztin oder einem Arzt. Es gibt Hilfe.';
+
+  @override
+  String get tdStoryClose => 'Schließen';
+
+  @override
+  String get tdStoryNext => 'Weiter';
+
+  @override
+  String get tdStoryPrev => 'Zurück';
+
+  @override
+  String get tdStoryAsk => 'LUMA dazu fragen';
+
+  @override
+  String get tdMyCycles => 'Meine Zyklen';
+
+  @override
+  String get tdPrevCycle => 'Länge des letzten Zyklus';
+
+  @override
+  String get tdPrevPeriod => 'Länge der letzten Periode';
+
+  @override
+  String get tdNormal => 'Normal';
+
+  @override
+  String get tdOutside => 'Außerhalb des üblichen Bereichs';
+
+  @override
+  String get tdRangesNote =>
+      'Übliche Bereiche: Zyklus 21–35 Tage, Periode 2–7 Tage. Nur Information, keine Diagnose.';
+
+  @override
+  String get tdCyclesEmpty =>
+      'Trage zwei Perioden ein, um hier deine Zykluslänge zu sehen.';
+
+  @override
+  String get tdLogPast => 'Frühere Perioden eintragen';
+
+  @override
+  String tdAskSymptom(String symptom) {
+    return '$symptom heute? Frag LUMA, warum';
+  }
+
+  @override
+  String tdAskSymptomQ(String symptom) {
+    return 'Ich habe heute $symptom eingetragen. Woran kann das liegen und was hilft?';
+  }
+
+  @override
+  String tdAskPeriod(int day) {
+    return 'Tag $day deiner Periode? Frag LUMA, was hilft';
+  }
+
+  @override
+  String tdStoryOf(int index, int total) {
+    return 'Story $index von $total';
+  }
 }

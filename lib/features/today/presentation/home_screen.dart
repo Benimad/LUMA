@@ -12,7 +12,10 @@ import 'package:cycle_app/features/today/presentation/widgets/next_period_card.d
 import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/core/theme/phase_copy.dart';
 import 'package:cycle_app/core/widgets/luma_widgets.dart';
+import 'package:cycle_app/features/today/presentation/widgets/ask_bubble.dart';
+import 'package:cycle_app/features/today/presentation/widgets/daily_insights.dart';
 import 'package:cycle_app/features/today/presentation/widgets/daily_plan.dart';
+import 'package:cycle_app/features/today/presentation/widgets/my_cycles_card.dart';
 import 'package:cycle_app/features/today/presentation/widgets/pregnancy_overview.dart';
 import 'package:cycle_app/features/day_log/presentation/day_sheet.dart';
 import 'package:cycle_app/features/settings/presentation/settings_screen.dart';
@@ -164,6 +167,12 @@ class HomeScreen extends StatelessWidget {
               ],
               const SizedBox(height: AppSpacing.xl),
             ],
+            TodayAskBubble(
+              state: state,
+              today: today,
+              periodDay: onPeriod ? cd : null,
+            ),
+            const SizedBox(height: AppSpacing.xl),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -199,45 +208,12 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: AppSpacing.xl),
             Text(l.todayDailyInsights, style: AppText.titleSmall),
             const SizedBox(height: 10),
-            SizedBox(
-              height: 132,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                clipBehavior: Clip.none,
-                children: [
-                  for (final card in [
-                    (
-                      l.todayDailyGuides,
-                      PhosphorIconsDuotone.bookOpen,
-                      AppColors.peach,
-                      onOpenAdvice,
-                    ),
-                    (
-                      l.todayJournal,
-                      PhosphorIconsDuotone.notebook,
-                      AppColors.phaseFertile,
-                      onOpenCalendar,
-                    ),
-                    (
-                      l.todayPatterns,
-                      PhosphorIconsDuotone.chartLineUp,
-                      AppColors.phaseFollicular,
-                      onOpenInsights,
-                    ),
-                  ])
-                    Padding(
-                      padding: const EdgeInsetsDirectional.only(
-                        end: AppSpacing.md,
-                      ),
-                      child: _InsightCard(
-                        label: card.$1,
-                        icon: card.$2,
-                        tint: card.$3,
-                        onTap: card.$4,
-                      ),
-                    ),
-                ],
-              ),
+            DailyInsights(
+              state: state,
+              today: today,
+              phase: phase,
+              onOpenAdvice: onOpenAdvice,
+              onOpenInsights: onOpenInsights,
             ),
             const SizedBox(height: AppSpacing.xl),
             if (window != null) ...[
@@ -290,6 +266,14 @@ class HomeScreen extends StatelessWidget {
             if (state.goal != 'Follow my pregnancy' && ovulation != null) ...[
               const SizedBox(height: AppSpacing.lg),
               _EstimateCard(ovulation: ovulation),
+            ],
+            if (state.goal != 'Follow my pregnancy') ...[
+              const SizedBox(height: AppSpacing.lg),
+              MyCyclesCard(
+                state: state,
+                onSeeAll: onOpenInsights,
+                onLogPast: onOpenCalendar,
+              ),
             ],
             const SizedBox(height: AppSpacing.lg),
             _LinkRow(label: l.todayCycleHistory, onTap: onOpenInsights),
@@ -364,72 +348,6 @@ class _Shortcut extends StatelessWidget {
       ),
     ),
   );
-}
-
-class _InsightCard extends StatelessWidget {
-  const _InsightCard({
-    required this.label,
-    required this.icon,
-    required this.tint,
-    required this.onTap,
-  });
-
-  final String label;
-  final IconData icon;
-  final Color tint;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return LumaPressable(
-      onPressed: onTap,
-      child: Container(
-        width: 136,
-        padding: const EdgeInsets.all(14),
-        decoration: const ShapeDecoration(
-          color: AppColors.surface,
-          shape: RoundedSuperellipseBorder(
-            borderRadius: BorderRadius.all(Radius.circular(22)),
-            side: BorderSide(color: AppColors.hairline),
-          ),
-          shadows: [
-            BoxShadow(
-              color: Color(0x0F2E2530),
-              blurRadius: 16,
-              offset: Offset(0, 6),
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                LumaIconBadge(icon: icon, tint: tint, size: 44, square: true),
-                const Spacer(),
-                const Icon(
-                  PhosphorIconsRegular.arrowUpRight,
-                  size: 18,
-                  color: AppColors.plumSoft,
-                ),
-              ],
-            ),
-            Expanded(
-              child: Align(
-                alignment: AlignmentDirectional.bottomStart,
-                child: Text(
-                  label,
-                  style: AppText.label,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }
 
 class _RingCenter extends StatelessWidget {

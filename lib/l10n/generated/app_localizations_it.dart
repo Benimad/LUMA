@@ -2537,4 +2537,196 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get msgGuidesSub =>
       'Leggi del tuo calendario, del movimento e dei pasti.';
+
+  @override
+  String get tdAskDefault => 'Perché ti senti così oggi? Chiedi a LUMA';
+
+  @override
+  String get tdAskPeriodQ =>
+      'Cosa può aiutarmi a stare meglio durante il ciclo?';
+
+  @override
+  String get tdLogSymptoms => 'Registra i sintomi';
+
+  @override
+  String get tdLoggedToday => 'Registrato oggi';
+
+  @override
+  String get tdSymptomsToExpect => 'Sintomi possibili';
+
+  @override
+  String get tdChanceTitle => 'Probabilità di gravidanza oggi';
+
+  @override
+  String get tdChanceLow => 'Bassa';
+
+  @override
+  String get tdChanceMedium => 'Media';
+
+  @override
+  String get tdChanceHigh => 'Alta';
+
+  @override
+  String get tdChanceLowBody =>
+      'Sei fuori dalla tua finestra fertile stimata. La probabilità è più bassa, ma mai zero.';
+
+  @override
+  String get tdChanceHighBody =>
+      'Sei nella tua finestra fertile stimata. Gli spermatozoi vivono fino a 5 giorni, l’ovulo circa 1 giorno dopo l’ovulazione.';
+
+  @override
+  String get tdStEstimateT => 'Solo una stima';
+
+  @override
+  String get tdStEstimateB =>
+      'Questi giorni sono stimati dai tuoi dati e possono essere sbagliati. LUMA non è un metodo contraccettivo.';
+
+  @override
+  String get tdStMen1T => 'Durante il ciclo';
+
+  @override
+  String get tdStMen1B =>
+      'Crampi, poca energia e mal di schiena sono comuni nei primi giorni, mentre l’utero elimina il suo rivestimento.';
+
+  @override
+  String get tdStMen2T => 'Cosa può aiutare';
+
+  @override
+  String get tdStMen2B =>
+      'Calore sulla pancia, movimento dolce, acqua a sufficienza e cibi ricchi di ferro come lenticchie o spinaci.';
+
+  @override
+  String get tdStMen3T => 'Quando andare dal medico';
+
+  @override
+  String get tdStMen3B =>
+      'Se impregni un assorbente o un tampone ogni ora per diverse ore, hai un dolore forte o ti senti svenire, parla con un medico.';
+
+  @override
+  String get tdStFol1T => 'Torna l’energia';
+
+  @override
+  String get tdStFol1B =>
+      'Dopo il ciclo gli estrogeni aumentano. Molte persone si sentono più leggere, concentrate e socievoli.';
+
+  @override
+  String get tdStFol2T => 'Pelle e umore';
+
+  @override
+  String get tdStFol2B =>
+      'In questa fase la pelle appare spesso più luminosa e l’umore più stabile.';
+
+  @override
+  String get tdStFol3T => 'Approfittane';
+
+  @override
+  String get tdStFol3B =>
+      'Un buon momento per iniziare una nuova abitudine o un allenamento più intenso, se ti va.';
+
+  @override
+  String get tdStFer1T => 'I tuoi giorni fertili';
+
+  @override
+  String get tdStFer1B =>
+      'Le perdite possono diventare più chiare e scivolose, e il desiderio può aumentare.';
+
+  @override
+  String get tdStFer2T => 'Piccoli segnali';
+
+  @override
+  String get tdStFer2B =>
+      'Alcune avvertono un leggero gonfiore, seno sensibile o una breve fitta su un lato del basso ventre.';
+
+  @override
+  String get tdStOvu1T => 'Intorno all’ovulazione';
+
+  @override
+  String get tdStOvu1B =>
+      'Viene rilasciato un ovulo. Alcune sentono una breve fitta su un lato del basso ventre.';
+
+  @override
+  String get tdStOvu2T => 'Segnali del corpo';
+
+  @override
+  String get tdStOvu2B =>
+      'Sono comuni perdite chiare ed elastiche, e dopo la temperatura corporea sale un po’.';
+
+  @override
+  String get tdStLut1T => 'Prima del ciclo';
+
+  @override
+  String get tdStLut1B =>
+      'Il progesterone sale, poi entrambi gli ormoni calano. Gonfiore, voglie, seno sensibile e sbalzi d’umore sono comuni.';
+
+  @override
+  String get tdStLut2T => 'Cosa può aiutare';
+
+  @override
+  String get tdStLut2B =>
+      'Pasti regolari, meno sale e caffeina, un buon sonno e movimento dolce possono alleviare la sindrome premestruale.';
+
+  @override
+  String get tdStLut3T => 'Quando andare dal medico';
+
+  @override
+  String get tdStLut3B =>
+      'Se gli sbalzi d’umore sono molto forti o ostacolano la vita quotidiana, parla con un medico. Esiste un aiuto.';
+
+  @override
+  String get tdStoryClose => 'Chiudi';
+
+  @override
+  String get tdStoryNext => 'Avanti';
+
+  @override
+  String get tdStoryPrev => 'Indietro';
+
+  @override
+  String get tdStoryAsk => 'Chiedi a LUMA';
+
+  @override
+  String get tdMyCycles => 'I miei cicli';
+
+  @override
+  String get tdPrevCycle => 'Durata del ciclo precedente';
+
+  @override
+  String get tdPrevPeriod => 'Durata del ciclo mestruale precedente';
+
+  @override
+  String get tdNormal => 'Normale';
+
+  @override
+  String get tdOutside => 'Fuori dall’intervallo abituale';
+
+  @override
+  String get tdRangesNote =>
+      'Intervalli abituali: ciclo di 21–35 giorni, mestruazioni di 2–7 giorni. Solo informazione, non una diagnosi.';
+
+  @override
+  String get tdCyclesEmpty =>
+      'Registra due cicli per vedere qui la durata del tuo ciclo.';
+
+  @override
+  String get tdLogPast => 'Registra cicli passati';
+
+  @override
+  String tdAskSymptom(String symptom) {
+    return '$symptom oggi? Chiedi a LUMA perché';
+  }
+
+  @override
+  String tdAskSymptomQ(String symptom) {
+    return 'Oggi ho registrato: $symptom. Perché può succedere e cosa può aiutare?';
+  }
+
+  @override
+  String tdAskPeriod(int day) {
+    return 'Giorno $day del ciclo? Chiedi a LUMA cosa aiuta';
+  }
+
+  @override
+  String tdStoryOf(int index, int total) {
+    return 'Storia $index di $total';
+  }
 }

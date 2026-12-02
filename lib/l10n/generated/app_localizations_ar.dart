@@ -2616,4 +2616,194 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get msgGuidesSub => 'اقرئي عن تقويمك والحركة والوجبات.';
+
+  @override
+  String get tdAskDefault => 'لماذا تشعرين هكذا اليوم؟ اسألي LUMA';
+
+  @override
+  String get tdAskPeriodQ => 'ما الذي يساعدني على الشعور بتحسّن خلال الدورة؟';
+
+  @override
+  String get tdLogSymptoms => 'سجّلي أعراضك';
+
+  @override
+  String get tdLoggedToday => 'سُجّل اليوم';
+
+  @override
+  String get tdSymptomsToExpect => 'أعراض قد تظهر';
+
+  @override
+  String get tdChanceTitle => 'احتمال الحمل اليوم';
+
+  @override
+  String get tdChanceLow => 'منخفض';
+
+  @override
+  String get tdChanceMedium => 'متوسط';
+
+  @override
+  String get tdChanceHigh => 'مرتفع';
+
+  @override
+  String get tdChanceLowBody =>
+      'أنتِ خارج نافذة الخصوبة المقدّرة. الاحتمال أقل، لكنه ليس صفراً أبداً.';
+
+  @override
+  String get tdChanceHighBody =>
+      'أنتِ داخل نافذة الخصوبة المقدّرة. تعيش الحيوانات المنوية حتى 5 أيام، والبويضة نحو يوم واحد بعد الإباضة.';
+
+  @override
+  String get tdStEstimateT => 'مجرد تقدير';
+
+  @override
+  String get tdStEstimateB =>
+      'تُقدَّر هذه الأيام من تسجيلاتك وقد تكون خاطئة. LUMA ليس وسيلة لمنع الحمل.';
+
+  @override
+  String get tdStMen1T => 'خلال الدورة';
+
+  @override
+  String get tdStMen1B =>
+      'التقلّصات وانخفاض الطاقة وألم أسفل الظهر شائعة في الأيام الأولى، حين يتخلّص الرحم من بطانته.';
+
+  @override
+  String get tdStMen2T => 'ما قد يساعد';
+
+  @override
+  String get tdStMen2B =>
+      'الدفء على البطن، والحركة الخفيفة، وشرب ما يكفي من الماء، وأطعمة غنية بالحديد مثل العدس أو السبانخ.';
+
+  @override
+  String get tdStMen3T => 'متى تستشيرين الطبيب';
+
+  @override
+  String get tdStMen3B =>
+      'إذا امتلأت الفوطة أو السدادة كل ساعة لعدة ساعات، أو شعرتِ بألم شديد أو دوار، فاستشيري طبيباً.';
+
+  @override
+  String get tdStFol1T => 'الطاقة تعود';
+
+  @override
+  String get tdStFol1B =>
+      'يرتفع الإستروجين بعد الدورة. تشعر كثيرات بخفّة أكبر وتركيز أفضل ورغبة في التواصل.';
+
+  @override
+  String get tdStFol2T => 'البشرة والمزاج';
+
+  @override
+  String get tdStFol2B =>
+      'غالباً ما تبدو البشرة أنقى ويكون المزاج أكثر استقراراً في هذه المرحلة.';
+
+  @override
+  String get tdStFol3T => 'استفيدي من ذلك';
+
+  @override
+  String get tdStFol3B =>
+      'وقت مناسب لبدء عادة جديدة أو تمرين أقوى، إن رغبتِ في ذلك.';
+
+  @override
+  String get tdStFer1T => 'أيام خصوبتك';
+
+  @override
+  String get tdStFer1B =>
+      'قد تصبح الإفرازات أكثر شفافية وانزلاقاً، وقد تزداد الرغبة.';
+
+  @override
+  String get tdStFer2T => 'علامات صغيرة';
+
+  @override
+  String get tdStFer2B =>
+      'تشعر بعضهن بانتفاخ خفيف أو حساسية في الثدي أو وخزة قصيرة في جانب واحد أسفل البطن.';
+
+  @override
+  String get tdStOvu1T => 'حول الإباضة';
+
+  @override
+  String get tdStOvu1B =>
+      'تتحرّر بويضة. تشعر بعضهن بوخزة قصيرة في جانب واحد أسفل البطن.';
+
+  @override
+  String get tdStOvu2T => 'علامات الجسم';
+
+  @override
+  String get tdStOvu2B =>
+      'الإفرازات الشفافة المطاطية شائعة، وترتفع حرارة الجسم قليلاً بعدها.';
+
+  @override
+  String get tdStLut1T => 'قبل الدورة';
+
+  @override
+  String get tdStLut1B =>
+      'يرتفع البروجسترون ثم ينخفض الهرمونان معاً. الانتفاخ والرغبة في الأكل وحساسية الثدي وتقلّب المزاج أمور شائعة.';
+
+  @override
+  String get tdStLut2T => 'ما قد يساعد';
+
+  @override
+  String get tdStLut2B =>
+      'الوجبات المنتظمة، والتقليل من الملح والكافيين، والنوم الجيد، والحركة الخفيفة قد تخفّف متلازمة ما قبل الدورة.';
+
+  @override
+  String get tdStLut3T => 'متى تستشيرين الطبيب';
+
+  @override
+  String get tdStLut3B =>
+      'إذا كانت تقلّبات المزاج قوية جداً أو تعيق حياتك اليومية، فتحدّثي مع طبيب. المساعدة متاحة.';
+
+  @override
+  String get tdStoryClose => 'إغلاق';
+
+  @override
+  String get tdStoryNext => 'التالي';
+
+  @override
+  String get tdStoryPrev => 'السابق';
+
+  @override
+  String get tdStoryAsk => 'اسألي LUMA عن ذلك';
+
+  @override
+  String get tdMyCycles => 'دوراتي';
+
+  @override
+  String get tdPrevCycle => 'طول الدورة السابقة';
+
+  @override
+  String get tdPrevPeriod => 'مدة الحيض السابق';
+
+  @override
+  String get tdNormal => 'طبيعي';
+
+  @override
+  String get tdOutside => 'خارج النطاق المعتاد';
+
+  @override
+  String get tdRangesNote =>
+      'النطاقات المعتادة: الدورة 21–35 يوماً، والحيض 2–7 أيام. للتثقيف فقط، وليس تشخيصاً.';
+
+  @override
+  String get tdCyclesEmpty => 'سجّلي دورتين لرؤية طول دورتك هنا.';
+
+  @override
+  String get tdLogPast => 'سجّلي دورات سابقة';
+
+  @override
+  String tdAskSymptom(String symptom) {
+    return '$symptom اليوم؟ اسألي LUMA عن السبب';
+  }
+
+  @override
+  String tdAskSymptomQ(String symptom) {
+    return 'سجّلتُ اليوم: $symptom. ما السبب المحتمل، وما الذي قد يساعد؟';
+  }
+
+  @override
+  String tdAskPeriod(int day) {
+    return 'اليوم $day من دورتك؟ اسألي LUMA عمّا يساعد';
+  }
+
+  @override
+  String tdStoryOf(int index, int total) {
+    return 'القصة $index من $total';
+  }
 }

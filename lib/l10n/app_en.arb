@@ -1276,5 +1276,91 @@
   "msgCalendar": "Your cycle calendar",
   "msgCalendarSub": "Browse previous days and edit an entry.",
   "msgGuides": "Guides for your day",
-  "msgGuidesSub": "Read about your calendar, movement and meals."
+  "msgGuidesSub": "Read about your calendar, movement and meals.",
+  "tdAskDefault": "Why do you feel like this today? Ask LUMA",
+  "tdAskPeriodQ": "What can help me feel better during my period?",
+  "tdLogSymptoms": "Log your symptoms",
+  "tdLoggedToday": "Logged today",
+  "tdSymptomsToExpect": "Symptoms to expect",
+  "tdChanceTitle": "Chance of pregnancy today",
+  "tdChanceLow": "Low",
+  "tdChanceMedium": "Medium",
+  "tdChanceHigh": "High",
+  "tdChanceLowBody": "You are outside your estimated fertile window. The chance is lower, but never zero.",
+  "tdChanceHighBody": "You are in your estimated fertile window. Sperm can live up to 5 days, and the egg about 1 day after ovulation.",
+  "tdStEstimateT": "Only an estimate",
+  "tdStEstimateB": "These days are estimated from your own logs and can be wrong. LUMA is not a form of contraception.",
+  "tdStMen1T": "During your period",
+  "tdStMen1B": "Cramps, low energy and lower back pain are common in the first days, as the uterus sheds its lining.",
+  "tdStMen2T": "What can help",
+  "tdStMen2B": "Warmth on your belly, gentle movement, enough water and iron-rich food like lentils or spinach.",
+  "tdStMen3T": "When to see a doctor",
+  "tdStMen3B": "If you soak a pad or tampon every hour for several hours, have severe pain, or feel faint, talk to a doctor.",
+  "tdStFol1T": "Energy coming back",
+  "tdStFol1B": "Estrogen rises after your period. Many people feel lighter, more focused and more social.",
+  "tdStFol2T": "Skin and mood",
+  "tdStFol2B": "Skin often looks clearer and mood feels steadier in this phase.",
+  "tdStFol3T": "Make the most of it",
+  "tdStFol3B": "A good time to start a new habit or a harder workout, if you feel like it.",
+  "tdStFer1T": "Your fertile days",
+  "tdStFer1B": "Discharge may become clearer and more slippery, and desire may rise.",
+  "tdStFer2T": "Small signs",
+  "tdStFer2B": "Some feel mild bloating, breast tenderness or a short twinge on one side of the lower belly.",
+  "tdStOvu1T": "Around ovulation",
+  "tdStOvu1B": "An egg is released. Some feel a short twinge on one side of the lower belly.",
+  "tdStOvu2T": "Body signs",
+  "tdStOvu2B": "Clear, stretchy discharge is common, and body temperature rises slightly afterwards.",
+  "tdStLut1T": "Before your period",
+  "tdStLut1B": "Progesterone rises, then both hormones drop. Bloating, cravings, tender breasts and mood changes are common.",
+  "tdStLut2T": "What can help",
+  "tdStLut2B": "Regular meals, less salt and caffeine, good sleep and gentle movement can ease PMS.",
+  "tdStLut3T": "When to see a doctor",
+  "tdStLut3B": "If mood changes are very strong or get in the way of daily life, talk to a doctor. Help exists.",
+  "tdStoryClose": "Close",
+  "tdStoryNext": "Next",
+  "tdStoryPrev": "Previous",
+  "tdStoryAsk": "Ask LUMA about it",
+  "tdMyCycles": "My cycles",
+  "tdPrevCycle": "Previous cycle length",
+  "tdPrevPeriod": "Previous period length",
+  "tdNormal": "Normal",
+  "tdOutside": "Outside the usual range",
+  "tdRangesNote": "Usual ranges: cycle 21–35 days, period 2–7 days. Education only, not a diagnosis.",
+  "tdCyclesEmpty": "Log two periods to see your cycle length here.",
+  "tdLogPast": "Log past periods",
+  "tdAskSymptom": "{symptom} today? Ask LUMA why",
+  "@tdAskSymptom": {
+    "placeholders": {
+      "symptom": {
+        "type": "String"
+      }
+    }
+  },
+  "tdAskSymptomQ": "I logged {symptom} today. Why might that be, and what can help?",
+  "@tdAskSymptomQ": {
+    "placeholders": {
+      "symptom": {
+        "type": "String"
+      }
+    }
+  },
+  "tdAskPeriod": "Day {day} of your period? Ask LUMA what helps",
+  "@tdAskPeriod": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "tdStoryOf": "Story {index} of {total}",
+  "@tdStoryOf": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

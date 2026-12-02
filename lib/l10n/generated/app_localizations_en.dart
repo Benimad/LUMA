@@ -2492,4 +2492,194 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get msgGuidesSub => 'Read about your calendar, movement and meals.';
+
+  @override
+  String get tdAskDefault => 'Why do you feel like this today? Ask LUMA';
+
+  @override
+  String get tdAskPeriodQ => 'What can help me feel better during my period?';
+
+  @override
+  String get tdLogSymptoms => 'Log your symptoms';
+
+  @override
+  String get tdLoggedToday => 'Logged today';
+
+  @override
+  String get tdSymptomsToExpect => 'Symptoms to expect';
+
+  @override
+  String get tdChanceTitle => 'Chance of pregnancy today';
+
+  @override
+  String get tdChanceLow => 'Low';
+
+  @override
+  String get tdChanceMedium => 'Medium';
+
+  @override
+  String get tdChanceHigh => 'High';
+
+  @override
+  String get tdChanceLowBody =>
+      'You are outside your estimated fertile window. The chance is lower, but never zero.';
+
+  @override
+  String get tdChanceHighBody =>
+      'You are in your estimated fertile window. Sperm can live up to 5 days, and the egg about 1 day after ovulation.';
+
+  @override
+  String get tdStEstimateT => 'Only an estimate';
+
+  @override
+  String get tdStEstimateB =>
+      'These days are estimated from your own logs and can be wrong. LUMA is not a form of contraception.';
+
+  @override
+  String get tdStMen1T => 'During your period';
+
+  @override
+  String get tdStMen1B =>
+      'Cramps, low energy and lower back pain are common in the first days, as the uterus sheds its lining.';
+
+  @override
+  String get tdStMen2T => 'What can help';
+
+  @override
+  String get tdStMen2B =>
+      'Warmth on your belly, gentle movement, enough water and iron-rich food like lentils or spinach.';
+
+  @override
+  String get tdStMen3T => 'When to see a doctor';
+
+  @override
+  String get tdStMen3B =>
+      'If you soak a pad or tampon every hour for several hours, have severe pain, or feel faint, talk to a doctor.';
+
+  @override
+  String get tdStFol1T => 'Energy coming back';
+
+  @override
+  String get tdStFol1B =>
+      'Estrogen rises after your period. Many people feel lighter, more focused and more social.';
+
+  @override
+  String get tdStFol2T => 'Skin and mood';
+
+  @override
+  String get tdStFol2B =>
+      'Skin often looks clearer and mood feels steadier in this phase.';
+
+  @override
+  String get tdStFol3T => 'Make the most of it';
+
+  @override
+  String get tdStFol3B =>
+      'A good time to start a new habit or a harder workout, if you feel like it.';
+
+  @override
+  String get tdStFer1T => 'Your fertile days';
+
+  @override
+  String get tdStFer1B =>
+      'Discharge may become clearer and more slippery, and desire may rise.';
+
+  @override
+  String get tdStFer2T => 'Small signs';
+
+  @override
+  String get tdStFer2B =>
+      'Some feel mild bloating, breast tenderness or a short twinge on one side of the lower belly.';
+
+  @override
+  String get tdStOvu1T => 'Around ovulation';
+
+  @override
+  String get tdStOvu1B =>
+      'An egg is released. Some feel a short twinge on one side of the lower belly.';
+
+  @override
+  String get tdStOvu2T => 'Body signs';
+
+  @override
+  String get tdStOvu2B =>
+      'Clear, stretchy discharge is common, and body temperature rises slightly afterwards.';
+
+  @override
+  String get tdStLut1T => 'Before your period';
+
+  @override
+  String get tdStLut1B =>
+      'Progesterone rises, then both hormones drop. Bloating, cravings, tender breasts and mood changes are common.';
+
+  @override
+  String get tdStLut2T => 'What can help';
+
+  @override
+  String get tdStLut2B =>
+      'Regular meals, less salt and caffeine, good sleep and gentle movement can ease PMS.';
+
+  @override
+  String get tdStLut3T => 'When to see a doctor';
+
+  @override
+  String get tdStLut3B =>
+      'If mood changes are very strong or get in the way of daily life, talk to a doctor. Help exists.';
+
+  @override
+  String get tdStoryClose => 'Close';
+
+  @override
+  String get tdStoryNext => 'Next';
+
+  @override
+  String get tdStoryPrev => 'Previous';
+
+  @override
+  String get tdStoryAsk => 'Ask LUMA about it';
+
+  @override
+  String get tdMyCycles => 'My cycles';
+
+  @override
+  String get tdPrevCycle => 'Previous cycle length';
+
+  @override
+  String get tdPrevPeriod => 'Previous period length';
+
+  @override
+  String get tdNormal => 'Normal';
+
+  @override
+  String get tdOutside => 'Outside the usual range';
+
+  @override
+  String get tdRangesNote =>
+      'Usual ranges: cycle 21–35 days, period 2–7 days. Education only, not a diagnosis.';
+
+  @override
+  String get tdCyclesEmpty => 'Log two periods to see your cycle length here.';
+
+  @override
+  String get tdLogPast => 'Log past periods';
+
+  @override
+  String tdAskSymptom(String symptom) {
+    return '$symptom today? Ask LUMA why';
+  }
+
+  @override
+  String tdAskSymptomQ(String symptom) {
+    return 'I logged $symptom today. Why might that be, and what can help?';
+  }
+
+  @override
+  String tdAskPeriod(int day) {
+    return 'Day $day of your period? Ask LUMA what helps';
+  }
+
+  @override
+  String tdStoryOf(int index, int total) {
+    return 'Story $index of $total';
+  }
 }

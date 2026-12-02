@@ -2513,4 +2513,196 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get msgGuidesSub => 'Les om kalenderen, bevegelse og måltider.';
+
+  @override
+  String get tdAskDefault => 'Hvorfor føler du deg slik i dag? Spør LUMA';
+
+  @override
+  String get tdAskPeriodQ =>
+      'Hva kan hjelpe meg å føle meg bedre under mensen?';
+
+  @override
+  String get tdLogSymptoms => 'Registrer symptomer';
+
+  @override
+  String get tdLoggedToday => 'Registrert i dag';
+
+  @override
+  String get tdSymptomsToExpect => 'Symptomer du kan merke';
+
+  @override
+  String get tdChanceTitle => 'Sjanse for graviditet i dag';
+
+  @override
+  String get tdChanceLow => 'Lav';
+
+  @override
+  String get tdChanceMedium => 'Middels';
+
+  @override
+  String get tdChanceHigh => 'Høy';
+
+  @override
+  String get tdChanceLowBody =>
+      'Du er utenfor det beregnede fruktbare vinduet ditt. Sjansen er lavere, men aldri null.';
+
+  @override
+  String get tdChanceHighBody =>
+      'Du er i det beregnede fruktbare vinduet ditt. Sædceller kan leve opptil 5 dager, og egget omtrent 1 dag etter eggløsning.';
+
+  @override
+  String get tdStEstimateT => 'Bare et anslag';
+
+  @override
+  String get tdStEstimateB =>
+      'Disse dagene er beregnet ut fra registreringene dine og kan være feil. LUMA er ikke et prevensjonsmiddel.';
+
+  @override
+  String get tdStMen1T => 'Under mensen';
+
+  @override
+  String get tdStMen1B =>
+      'Kramper, lite energi og vondt i korsryggen er vanlig de første dagene, mens livmoren støter ut slimhinnen.';
+
+  @override
+  String get tdStMen2T => 'Dette kan hjelpe';
+
+  @override
+  String get tdStMen2B =>
+      'Varme på magen, rolig bevegelse, nok vann og jernrik mat som linser eller spinat.';
+
+  @override
+  String get tdStMen3T => 'Når du bør gå til lege';
+
+  @override
+  String get tdStMen3B =>
+      'Hvis du fyller et bind eller en tampong hver time i flere timer, har sterke smerter eller føler deg svimmel, snakk med en lege.';
+
+  @override
+  String get tdStFol1T => 'Energien kommer tilbake';
+
+  @override
+  String get tdStFol1B =>
+      'Østrogenet stiger etter mensen. Mange føler seg lettere, mer fokusert og mer sosial.';
+
+  @override
+  String get tdStFol2T => 'Hud og humør';
+
+  @override
+  String get tdStFol2B =>
+      'I denne fasen er huden ofte klarere og humøret jevnere.';
+
+  @override
+  String get tdStFol3T => 'Utnytt det';
+
+  @override
+  String get tdStFol3B =>
+      'En fin tid for en ny vane eller en tøffere økt, hvis du har lyst.';
+
+  @override
+  String get tdStFer1T => 'Dine fruktbare dager';
+
+  @override
+  String get tdStFer1B =>
+      'Utflod kan bli klarere og glattere, og lysten kan øke.';
+
+  @override
+  String get tdStFer2T => 'Små tegn';
+
+  @override
+  String get tdStFer2B =>
+      'Noen kjenner litt oppblåsthet, ømme bryster eller et kort stikk på den ene siden nederst i magen.';
+
+  @override
+  String get tdStOvu1T => 'Rundt eggløsning';
+
+  @override
+  String get tdStOvu1B =>
+      'Et egg slippes ut. Noen kjenner et kort stikk på den ene siden nederst i magen.';
+
+  @override
+  String get tdStOvu2T => 'Kroppens tegn';
+
+  @override
+  String get tdStOvu2B =>
+      'Klar, tøyelig utflod er vanlig, og kroppstemperaturen stiger litt etterpå.';
+
+  @override
+  String get tdStLut1T => 'Før mensen';
+
+  @override
+  String get tdStLut1B =>
+      'Progesteronet stiger, så faller begge hormonene. Oppblåsthet, søtsug, ømme bryster og humørsvingninger er vanlig.';
+
+  @override
+  String get tdStLut2T => 'Dette kan hjelpe';
+
+  @override
+  String get tdStLut2B =>
+      'Jevne måltider, mindre salt og koffein, god søvn og rolig bevegelse kan lindre PMS.';
+
+  @override
+  String get tdStLut3T => 'Når du bør gå til lege';
+
+  @override
+  String get tdStLut3B =>
+      'Hvis humørsvingningene er veldig sterke eller går ut over hverdagen, snakk med en lege. Det finnes hjelp.';
+
+  @override
+  String get tdStoryClose => 'Lukk';
+
+  @override
+  String get tdStoryNext => 'Neste';
+
+  @override
+  String get tdStoryPrev => 'Forrige';
+
+  @override
+  String get tdStoryAsk => 'Spør LUMA om dette';
+
+  @override
+  String get tdMyCycles => 'Syklusene mine';
+
+  @override
+  String get tdPrevCycle => 'Lengde på forrige syklus';
+
+  @override
+  String get tdPrevPeriod => 'Lengde på forrige mens';
+
+  @override
+  String get tdNormal => 'Normal';
+
+  @override
+  String get tdOutside => 'Utenfor vanlig område';
+
+  @override
+  String get tdRangesNote =>
+      'Vanlige områder: syklus 21–35 dager, mens 2–7 dager. Kun kunnskap, ikke en diagnose.';
+
+  @override
+  String get tdCyclesEmpty =>
+      'Registrer to menstruasjoner for å se sykluslengden her.';
+
+  @override
+  String get tdLogPast => 'Registrer tidligere mens';
+
+  @override
+  String tdAskSymptom(String symptom) {
+    return '$symptom i dag? Spør LUMA hvorfor';
+  }
+
+  @override
+  String tdAskSymptomQ(String symptom) {
+    return 'Jeg registrerte $symptom i dag. Hvorfor kan det være, og hva kan hjelpe?';
+  }
+
+  @override
+  String tdAskPeriod(int day) {
+    return 'Dag $day av mensen? Spør LUMA hva som hjelper';
+  }
+
+  @override
+  String tdStoryOf(int index, int total) {
+    return 'Historie $index av $total';
+  }
 }

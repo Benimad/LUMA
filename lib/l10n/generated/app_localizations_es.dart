@@ -2530,4 +2530,196 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get msgGuidesSub =>
       'Lee sobre tu calendario, el movimiento y las comidas.';
+
+  @override
+  String get tdAskDefault => '¿Por qué te sientes así hoy? Pregunta a LUMA';
+
+  @override
+  String get tdAskPeriodQ =>
+      '¿Qué puede ayudarme a sentirme mejor durante la regla?';
+
+  @override
+  String get tdLogSymptoms => 'Registra tus síntomas';
+
+  @override
+  String get tdLoggedToday => 'Registrado hoy';
+
+  @override
+  String get tdSymptomsToExpect => 'Síntomas que pueden aparecer';
+
+  @override
+  String get tdChanceTitle => 'Probabilidad de embarazo hoy';
+
+  @override
+  String get tdChanceLow => 'Baja';
+
+  @override
+  String get tdChanceMedium => 'Media';
+
+  @override
+  String get tdChanceHigh => 'Alta';
+
+  @override
+  String get tdChanceLowBody =>
+      'Estás fuera de tu ventana fértil estimada. La probabilidad es menor, pero nunca cero.';
+
+  @override
+  String get tdChanceHighBody =>
+      'Estás en tu ventana fértil estimada. Los espermatozoides viven hasta 5 días y el óvulo, cerca de 1 día tras la ovulación.';
+
+  @override
+  String get tdStEstimateT => 'Solo una estimación';
+
+  @override
+  String get tdStEstimateB =>
+      'Estos días se estiman a partir de tus registros y pueden fallar. LUMA no es un método anticonceptivo.';
+
+  @override
+  String get tdStMen1T => 'Durante la regla';
+
+  @override
+  String get tdStMen1B =>
+      'Los cólicos, el cansancio y el dolor lumbar son comunes los primeros días, mientras el útero elimina su revestimiento.';
+
+  @override
+  String get tdStMen2T => 'Lo que puede ayudar';
+
+  @override
+  String get tdStMen2B =>
+      'Calor en el vientre, movimiento suave, suficiente agua y alimentos ricos en hierro como lentejas o espinacas.';
+
+  @override
+  String get tdStMen3T => 'Cuándo ir al médico';
+
+  @override
+  String get tdStMen3B =>
+      'Si empapas una compresa o un tampón cada hora durante varias horas, tienes un dolor intenso o te mareas, consulta a un médico.';
+
+  @override
+  String get tdStFol1T => 'Vuelve la energía';
+
+  @override
+  String get tdStFol1B =>
+      'El estrógeno sube después de la regla. Muchas personas se sienten más ligeras, centradas y sociables.';
+
+  @override
+  String get tdStFol2T => 'Piel y ánimo';
+
+  @override
+  String get tdStFol2B =>
+      'En esta fase la piel suele verse más limpia y el ánimo más estable.';
+
+  @override
+  String get tdStFol3T => 'Aprovéchalo';
+
+  @override
+  String get tdStFol3B =>
+      'Buen momento para empezar un hábito nuevo o un entrenamiento más intenso, si te apetece.';
+
+  @override
+  String get tdStFer1T => 'Tus días fértiles';
+
+  @override
+  String get tdStFer1B =>
+      'El flujo puede volverse más claro y resbaladizo, y el deseo puede aumentar.';
+
+  @override
+  String get tdStFer2T => 'Pequeñas señales';
+
+  @override
+  String get tdStFer2B =>
+      'Algunas notan una leve hinchazón, sensibilidad en los pechos o una punzada breve a un lado del bajo vientre.';
+
+  @override
+  String get tdStOvu1T => 'Alrededor de la ovulación';
+
+  @override
+  String get tdStOvu1B =>
+      'Se libera un óvulo. Algunas sienten una punzada breve a un lado del bajo vientre.';
+
+  @override
+  String get tdStOvu2T => 'Señales del cuerpo';
+
+  @override
+  String get tdStOvu2B =>
+      'Es común un flujo claro y elástico, y después la temperatura corporal sube un poco.';
+
+  @override
+  String get tdStLut1T => 'Antes de la regla';
+
+  @override
+  String get tdStLut1B =>
+      'La progesterona sube y luego ambas hormonas bajan. Son comunes la hinchazón, los antojos, los pechos sensibles y los cambios de ánimo.';
+
+  @override
+  String get tdStLut2T => 'Lo que puede ayudar';
+
+  @override
+  String get tdStLut2B =>
+      'Comidas regulares, menos sal y cafeína, buen descanso y movimiento suave pueden aliviar el SPM.';
+
+  @override
+  String get tdStLut3T => 'Cuándo ir al médico';
+
+  @override
+  String get tdStLut3B =>
+      'Si los cambios de ánimo son muy fuertes o afectan tu día a día, habla con un médico. Hay ayuda.';
+
+  @override
+  String get tdStoryClose => 'Cerrar';
+
+  @override
+  String get tdStoryNext => 'Siguiente';
+
+  @override
+  String get tdStoryPrev => 'Anterior';
+
+  @override
+  String get tdStoryAsk => 'Preguntar a LUMA';
+
+  @override
+  String get tdMyCycles => 'Mis ciclos';
+
+  @override
+  String get tdPrevCycle => 'Duración del ciclo anterior';
+
+  @override
+  String get tdPrevPeriod => 'Duración de la regla anterior';
+
+  @override
+  String get tdNormal => 'Normal';
+
+  @override
+  String get tdOutside => 'Fuera del rango habitual';
+
+  @override
+  String get tdRangesNote =>
+      'Rangos habituales: ciclo de 21 a 35 días, regla de 2 a 7 días. Solo información, no un diagnóstico.';
+
+  @override
+  String get tdCyclesEmpty =>
+      'Registra dos reglas para ver aquí la duración de tu ciclo.';
+
+  @override
+  String get tdLogPast => 'Registrar reglas pasadas';
+
+  @override
+  String tdAskSymptom(String symptom) {
+    return '¿$symptom hoy? Pregunta a LUMA por qué';
+  }
+
+  @override
+  String tdAskSymptomQ(String symptom) {
+    return 'Hoy registré: $symptom. ¿Por qué puede ser y qué puede ayudar?';
+  }
+
+  @override
+  String tdAskPeriod(int day) {
+    return '¿Día $day de tu regla? Pregunta a LUMA qué ayuda';
+  }
+
+  @override
+  String tdStoryOf(int index, int total) {
+    return 'Historia $index de $total';
+  }
 }
