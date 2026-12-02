@@ -1350,6 +1350,210 @@ abstract class AppLocalizations {
   /// **'No periods right now'**
   String get lblPatternNone;
 
+  /// No description provided for @logCatOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get logCatOther;
+
+  /// No description provided for @lblOthStress.
+  ///
+  /// In en, this message translates to:
+  /// **'Stress'**
+  String get lblOthStress;
+
+  /// No description provided for @lblOthTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel'**
+  String get lblOthTravel;
+
+  /// No description provided for @lblOthMeditation.
+  ///
+  /// In en, this message translates to:
+  /// **'Meditation'**
+  String get lblOthMeditation;
+
+  /// No description provided for @lblOthJournaling.
+  ///
+  /// In en, this message translates to:
+  /// **'Journaling'**
+  String get lblOthJournaling;
+
+  /// No description provided for @lblOthPelvic.
+  ///
+  /// In en, this message translates to:
+  /// **'Pelvic floor exercises'**
+  String get lblOthPelvic;
+
+  /// No description provided for @lblOthBreathing.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathing exercises'**
+  String get lblOthBreathing;
+
+  /// No description provided for @lblOthIllness.
+  ///
+  /// In en, this message translates to:
+  /// **'Illness or injury'**
+  String get lblOthIllness;
+
+  /// No description provided for @lblOthAlcohol.
+  ///
+  /// In en, this message translates to:
+  /// **'Alcohol'**
+  String get lblOthAlcohol;
+
+  /// No description provided for @lblOthPoorSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor sleep'**
+  String get lblOthPoorSleep;
+
+  /// No description provided for @logKwOther.
+  ///
+  /// In en, this message translates to:
+  /// **'lifestyle habits'**
+  String get logKwOther;
+
+  /// No description provided for @logViewChart.
+  ///
+  /// In en, this message translates to:
+  /// **'View chart'**
+  String get logViewChart;
+
+  /// No description provided for @chartLast90.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 90 days'**
+  String get chartLast90;
+
+  /// No description provided for @chartEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Log at least 2 days to see your chart.'**
+  String get chartEmpty;
+
+  /// No description provided for @chartTempNote.
+  ///
+  /// In en, this message translates to:
+  /// **'After ovulation, temperature often rises by about 0.2–0.5 °C and stays up until the next period. Measure at the same time each morning, before getting up. This is not a form of contraception.'**
+  String get chartTempNote;
+
+  /// No description provided for @chartWeightNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight can go up a little before and during your period, mostly from water. Look at the trend, not one day.'**
+  String get chartWeightNote;
+
+  /// No description provided for @chartPeriodBand.
+  ///
+  /// In en, this message translates to:
+  /// **'Period days'**
+  String get chartPeriodBand;
+
+  /// No description provided for @patTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My symptom patterns'**
+  String get patTitle;
+
+  /// No description provided for @patCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get patCurrent;
+
+  /// No description provided for @patLegPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get patLegPeriod;
+
+  /// No description provided for @patLegFertile.
+  ///
+  /// In en, this message translates to:
+  /// **'Fertile days'**
+  String get patLegFertile;
+
+  /// No description provided for @patLegLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged'**
+  String get patLegLogged;
+
+  /// No description provided for @patAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask LUMA about this'**
+  String get patAsk;
+
+  /// No description provided for @patEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Track your symptoms to:'**
+  String get patEmptyTitle;
+
+  /// No description provided for @patEmpty1.
+  ///
+  /// In en, this message translates to:
+  /// **'See them across your cycles'**
+  String get patEmpty1;
+
+  /// No description provided for @patEmpty2.
+  ///
+  /// In en, this message translates to:
+  /// **'Spot when they come back'**
+  String get patEmpty2;
+
+  /// No description provided for @patEmpty3.
+  ///
+  /// In en, this message translates to:
+  /// **'Understand them with LUMA'**
+  String get patEmpty3;
+
+  /// No description provided for @patPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'{total, plural, other{You logged it during your period in {count} of your last {total} cycles.}}'**
+  String patPeriod(int count, int total);
+
+  /// No description provided for @patAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'{total, plural, other{You logged it in the days after your period in {count} of your last {total} cycles.}}'**
+  String patAfter(int count, int total);
+
+  /// No description provided for @patFertile.
+  ///
+  /// In en, this message translates to:
+  /// **'{total, plural, other{You logged it around your fertile window in {count} of your last {total} cycles.}}'**
+  String patFertile(int count, int total);
+
+  /// No description provided for @patBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{total, plural, other{You logged it between your fertile window and your next period in {count} of your last {total} cycles.}}'**
+  String patBefore(int count, int total);
+
+  /// No description provided for @patNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Logged once so far. Log it in 2 cycles to spot a pattern.} other{Logged {count} times so far. Log it in 2 cycles to spot a pattern.}}'**
+  String patNotYet(int count);
+
+  /// No description provided for @patQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'I often log {symptom} at the same time in my cycle. Why might that be, and what can help?'**
+  String patQuestion(String symptom);
+
+  /// No description provided for @patPage.
+  ///
+  /// In en, this message translates to:
+  /// **'{index} of {total}'**
+  String patPage(int index, int total);
+
   /// No description provided for @onbGetStarted.
   ///
   /// In en, this message translates to:

@@ -154,12 +154,20 @@ class LogChip extends StatelessWidget {
                     ),
                     const SizedBox(width: 6),
                   ],
-                  Text(
-                    label,
-                    style: AppText.label.copyWith(
-                      fontSize: 14,
-                      color: _title,
-                      fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                  // Long labels (German, big text) end with … instead of
+                  // overflowing the card.
+                  Flexible(
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppText.label.copyWith(
+                        fontSize: 14,
+                        color: _title,
+                        fontWeight: selected
+                            ? FontWeight.w600
+                            : FontWeight.w500,
+                      ),
                     ),
                   ),
                 ],
@@ -305,11 +313,17 @@ class LogMeasureCard extends StatelessWidget {
     required this.onClear,
     required this.clearLabel,
     required this.editLabel,
+    this.onChart,
+    this.chartLabel,
   });
 
   final String title;
   final IconData icon;
   final String prompt;
+
+  /// Opens the chart ("View chart" row under the value).
+  final VoidCallback? onChart;
+  final String? chartLabel;
 
   /// Screen-reader labels of the trash and pencil buttons.
   final String clearLabel;
@@ -345,25 +359,59 @@ class LogMeasureCard extends StatelessWidget {
           ),
         ],
       ),
-      child: value == null
-          ? LumaPressable(
-              onPressed: onEdit,
-              child: Text(prompt, style: AppText.body.copyWith(color: _body)),
-            )
-          : Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                LogValue(value: value!, unit: unit),
-                const Spacer(),
-                if (secondary != null)
-                  Text(
-                    // Keep "60.0 kg" in reading order in Arabic too.
-                    textDirection: TextDirection.ltr,
-                    secondary!,
-                    style: AppText.caption.copyWith(color: _body),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          value == null
+              ? LumaPressable(
+                  onPressed: onEdit,
+                  child: Text(
+                    prompt,
+                    style: AppText.body.copyWith(color: _body),
                   ),
-              ],
+                )
+              : Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    LogValue(value: value!, unit: unit),
+                    const Spacer(),
+                    if (secondary != null)
+                      Text(
+                        // Keep "60.0 kg" in reading order in Arabic too.
+                        textDirection: TextDirection.ltr,
+                        secondary!,
+                        style: AppText.caption.copyWith(color: _body),
+                      ),
+                  ],
+                ),
+          if (onChart != null) ...[
+            const SizedBox(height: 10),
+            Container(height: 1, color: const Color(0x12000000)),
+            LumaPressable(
+              onPressed: onChart,
+              semanticLabel: chartLabel,
+              child: Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        chartLabel ?? '',
+                        style: AppText.label.copyWith(color: _body),
+                      ),
+                    ),
+                    const Icon(
+                      PhosphorIconsRegular.caretRight,
+                      size: 16,
+                      color: _body,
+                    ),
+                  ],
+                ),
+              ),
             ),
+          ],
+        ],
+      ),
     );
   }
 }

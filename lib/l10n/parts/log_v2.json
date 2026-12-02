@@ -1,0 +1,372 @@
+{
+ "logCatOther": {
+  "en": "Other",
+  "fr": "Autre",
+  "es": "Otros",
+  "de": "Sonstiges",
+  "it": "Altro",
+  "nb": "Annet",
+  "ar": "أخرى"
+ },
+ "lblOthStress": {
+  "en": "Stress",
+  "fr": "Stress",
+  "es": "Estrés",
+  "de": "Stress",
+  "it": "Stress",
+  "nb": "Stress",
+  "ar": "توتر"
+ },
+ "lblOthTravel": {
+  "en": "Travel",
+  "fr": "Voyage",
+  "es": "Viaje",
+  "de": "Reise",
+  "it": "Viaggio",
+  "nb": "Reise",
+  "ar": "سفر"
+ },
+ "lblOthMeditation": {
+  "en": "Meditation",
+  "fr": "Méditation",
+  "es": "Meditación",
+  "de": "Meditation",
+  "it": "Meditazione",
+  "nb": "Meditasjon",
+  "ar": "تأمّل"
+ },
+ "lblOthJournaling": {
+  "en": "Journaling",
+  "fr": "Écriture de journal",
+  "es": "Escribir un diario",
+  "de": "Tagebuch",
+  "it": "Diario",
+  "nb": "Dagbok",
+  "ar": "كتابة اليوميات"
+ },
+ "lblOthPelvic": {
+  "en": "Pelvic floor exercises",
+  "fr": "Exercices du périnée",
+  "es": "Ejercicios de suelo pélvico",
+  "de": "Beckenbodentraining",
+  "it": "Esercizi del pavimento pelvico",
+  "nb": "Bekkenbunnsøvelser",
+  "ar": "تمارين قاع الحوض"
+ },
+ "lblOthBreathing": {
+  "en": "Breathing exercises",
+  "fr": "Exercices de respiration",
+  "es": "Ejercicios de respiración",
+  "de": "Atemübungen",
+  "it": "Esercizi di respirazione",
+  "nb": "Pusteøvelser",
+  "ar": "تمارين التنفّس"
+ },
+ "lblOthIllness": {
+  "en": "Illness or injury",
+  "fr": "Maladie ou blessure",
+  "es": "Enfermedad o lesión",
+  "de": "Krankheit oder Verletzung",
+  "it": "Malattia o infortunio",
+  "nb": "Sykdom eller skade",
+  "ar": "مرض أو إصابة"
+ },
+ "lblOthAlcohol": {
+  "en": "Alcohol",
+  "fr": "Alcool",
+  "es": "Alcohol",
+  "de": "Alkohol",
+  "it": "Alcol",
+  "nb": "Alkohol",
+  "ar": "كحول"
+ },
+ "lblOthPoorSleep": {
+  "en": "Poor sleep",
+  "fr": "Mauvais sommeil",
+  "es": "Dormí mal",
+  "de": "Schlecht geschlafen",
+  "it": "Dormito male",
+  "nb": "Dårlig søvn",
+  "ar": "نوم سيئ"
+ },
+ "logKwOther": {
+  "en": "lifestyle habits",
+  "fr": "mode de vie habitudes",
+  "es": "hábitos estilo de vida",
+  "de": "Gewohnheiten Lebensstil",
+  "it": "abitudini stile di vita",
+  "nb": "vaner livsstil",
+  "ar": "عادات نمط الحياة"
+ },
+ "logViewChart": {
+  "en": "View chart",
+  "fr": "Voir le graphique",
+  "es": "Ver gráfico",
+  "de": "Diagramm ansehen",
+  "it": "Vedi grafico",
+  "nb": "Se diagram",
+  "ar": "عرض الرسم البياني"
+ },
+ "chartLast90": {
+  "en": "Last 90 days",
+  "fr": "90 derniers jours",
+  "es": "Últimos 90 días",
+  "de": "Letzte 90 Tage",
+  "it": "Ultimi 90 giorni",
+  "nb": "Siste 90 dager",
+  "ar": "آخر 90 يوماً"
+ },
+ "chartEmpty": {
+  "en": "Log at least 2 days to see your chart.",
+  "fr": "Notez au moins 2 jours pour voir votre graphique.",
+  "es": "Registra al menos 2 días para ver tu gráfico.",
+  "de": "Trage mindestens 2 Tage ein, um dein Diagramm zu sehen.",
+  "it": "Registra almeno 2 giorni per vedere il grafico.",
+  "nb": "Registrer minst 2 dager for å se diagrammet.",
+  "ar": "سجّلي يومين على الأقل لرؤية الرسم البياني."
+ },
+ "chartTempNote": {
+  "en": "After ovulation, temperature often rises by about 0.2–0.5 °C and stays up until the next period. Measure at the same time each morning, before getting up. This is not a form of contraception.",
+  "fr": "Après l’ovulation, la température monte souvent d’environ 0,2 à 0,5 °C et reste haute jusqu’aux règles suivantes. Mesurez-la chaque matin à la même heure, avant de vous lever. Ce n’est pas un moyen de contraception.",
+  "es": "Tras la ovulación, la temperatura suele subir unos 0,2–0,5 °C y se mantiene hasta la siguiente regla. Mídela cada mañana a la misma hora, antes de levantarte. No es un método anticonceptivo.",
+  "de": "Nach dem Eisprung steigt die Temperatur oft um etwa 0,2–0,5 °C und bleibt bis zur nächsten Periode erhöht. Miss jeden Morgen zur gleichen Zeit, vor dem Aufstehen. Das ist keine Verhütungsmethode.",
+  "it": "Dopo l’ovulazione la temperatura spesso sale di circa 0,2–0,5 °C e resta alta fino al ciclo successivo. Misurala ogni mattina alla stessa ora, prima di alzarti. Non è un metodo contraccettivo.",
+  "nb": "Etter eggløsning stiger temperaturen ofte med omtrent 0,2–0,5 °C og holder seg oppe til neste mens. Mål hver morgen til samme tid, før du står opp. Dette er ikke prevensjon.",
+  "ar": "بعد الإباضة ترتفع الحرارة غالباً بنحو 0.2–0.5 درجة مئوية وتبقى مرتفعة حتى الدورة التالية. قيسيها كل صباح في الوقت نفسه قبل النهوض. هذه ليست وسيلة لمنع الحمل."
+ },
+ "chartWeightNote": {
+  "en": "Weight can go up a little before and during your period, mostly from water. Look at the trend, not one day.",
+  "fr": "Le poids peut augmenter un peu avant et pendant les règles, surtout à cause de l’eau. Regardez la tendance, pas un seul jour.",
+  "es": "El peso puede subir un poco antes y durante la regla, sobre todo por líquidos. Mira la tendencia, no un solo día.",
+  "de": "Das Gewicht kann vor und während der Periode etwas steigen, meist durch Wasser. Achte auf den Verlauf, nicht auf einen Tag.",
+  "it": "Il peso può aumentare un po’ prima e durante il ciclo, soprattutto per i liquidi. Guarda l’andamento, non un singolo giorno.",
+  "nb": "Vekten kan gå litt opp før og under mensen, mest på grunn av væske. Se på utviklingen, ikke én dag.",
+  "ar": "قد يزيد الوزن قليلاً قبل الدورة وخلالها، غالباً بسبب احتباس الماء. انظري إلى الاتجاه العام لا إلى يوم واحد."
+ },
+ "chartPeriodBand": {
+  "en": "Period days",
+  "fr": "Jours de règles",
+  "es": "Días de regla",
+  "de": "Periodentage",
+  "it": "Giorni di ciclo",
+  "nb": "Mensdager",
+  "ar": "أيام الدورة"
+ },
+ "patTitle": {
+  "en": "My symptom patterns",
+  "fr": "Mes schémas de symptômes",
+  "es": "Patrones de mis síntomas",
+  "de": "Meine Symptommuster",
+  "it": "Schemi dei miei sintomi",
+  "nb": "Symptommønstrene mine",
+  "ar": "أنماط أعراضي"
+ },
+ "patCurrent": {
+  "en": "Current",
+  "fr": "En cours",
+  "es": "Actual",
+  "de": "Aktuell",
+  "it": "In corso",
+  "nb": "Nå",
+  "ar": "الحالية"
+ },
+ "patLegPeriod": {
+  "en": "Period",
+  "fr": "Règles",
+  "es": "Regla",
+  "de": "Periode",
+  "it": "Ciclo",
+  "nb": "Mens",
+  "ar": "الدورة"
+ },
+ "patLegFertile": {
+  "en": "Fertile days",
+  "fr": "Jours fertiles",
+  "es": "Días fértiles",
+  "de": "Fruchtbare Tage",
+  "it": "Giorni fertili",
+  "nb": "Fruktbare dager",
+  "ar": "أيام الخصوبة"
+ },
+ "patLegLogged": {
+  "en": "Logged",
+  "fr": "Noté",
+  "es": "Registrado",
+  "de": "Eingetragen",
+  "it": "Registrato",
+  "nb": "Registrert",
+  "ar": "مسجّل"
+ },
+ "patAsk": {
+  "en": "Ask LUMA about this",
+  "fr": "Demander à LUMA",
+  "es": "Preguntar a LUMA",
+  "de": "LUMA dazu fragen",
+  "it": "Chiedi a LUMA",
+  "nb": "Spør LUMA om dette",
+  "ar": "اسألي LUMA عن هذا"
+ },
+ "patEmptyTitle": {
+  "en": "Track your symptoms to:",
+  "fr": "Suivez vos symptômes pour :",
+  "es": "Registra tus síntomas para:",
+  "de": "Trage deine Symptome ein, um:",
+  "it": "Registra i sintomi per:",
+  "nb": "Registrer symptomene dine for å:",
+  "ar": "سجّلي أعراضك لكي:"
+ },
+ "patEmpty1": {
+  "en": "See them across your cycles",
+  "fr": "Les voir sur plusieurs cycles",
+  "es": "Verlos a lo largo de tus ciclos",
+  "de": "sie über deine Zyklen hinweg zu sehen",
+  "it": "Vederli nei tuoi cicli",
+  "nb": "se dem på tvers av syklusene",
+  "ar": "تريها عبر دوراتك"
+ },
+ "patEmpty2": {
+  "en": "Spot when they come back",
+  "fr": "Repérer quand ils reviennent",
+  "es": "Detectar cuándo vuelven",
+  "de": "zu erkennen, wann sie wiederkommen",
+  "it": "Capire quando ritornano",
+  "nb": "se når de kommer tilbake",
+  "ar": "تعرفي متى تعود"
+ },
+ "patEmpty3": {
+  "en": "Understand them with LUMA",
+  "fr": "Les comprendre avec LUMA",
+  "es": "Entenderlos con LUMA",
+  "de": "sie mit LUMA zu verstehen",
+  "it": "Capirli con LUMA",
+  "nb": "forstå dem med LUMA",
+  "ar": "تفهميها مع LUMA"
+ },
+ "patPeriod": {
+  "en": "{total, plural, other{You logged it during your period in {count} of your last {total} cycles.}}",
+  "fr": "{total, plural, other{Noté pendant vos règles dans {count} de vos {total} derniers cycles.}}",
+  "es": "{total, plural, other{Lo registraste durante la regla en {count} de tus últimos {total} ciclos.}}",
+  "de": "{total, plural, other{Während deiner Periode eingetragen, in {count} deiner letzten {total} Zyklen.}}",
+  "it": "{total, plural, other{Registrato durante il ciclo in {count} dei tuoi ultimi {total} cicli.}}",
+  "nb": "{total, plural, other{Registrert under mensen i {count} av de siste {total} syklusene.}}",
+  "ar": "{total, plural, two{سجّلتِه خلال الدورة في {count} من آخر دورتين.} few{سجّلتِه خلال الدورة في {count} من آخر {total} دورات.} other{سجّلتِه خلال الدورة في {count} من آخر {total} دورات.}}",
+  "@": {
+   "placeholders": {
+    "count": {
+     "type": "int"
+    },
+    "total": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "patAfter": {
+  "en": "{total, plural, other{You logged it in the days after your period in {count} of your last {total} cycles.}}",
+  "fr": "{total, plural, other{Noté dans les jours après vos règles dans {count} de vos {total} derniers cycles.}}",
+  "es": "{total, plural, other{Lo registraste en los días después de la regla en {count} de tus últimos {total} ciclos.}}",
+  "de": "{total, plural, other{In den Tagen nach deiner Periode eingetragen, in {count} deiner letzten {total} Zyklen.}}",
+  "it": "{total, plural, other{Registrato nei giorni dopo il ciclo in {count} dei tuoi ultimi {total} cicli.}}",
+  "nb": "{total, plural, other{Registrert i dagene etter mensen i {count} av de siste {total} syklusene.}}",
+  "ar": "{total, plural, two{سجّلتِه في الأيام التي تلي الدورة في {count} من آخر دورتين.} few{سجّلتِه في الأيام التي تلي الدورة في {count} من آخر {total} دورات.} other{سجّلتِه في الأيام التي تلي الدورة في {count} من آخر {total} دورات.}}",
+  "@": {
+   "placeholders": {
+    "count": {
+     "type": "int"
+    },
+    "total": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "patFertile": {
+  "en": "{total, plural, other{You logged it around your fertile window in {count} of your last {total} cycles.}}",
+  "fr": "{total, plural, other{Noté autour de votre fenêtre fertile dans {count} de vos {total} derniers cycles.}}",
+  "es": "{total, plural, other{Lo registraste alrededor de tu ventana fértil en {count} de tus últimos {total} ciclos.}}",
+  "de": "{total, plural, other{Rund um dein fruchtbares Fenster eingetragen, in {count} deiner letzten {total} Zyklen.}}",
+  "it": "{total, plural, other{Registrato intorno alla finestra fertile in {count} dei tuoi ultimi {total} cicli.}}",
+  "nb": "{total, plural, other{Registrert rundt det fruktbare vinduet i {count} av de siste {total} syklusene.}}",
+  "ar": "{total, plural, two{سجّلتِه حول نافذة الخصوبة في {count} من آخر دورتين.} few{سجّلتِه حول نافذة الخصوبة في {count} من آخر {total} دورات.} other{سجّلتِه حول نافذة الخصوبة في {count} من آخر {total} دورات.}}",
+  "@": {
+   "placeholders": {
+    "count": {
+     "type": "int"
+    },
+    "total": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "patBefore": {
+  "en": "{total, plural, other{You logged it between your fertile window and your next period in {count} of your last {total} cycles.}}",
+  "fr": "{total, plural, other{Noté entre votre fenêtre fertile et vos règles suivantes dans {count} de vos {total} derniers cycles.}}",
+  "es": "{total, plural, other{Lo registraste entre tu ventana fértil y la siguiente regla en {count} de tus últimos {total} ciclos.}}",
+  "de": "{total, plural, other{Zwischen fruchtbarem Fenster und nächster Periode eingetragen, in {count} deiner letzten {total} Zyklen.}}",
+  "it": "{total, plural, other{Registrato tra la finestra fertile e il ciclo successivo in {count} dei tuoi ultimi {total} cicli.}}",
+  "nb": "{total, plural, other{Registrert mellom det fruktbare vinduet og neste mens i {count} av de siste {total} syklusene.}}",
+  "ar": "{total, plural, two{سجّلتِه بين نافذة الخصوبة والدورة التالية في {count} من آخر دورتين.} few{سجّلتِه بين نافذة الخصوبة والدورة التالية في {count} من آخر {total} دورات.} other{سجّلتِه بين نافذة الخصوبة والدورة التالية في {count} من آخر {total} دورات.}}",
+  "@": {
+   "placeholders": {
+    "count": {
+     "type": "int"
+    },
+    "total": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "patNotYet": {
+  "en": "{count, plural, =1{Logged once so far. Log it in 2 cycles to spot a pattern.} other{Logged {count} times so far. Log it in 2 cycles to spot a pattern.}}",
+  "fr": "{count, plural, =1{Noté une fois pour l’instant. Notez-le sur 2 cycles pour repérer un schéma.} other{Noté {count} fois pour l’instant. Notez-le sur 2 cycles pour repérer un schéma.}}",
+  "es": "{count, plural, =1{Registrado 1 vez por ahora. Regístralo en 2 ciclos para ver un patrón.} other{Registrado {count} veces por ahora. Regístralo en 2 ciclos para ver un patrón.}}",
+  "de": "{count, plural, =1{Bisher 1-mal eingetragen. Trage es in 2 Zyklen ein, um ein Muster zu sehen.} other{Bisher {count}-mal eingetragen. Trage es in 2 Zyklen ein, um ein Muster zu sehen.}}",
+  "it": "{count, plural, =1{Registrato 1 volta finora. Registralo in 2 cicli per vedere uno schema.} other{Registrato {count} volte finora. Registralo in 2 cicli per vedere uno schema.}}",
+  "nb": "{count, plural, =1{Registrert 1 gang så langt. Registrer det i 2 sykluser for å se et mønster.} other{Registrert {count} ganger så langt. Registrer det i 2 sykluser for å se et mønster.}}",
+  "ar": "{count, plural, one{سُجّل مرة واحدة حتى الآن. سجّليه في دورتين لاكتشاف نمط.} two{سُجّل مرتين حتى الآن. سجّليه في دورتين لاكتشاف نمط.} few{سُجّل {count} مرات حتى الآن. سجّليه في دورتين لاكتشاف نمط.} other{سُجّل {count} مرة حتى الآن. سجّليه في دورتين لاكتشاف نمط.}}",
+  "@": {
+   "placeholders": {
+    "count": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "patQuestion": {
+  "en": "I often log {symptom} at the same time in my cycle. Why might that be, and what can help?",
+  "fr": "Je note souvent « {symptom} » au même moment de mon cycle. Pourquoi, et qu’est-ce qui peut aider ?",
+  "es": "Suelo registrar «{symptom}» en el mismo momento de mi ciclo. ¿Por qué puede ser y qué ayuda?",
+  "de": "Ich trage „{symptom}“ oft zur gleichen Zeit im Zyklus ein. Woran kann das liegen und was hilft?",
+  "it": "Registro spesso «{symptom}» nello stesso momento del ciclo. Perché, e cosa può aiutare?",
+  "nb": "Jeg registrerer ofte «{symptom}» på samme tid i syklusen. Hvorfor, og hva kan hjelpe?",
+  "ar": "كثيراً ما أسجّل «{symptom}» في الوقت نفسه من دورتي. ما السبب، وما الذي قد يساعد؟",
+  "@": {
+   "placeholders": {
+    "symptom": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "patPage": {
+  "en": "{index} of {total}",
+  "fr": "{index} sur {total}",
+  "es": "{index} de {total}",
+  "de": "{index} von {total}",
+  "it": "{index} di {total}",
+  "nb": "{index} av {total}",
+  "ar": "{index} من {total}",
+  "@": {
+   "placeholders": {
+    "index": {
+     "type": "int"
+    },
+    "total": {
+     "type": "int"
+    }
+   }
+  }
+ }
+}

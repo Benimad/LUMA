@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoPageRoute;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:g1455/g1455.dart' as g;
@@ -9,6 +10,7 @@ import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/domain/entities/day_log.dart' hide moodLabel;
 import 'package:cycle_app/domain/services/cycle_engine.dart';
 import 'package:cycle_app/features/day_log/presentation/log_widgets.dart';
+import 'package:cycle_app/features/day_log/presentation/measure_chart_screen.dart';
 import 'package:cycle_app/l10n/l10n.dart';
 
 /// Opens the daily log (DESIGN.md 17). [moodFirst] puts the mood card on top
@@ -83,6 +85,7 @@ class _DaySheetState extends State<DaySheet> {
     'discharge' => _l.logCatDischarge,
     'sex' => _l.logCatSex,
     'activity' => _l.logCatActivity,
+    'other' => _l.logCatOther,
     'tests' => _l.logCatTests,
     'pills' => _l.logCatPills,
     'water' => _l.logCatWater,
@@ -238,8 +241,9 @@ class _DaySheetState extends State<DaySheet> {
     required String Function(AppLocalizations, String) label,
     String? exclusive,
     Map<String, IconData> icons = const {},
+    String keywords = '',
   }) {
-    final shown = _visible(_words(id), options, label);
+    final shown = _visible(_words(id, keywords), options, label);
     if (shown.isEmpty) return const SizedBox.shrink();
     return LogCard(
       title: _title(id),
@@ -495,6 +499,8 @@ class _DaySheetState extends State<DaySheet> {
           ? null
           : (_imperial ? '${_fmt(kg)} $kgUnit' : '${_fmt(lb!)} $lbUnit'),
       onClear: () => _edit(() => _log.weightKg = null),
+      chartLabel: l.logViewChart,
+      onChart: () => _openChart(Measure.weight),
       onEdit: () async {
         final r = await showMeasurePicker(
           context,
@@ -512,6 +518,12 @@ class _DaySheetState extends State<DaySheet> {
       },
     );
   }
+
+  void _openChart(Measure m) => Navigator.of(context).push(
+    CupertinoPageRoute<void>(
+      builder: (_) => MeasureChartScreen(state: _s, measure: m),
+    ),
+  );
 
   double? _lastWeight() {
     final keys = _s.logs.keys.toList()..sort();
@@ -541,6 +553,8 @@ class _DaySheetState extends State<DaySheet> {
           ? null
           : (_imperial ? '${_fmt(c)} °C' : '${_fmt(f!)} °F'),
       onClear: () => _edit(() => _log.temperatureC = null),
+      chartLabel: l.logViewChart,
+      onChart: () => _openChart(Measure.temperature),
       onEdit: () async {
         final r = await showMeasurePicker(
           context,
@@ -683,6 +697,7 @@ class _DaySheetState extends State<DaySheet> {
     ),
     'sex' => _sexCard(),
     'activity' => _activityCard(),
+    'other' => _otherCard(),
     'tests' => _testsCard(),
     'pills' => _pillsCard(),
     'water' => _waterCard(),
@@ -785,6 +800,26 @@ class _DaySheetState extends State<DaySheet> {
       'Swimming': PhosphorIconsRegular.personSimpleSwim,
       'Dancing': PhosphorIconsRegular.musicNotes,
       'Team sports': PhosphorIconsRegular.soccerBall,
+    },
+  );
+
+  Widget _otherCard() => _multi(
+    'other',
+    PhosphorIconsRegular.sparkle,
+    otherOptions,
+    _log.other,
+    label: otherLabel,
+    keywords: _l.logKwOther,
+    icons: const {
+      'Stress': PhosphorIconsRegular.lightning,
+      'Poor sleep': PhosphorIconsRegular.moonStars,
+      'Travel': PhosphorIconsRegular.airplaneTilt,
+      'Illness or injury': PhosphorIconsRegular.firstAidKit,
+      'Alcohol': PhosphorIconsRegular.wine,
+      'Meditation': PhosphorIconsRegular.flowerLotus,
+      'Breathing exercises': PhosphorIconsRegular.wind,
+      'Journaling': PhosphorIconsRegular.notebook,
+      'Pelvic floor exercises': PhosphorIconsRegular.heartbeat,
     },
   );
 

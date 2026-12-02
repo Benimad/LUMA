@@ -712,6 +712,155 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lblPatternNone => 'No periods right now';
 
   @override
+  String get logCatOther => 'Other';
+
+  @override
+  String get lblOthStress => 'Stress';
+
+  @override
+  String get lblOthTravel => 'Travel';
+
+  @override
+  String get lblOthMeditation => 'Meditation';
+
+  @override
+  String get lblOthJournaling => 'Journaling';
+
+  @override
+  String get lblOthPelvic => 'Pelvic floor exercises';
+
+  @override
+  String get lblOthBreathing => 'Breathing exercises';
+
+  @override
+  String get lblOthIllness => 'Illness or injury';
+
+  @override
+  String get lblOthAlcohol => 'Alcohol';
+
+  @override
+  String get lblOthPoorSleep => 'Poor sleep';
+
+  @override
+  String get logKwOther => 'lifestyle habits';
+
+  @override
+  String get logViewChart => 'View chart';
+
+  @override
+  String get chartLast90 => 'Last 90 days';
+
+  @override
+  String get chartEmpty => 'Log at least 2 days to see your chart.';
+
+  @override
+  String get chartTempNote =>
+      'After ovulation, temperature often rises by about 0.2–0.5 °C and stays up until the next period. Measure at the same time each morning, before getting up. This is not a form of contraception.';
+
+  @override
+  String get chartWeightNote =>
+      'Weight can go up a little before and during your period, mostly from water. Look at the trend, not one day.';
+
+  @override
+  String get chartPeriodBand => 'Period days';
+
+  @override
+  String get patTitle => 'My symptom patterns';
+
+  @override
+  String get patCurrent => 'Current';
+
+  @override
+  String get patLegPeriod => 'Period';
+
+  @override
+  String get patLegFertile => 'Fertile days';
+
+  @override
+  String get patLegLogged => 'Logged';
+
+  @override
+  String get patAsk => 'Ask LUMA about this';
+
+  @override
+  String get patEmptyTitle => 'Track your symptoms to:';
+
+  @override
+  String get patEmpty1 => 'See them across your cycles';
+
+  @override
+  String get patEmpty2 => 'Spot when they come back';
+
+  @override
+  String get patEmpty3 => 'Understand them with LUMA';
+
+  @override
+  String patPeriod(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other:
+          'You logged it during your period in $count of your last $total cycles.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patAfter(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other:
+          'You logged it in the days after your period in $count of your last $total cycles.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patFertile(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other:
+          'You logged it around your fertile window in $count of your last $total cycles.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patBefore(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other:
+          'You logged it between your fertile window and your next period in $count of your last $total cycles.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patNotYet(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Logged $count times so far. Log it in 2 cycles to spot a pattern.',
+      one: 'Logged once so far. Log it in 2 cycles to spot a pattern.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patQuestion(String symptom) {
+    return 'I often log $symptom at the same time in my cycle. Why might that be, and what can help?';
+  }
+
+  @override
+  String patPage(int index, int total) {
+    return '$index of $total';
+  }
+
+  @override
   String get onbGetStarted => 'Get Started';
 
   @override

@@ -16,6 +16,7 @@ import 'package:cycle_app/features/today/presentation/widgets/ask_bubble.dart';
 import 'package:cycle_app/features/today/presentation/widgets/daily_insights.dart';
 import 'package:cycle_app/features/today/presentation/widgets/daily_plan.dart';
 import 'package:cycle_app/features/today/presentation/widgets/my_cycles_card.dart';
+import 'package:cycle_app/features/today/presentation/widgets/symptom_patterns_card.dart';
 import 'package:cycle_app/features/today/presentation/widgets/pregnancy_overview.dart';
 import 'package:cycle_app/features/day_log/presentation/day_sheet.dart';
 import 'package:cycle_app/features/settings/presentation/settings_screen.dart';
@@ -274,6 +275,10 @@ class HomeScreen extends StatelessWidget {
                 onSeeAll: onOpenInsights,
                 onLogPast: onOpenCalendar,
               ),
+              if (!state.energyMode) ...[
+                const SizedBox(height: AppSpacing.lg),
+                SymptomPatternsCard(state: state, today: today),
+              ],
             ],
             const SizedBox(height: AppSpacing.lg),
             _LinkRow(label: l.todayCycleHistory, onTap: onOpenInsights),

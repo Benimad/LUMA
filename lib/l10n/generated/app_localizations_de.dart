@@ -716,6 +716,156 @@ class AppLocalizationsDe extends AppLocalizations {
   String get lblPatternNone => 'Gerade keine Periode';
 
   @override
+  String get logCatOther => 'Sonstiges';
+
+  @override
+  String get lblOthStress => 'Stress';
+
+  @override
+  String get lblOthTravel => 'Reise';
+
+  @override
+  String get lblOthMeditation => 'Meditation';
+
+  @override
+  String get lblOthJournaling => 'Tagebuch';
+
+  @override
+  String get lblOthPelvic => 'Beckenbodentraining';
+
+  @override
+  String get lblOthBreathing => 'Atemübungen';
+
+  @override
+  String get lblOthIllness => 'Krankheit oder Verletzung';
+
+  @override
+  String get lblOthAlcohol => 'Alkohol';
+
+  @override
+  String get lblOthPoorSleep => 'Schlecht geschlafen';
+
+  @override
+  String get logKwOther => 'Gewohnheiten Lebensstil';
+
+  @override
+  String get logViewChart => 'Diagramm ansehen';
+
+  @override
+  String get chartLast90 => 'Letzte 90 Tage';
+
+  @override
+  String get chartEmpty =>
+      'Trage mindestens 2 Tage ein, um dein Diagramm zu sehen.';
+
+  @override
+  String get chartTempNote =>
+      'Nach dem Eisprung steigt die Temperatur oft um etwa 0,2–0,5 °C und bleibt bis zur nächsten Periode erhöht. Miss jeden Morgen zur gleichen Zeit, vor dem Aufstehen. Das ist keine Verhütungsmethode.';
+
+  @override
+  String get chartWeightNote =>
+      'Das Gewicht kann vor und während der Periode etwas steigen, meist durch Wasser. Achte auf den Verlauf, nicht auf einen Tag.';
+
+  @override
+  String get chartPeriodBand => 'Periodentage';
+
+  @override
+  String get patTitle => 'Meine Symptommuster';
+
+  @override
+  String get patCurrent => 'Aktuell';
+
+  @override
+  String get patLegPeriod => 'Periode';
+
+  @override
+  String get patLegFertile => 'Fruchtbare Tage';
+
+  @override
+  String get patLegLogged => 'Eingetragen';
+
+  @override
+  String get patAsk => 'LUMA dazu fragen';
+
+  @override
+  String get patEmptyTitle => 'Trage deine Symptome ein, um:';
+
+  @override
+  String get patEmpty1 => 'sie über deine Zyklen hinweg zu sehen';
+
+  @override
+  String get patEmpty2 => 'zu erkennen, wann sie wiederkommen';
+
+  @override
+  String get patEmpty3 => 'sie mit LUMA zu verstehen';
+
+  @override
+  String patPeriod(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other:
+          'Während deiner Periode eingetragen, in $count deiner letzten $total Zyklen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patAfter(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other:
+          'In den Tagen nach deiner Periode eingetragen, in $count deiner letzten $total Zyklen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patFertile(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other:
+          'Rund um dein fruchtbares Fenster eingetragen, in $count deiner letzten $total Zyklen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patBefore(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other:
+          'Zwischen fruchtbarem Fenster und nächster Periode eingetragen, in $count deiner letzten $total Zyklen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patNotYet(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Bisher $count-mal eingetragen. Trage es in 2 Zyklen ein, um ein Muster zu sehen.',
+      one: 'Bisher 1-mal eingetragen. Trage es in 2 Zyklen ein, um ein Muster zu sehen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patQuestion(String symptom) {
+    return 'Ich trage „$symptom“ oft zur gleichen Zeit im Zyklus ein. Woran kann das liegen und was hilft?';
+  }
+
+  @override
+  String patPage(int index, int total) {
+    return '$index von $total';
+  }
+
+  @override
   String get onbGetStarted => 'Los geht’s';
 
   @override

@@ -732,6 +732,162 @@ class AppLocalizationsAr extends AppLocalizations {
   String get lblPatternNone => 'لا دورة حالياً';
 
   @override
+  String get logCatOther => 'أخرى';
+
+  @override
+  String get lblOthStress => 'توتر';
+
+  @override
+  String get lblOthTravel => 'سفر';
+
+  @override
+  String get lblOthMeditation => 'تأمّل';
+
+  @override
+  String get lblOthJournaling => 'كتابة اليوميات';
+
+  @override
+  String get lblOthPelvic => 'تمارين قاع الحوض';
+
+  @override
+  String get lblOthBreathing => 'تمارين التنفّس';
+
+  @override
+  String get lblOthIllness => 'مرض أو إصابة';
+
+  @override
+  String get lblOthAlcohol => 'كحول';
+
+  @override
+  String get lblOthPoorSleep => 'نوم سيئ';
+
+  @override
+  String get logKwOther => 'عادات نمط الحياة';
+
+  @override
+  String get logViewChart => 'عرض الرسم البياني';
+
+  @override
+  String get chartLast90 => 'آخر 90 يوماً';
+
+  @override
+  String get chartEmpty => 'سجّلي يومين على الأقل لرؤية الرسم البياني.';
+
+  @override
+  String get chartTempNote =>
+      'بعد الإباضة ترتفع الحرارة غالباً بنحو 0.2–0.5 درجة مئوية وتبقى مرتفعة حتى الدورة التالية. قيسيها كل صباح في الوقت نفسه قبل النهوض. هذه ليست وسيلة لمنع الحمل.';
+
+  @override
+  String get chartWeightNote =>
+      'قد يزيد الوزن قليلاً قبل الدورة وخلالها، غالباً بسبب احتباس الماء. انظري إلى الاتجاه العام لا إلى يوم واحد.';
+
+  @override
+  String get chartPeriodBand => 'أيام الدورة';
+
+  @override
+  String get patTitle => 'أنماط أعراضي';
+
+  @override
+  String get patCurrent => 'الحالية';
+
+  @override
+  String get patLegPeriod => 'الدورة';
+
+  @override
+  String get patLegFertile => 'أيام الخصوبة';
+
+  @override
+  String get patLegLogged => 'مسجّل';
+
+  @override
+  String get patAsk => 'اسألي LUMA عن هذا';
+
+  @override
+  String get patEmptyTitle => 'سجّلي أعراضك لكي:';
+
+  @override
+  String get patEmpty1 => 'تريها عبر دوراتك';
+
+  @override
+  String get patEmpty2 => 'تعرفي متى تعود';
+
+  @override
+  String get patEmpty3 => 'تفهميها مع LUMA';
+
+  @override
+  String patPeriod(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'سجّلتِه خلال الدورة في $count من آخر $total دورات.',
+      few: 'سجّلتِه خلال الدورة في $count من آخر $total دورات.',
+      two: 'سجّلتِه خلال الدورة في $count من آخر دورتين.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patAfter(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'سجّلتِه في الأيام التي تلي الدورة في $count من آخر $total دورات.',
+      few: 'سجّلتِه في الأيام التي تلي الدورة في $count من آخر $total دورات.',
+      two: 'سجّلتِه في الأيام التي تلي الدورة في $count من آخر دورتين.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patFertile(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'سجّلتِه حول نافذة الخصوبة في $count من آخر $total دورات.',
+      few: 'سجّلتِه حول نافذة الخصوبة في $count من آخر $total دورات.',
+      two: 'سجّلتِه حول نافذة الخصوبة في $count من آخر دورتين.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patBefore(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other:
+          'سجّلتِه بين نافذة الخصوبة والدورة التالية في $count من آخر $total دورات.',
+      few:
+          'سجّلتِه بين نافذة الخصوبة والدورة التالية في $count من آخر $total دورات.',
+      two: 'سجّلتِه بين نافذة الخصوبة والدورة التالية في $count من آخر دورتين.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patNotYet(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'سُجّل $count مرة حتى الآن. سجّليه في دورتين لاكتشاف نمط.',
+      few: 'سُجّل $count مرات حتى الآن. سجّليه في دورتين لاكتشاف نمط.',
+      two: 'سُجّل مرتين حتى الآن. سجّليه في دورتين لاكتشاف نمط.',
+      one: 'سُجّل مرة واحدة حتى الآن. سجّليه في دورتين لاكتشاف نمط.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patQuestion(String symptom) {
+    return 'كثيراً ما أسجّل «$symptom» في الوقت نفسه من دورتي. ما السبب، وما الذي قد يساعد؟';
+  }
+
+  @override
+  String patPage(int index, int total) {
+    return '$index من $total';
+  }
+
+  @override
   String get onbGetStarted => 'لنبدأ';
 
   @override

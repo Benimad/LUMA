@@ -82,6 +82,19 @@ const activityOptions = [
   'Team sports',
 ];
 
+/// "Other" (lifestyle) factors, stored in English.
+const otherOptions = [
+  'Stress',
+  'Poor sleep',
+  'Travel',
+  'Illness or injury',
+  'Alcohol',
+  'Meditation',
+  'Breathing exercises',
+  'Journaling',
+  'Pelvic floor exercises',
+];
+
 const pillOptions = ['Taken on time', 'Taken late', 'Missed'];
 const ovulationTestOptions = ['Positive', 'Negative', 'Unclear'];
 const pregnancyTestOptions = ['Positive', 'Negative', 'Faint line'];
@@ -107,7 +120,9 @@ class DayLog {
     this.weightKg,
     this.temperatureC,
     Set<String>? pills,
+    Set<String>? other,
   }) : pills = pills ?? {},
+       other = other ?? {},
        moods = moods ?? {?mood},
        symptoms = symptoms ?? {},
        sex = sex ?? {},
@@ -130,6 +145,9 @@ class DayLog {
   /// Custom pills taken that day ("Other pills").
   Set<String> pills;
 
+  /// Lifestyle factors of the day ([otherOptions]).
+  Set<String> other;
+
   /// The first mood, for screens that show one.
   String? get mood => moods.isEmpty ? null : moods.first;
 
@@ -147,7 +165,8 @@ class DayLog {
       water == 0 &&
       weightKg == null &&
       temperatureC == null &&
-      pills.isEmpty;
+      pills.isEmpty &&
+      other.isEmpty;
 
   DayLog copy() => DayLog(
     flow: flow,
@@ -164,6 +183,7 @@ class DayLog {
     weightKg: weightKg,
     temperatureC: temperatureC,
     pills: Set.of(pills),
+    other: Set.of(other),
   );
 
   Map<String, dynamic> toJson() => {
@@ -182,6 +202,7 @@ class DayLog {
     'weightKg': weightKg,
     'temperatureC': temperatureC,
     'pills': pills.toList(),
+    'other': other.toList(),
   };
 
   static Set<String> _set(Object? v) =>
@@ -204,6 +225,7 @@ class DayLog {
     weightKg: (json['weightKg'] as num?)?.toDouble(),
     temperatureC: (json['temperatureC'] as num?)?.toDouble(),
     pills: _set(json['pills']),
+    other: _set(json['other']),
   );
 }
 
@@ -215,6 +237,7 @@ const logCategories = {
   'discharge': 'Vaginal discharge',
   'sex': 'Sex and sex drive',
   'activity': 'Physical activity',
+  'other': 'Other',
   'tests': 'Tests',
   'pills': 'Pills',
   'water': 'Water',

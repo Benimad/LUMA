@@ -712,6 +712,154 @@ class AppLocalizationsNb extends AppLocalizations {
   String get lblPatternNone => 'Ingen mens nå';
 
   @override
+  String get logCatOther => 'Annet';
+
+  @override
+  String get lblOthStress => 'Stress';
+
+  @override
+  String get lblOthTravel => 'Reise';
+
+  @override
+  String get lblOthMeditation => 'Meditasjon';
+
+  @override
+  String get lblOthJournaling => 'Dagbok';
+
+  @override
+  String get lblOthPelvic => 'Bekkenbunnsøvelser';
+
+  @override
+  String get lblOthBreathing => 'Pusteøvelser';
+
+  @override
+  String get lblOthIllness => 'Sykdom eller skade';
+
+  @override
+  String get lblOthAlcohol => 'Alkohol';
+
+  @override
+  String get lblOthPoorSleep => 'Dårlig søvn';
+
+  @override
+  String get logKwOther => 'vaner livsstil';
+
+  @override
+  String get logViewChart => 'Se diagram';
+
+  @override
+  String get chartLast90 => 'Siste 90 dager';
+
+  @override
+  String get chartEmpty => 'Registrer minst 2 dager for å se diagrammet.';
+
+  @override
+  String get chartTempNote =>
+      'Etter eggløsning stiger temperaturen ofte med omtrent 0,2–0,5 °C og holder seg oppe til neste mens. Mål hver morgen til samme tid, før du står opp. Dette er ikke prevensjon.';
+
+  @override
+  String get chartWeightNote =>
+      'Vekten kan gå litt opp før og under mensen, mest på grunn av væske. Se på utviklingen, ikke én dag.';
+
+  @override
+  String get chartPeriodBand => 'Mensdager';
+
+  @override
+  String get patTitle => 'Symptommønstrene mine';
+
+  @override
+  String get patCurrent => 'Nå';
+
+  @override
+  String get patLegPeriod => 'Mens';
+
+  @override
+  String get patLegFertile => 'Fruktbare dager';
+
+  @override
+  String get patLegLogged => 'Registrert';
+
+  @override
+  String get patAsk => 'Spør LUMA om dette';
+
+  @override
+  String get patEmptyTitle => 'Registrer symptomene dine for å:';
+
+  @override
+  String get patEmpty1 => 'se dem på tvers av syklusene';
+
+  @override
+  String get patEmpty2 => 'se når de kommer tilbake';
+
+  @override
+  String get patEmpty3 => 'forstå dem med LUMA';
+
+  @override
+  String patPeriod(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'Registrert under mensen i $count av de siste $total syklusene.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patAfter(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other:
+          'Registrert i dagene etter mensen i $count av de siste $total syklusene.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patFertile(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other:
+          'Registrert rundt det fruktbare vinduet i $count av de siste $total syklusene.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patBefore(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other:
+          'Registrert mellom det fruktbare vinduet og neste mens i $count av de siste $total syklusene.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patNotYet(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Registrert $count ganger så langt. Registrer det i 2 sykluser for å se et mønster.',
+      one: 'Registrert 1 gang så langt. Registrer det i 2 sykluser for å se et mønster.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patQuestion(String symptom) {
+    return 'Jeg registrerer ofte «$symptom» på samme tid i syklusen. Hvorfor, og hva kan hjelpe?';
+  }
+
+  @override
+  String patPage(int index, int total) {
+    return '$index av $total';
+  }
+
+  @override
   String get onbGetStarted => 'Kom i gang';
 
   @override

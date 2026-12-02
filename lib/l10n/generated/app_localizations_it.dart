@@ -712,6 +712,155 @@ class AppLocalizationsIt extends AppLocalizations {
   String get lblPatternNone => 'Niente ciclo al momento';
 
   @override
+  String get logCatOther => 'Altro';
+
+  @override
+  String get lblOthStress => 'Stress';
+
+  @override
+  String get lblOthTravel => 'Viaggio';
+
+  @override
+  String get lblOthMeditation => 'Meditazione';
+
+  @override
+  String get lblOthJournaling => 'Diario';
+
+  @override
+  String get lblOthPelvic => 'Esercizi del pavimento pelvico';
+
+  @override
+  String get lblOthBreathing => 'Esercizi di respirazione';
+
+  @override
+  String get lblOthIllness => 'Malattia o infortunio';
+
+  @override
+  String get lblOthAlcohol => 'Alcol';
+
+  @override
+  String get lblOthPoorSleep => 'Dormito male';
+
+  @override
+  String get logKwOther => 'abitudini stile di vita';
+
+  @override
+  String get logViewChart => 'Vedi grafico';
+
+  @override
+  String get chartLast90 => 'Ultimi 90 giorni';
+
+  @override
+  String get chartEmpty => 'Registra almeno 2 giorni per vedere il grafico.';
+
+  @override
+  String get chartTempNote =>
+      'Dopo l’ovulazione la temperatura spesso sale di circa 0,2–0,5 °C e resta alta fino al ciclo successivo. Misurala ogni mattina alla stessa ora, prima di alzarti. Non è un metodo contraccettivo.';
+
+  @override
+  String get chartWeightNote =>
+      'Il peso può aumentare un po’ prima e durante il ciclo, soprattutto per i liquidi. Guarda l’andamento, non un singolo giorno.';
+
+  @override
+  String get chartPeriodBand => 'Giorni di ciclo';
+
+  @override
+  String get patTitle => 'Schemi dei miei sintomi';
+
+  @override
+  String get patCurrent => 'In corso';
+
+  @override
+  String get patLegPeriod => 'Ciclo';
+
+  @override
+  String get patLegFertile => 'Giorni fertili';
+
+  @override
+  String get patLegLogged => 'Registrato';
+
+  @override
+  String get patAsk => 'Chiedi a LUMA';
+
+  @override
+  String get patEmptyTitle => 'Registra i sintomi per:';
+
+  @override
+  String get patEmpty1 => 'Vederli nei tuoi cicli';
+
+  @override
+  String get patEmpty2 => 'Capire quando ritornano';
+
+  @override
+  String get patEmpty3 => 'Capirli con LUMA';
+
+  @override
+  String patPeriod(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other:
+          'Registrato durante il ciclo in $count dei tuoi ultimi $total cicli.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patAfter(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other:
+          'Registrato nei giorni dopo il ciclo in $count dei tuoi ultimi $total cicli.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patFertile(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other:
+          'Registrato intorno alla finestra fertile in $count dei tuoi ultimi $total cicli.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patBefore(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other:
+          'Registrato tra la finestra fertile e il ciclo successivo in $count dei tuoi ultimi $total cicli.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patNotYet(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Registrato $count volte finora. Registralo in 2 cicli per vedere uno schema.',
+      one: 'Registrato 1 volta finora. Registralo in 2 cicli per vedere uno schema.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patQuestion(String symptom) {
+    return 'Registro spesso «$symptom» nello stesso momento del ciclo. Perché, e cosa può aiutare?';
+  }
+
+  @override
+  String patPage(int index, int total) {
+    return '$index di $total';
+  }
+
+  @override
   String get onbGetStarted => 'Inizia';
 
   @override

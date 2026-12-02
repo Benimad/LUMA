@@ -135,3 +135,16 @@ String patternLabel(AppLocalizations l, String value) => switch (value) {
   'No periods right now' => l.lblPatternNone,
   _ => value,
 };
+
+String otherLabel(AppLocalizations l, String value) => switch (value) {
+  'Stress' => l.lblOthStress,
+  'Poor sleep' => l.lblOthPoorSleep,
+  'Travel' => l.lblOthTravel,
+  'Illness or injury' => l.lblOthIllness,
+  'Alcohol' => l.lblOthAlcohol,
+  'Meditation' => l.lblOthMeditation,
+  'Breathing exercises' => l.lblOthBreathing,
+  'Journaling' => l.lblOthJournaling,
+  'Pelvic floor exercises' => l.lblOthPelvic,
+  _ => value,
+};

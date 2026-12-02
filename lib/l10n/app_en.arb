@@ -329,6 +329,104 @@
   "lblPatternRegular": "Regular",
   "lblPatternIrregular": "Irregular",
   "lblPatternNone": "No periods right now",
+  "logCatOther": "Other",
+  "lblOthStress": "Stress",
+  "lblOthTravel": "Travel",
+  "lblOthMeditation": "Meditation",
+  "lblOthJournaling": "Journaling",
+  "lblOthPelvic": "Pelvic floor exercises",
+  "lblOthBreathing": "Breathing exercises",
+  "lblOthIllness": "Illness or injury",
+  "lblOthAlcohol": "Alcohol",
+  "lblOthPoorSleep": "Poor sleep",
+  "logKwOther": "lifestyle habits",
+  "logViewChart": "View chart",
+  "chartLast90": "Last 90 days",
+  "chartEmpty": "Log at least 2 days to see your chart.",
+  "chartTempNote": "After ovulation, temperature often rises by about 0.2–0.5 °C and stays up until the next period. Measure at the same time each morning, before getting up. This is not a form of contraception.",
+  "chartWeightNote": "Weight can go up a little before and during your period, mostly from water. Look at the trend, not one day.",
+  "chartPeriodBand": "Period days",
+  "patTitle": "My symptom patterns",
+  "patCurrent": "Current",
+  "patLegPeriod": "Period",
+  "patLegFertile": "Fertile days",
+  "patLegLogged": "Logged",
+  "patAsk": "Ask LUMA about this",
+  "patEmptyTitle": "Track your symptoms to:",
+  "patEmpty1": "See them across your cycles",
+  "patEmpty2": "Spot when they come back",
+  "patEmpty3": "Understand them with LUMA",
+  "patPeriod": "{total, plural, other{You logged it during your period in {count} of your last {total} cycles.}}",
+  "@patPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "patAfter": "{total, plural, other{You logged it in the days after your period in {count} of your last {total} cycles.}}",
+  "@patAfter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "patFertile": "{total, plural, other{You logged it around your fertile window in {count} of your last {total} cycles.}}",
+  "@patFertile": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "patBefore": "{total, plural, other{You logged it between your fertile window and your next period in {count} of your last {total} cycles.}}",
+  "@patBefore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "patNotYet": "{count, plural, =1{Logged once so far. Log it in 2 cycles to spot a pattern.} other{Logged {count} times so far. Log it in 2 cycles to spot a pattern.}}",
+  "@patNotYet": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "patQuestion": "I often log {symptom} at the same time in my cycle. Why might that be, and what can help?",
+  "@patQuestion": {
+    "placeholders": {
+      "symptom": {
+        "type": "String"
+      }
+    }
+  },
+  "patPage": "{index} of {total}",
+  "@patPage": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "onbGetStarted": "Get Started",
   "onbIAgree": "I agree",
   "onbGoToDashboard": "Go to My Dashboard",

@@ -714,6 +714,155 @@ class AppLocalizationsEs extends AppLocalizations {
   String get lblPatternNone => 'Sin regla por ahora';
 
   @override
+  String get logCatOther => 'Otros';
+
+  @override
+  String get lblOthStress => 'Estrés';
+
+  @override
+  String get lblOthTravel => 'Viaje';
+
+  @override
+  String get lblOthMeditation => 'Meditación';
+
+  @override
+  String get lblOthJournaling => 'Escribir un diario';
+
+  @override
+  String get lblOthPelvic => 'Ejercicios de suelo pélvico';
+
+  @override
+  String get lblOthBreathing => 'Ejercicios de respiración';
+
+  @override
+  String get lblOthIllness => 'Enfermedad o lesión';
+
+  @override
+  String get lblOthAlcohol => 'Alcohol';
+
+  @override
+  String get lblOthPoorSleep => 'Dormí mal';
+
+  @override
+  String get logKwOther => 'hábitos estilo de vida';
+
+  @override
+  String get logViewChart => 'Ver gráfico';
+
+  @override
+  String get chartLast90 => 'Últimos 90 días';
+
+  @override
+  String get chartEmpty => 'Registra al menos 2 días para ver tu gráfico.';
+
+  @override
+  String get chartTempNote =>
+      'Tras la ovulación, la temperatura suele subir unos 0,2–0,5 °C y se mantiene hasta la siguiente regla. Mídela cada mañana a la misma hora, antes de levantarte. No es un método anticonceptivo.';
+
+  @override
+  String get chartWeightNote =>
+      'El peso puede subir un poco antes y durante la regla, sobre todo por líquidos. Mira la tendencia, no un solo día.';
+
+  @override
+  String get chartPeriodBand => 'Días de regla';
+
+  @override
+  String get patTitle => 'Patrones de mis síntomas';
+
+  @override
+  String get patCurrent => 'Actual';
+
+  @override
+  String get patLegPeriod => 'Regla';
+
+  @override
+  String get patLegFertile => 'Días fértiles';
+
+  @override
+  String get patLegLogged => 'Registrado';
+
+  @override
+  String get patAsk => 'Preguntar a LUMA';
+
+  @override
+  String get patEmptyTitle => 'Registra tus síntomas para:';
+
+  @override
+  String get patEmpty1 => 'Verlos a lo largo de tus ciclos';
+
+  @override
+  String get patEmpty2 => 'Detectar cuándo vuelven';
+
+  @override
+  String get patEmpty3 => 'Entenderlos con LUMA';
+
+  @override
+  String patPeriod(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other:
+          'Lo registraste durante la regla en $count de tus últimos $total ciclos.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patAfter(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other:
+          'Lo registraste en los días después de la regla en $count de tus últimos $total ciclos.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patFertile(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other:
+          'Lo registraste alrededor de tu ventana fértil en $count de tus últimos $total ciclos.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patBefore(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other:
+          'Lo registraste entre tu ventana fértil y la siguiente regla en $count de tus últimos $total ciclos.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patNotYet(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Registrado $count veces por ahora. Regístralo en 2 ciclos para ver un patrón.',
+      one: 'Registrado 1 vez por ahora. Regístralo en 2 ciclos para ver un patrón.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patQuestion(String symptom) {
+    return 'Suelo registrar «$symptom» en el mismo momento de mi ciclo. ¿Por qué puede ser y qué ayuda?';
+  }
+
+  @override
+  String patPage(int index, int total) {
+    return '$index de $total';
+  }
+
+  @override
   String get onbGetStarted => 'Empezar';
 
   @override

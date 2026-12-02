@@ -716,6 +716,155 @@ class AppLocalizationsFr extends AppLocalizations {
   String get lblPatternNone => 'Pas de règles en ce moment';
 
   @override
+  String get logCatOther => 'Autre';
+
+  @override
+  String get lblOthStress => 'Stress';
+
+  @override
+  String get lblOthTravel => 'Voyage';
+
+  @override
+  String get lblOthMeditation => 'Méditation';
+
+  @override
+  String get lblOthJournaling => 'Écriture de journal';
+
+  @override
+  String get lblOthPelvic => 'Exercices du périnée';
+
+  @override
+  String get lblOthBreathing => 'Exercices de respiration';
+
+  @override
+  String get lblOthIllness => 'Maladie ou blessure';
+
+  @override
+  String get lblOthAlcohol => 'Alcool';
+
+  @override
+  String get lblOthPoorSleep => 'Mauvais sommeil';
+
+  @override
+  String get logKwOther => 'mode de vie habitudes';
+
+  @override
+  String get logViewChart => 'Voir le graphique';
+
+  @override
+  String get chartLast90 => '90 derniers jours';
+
+  @override
+  String get chartEmpty => 'Notez au moins 2 jours pour voir votre graphique.';
+
+  @override
+  String get chartTempNote =>
+      'Après l’ovulation, la température monte souvent d’environ 0,2 à 0,5 °C et reste haute jusqu’aux règles suivantes. Mesurez-la chaque matin à la même heure, avant de vous lever. Ce n’est pas un moyen de contraception.';
+
+  @override
+  String get chartWeightNote =>
+      'Le poids peut augmenter un peu avant et pendant les règles, surtout à cause de l’eau. Regardez la tendance, pas un seul jour.';
+
+  @override
+  String get chartPeriodBand => 'Jours de règles';
+
+  @override
+  String get patTitle => 'Mes schémas de symptômes';
+
+  @override
+  String get patCurrent => 'En cours';
+
+  @override
+  String get patLegPeriod => 'Règles';
+
+  @override
+  String get patLegFertile => 'Jours fertiles';
+
+  @override
+  String get patLegLogged => 'Noté';
+
+  @override
+  String get patAsk => 'Demander à LUMA';
+
+  @override
+  String get patEmptyTitle => 'Suivez vos symptômes pour :';
+
+  @override
+  String get patEmpty1 => 'Les voir sur plusieurs cycles';
+
+  @override
+  String get patEmpty2 => 'Repérer quand ils reviennent';
+
+  @override
+  String get patEmpty3 => 'Les comprendre avec LUMA';
+
+  @override
+  String patPeriod(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other:
+          'Noté pendant vos règles dans $count de vos $total derniers cycles.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patAfter(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other:
+          'Noté dans les jours après vos règles dans $count de vos $total derniers cycles.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patFertile(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other:
+          'Noté autour de votre fenêtre fertile dans $count de vos $total derniers cycles.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patBefore(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other:
+          'Noté entre votre fenêtre fertile et vos règles suivantes dans $count de vos $total derniers cycles.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patNotYet(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Noté $count fois pour l’instant. Notez-le sur 2 cycles pour repérer un schéma.',
+      one: 'Noté une fois pour l’instant. Notez-le sur 2 cycles pour repérer un schéma.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patQuestion(String symptom) {
+    return 'Je note souvent « $symptom » au même moment de mon cycle. Pourquoi, et qu’est-ce qui peut aider ?';
+  }
+
+  @override
+  String patPage(int index, int total) {
+    return '$index sur $total';
+  }
+
+  @override
   String get onbGetStarted => 'Commencer';
 
   @override
