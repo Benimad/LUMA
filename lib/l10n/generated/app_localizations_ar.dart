@@ -516,6 +516,212 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get ins2AvgCycle => 'متوسط طول الدورة';
+
+  @override
+  String get ins2AvgPeriod => 'متوسط مدة الحيض';
+
+  @override
+  String get ins2Variation => 'تفاوت طول الدورة';
+
+  @override
+  String get ins2Regular => 'منتظمة';
+
+  @override
+  String get ins2Irregular => 'غير منتظمة';
+
+  @override
+  String get ins2NeedMore => 'تحتاج 3 دورات';
+
+  @override
+  String get ins2InfoCycle =>
+      'تمتد الدورة من أول يوم في الحيض حتى اليوم السابق للحيض التالي. لدى البالغات، المعتاد بين 21 و35 يوماً، وقد تتغير قليلاً من شهر لآخر.';
+
+  @override
+  String get ins2InfoPeriod =>
+      'يستمر النزيف عادة من 2 إلى 7 أيام. الحيض الذي يتجاوز 7 أيام أو الغزير جداً يستحق أن تذكريه للطبيب.';
+
+  @override
+  String get ins2InfoVariation =>
+      'الفرق بين أطول دورة وأقصر دورة لديك مؤخراً. حتى 7 أيام تُعدّ الدورة منتظمة. قد يؤثر التوتر أو السفر أو المرض أو تغيّر الوزن في ذلك.';
+
+  @override
+  String get ins2GotIt => 'فهمت';
+
+  @override
+  String get ins2Trends => 'اتجاه الدورات';
+
+  @override
+  String get ins2TrendEmpty => 'سجّلي دورتين لرؤية كيف يتغيّر طول دورتك.';
+
+  @override
+  String get ins2Band => 'النطاق المعتاد (21–35 يوماً)';
+
+  @override
+  String get ins2LegOvulation => 'الإباضة';
+
+  @override
+  String get ins2Last3 => 'آخر 3';
+
+  @override
+  String get ins2All => 'الكل';
+
+  @override
+  String get ins2History => 'سجل الدورات';
+
+  @override
+  String get ins2Report => 'تقرير للطبيب';
+
+  @override
+  String get ins2ReportBody =>
+      'ملخّص واضح لدوراتك وأعراضك لمشاركته في موعدك القادم.';
+
+  @override
+  String get ins2ReportCta => 'إنشاء التقرير';
+
+  @override
+  String get ins2AskTitle => 'لديكِ أسئلة عن دورتك؟';
+
+  @override
+  String get ins2AskBody => 'يشرح LUMA أنماطك بكلمات بسيطة.';
+
+  @override
+  String get repPreview => 'معاينة التقرير';
+
+  @override
+  String get repShare => 'مشاركة PDF';
+
+  @override
+  String get repTitle => 'تقرير الدورة';
+
+  @override
+  String get repSummary => 'الملخّص';
+
+  @override
+  String get repCycles => 'الدورات';
+
+  @override
+  String get repColStart => 'البداية';
+
+  @override
+  String get repColCycle => 'الدورة';
+
+  @override
+  String get repColPeriod => 'الحيض';
+
+  @override
+  String get repInProgress => 'جارية';
+
+  @override
+  String get repSymptoms => 'الأعراض الأكثر تسجيلاً';
+
+  @override
+  String get repMoods => 'الحالات المزاجية الأكثر تسجيلاً';
+
+  @override
+  String get repNone => 'لا شيء مسجّل بعد.';
+
+  @override
+  String get repDisclaimer =>
+      'أُعدّ بواسطة LUMA من تسجيلات المستخدمة نفسها. التوقعات تقديرية. هذا التقرير ليس تشخيصاً.';
+
+  @override
+  String get repNoData => 'سجّلي دورة واحدة على الأقل لإنشاء تقرير.';
+
+  @override
+  String get repError => 'تعذّر إنشاء التقرير. حاولي مرة أخرى.';
+
+  @override
+  String ins2Based(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بناءً على $count دورة سجّلتِها',
+      many: 'بناءً على $count دورة سجّلتِها',
+      few: 'بناءً على $count دورات سجّلتِها',
+      two: 'بناءً على دورتين سجّلتِهما',
+      one: 'بناءً على دورة واحدة سجّلتِها',
+      zero: 'سجّلي دوراتك لرؤية تحليلاتك',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ins2VarDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days يوم',
+      many: '$days يوماً',
+      few: '$days أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+      zero: 'لا تفاوت',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ins2TrendAllIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'كانت آخر $count دورة كاملة ضمن النطاق المعتاد.',
+      many: 'كانت آخر $count دورة كاملة ضمن النطاق المعتاد.',
+      few: 'كانت آخر $count دورات كاملة ضمن النطاق المعتاد.',
+      two: 'كانت آخر دورتين كاملتين ضمن النطاق المعتاد.',
+      one: 'كانت دورتك الكاملة الأخيرة ضمن النطاق المعتاد.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ins2TrendSomeOut(int out, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      out,
+      locale: localeName,
+      other:
+          'كانت $out من آخر $total دورات خارج النطاق المعتاد. إذا تكرّر ذلك فتحدّثي مع طبيب.',
+      two:
+          'كانت دورتان من آخر $total دورات خارج النطاق المعتاد. إذا تكرّر ذلك فتحدّثي مع طبيب.',
+      one:
+          'كانت دورة واحدة من آخر $total دورات خارج النطاق المعتاد. قد يحدث هذا؛ وإذا تكرّر فتحدّثي مع طبيب.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repCoverage(String from, String to) {
+    return 'الفترة: $from – $to';
+  }
+
+  @override
+  String repCreated(String date) {
+    return 'أُنشئ في $date';
+  }
+
+  @override
+  String repFor(String name) {
+    return 'لـ $name';
+  }
+
+  @override
+  String repTimesDays(int count, int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مرة · الأيام $from–$to من الدورة',
+      few: '$count مرات · الأيام $from–$to من الدورة',
+      two: 'مرتان · الأيام $from–$to من الدورة',
+      one: 'مرة واحدة · اليوم $from من الدورة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insCycleSetting => 'طول الدورة (الإعداد)';
+
+  @override
   String get lblMoodCalm => 'هادئة';
 
   @override

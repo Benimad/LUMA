@@ -500,6 +500,204 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get ins2AvgCycle => 'Durchschnittliche Zykluslänge';
+
+  @override
+  String get ins2AvgPeriod => 'Durchschnittliche Periodenlänge';
+
+  @override
+  String get ins2Variation => 'Schwankung der Zykluslänge';
+
+  @override
+  String get ins2Regular => 'Regelmäßig';
+
+  @override
+  String get ins2Irregular => 'Unregelmäßig';
+
+  @override
+  String get ins2NeedMore => 'Braucht 3 Zyklen';
+
+  @override
+  String get ins2InfoCycle =>
+      'Ein Zyklus reicht vom ersten Tag der Periode bis zum Tag vor der nächsten. Bei Erwachsenen sind 21 bis 35 Tage üblich, mit kleinen Schwankungen von Monat zu Monat.';
+
+  @override
+  String get ins2InfoPeriod =>
+      'Die Blutung dauert meist 2 bis 7 Tage. Perioden über 7 Tage oder sehr starke Blutungen solltest du ärztlich ansprechen.';
+
+  @override
+  String get ins2InfoVariation =>
+      'Der Unterschied zwischen deinem längsten und kürzesten Zyklus der letzten Zeit. Bis zu 7 Tage gelten als regelmäßig. Stress, Reisen, Krankheit oder Gewichtsänderungen können ihn verändern.';
+
+  @override
+  String get ins2GotIt => 'Verstanden';
+
+  @override
+  String get ins2Trends => 'Zyklusverlauf';
+
+  @override
+  String get ins2TrendEmpty =>
+      'Trage 2 Perioden ein, um zu sehen, wie sich deine Zykluslänge verändert.';
+
+  @override
+  String get ins2Band => 'Üblicher Bereich (21–35 Tage)';
+
+  @override
+  String get ins2LegOvulation => 'Eisprung';
+
+  @override
+  String get ins2Last3 => 'Letzte 3';
+
+  @override
+  String get ins2All => 'Alle';
+
+  @override
+  String get ins2History => 'Zyklusverlauf im Detail';
+
+  @override
+  String get ins2Report => 'Bericht für die Ärztin oder den Arzt';
+
+  @override
+  String get ins2ReportBody =>
+      'Eine klare Übersicht deiner Zyklen und Symptome für deinen nächsten Termin.';
+
+  @override
+  String get ins2ReportCta => 'Bericht erstellen';
+
+  @override
+  String get ins2AskTitle => 'Fragen zu deinem Zyklus?';
+
+  @override
+  String get ins2AskBody =>
+      'LUMA erklärt deine eigenen Muster in einfachen Worten.';
+
+  @override
+  String get repPreview => 'Berichtsvorschau';
+
+  @override
+  String get repShare => 'PDF teilen';
+
+  @override
+  String get repTitle => 'Zyklusbericht';
+
+  @override
+  String get repSummary => 'Übersicht';
+
+  @override
+  String get repCycles => 'Zyklen';
+
+  @override
+  String get repColStart => 'Beginn';
+
+  @override
+  String get repColCycle => 'Zyklus';
+
+  @override
+  String get repColPeriod => 'Periode';
+
+  @override
+  String get repInProgress => 'läuft';
+
+  @override
+  String get repSymptoms => 'Häufigste Symptome';
+
+  @override
+  String get repMoods => 'Häufigste Stimmungen';
+
+  @override
+  String get repNone => 'Noch nichts eingetragen.';
+
+  @override
+  String get repDisclaimer =>
+      'Mit LUMA aus den eigenen Einträgen der Nutzerin erstellt. Vorhersagen sind Schätzungen. Dieser Bericht ist keine Diagnose.';
+
+  @override
+  String get repNoData =>
+      'Trage mindestens eine Periode ein, um einen Bericht zu erstellen.';
+
+  @override
+  String get repError =>
+      'Der Bericht konnte nicht erstellt werden. Versuch es noch einmal.';
+
+  @override
+  String ins2Based(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Basierend auf $count eingetragenen Zyklen',
+      one: 'Basierend auf 1 eingetragenen Zyklus',
+      zero: 'Trage deine Perioden ein, um Auswertungen zu sehen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ins2VarDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days Tage',
+      one: '1 Tag',
+      zero: 'Keine Schwankung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ins2TrendAllIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Deine letzten $count vollständigen Zyklen lagen im üblichen Bereich.',
+      one: 'Dein letzter vollständiger Zyklus lag im üblichen Bereich.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ins2TrendSomeOut(int out, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      out,
+      locale: localeName,
+      other:
+          '$out deiner letzten $total Zyklen lagen außerhalb des üblichen Bereichs. Wenn es sich wiederholt, sprich mit einer Ärztin oder einem Arzt.',
+      one:
+          '1 deiner letzten $total Zyklen lag außerhalb des üblichen Bereichs. Das kommt vor; wenn es sich wiederholt, sprich mit einer Ärztin oder einem Arzt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repCoverage(String from, String to) {
+    return 'Zeitraum: $from – $to';
+  }
+
+  @override
+  String repCreated(String date) {
+    return 'Erstellt am $date';
+  }
+
+  @override
+  String repFor(String name) {
+    return 'Für $name';
+  }
+
+  @override
+  String repTimesDays(int count, int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count-mal · Zyklustage $from–$to',
+      one: '1-mal · Zyklustag $from',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insCycleSetting => 'Zykluslänge (Einstellung)';
+
+  @override
   String get lblMoodCalm => 'Ruhig';
 
   @override

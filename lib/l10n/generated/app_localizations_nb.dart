@@ -496,6 +496,200 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
+  String get ins2AvgCycle => 'Gjennomsnittlig sykluslengde';
+
+  @override
+  String get ins2AvgPeriod => 'Gjennomsnittlig menslengde';
+
+  @override
+  String get ins2Variation => 'Variasjon i sykluslengde';
+
+  @override
+  String get ins2Regular => 'Regelmessig';
+
+  @override
+  String get ins2Irregular => 'Uregelmessig';
+
+  @override
+  String get ins2NeedMore => 'Trenger 3 sykluser';
+
+  @override
+  String get ins2InfoCycle =>
+      'En syklus varer fra første mensdag til dagen før neste mens. For voksne er 21 til 35 dager vanlig, og den kan endre seg litt fra måned til måned.';
+
+  @override
+  String get ins2InfoPeriod =>
+      'Blødningen varer vanligvis 2 til 7 dager. Mens som varer over 7 dager, eller som er svært kraftig, er verdt å nevne for en lege.';
+
+  @override
+  String get ins2InfoVariation =>
+      'Forskjellen mellom den lengste og korteste syklusen din i det siste. Opptil 7 dager regnes som regelmessig. Stress, reiser, sykdom eller vektendringer kan påvirke den.';
+
+  @override
+  String get ins2GotIt => 'Skjønner';
+
+  @override
+  String get ins2Trends => 'Syklusutvikling';
+
+  @override
+  String get ins2TrendEmpty =>
+      'Registrer 2 menstruasjoner for å se hvordan sykluslengden endrer seg.';
+
+  @override
+  String get ins2Band => 'Vanlig område (21–35 dager)';
+
+  @override
+  String get ins2LegOvulation => 'Eggløsning';
+
+  @override
+  String get ins2Last3 => 'Siste 3';
+
+  @override
+  String get ins2All => 'Alle';
+
+  @override
+  String get ins2History => 'Sykluslogg';
+
+  @override
+  String get ins2Report => 'Rapport til legen';
+
+  @override
+  String get ins2ReportBody =>
+      'En tydelig oversikt over syklusene og symptomene dine til neste legetime.';
+
+  @override
+  String get ins2ReportCta => 'Lag rapport';
+
+  @override
+  String get ins2AskTitle => 'Spørsmål om syklusen din?';
+
+  @override
+  String get ins2AskBody => 'LUMA forklarer dine egne mønstre med enkle ord.';
+
+  @override
+  String get repPreview => 'Forhåndsvisning';
+
+  @override
+  String get repShare => 'Del PDF';
+
+  @override
+  String get repTitle => 'Syklusrapport';
+
+  @override
+  String get repSummary => 'Sammendrag';
+
+  @override
+  String get repCycles => 'Sykluser';
+
+  @override
+  String get repColStart => 'Start';
+
+  @override
+  String get repColCycle => 'Syklus';
+
+  @override
+  String get repColPeriod => 'Mens';
+
+  @override
+  String get repInProgress => 'pågår';
+
+  @override
+  String get repSymptoms => 'Mest registrerte symptomer';
+
+  @override
+  String get repMoods => 'Mest registrerte humør';
+
+  @override
+  String get repNone => 'Ingenting registrert ennå.';
+
+  @override
+  String get repDisclaimer =>
+      'Laget med LUMA fra brukerens egne registreringer. Prognoser er anslag. Denne rapporten er ikke en diagnose.';
+
+  @override
+  String get repNoData => 'Registrer minst én mens for å lage en rapport.';
+
+  @override
+  String get repError => 'Kunne ikke lage rapporten. Prøv igjen.';
+
+  @override
+  String ins2Based(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Basert på $count registrerte sykluser',
+      one: 'Basert på 1 registrert syklus',
+      zero: 'Registrer mensen for å se innsikt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ins2VarDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dager',
+      one: '1 dag',
+      zero: 'Ingen variasjon',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ins2TrendAllIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'De siste $count hele syklusene dine var innenfor vanlig område.',
+      one: 'Den siste hele syklusen din var innenfor vanlig område.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ins2TrendSomeOut(int out, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      out,
+      locale: localeName,
+      other:
+          '$out av de siste $total syklusene var utenfor vanlig område. Hvis det gjentar seg, snakk med en lege.',
+      one:
+          '1 av de siste $total syklusene var utenfor vanlig område. Det kan skje; hvis det gjentar seg, snakk med en lege.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repCoverage(String from, String to) {
+    return 'Periode: $from – $to';
+  }
+
+  @override
+  String repCreated(String date) {
+    return 'Laget $date';
+  }
+
+  @override
+  String repFor(String name) {
+    return 'For $name';
+  }
+
+  @override
+  String repTimesDays(int count, int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ganger · syklusdag $from–$to',
+      one: '1 gang · syklusdag $from',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insCycleSetting => 'Sykluslengde (innstilling)';
+
+  @override
   String get lblMoodCalm => 'Rolig';
 
   @override

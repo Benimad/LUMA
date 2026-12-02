@@ -89,7 +89,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Insights'), findsNWidgets(2)); // nav label + title
-      expect(find.text('Average cycle'), findsOneWidget);
+      expect(find.text('Based on 1 cycle you logged'), findsOneWidget);
     });
   });
 
@@ -377,7 +377,7 @@ void main() {
       expect(find.byType(TableCalendar<dynamic>), findsOneWidget);
     });
 
-    testWidgets('shows one stat card, day-dash rows, symptoms and moods', (
+    testWidgets('summary, trend, history, symptoms, moods and report', (
       tester,
     ) async {
       final today = dateOnly(DateTime.now());
@@ -412,32 +412,43 @@ void main() {
         find.text('Log 2 periods to see your cycle length.'),
         findsNothing,
       );
-      // The four stat tiles live in ONE card.
-      final statCard = find.ancestor(
-        of: find.text('Average cycle'),
+      // "My cycles": the three numbers live in ONE card.
+      final summary = find.ancestor(
+        of: find.text('Average cycle length'),
         matching: find.byType(LumaCard),
       );
-      expect(statCard, findsOneWidget);
-      for (final label in ['Average period', 'Cycles logged', 'Regularity']) {
+      expect(summary, findsOneWidget);
+      for (final label in ['Average period length', 'Cycle length variation']) {
         expect(
-          find.descendant(of: statCard, matching: find.text(label)),
+          find.descendant(of: summary, matching: find.text(label)),
           findsOneWidget,
           reason: label,
         );
       }
-      // "30 days": the average cycle plus the two finished cycle rows.
-      expect(find.text('30 days'), findsNWidgets(3));
-      expect(find.text('3 days'), findsOneWidget); // measured from flow logs
-      expect(find.text('Your cycles'), findsOneWidget);
-      expect(find.text('Day 6 so far'), findsOneWidget); // the current cycle
       expect(
-        find.text('Each dash is one day. Dark pink dashes are period days.'),
+        find.descendant(of: summary, matching: find.text('3 days')),
+        findsOneWidget, // measured from flow logs
+      );
+      expect(find.text('Needs 3 cycles'), findsOneWidget);
+      expect(
+        find.text('Your last 2 complete cycles were within the usual range.'),
         findsOneWidget,
       );
+      // "30 days": the average, the two finished cycle rows (and the
+      // patterns card rows below them).
+      await tester.scrollUntilVisible(
+        find.text('Your cycles'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('30 days'), findsAtLeastNWidgets(3));
+      expect(find.text('Day 6 so far'), findsOneWidget); // the current cycle
       await scrollToEnd(tester);
-      expect(find.text('Cramps'), findsOneWidget);
+      expect(find.text('Cramps'), findsWidgets);
       expect(find.text('Calm'), findsOneWidget);
       expect(find.text('Low'), findsOneWidget); // stored as 'sad'
+      expect(find.text('Create report'), findsOneWidget);
     });
   });
 

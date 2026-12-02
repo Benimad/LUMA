@@ -257,6 +257,120 @@
       }
     }
   },
+  "ins2AvgCycle": "Average cycle length",
+  "ins2AvgPeriod": "Average period length",
+  "ins2Variation": "Cycle length variation",
+  "ins2Regular": "Regular",
+  "ins2Irregular": "Irregular",
+  "ins2NeedMore": "Needs 3 cycles",
+  "ins2InfoCycle": "A cycle runs from the first day of one period to the day before the next. For adults, 21 to 35 days is usual, and it can change a little from month to month.",
+  "ins2InfoPeriod": "Bleeding usually lasts 2 to 7 days. Periods longer than 7 days, or very heavy ones, are worth mentioning to a doctor.",
+  "ins2InfoVariation": "The difference between your longest and shortest recent cycles. Up to 7 days is considered regular. Stress, travel, illness or changes in weight can make it vary.",
+  "ins2GotIt": "Got it",
+  "ins2Trends": "Cycle trends",
+  "ins2TrendEmpty": "Log 2 periods to see how your cycle length changes.",
+  "ins2Band": "Usual range (21–35 days)",
+  "ins2LegOvulation": "Ovulation",
+  "ins2Last3": "Last 3",
+  "ins2All": "All",
+  "ins2History": "Cycle history",
+  "ins2Report": "Report for a doctor",
+  "ins2ReportBody": "A clear summary of your cycles and symptoms to share at your next appointment.",
+  "ins2ReportCta": "Create report",
+  "ins2AskTitle": "Questions about your cycle?",
+  "ins2AskBody": "LUMA explains your own patterns in plain words.",
+  "repPreview": "Report preview",
+  "repShare": "Share PDF",
+  "repTitle": "Cycle report",
+  "repSummary": "Summary",
+  "repCycles": "Cycles",
+  "repColStart": "Start",
+  "repColCycle": "Cycle",
+  "repColPeriod": "Period",
+  "repInProgress": "in progress",
+  "repSymptoms": "Most logged symptoms",
+  "repMoods": "Most logged moods",
+  "repNone": "Nothing logged yet.",
+  "repDisclaimer": "Made with LUMA from the user’s own logs. Predictions are estimates. This report is not a diagnosis.",
+  "repNoData": "Log at least one period to create a report.",
+  "repError": "Couldn’t create the report. Please try again.",
+  "ins2Based": "{count, plural, =0{Log your periods to see your insights} =1{Based on 1 cycle you logged} other{Based on {count} cycles you logged}}",
+  "@ins2Based": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ins2VarDays": "{days, plural, =0{No variation} =1{1 day} other{{days} days}}",
+  "@ins2VarDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "ins2TrendAllIn": "{count, plural, =1{Your last complete cycle was within the usual range.} other{Your last {count} complete cycles were within the usual range.}}",
+  "@ins2TrendAllIn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ins2TrendSomeOut": "{out, plural, =1{1 of your last {total} cycles was outside the usual range. This can happen; if it keeps happening, talk to a doctor.} other{{out} of your last {total} cycles were outside the usual range. If it keeps happening, talk to a doctor.}}",
+  "@ins2TrendSomeOut": {
+    "placeholders": {
+      "out": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "repCoverage": "Covers {from} – {to}",
+  "@repCoverage": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "repCreated": "Created on {date}",
+  "@repCreated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "repFor": "For {name}",
+  "@repFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "repTimesDays": "{count, plural, =1{1 time · cycle day {from}} other{{count} times · cycle days {from}–{to}}}",
+  "@repTimesDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "insCycleSetting": "Cycle length (setting)",
   "lblMoodCalm": "Calm",
   "lblMoodHappy": "Happy",
   "lblMoodEnergetic": "Energetic",

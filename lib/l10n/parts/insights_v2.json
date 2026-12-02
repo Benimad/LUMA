@@ -1,0 +1,484 @@
+{
+ "ins2AvgCycle": {
+  "en": "Average cycle length",
+  "fr": "Durée moyenne du cycle",
+  "es": "Duración media del ciclo",
+  "de": "Durchschnittliche Zykluslänge",
+  "it": "Durata media del ciclo",
+  "nb": "Gjennomsnittlig sykluslengde",
+  "ar": "متوسط طول الدورة"
+ },
+ "ins2AvgPeriod": {
+  "en": "Average period length",
+  "fr": "Durée moyenne des règles",
+  "es": "Duración media de la regla",
+  "de": "Durchschnittliche Periodenlänge",
+  "it": "Durata media delle mestruazioni",
+  "nb": "Gjennomsnittlig menslengde",
+  "ar": "متوسط مدة الحيض"
+ },
+ "ins2Variation": {
+  "en": "Cycle length variation",
+  "fr": "Variation de la durée du cycle",
+  "es": "Variación del ciclo",
+  "de": "Schwankung der Zykluslänge",
+  "it": "Variazione della durata del ciclo",
+  "nb": "Variasjon i sykluslengde",
+  "ar": "تفاوت طول الدورة"
+ },
+ "ins2Regular": {
+  "en": "Regular",
+  "fr": "Régulier",
+  "es": "Regular",
+  "de": "Regelmäßig",
+  "it": "Regolare",
+  "nb": "Regelmessig",
+  "ar": "منتظمة"
+ },
+ "ins2Irregular": {
+  "en": "Irregular",
+  "fr": "Irrégulier",
+  "es": "Irregular",
+  "de": "Unregelmäßig",
+  "it": "Irregolare",
+  "nb": "Uregelmessig",
+  "ar": "غير منتظمة"
+ },
+ "ins2NeedMore": {
+  "en": "Needs 3 cycles",
+  "fr": "Il faut 3 cycles",
+  "es": "Faltan 3 ciclos",
+  "de": "Braucht 3 Zyklen",
+  "it": "Servono 3 cicli",
+  "nb": "Trenger 3 sykluser",
+  "ar": "تحتاج 3 دورات"
+ },
+ "ins2InfoCycle": {
+  "en": "A cycle runs from the first day of one period to the day before the next. For adults, 21 to 35 days is usual, and it can change a little from month to month.",
+  "fr": "Un cycle va du premier jour des règles à la veille des suivantes. Chez l’adulte, 21 à 35 jours est habituel, avec de petites variations d’un mois à l’autre.",
+  "es": "Un ciclo va del primer día de la regla al día anterior a la siguiente. En adultas, lo habitual es de 21 a 35 días, con pequeñas variaciones de un mes a otro.",
+  "de": "Ein Zyklus reicht vom ersten Tag der Periode bis zum Tag vor der nächsten. Bei Erwachsenen sind 21 bis 35 Tage üblich, mit kleinen Schwankungen von Monat zu Monat.",
+  "it": "Un ciclo va dal primo giorno delle mestruazioni al giorno prima delle successive. Negli adulti è normale tra 21 e 35 giorni, con piccole variazioni da un mese all’altro.",
+  "nb": "En syklus varer fra første mensdag til dagen før neste mens. For voksne er 21 til 35 dager vanlig, og den kan endre seg litt fra måned til måned.",
+  "ar": "تمتد الدورة من أول يوم في الحيض حتى اليوم السابق للحيض التالي. لدى البالغات، المعتاد بين 21 و35 يوماً، وقد تتغير قليلاً من شهر لآخر."
+ },
+ "ins2InfoPeriod": {
+  "en": "Bleeding usually lasts 2 to 7 days. Periods longer than 7 days, or very heavy ones, are worth mentioning to a doctor.",
+  "fr": "Les saignements durent en général de 2 à 7 jours. Des règles de plus de 7 jours, ou très abondantes, méritent d’en parler à un médecin.",
+  "es": "El sangrado suele durar de 2 a 7 días. Si dura más de 7 días o es muy abundante, conviene comentarlo con un médico.",
+  "de": "Die Blutung dauert meist 2 bis 7 Tage. Perioden über 7 Tage oder sehr starke Blutungen solltest du ärztlich ansprechen.",
+  "it": "Il sanguinamento dura di solito da 2 a 7 giorni. Mestruazioni più lunghe di 7 giorni o molto abbondanti vanno segnalate a un medico.",
+  "nb": "Blødningen varer vanligvis 2 til 7 dager. Mens som varer over 7 dager, eller som er svært kraftig, er verdt å nevne for en lege.",
+  "ar": "يستمر النزيف عادة من 2 إلى 7 أيام. الحيض الذي يتجاوز 7 أيام أو الغزير جداً يستحق أن تذكريه للطبيب."
+ },
+ "ins2InfoVariation": {
+  "en": "The difference between your longest and shortest recent cycles. Up to 7 days is considered regular. Stress, travel, illness or changes in weight can make it vary.",
+  "fr": "L’écart entre votre cycle le plus long et le plus court récemment. Jusqu’à 7 jours, le cycle est considéré comme régulier. Stress, voyages, maladie ou changement de poids peuvent le faire varier.",
+  "es": "La diferencia entre tu ciclo reciente más largo y el más corto. Hasta 7 días se considera regular. El estrés, los viajes, una enfermedad o cambios de peso pueden hacerlo variar.",
+  "de": "Der Unterschied zwischen deinem längsten und kürzesten Zyklus der letzten Zeit. Bis zu 7 Tage gelten als regelmäßig. Stress, Reisen, Krankheit oder Gewichtsänderungen können ihn verändern.",
+  "it": "La differenza tra il tuo ciclo recente più lungo e quello più corto. Fino a 7 giorni è considerato regolare. Stress, viaggi, malattie o cambi di peso possono farlo variare.",
+  "nb": "Forskjellen mellom den lengste og korteste syklusen din i det siste. Opptil 7 dager regnes som regelmessig. Stress, reiser, sykdom eller vektendringer kan påvirke den.",
+  "ar": "الفرق بين أطول دورة وأقصر دورة لديك مؤخراً. حتى 7 أيام تُعدّ الدورة منتظمة. قد يؤثر التوتر أو السفر أو المرض أو تغيّر الوزن في ذلك."
+ },
+ "ins2GotIt": {
+  "en": "Got it",
+  "fr": "Compris",
+  "es": "Entendido",
+  "de": "Verstanden",
+  "it": "Ho capito",
+  "nb": "Skjønner",
+  "ar": "فهمت"
+ },
+ "ins2Trends": {
+  "en": "Cycle trends",
+  "fr": "Tendance des cycles",
+  "es": "Tendencia de los ciclos",
+  "de": "Zyklusverlauf",
+  "it": "Andamento dei cicli",
+  "nb": "Syklusutvikling",
+  "ar": "اتجاه الدورات"
+ },
+ "ins2TrendEmpty": {
+  "en": "Log 2 periods to see how your cycle length changes.",
+  "fr": "Notez 2 règles pour voir l’évolution de la durée de votre cycle.",
+  "es": "Registra 2 reglas para ver cómo cambia la duración de tu ciclo.",
+  "de": "Trage 2 Perioden ein, um zu sehen, wie sich deine Zykluslänge verändert.",
+  "it": "Registra 2 cicli per vedere come cambia la durata del ciclo.",
+  "nb": "Registrer 2 menstruasjoner for å se hvordan sykluslengden endrer seg.",
+  "ar": "سجّلي دورتين لرؤية كيف يتغيّر طول دورتك."
+ },
+ "ins2Band": {
+  "en": "Usual range (21–35 days)",
+  "fr": "Plage habituelle (21–35 jours)",
+  "es": "Rango habitual (21–35 días)",
+  "de": "Üblicher Bereich (21–35 Tage)",
+  "it": "Intervallo abituale (21–35 giorni)",
+  "nb": "Vanlig område (21–35 dager)",
+  "ar": "النطاق المعتاد (21–35 يوماً)"
+ },
+ "ins2LegOvulation": {
+  "en": "Ovulation",
+  "fr": "Ovulation",
+  "es": "Ovulación",
+  "de": "Eisprung",
+  "it": "Ovulazione",
+  "nb": "Eggløsning",
+  "ar": "الإباضة"
+ },
+ "ins2Last3": {
+  "en": "Last 3",
+  "fr": "3 derniers",
+  "es": "Últimos 3",
+  "de": "Letzte 3",
+  "it": "Ultimi 3",
+  "nb": "Siste 3",
+  "ar": "آخر 3"
+ },
+ "ins2All": {
+  "en": "All",
+  "fr": "Tous",
+  "es": "Todos",
+  "de": "Alle",
+  "it": "Tutti",
+  "nb": "Alle",
+  "ar": "الكل"
+ },
+ "ins2History": {
+  "en": "Cycle history",
+  "fr": "Historique des cycles",
+  "es": "Historial de ciclos",
+  "de": "Zyklusverlauf im Detail",
+  "it": "Storico dei cicli",
+  "nb": "Sykluslogg",
+  "ar": "سجل الدورات"
+ },
+ "ins2Report": {
+  "en": "Report for a doctor",
+  "fr": "Rapport pour un médecin",
+  "es": "Informe para el médico",
+  "de": "Bericht für die Ärztin oder den Arzt",
+  "it": "Report per il medico",
+  "nb": "Rapport til legen",
+  "ar": "تقرير للطبيب"
+ },
+ "ins2ReportBody": {
+  "en": "A clear summary of your cycles and symptoms to share at your next appointment.",
+  "fr": "Un résumé clair de vos cycles et symptômes à partager lors de votre prochain rendez-vous.",
+  "es": "Un resumen claro de tus ciclos y síntomas para compartir en tu próxima cita.",
+  "de": "Eine klare Übersicht deiner Zyklen und Symptome für deinen nächsten Termin.",
+  "it": "Un riepilogo chiaro di cicli e sintomi da condividere alla prossima visita.",
+  "nb": "En tydelig oversikt over syklusene og symptomene dine til neste legetime.",
+  "ar": "ملخّص واضح لدوراتك وأعراضك لمشاركته في موعدك القادم."
+ },
+ "ins2ReportCta": {
+  "en": "Create report",
+  "fr": "Créer le rapport",
+  "es": "Crear informe",
+  "de": "Bericht erstellen",
+  "it": "Crea report",
+  "nb": "Lag rapport",
+  "ar": "إنشاء التقرير"
+ },
+ "ins2AskTitle": {
+  "en": "Questions about your cycle?",
+  "fr": "Des questions sur votre cycle ?",
+  "es": "¿Dudas sobre tu ciclo?",
+  "de": "Fragen zu deinem Zyklus?",
+  "it": "Domande sul tuo ciclo?",
+  "nb": "Spørsmål om syklusen din?",
+  "ar": "لديكِ أسئلة عن دورتك؟"
+ },
+ "ins2AskBody": {
+  "en": "LUMA explains your own patterns in plain words.",
+  "fr": "LUMA explique vos propres données avec des mots simples.",
+  "es": "LUMA explica tus propios datos con palabras sencillas.",
+  "de": "LUMA erklärt deine eigenen Muster in einfachen Worten.",
+  "it": "LUMA spiega i tuoi dati con parole semplici.",
+  "nb": "LUMA forklarer dine egne mønstre med enkle ord.",
+  "ar": "يشرح LUMA أنماطك بكلمات بسيطة."
+ },
+ "repPreview": {
+  "en": "Report preview",
+  "fr": "Aperçu du rapport",
+  "es": "Vista previa del informe",
+  "de": "Berichtsvorschau",
+  "it": "Anteprima del report",
+  "nb": "Forhåndsvisning",
+  "ar": "معاينة التقرير"
+ },
+ "repShare": {
+  "en": "Share PDF",
+  "fr": "Partager le PDF",
+  "es": "Compartir PDF",
+  "de": "PDF teilen",
+  "it": "Condividi PDF",
+  "nb": "Del PDF",
+  "ar": "مشاركة PDF"
+ },
+ "repTitle": {
+  "en": "Cycle report",
+  "fr": "Rapport de cycle",
+  "es": "Informe del ciclo",
+  "de": "Zyklusbericht",
+  "it": "Report del ciclo",
+  "nb": "Syklusrapport",
+  "ar": "تقرير الدورة"
+ },
+ "repSummary": {
+  "en": "Summary",
+  "fr": "Résumé",
+  "es": "Resumen",
+  "de": "Übersicht",
+  "it": "Riepilogo",
+  "nb": "Sammendrag",
+  "ar": "الملخّص"
+ },
+ "repCycles": {
+  "en": "Cycles",
+  "fr": "Cycles",
+  "es": "Ciclos",
+  "de": "Zyklen",
+  "it": "Cicli",
+  "nb": "Sykluser",
+  "ar": "الدورات"
+ },
+ "repColStart": {
+  "en": "Start",
+  "fr": "Début",
+  "es": "Inicio",
+  "de": "Beginn",
+  "it": "Inizio",
+  "nb": "Start",
+  "ar": "البداية"
+ },
+ "repColCycle": {
+  "en": "Cycle",
+  "fr": "Cycle",
+  "es": "Ciclo",
+  "de": "Zyklus",
+  "it": "Ciclo",
+  "nb": "Syklus",
+  "ar": "الدورة"
+ },
+ "repColPeriod": {
+  "en": "Period",
+  "fr": "Règles",
+  "es": "Regla",
+  "de": "Periode",
+  "it": "Mestruazioni",
+  "nb": "Mens",
+  "ar": "الحيض"
+ },
+ "repInProgress": {
+  "en": "in progress",
+  "fr": "en cours",
+  "es": "en curso",
+  "de": "läuft",
+  "it": "in corso",
+  "nb": "pågår",
+  "ar": "جارية"
+ },
+ "repSymptoms": {
+  "en": "Most logged symptoms",
+  "fr": "Symptômes les plus notés",
+  "es": "Síntomas más registrados",
+  "de": "Häufigste Symptome",
+  "it": "Sintomi più registrati",
+  "nb": "Mest registrerte symptomer",
+  "ar": "الأعراض الأكثر تسجيلاً"
+ },
+ "repMoods": {
+  "en": "Most logged moods",
+  "fr": "Humeurs les plus notées",
+  "es": "Estados de ánimo más registrados",
+  "de": "Häufigste Stimmungen",
+  "it": "Umori più registrati",
+  "nb": "Mest registrerte humør",
+  "ar": "الحالات المزاجية الأكثر تسجيلاً"
+ },
+ "repNone": {
+  "en": "Nothing logged yet.",
+  "fr": "Rien de noté pour l’instant.",
+  "es": "Aún no hay registros.",
+  "de": "Noch nichts eingetragen.",
+  "it": "Ancora nulla registrato.",
+  "nb": "Ingenting registrert ennå.",
+  "ar": "لا شيء مسجّل بعد."
+ },
+ "repDisclaimer": {
+  "en": "Made with LUMA from the user’s own logs. Predictions are estimates. This report is not a diagnosis.",
+  "fr": "Réalisé avec LUMA à partir des données de l’utilisatrice. Les prévisions sont des estimations. Ce rapport n’est pas un diagnostic.",
+  "es": "Hecho con LUMA a partir de los registros de la usuaria. Las predicciones son estimaciones. Este informe no es un diagnóstico.",
+  "de": "Mit LUMA aus den eigenen Einträgen der Nutzerin erstellt. Vorhersagen sind Schätzungen. Dieser Bericht ist keine Diagnose.",
+  "it": "Creato con LUMA dai dati registrati dall’utente. Le previsioni sono stime. Questo report non è una diagnosi.",
+  "nb": "Laget med LUMA fra brukerens egne registreringer. Prognoser er anslag. Denne rapporten er ikke en diagnose.",
+  "ar": "أُعدّ بواسطة LUMA من تسجيلات المستخدمة نفسها. التوقعات تقديرية. هذا التقرير ليس تشخيصاً."
+ },
+ "repNoData": {
+  "en": "Log at least one period to create a report.",
+  "fr": "Notez au moins une période de règles pour créer un rapport.",
+  "es": "Registra al menos una regla para crear un informe.",
+  "de": "Trage mindestens eine Periode ein, um einen Bericht zu erstellen.",
+  "it": "Registra almeno un ciclo per creare un report.",
+  "nb": "Registrer minst én mens for å lage en rapport.",
+  "ar": "سجّلي دورة واحدة على الأقل لإنشاء تقرير."
+ },
+ "repError": {
+  "en": "Couldn’t create the report. Please try again.",
+  "fr": "Impossible de créer le rapport. Réessayez.",
+  "es": "No se pudo crear el informe. Inténtalo de nuevo.",
+  "de": "Der Bericht konnte nicht erstellt werden. Versuch es noch einmal.",
+  "it": "Impossibile creare il report. Riprova.",
+  "nb": "Kunne ikke lage rapporten. Prøv igjen.",
+  "ar": "تعذّر إنشاء التقرير. حاولي مرة أخرى."
+ },
+ "ins2Based": {
+  "en": "{count, plural, =0{Log your periods to see your insights} =1{Based on 1 cycle you logged} other{Based on {count} cycles you logged}}",
+  "fr": "{count, plural, =0{Notez vos règles pour voir vos analyses} =1{Basé sur 1 cycle noté} other{Basé sur {count} cycles notés}}",
+  "es": "{count, plural, =0{Registra tus reglas para ver tus datos} =1{Basado en 1 ciclo registrado} other{Basado en {count} ciclos registrados}}",
+  "de": "{count, plural, =0{Trage deine Perioden ein, um Auswertungen zu sehen} =1{Basierend auf 1 eingetragenen Zyklus} other{Basierend auf {count} eingetragenen Zyklen}}",
+  "it": "{count, plural, =0{Registra le mestruazioni per vedere le analisi} =1{Basato su 1 ciclo registrato} other{Basato su {count} cicli registrati}}",
+  "nb": "{count, plural, =0{Registrer mensen for å se innsikt} =1{Basert på 1 registrert syklus} other{Basert på {count} registrerte sykluser}}",
+  "ar": "{count, plural, zero{سجّلي دوراتك لرؤية تحليلاتك} one{بناءً على دورة واحدة سجّلتِها} two{بناءً على دورتين سجّلتِهما} few{بناءً على {count} دورات سجّلتِها} many{بناءً على {count} دورة سجّلتِها} other{بناءً على {count} دورة سجّلتِها}}",
+  "@": {
+   "placeholders": {
+    "count": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "ins2VarDays": {
+  "en": "{days, plural, =0{No variation} =1{1 day} other{{days} days}}",
+  "fr": "{days, plural, =0{Aucune variation} =1{1 jour} other{{days} jours}}",
+  "es": "{days, plural, =0{Sin variación} =1{1 día} other{{days} días}}",
+  "de": "{days, plural, =0{Keine Schwankung} =1{1 Tag} other{{days} Tage}}",
+  "it": "{days, plural, =0{Nessuna variazione} =1{1 giorno} other{{days} giorni}}",
+  "nb": "{days, plural, =0{Ingen variasjon} =1{1 dag} other{{days} dager}}",
+  "ar": "{days, plural, zero{لا تفاوت} one{يوم واحد} two{يومان} few{{days} أيام} many{{days} يوماً} other{{days} يوم}}",
+  "@": {
+   "placeholders": {
+    "days": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "ins2TrendAllIn": {
+  "en": "{count, plural, =1{Your last complete cycle was within the usual range.} other{Your last {count} complete cycles were within the usual range.}}",
+  "fr": "{count, plural, =1{Votre dernier cycle complet était dans la plage habituelle.} other{Vos {count} derniers cycles complets étaient dans la plage habituelle.}}",
+  "es": "{count, plural, =1{Tu último ciclo completo estuvo dentro del rango habitual.} other{Tus últimos {count} ciclos completos estuvieron dentro del rango habitual.}}",
+  "de": "{count, plural, =1{Dein letzter vollständiger Zyklus lag im üblichen Bereich.} other{Deine letzten {count} vollständigen Zyklen lagen im üblichen Bereich.}}",
+  "it": "{count, plural, =1{Il tuo ultimo ciclo completo era nell’intervallo abituale.} other{I tuoi ultimi {count} cicli completi erano nell’intervallo abituale.}}",
+  "nb": "{count, plural, =1{Den siste hele syklusen din var innenfor vanlig område.} other{De siste {count} hele syklusene dine var innenfor vanlig område.}}",
+  "ar": "{count, plural, one{كانت دورتك الكاملة الأخيرة ضمن النطاق المعتاد.} two{كانت آخر دورتين كاملتين ضمن النطاق المعتاد.} few{كانت آخر {count} دورات كاملة ضمن النطاق المعتاد.} many{كانت آخر {count} دورة كاملة ضمن النطاق المعتاد.} other{كانت آخر {count} دورة كاملة ضمن النطاق المعتاد.}}",
+  "@": {
+   "placeholders": {
+    "count": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "ins2TrendSomeOut": {
+  "en": "{out, plural, =1{1 of your last {total} cycles was outside the usual range. This can happen; if it keeps happening, talk to a doctor.} other{{out} of your last {total} cycles were outside the usual range. If it keeps happening, talk to a doctor.}}",
+  "fr": "{out, plural, =1{1 de vos {total} derniers cycles était hors de la plage habituelle. Cela arrive ; si cela se répète, parlez-en à un médecin.} other{{out} de vos {total} derniers cycles étaient hors de la plage habituelle. Si cela se répète, parlez-en à un médecin.}}",
+  "es": "{out, plural, =1{1 de tus últimos {total} ciclos estuvo fuera del rango habitual. Puede pasar; si se repite, habla con un médico.} other{{out} de tus últimos {total} ciclos estuvieron fuera del rango habitual. Si se repite, habla con un médico.}}",
+  "de": "{out, plural, =1{1 deiner letzten {total} Zyklen lag außerhalb des üblichen Bereichs. Das kommt vor; wenn es sich wiederholt, sprich mit einer Ärztin oder einem Arzt.} other{{out} deiner letzten {total} Zyklen lagen außerhalb des üblichen Bereichs. Wenn es sich wiederholt, sprich mit einer Ärztin oder einem Arzt.}}",
+  "it": "{out, plural, =1{1 dei tuoi ultimi {total} cicli era fuori dall’intervallo abituale. Può succedere; se si ripete, parlane con un medico.} other{{out} dei tuoi ultimi {total} cicli erano fuori dall’intervallo abituale. Se si ripete, parlane con un medico.}}",
+  "nb": "{out, plural, =1{1 av de siste {total} syklusene var utenfor vanlig område. Det kan skje; hvis det gjentar seg, snakk med en lege.} other{{out} av de siste {total} syklusene var utenfor vanlig område. Hvis det gjentar seg, snakk med en lege.}}",
+  "ar": "{out, plural, one{كانت دورة واحدة من آخر {total} دورات خارج النطاق المعتاد. قد يحدث هذا؛ وإذا تكرّر فتحدّثي مع طبيب.} two{كانت دورتان من آخر {total} دورات خارج النطاق المعتاد. إذا تكرّر ذلك فتحدّثي مع طبيب.} other{كانت {out} من آخر {total} دورات خارج النطاق المعتاد. إذا تكرّر ذلك فتحدّثي مع طبيب.}}",
+  "@": {
+   "placeholders": {
+    "out": {
+     "type": "int"
+    },
+    "total": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "repCoverage": {
+  "en": "Covers {from} – {to}",
+  "fr": "Période : {from} – {to}",
+  "es": "Periodo: {from} – {to}",
+  "de": "Zeitraum: {from} – {to}",
+  "it": "Periodo: {from} – {to}",
+  "nb": "Periode: {from} – {to}",
+  "ar": "الفترة: {from} – {to}",
+  "@": {
+   "placeholders": {
+    "from": {
+     "type": "String"
+    },
+    "to": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "repCreated": {
+  "en": "Created on {date}",
+  "fr": "Créé le {date}",
+  "es": "Creado el {date}",
+  "de": "Erstellt am {date}",
+  "it": "Creato il {date}",
+  "nb": "Laget {date}",
+  "ar": "أُنشئ في {date}",
+  "@": {
+   "placeholders": {
+    "date": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "repFor": {
+  "en": "For {name}",
+  "fr": "Pour {name}",
+  "es": "Para {name}",
+  "de": "Für {name}",
+  "it": "Per {name}",
+  "nb": "For {name}",
+  "ar": "لـ {name}",
+  "@": {
+   "placeholders": {
+    "name": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "repTimesDays": {
+  "en": "{count, plural, =1{1 time · cycle day {from}} other{{count} times · cycle days {from}–{to}}}",
+  "fr": "{count, plural, =1{1 fois · jour {from} du cycle} other{{count} fois · jours {from} à {to} du cycle}}",
+  "es": "{count, plural, =1{1 vez · día {from} del ciclo} other{{count} veces · días {from}–{to} del ciclo}}",
+  "de": "{count, plural, =1{1-mal · Zyklustag {from}} other{{count}-mal · Zyklustage {from}–{to}}}",
+  "it": "{count, plural, =1{1 volta · giorno {from} del ciclo} other{{count} volte · giorni {from}–{to} del ciclo}}",
+  "nb": "{count, plural, =1{1 gang · syklusdag {from}} other{{count} ganger · syklusdag {from}–{to}}}",
+  "ar": "{count, plural, one{مرة واحدة · اليوم {from} من الدورة} two{مرتان · الأيام {from}–{to} من الدورة} few{{count} مرات · الأيام {from}–{to} من الدورة} other{{count} مرة · الأيام {from}–{to} من الدورة}}",
+  "@": {
+   "placeholders": {
+    "count": {
+     "type": "int"
+    },
+    "from": {
+     "type": "int"
+    },
+    "to": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "insCycleSetting": {
+  "en": "Cycle length (setting)",
+  "fr": "Durée du cycle (réglage)",
+  "es": "Duración del ciclo (ajuste)",
+  "de": "Zykluslänge (Einstellung)",
+  "it": "Durata del ciclo (impostazione)",
+  "nb": "Sykluslengde (innstilling)",
+  "ar": "طول الدورة (الإعداد)"
+ }
+}

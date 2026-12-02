@@ -500,6 +500,203 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get ins2AvgCycle => 'Durée moyenne du cycle';
+
+  @override
+  String get ins2AvgPeriod => 'Durée moyenne des règles';
+
+  @override
+  String get ins2Variation => 'Variation de la durée du cycle';
+
+  @override
+  String get ins2Regular => 'Régulier';
+
+  @override
+  String get ins2Irregular => 'Irrégulier';
+
+  @override
+  String get ins2NeedMore => 'Il faut 3 cycles';
+
+  @override
+  String get ins2InfoCycle =>
+      'Un cycle va du premier jour des règles à la veille des suivantes. Chez l’adulte, 21 à 35 jours est habituel, avec de petites variations d’un mois à l’autre.';
+
+  @override
+  String get ins2InfoPeriod =>
+      'Les saignements durent en général de 2 à 7 jours. Des règles de plus de 7 jours, ou très abondantes, méritent d’en parler à un médecin.';
+
+  @override
+  String get ins2InfoVariation =>
+      'L’écart entre votre cycle le plus long et le plus court récemment. Jusqu’à 7 jours, le cycle est considéré comme régulier. Stress, voyages, maladie ou changement de poids peuvent le faire varier.';
+
+  @override
+  String get ins2GotIt => 'Compris';
+
+  @override
+  String get ins2Trends => 'Tendance des cycles';
+
+  @override
+  String get ins2TrendEmpty =>
+      'Notez 2 règles pour voir l’évolution de la durée de votre cycle.';
+
+  @override
+  String get ins2Band => 'Plage habituelle (21–35 jours)';
+
+  @override
+  String get ins2LegOvulation => 'Ovulation';
+
+  @override
+  String get ins2Last3 => '3 derniers';
+
+  @override
+  String get ins2All => 'Tous';
+
+  @override
+  String get ins2History => 'Historique des cycles';
+
+  @override
+  String get ins2Report => 'Rapport pour un médecin';
+
+  @override
+  String get ins2ReportBody =>
+      'Un résumé clair de vos cycles et symptômes à partager lors de votre prochain rendez-vous.';
+
+  @override
+  String get ins2ReportCta => 'Créer le rapport';
+
+  @override
+  String get ins2AskTitle => 'Des questions sur votre cycle ?';
+
+  @override
+  String get ins2AskBody =>
+      'LUMA explique vos propres données avec des mots simples.';
+
+  @override
+  String get repPreview => 'Aperçu du rapport';
+
+  @override
+  String get repShare => 'Partager le PDF';
+
+  @override
+  String get repTitle => 'Rapport de cycle';
+
+  @override
+  String get repSummary => 'Résumé';
+
+  @override
+  String get repCycles => 'Cycles';
+
+  @override
+  String get repColStart => 'Début';
+
+  @override
+  String get repColCycle => 'Cycle';
+
+  @override
+  String get repColPeriod => 'Règles';
+
+  @override
+  String get repInProgress => 'en cours';
+
+  @override
+  String get repSymptoms => 'Symptômes les plus notés';
+
+  @override
+  String get repMoods => 'Humeurs les plus notées';
+
+  @override
+  String get repNone => 'Rien de noté pour l’instant.';
+
+  @override
+  String get repDisclaimer =>
+      'Réalisé avec LUMA à partir des données de l’utilisatrice. Les prévisions sont des estimations. Ce rapport n’est pas un diagnostic.';
+
+  @override
+  String get repNoData =>
+      'Notez au moins une période de règles pour créer un rapport.';
+
+  @override
+  String get repError => 'Impossible de créer le rapport. Réessayez.';
+
+  @override
+  String ins2Based(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Basé sur $count cycles notés',
+      one: 'Basé sur 1 cycle noté',
+      zero: 'Notez vos règles pour voir vos analyses',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ins2VarDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days jours',
+      one: '1 jour',
+      zero: 'Aucune variation',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ins2TrendAllIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Vos $count derniers cycles complets étaient dans la plage habituelle.',
+      one: 'Votre dernier cycle complet était dans la plage habituelle.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ins2TrendSomeOut(int out, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      out,
+      locale: localeName,
+      other:
+          '$out de vos $total derniers cycles étaient hors de la plage habituelle. Si cela se répète, parlez-en à un médecin.',
+      one:
+          '1 de vos $total derniers cycles était hors de la plage habituelle. Cela arrive ; si cela se répète, parlez-en à un médecin.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repCoverage(String from, String to) {
+    return 'Période : $from – $to';
+  }
+
+  @override
+  String repCreated(String date) {
+    return 'Créé le $date';
+  }
+
+  @override
+  String repFor(String name) {
+    return 'Pour $name';
+  }
+
+  @override
+  String repTimesDays(int count, int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fois · jours $from à $to du cycle',
+      one: '1 fois · jour $from du cycle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get insCycleSetting => 'Durée du cycle (réglage)';
+
+  @override
   String get lblMoodCalm => 'Calme';
 
   @override

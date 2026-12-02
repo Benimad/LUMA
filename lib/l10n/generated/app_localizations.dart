@@ -918,6 +918,282 @@ abstract class AppLocalizations {
   /// **'Remove {pill}'**
   String logRemovePill(String pill);
 
+  /// No description provided for @ins2AvgCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Average cycle length'**
+  String get ins2AvgCycle;
+
+  /// No description provided for @ins2AvgPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Average period length'**
+  String get ins2AvgPeriod;
+
+  /// No description provided for @ins2Variation.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle length variation'**
+  String get ins2Variation;
+
+  /// No description provided for @ins2Regular.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular'**
+  String get ins2Regular;
+
+  /// No description provided for @ins2Irregular.
+  ///
+  /// In en, this message translates to:
+  /// **'Irregular'**
+  String get ins2Irregular;
+
+  /// No description provided for @ins2NeedMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs 3 cycles'**
+  String get ins2NeedMore;
+
+  /// No description provided for @ins2InfoCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'A cycle runs from the first day of one period to the day before the next. For adults, 21 to 35 days is usual, and it can change a little from month to month.'**
+  String get ins2InfoCycle;
+
+  /// No description provided for @ins2InfoPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Bleeding usually lasts 2 to 7 days. Periods longer than 7 days, or very heavy ones, are worth mentioning to a doctor.'**
+  String get ins2InfoPeriod;
+
+  /// No description provided for @ins2InfoVariation.
+  ///
+  /// In en, this message translates to:
+  /// **'The difference between your longest and shortest recent cycles. Up to 7 days is considered regular. Stress, travel, illness or changes in weight can make it vary.'**
+  String get ins2InfoVariation;
+
+  /// No description provided for @ins2GotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get ins2GotIt;
+
+  /// No description provided for @ins2Trends.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle trends'**
+  String get ins2Trends;
+
+  /// No description provided for @ins2TrendEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Log 2 periods to see how your cycle length changes.'**
+  String get ins2TrendEmpty;
+
+  /// No description provided for @ins2Band.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual range (21–35 days)'**
+  String get ins2Band;
+
+  /// No description provided for @ins2LegOvulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Ovulation'**
+  String get ins2LegOvulation;
+
+  /// No description provided for @ins2Last3.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 3'**
+  String get ins2Last3;
+
+  /// No description provided for @ins2All.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get ins2All;
+
+  /// No description provided for @ins2History.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle history'**
+  String get ins2History;
+
+  /// No description provided for @ins2Report.
+  ///
+  /// In en, this message translates to:
+  /// **'Report for a doctor'**
+  String get ins2Report;
+
+  /// No description provided for @ins2ReportBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A clear summary of your cycles and symptoms to share at your next appointment.'**
+  String get ins2ReportBody;
+
+  /// No description provided for @ins2ReportCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Create report'**
+  String get ins2ReportCta;
+
+  /// No description provided for @ins2AskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions about your cycle?'**
+  String get ins2AskTitle;
+
+  /// No description provided for @ins2AskBody.
+  ///
+  /// In en, this message translates to:
+  /// **'LUMA explains your own patterns in plain words.'**
+  String get ins2AskBody;
+
+  /// No description provided for @repPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Report preview'**
+  String get repPreview;
+
+  /// No description provided for @repShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share PDF'**
+  String get repShare;
+
+  /// No description provided for @repTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle report'**
+  String get repTitle;
+
+  /// No description provided for @repSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get repSummary;
+
+  /// No description provided for @repCycles.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycles'**
+  String get repCycles;
+
+  /// No description provided for @repColStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get repColStart;
+
+  /// No description provided for @repColCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle'**
+  String get repColCycle;
+
+  /// No description provided for @repColPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get repColPeriod;
+
+  /// No description provided for @repInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'in progress'**
+  String get repInProgress;
+
+  /// No description provided for @repSymptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Most logged symptoms'**
+  String get repSymptoms;
+
+  /// No description provided for @repMoods.
+  ///
+  /// In en, this message translates to:
+  /// **'Most logged moods'**
+  String get repMoods;
+
+  /// No description provided for @repNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing logged yet.'**
+  String get repNone;
+
+  /// No description provided for @repDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Made with LUMA from the user’s own logs. Predictions are estimates. This report is not a diagnosis.'**
+  String get repDisclaimer;
+
+  /// No description provided for @repNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'Log at least one period to create a report.'**
+  String get repNoData;
+
+  /// No description provided for @repError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t create the report. Please try again.'**
+  String get repError;
+
+  /// No description provided for @ins2Based.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Log your periods to see your insights} =1{Based on 1 cycle you logged} other{Based on {count} cycles you logged}}'**
+  String ins2Based(int count);
+
+  /// No description provided for @ins2VarDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{No variation} =1{1 day} other{{days} days}}'**
+  String ins2VarDays(int days);
+
+  /// No description provided for @ins2TrendAllIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Your last complete cycle was within the usual range.} other{Your last {count} complete cycles were within the usual range.}}'**
+  String ins2TrendAllIn(int count);
+
+  /// No description provided for @ins2TrendSomeOut.
+  ///
+  /// In en, this message translates to:
+  /// **'{out, plural, =1{1 of your last {total} cycles was outside the usual range. This can happen; if it keeps happening, talk to a doctor.} other{{out} of your last {total} cycles were outside the usual range. If it keeps happening, talk to a doctor.}}'**
+  String ins2TrendSomeOut(int out, int total);
+
+  /// No description provided for @repCoverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Covers {from} – {to}'**
+  String repCoverage(String from, String to);
+
+  /// No description provided for @repCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created on {date}'**
+  String repCreated(String date);
+
+  /// No description provided for @repFor.
+  ///
+  /// In en, this message translates to:
+  /// **'For {name}'**
+  String repFor(String name);
+
+  /// No description provided for @repTimesDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 time · cycle day {from}} other{{count} times · cycle days {from}–{to}}}'**
+  String repTimesDays(int count, int from, int to);
+
+  /// No description provided for @insCycleSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle length (setting)'**
+  String get insCycleSetting;
+
   /// No description provided for @lblMoodCalm.
   ///
   /// In en, this message translates to:
