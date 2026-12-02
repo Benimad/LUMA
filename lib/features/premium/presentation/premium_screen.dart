@@ -375,8 +375,8 @@ class _PlanChoice extends StatelessWidget {
                   if (annual)
                     Text(
                       plan?.monthlyEquivalent == null
-                          ? '≈ \$3.33/month'
-                          : '≈ ${plan!.monthlyEquivalent}/month',
+                          ? 'about \$3.33/month'
+                          : 'about ${plan!.monthlyEquivalent}/month',
                       style: AppText.caption,
                     ),
                 ],

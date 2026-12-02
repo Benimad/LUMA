@@ -50,7 +50,13 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.textContaining('Cycle day 7'), findsOneWidget);
-    await tester.ensureVisible(find.text('Log this day'));
+    // "Edit period" above the grid pushes this button below a 1000 px
+    // window: centre it before tapping.
+    await Scrollable.ensureVisible(
+      tester.element(find.text('Log this day')),
+      alignment: 0.5,
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Log this day'));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(LogChip, 'Calm'));

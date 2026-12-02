@@ -65,6 +65,10 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter:
+  # RevenueCat 12 (purchases_flutter) ships its iOS library through Swift
+  # Package Manager only; CocoaPods trunk stops at an older version.
+  config:
+    enable-swift-package-manager: true
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

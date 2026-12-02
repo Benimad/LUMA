@@ -85,6 +85,11 @@ class CycleEngine {
       if (off >= 0 && off < periodLength) {
         if (i >= starts.length) return DayType.predictedPeriod;
         if (periodDays == null) return DayType.period;
+        // The latest period is probably still going after its last logged
+        // day: show the rest of it as expected, not as "no period".
+        if (i == starts.length - 1 && day.isAfter(_lastLoggedOfLatestRun)) {
+          return DayType.predictedPeriod;
+        }
       }
       if (estimatesEnabled && i > 0) {
         final ov = addDays(all[i], -lutealLength);
@@ -94,6 +99,15 @@ class CycleEngine {
       }
     }
     return DayType.none;
+  }
+
+  /// Last logged day of the run that starts at the latest start.
+  DateTime get _lastLoggedOfLatestRun {
+    var d = starts.last;
+    while (periodDays!.contains(dateKey(addDays(d, 1)))) {
+      d = addDays(d, 1);
+    }
+    return d;
   }
 
   /// 1-based day of the current cycle, or null if no data / before first start.
@@ -113,6 +127,10 @@ class CycleEngine {
     if (cd == null) return null;
     final t = typeOf(today);
     if (t == DayType.period) return Phase.menstruation;
+    // Expected rest of the current period (see typeOf).
+    if (t == DayType.predictedPeriod && cd <= periodLength) {
+      return Phase.menstruation;
+    }
     if (t == DayType.ovulation) return Phase.ovulation;
     if (t == DayType.fertile) return Phase.fertile;
     final ovDay = avgCycle - lutealLength + 1;

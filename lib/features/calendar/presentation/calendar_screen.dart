@@ -55,15 +55,17 @@ class _CalendarScreenState extends State<CalendarScreen> {
       await _s.replacePeriodDays(_periodDraft!);
       if (!mounted) return;
       setState(() => _periodDraft = null);
-      ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Predictions updated')));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Predictions updated')));
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text("Couldn't save your period days. Try again."),
           ),
         );
+      }
     } finally {
       if (mounted) setState(() => _savingPeriod = false);
     }
@@ -1041,8 +1043,9 @@ class _BandPainter extends CustomPainter {
         c,
         18,
         Paint()
-          ..shader = const RadialGradient(colors: [Color(0xFFB394DB), _iris])
-              .createShader(Rect.fromCircle(center: c, radius: 18)),
+          ..shader = const RadialGradient(
+            colors: [Color(0xFFB394DB), _iris],
+          ).createShader(Rect.fromCircle(center: c, radius: 18)),
       );
       return;
     }

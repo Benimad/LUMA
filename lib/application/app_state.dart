@@ -352,15 +352,18 @@ class AppState extends ChangeNotifier {
   Future<void> removePeriodStart(DateTime d) {
     final log = logFor(d)?.copy() ?? DayLog();
     log.flow = 0;
-    return saveLog(d, log);
+    return saveLog(d, log, periodDay: false);
   }
 
-  Future<void> saveLog(DateTime d, DayLog log) {
+  /// Saves a day. Flow > 0 marks it as a period day. Only an explicit
+  /// [periodDay] = false (the day sheet's "None") unmarks it: a mood or a
+  /// symptom saved without flow must never erase a logged period.
+  Future<void> saveLog(DateTime d, DayLog log, {bool? periodDay}) {
     d = dateOnly(d);
     if (d.isAfter(dateOnly(DateTime.now()))) return Future.value();
-    if (log.flow > 0) {
+    if (periodDay ?? log.flow > 0) {
       _periodDays.add(d);
-    } else {
+    } else if (periodDay == false) {
       _periodDays.remove(d);
     }
     _derivePeriodStarts();

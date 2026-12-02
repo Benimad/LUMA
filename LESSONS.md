@@ -20,3 +20,4 @@ One line per rule, newest at the top. Format: date - what went wrong - the rule.
 -->
 - Run the Supabase CLI with `</dev/null` and never pipe `supabase migration new`: it hangs waiting for input (cost 14 min). macOS has no `timeout` command.
 - Check a new plugin's Android needs (compileSdk, AGP) before adding it: flutter_local_notifications 23 needs AGP 9.1 + SDK 37, so we pinned 22. Run `flutter build apk --debug` and `flutter build ios --simulator` after adding any plugin; analyze and tests don't catch native build failures.
+- Changing how period days are stored: every saveLog caller must keep the period (a mood saved without flow must never erase it). Test the direct callers (onboarding first log, Today), not only the day sheet.

@@ -101,7 +101,8 @@ class _DaySheetState extends State<DaySheet> {
     final was = _s.isPeriodStart(_day);
     if (_periodStart && !was && _log.flow == 0) _log.flow = 1;
     if (!_periodStart && was) _log.flow = 0;
-    await _s.saveLog(_day, _log);
+    // The sheet shows the flow, so "None" here is an explicit choice.
+    await _s.saveLog(_day, _log, periodDay: _log.flow > 0);
   }
 
   bool get _dirty {
