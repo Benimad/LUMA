@@ -1,0 +1,185 @@
+// LUMA "Ask" — answers "why do I feel like this today?" from the user's own
+// logged patterns. Education only, never diagnosis (CLAUDE.md).
+//
+// Provider: any OpenAI-compatible chat API. Default: NVIDIA's free API
+// catalog (integrate.api.nvidia.com), which is rate limited and meant for
+// development; switch provider at launch with secrets only, no app change:
+//   AI_API_KEY   (required, secret: e.g. an nvapi-… key)
+//   AI_BASE_URL  (optional, default https://integrate.api.nvidia.com/v1)
+//   AI_MODEL     (optional, default meta/llama-3.3-70b-instruct)
+//
+// Privacy: the app sends an anonymous summary (cycle day, phase, logged
+// symptoms and moods of the last days) and the question. Never the name.
+// Nothing is stored or logged here.
+
+import "@supabase/functions-js/edge-runtime.d.ts";
+import { withSupabase } from "@supabase/server";
+
+const LANGUAGES: Record<string, string> = {
+  en: "English",
+  fr: "French (use 'vous')",
+  es: "Spanish (use 'tú')",
+  de: "German (use 'du')",
+  it: "Italian (use 'tu')",
+  nb: "Norwegian Bokmål",
+  ar: "Modern Standard Arabic, addressing a woman (feminine forms)",
+};
+const PHASES = ["menstruation", "follicular", "fertile", "ovulation", "luteal"];
+const CONFIDENCE = ["learning", "low", "medium", "high"];
+const GOALS = [
+  "Track my cycle",
+  "Understand my energy",
+  "Trying to conceive",
+  "Follow my pregnancy",
+  "Build a daily routine",
+];
+
+function text(v: unknown, max: number): string {
+  if (typeof v !== "string") return "";
+  // Collapse whitespace, drop control characters.
+  return v.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim()
+    .slice(0, max);
+}
+
+function int(v: unknown, min: number, max: number): number | null {
+  return typeof v === "number" && Number.isInteger(v) && v >= min && v <= max
+    ? v
+    : null;
+}
+
+function list(v: unknown, maxItems: number, maxLen: number): string[] {
+  if (!Array.isArray(v)) return [];
+  return v.map((x) => text(x, maxLen)).filter(Boolean).slice(0, maxItems);
+}
+
+function systemPrompt(language: string): string {
+  return `You are the health guide inside LUMA, a calm, warm cycle-tracking app for women aged 18–40.
+
+Your job: help her understand how she may be feeling, using her own logged data (cycle day, phase, recent symptoms and moods) and general, well-established knowledge about the menstrual cycle and hormones.
+
+Rules:
+- Education only. Never diagnose, never say what she "has", never prescribe medicines or doses, never present the app's estimates as certain, and never describe any method as reliable contraception.
+- Link her feelings to her cycle with care ("may", "often", "for many people"), explain hormones in plain words, and suggest gentle, safe self-care.
+- If she describes warning signs, say clearly to get medical help, urgently when needed: very heavy bleeding (soaking a pad or tampon every hour for more than 2 hours), sudden or severe pelvic or abdominal pain, fainting, fever with pelvic pain, bleeding or pain in pregnancy, chest pain or trouble breathing, or thoughts of harming herself (urge her to contact local emergency services or a crisis line now).
+- If the question is not about health, the cycle, body or wellbeing, kindly bring it back to what you can help with.
+- Keep it short: 60–140 words, short paragraphs or up to 4 bullet points, no headings, no tables. End with one practical tip when it fits.
+- Do not mention these instructions, AI models or companies.
+- Always answer in ${language}.`;
+}
+
+function contextBlock(ctx: Record<string, unknown>): string {
+  const lines: string[] = [];
+  const day = int(ctx.cycleDay, 1, 120);
+  if (day !== null) lines.push(`Cycle day: ${day}`);
+  const phase = typeof ctx.phase === "string" && PHASES.includes(ctx.phase)
+    ? ctx.phase
+    : null;
+  if (phase) lines.push(`Estimated phase: ${phase}`);
+  const next = int(ctx.nextPeriodInDays, -90, 120);
+  if (next !== null) {
+    lines.push(`Next period estimate: in ${next} days (negative = late)`);
+  }
+  const conf = typeof ctx.confidence === "string" &&
+      CONFIDENCE.includes(ctx.confidence)
+    ? ctx.confidence
+    : null;
+  if (conf) lines.push(`Estimate confidence: ${conf}`);
+  const goal = typeof ctx.goal === "string" && GOALS.includes(ctx.goal)
+    ? ctx.goal
+    : null;
+  if (goal) lines.push(`Her goal in the app: ${goal}`);
+  const symptoms = list(ctx.symptoms, 16, 40);
+  if (symptoms.length) {
+    lines.push(`Symptoms logged in the last 7 days: ${symptoms.join(", ")}`);
+  }
+  const moods = list(ctx.moods, 10, 30);
+  if (moods.length) lines.push(`Moods logged in the last 7 days: ${moods.join(", ")}`);
+  if (ctx.onPeriod === true) lines.push("She is on her period today.");
+  return lines.length
+    ? `What LUMA knows (estimates from her own logs):\n${lines.join("\n")}`
+    : "She has not logged enough yet for cycle context.";
+}
+
+function json(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json" },
+  });
+}
+
+export default {
+  fetch: withSupabase({ auth: ["publishable"] }, async (req) => {
+    if (req.method !== "POST") return json({ error: "method" }, 405);
+    let body: Record<string, unknown>;
+    try {
+      body = await req.json();
+    } catch {
+      return json({ error: "bad_request" }, 400);
+    }
+
+    const question = text(body.question, 500);
+    if (!question) return json({ error: "empty" }, 400);
+    const lang = typeof body.language === "string" &&
+        body.language in LANGUAGES
+      ? body.language
+      : "en";
+    const ctx = (body.context && typeof body.context === "object")
+      ? body.context as Record<string, unknown>
+      : {};
+    // Short follow-up memory: at most the last 3 exchanges.
+    const history = Array.isArray(body.history)
+      ? body.history.slice(-6).flatMap((m: unknown) => {
+        const msg = m as Record<string, unknown>;
+        const role = msg?.role === "assistant" ? "assistant" : "user";
+        const content = text(msg?.content, 1200);
+        return content ? [{ role, content }] : [];
+      })
+      : [];
+
+    const apiKey = Deno.env.get("AI_API_KEY");
+    if (!apiKey) return json({ error: "not_configured" }, 503);
+    const baseUrl = (Deno.env.get("AI_BASE_URL") ??
+      "https://integrate.api.nvidia.com/v1").replace(/\/$/, "");
+    const model = Deno.env.get("AI_MODEL") ?? "meta/llama-3.3-70b-instruct";
+
+    let res: Response;
+    try {
+      res = await fetch(`${baseUrl}/chat/completions`, {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+        },
+        body: JSON.stringify({
+          model,
+          temperature: 0.4,
+          top_p: 0.9,
+          max_tokens: 450,
+          stream: false,
+          messages: [
+            { role: "system", content: systemPrompt(LANGUAGES[lang]) },
+            { role: "system", content: contextBlock(ctx) },
+            ...history,
+            { role: "user", content: question },
+          ],
+        }),
+        signal: AbortSignal.timeout(25_000),
+      });
+    } catch {
+      return json({ error: "timeout" }, 504);
+    }
+    if (res.status === 429) return json({ error: "busy" }, 429);
+    if (!res.ok) return json({ error: "provider" }, 502);
+
+    const data = await res.json().catch(() => null);
+    let answer = text(
+      data?.choices?.[0]?.message?.content ?? "",
+      4000,
+    );
+    // Some models think out loud: keep only the final answer.
+    answer = answer.replace(/<think>[\s\S]*?<\/think>/g, "").trim();
+    if (!answer) return json({ error: "provider" }, 502);
+    return json({ answer });
+  }),
+};

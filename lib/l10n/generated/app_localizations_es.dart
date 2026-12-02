@@ -144,6 +144,86 @@ class AppLocalizationsEs extends AppLocalizations {
   String get advCatApp => 'Cómo usar LUMA';
 
   @override
+  String get askTitle => 'Pregunta a LUMA';
+
+  @override
+  String get askIntro =>
+      '¿Por qué te sientes así hoy? Respuestas basadas en tus propios registros.';
+
+  @override
+  String get askEducation => 'Solo información, no es consejo médico.';
+
+  @override
+  String get askSuggestToday => '¿Por qué me siento así hoy?';
+
+  @override
+  String get askSuggestTired => '¿Por qué estoy tan cansada?';
+
+  @override
+  String get askSuggestNormal => '¿Qué es normal durante mi ciclo?';
+
+  @override
+  String get askSuggestCravings => '¿Por qué tengo antojos antes de la regla?';
+
+  @override
+  String get askHint => 'Pregunta sobre tu cuerpo o tu ciclo…';
+
+  @override
+  String get askSend => 'Enviar';
+
+  @override
+  String get askThinking => 'LUMA está pensando…';
+
+  @override
+  String get askConsentTitle => 'Antes de tu primera pregunta';
+
+  @override
+  String get askConsentBody =>
+      'Para responder, LUMA envía tu pregunta y un breve resumen de tus registros recientes (día del ciclo, fase, síntomas y estados de ánimo, nunca tu nombre ni tus notas) a un servicio de IA de NVIDIA. No se guarda nada. Las respuestas son solo informativas, no consejo médico.';
+
+  @override
+  String get askConsentAgree => 'Acepto';
+
+  @override
+  String get askConsentNotNow => 'Ahora no';
+
+  @override
+  String get askLimit =>
+      'Has usado las preguntas gratis de hoy. Vuelve mañana.';
+
+  @override
+  String get askErrNotConfigured =>
+      'El asistente aún no está listo. Inténtalo más tarde.';
+
+  @override
+  String get askErrBusy =>
+      'Hay muchas preguntas ahora mismo. Inténtalo en un minuto.';
+
+  @override
+  String get askErrOffline =>
+      'No se puede contactar con el asistente. Revisa tu conexión.';
+
+  @override
+  String get askErrFailed => 'Algo salió mal. Inténtalo de nuevo.';
+
+  @override
+  String get askNewChat => 'Nueva conversación';
+
+  @override
+  String get askNotSaved => 'Esta conversación no se guarda.';
+
+  @override
+  String askLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Te quedan $count preguntas gratis hoy',
+      one: 'Te queda 1 pregunta gratis hoy',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get appName => 'LUMA';
 
   @override
@@ -1533,6 +1613,127 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get svViewProfile => 'Ver perfil';
+
+  @override
+  String get svAddName => 'Añade tu nombre';
+
+  @override
+  String get svExperienceTitle => 'Tu experiencia LUMA';
+
+  @override
+  String svModeChanged(String mode) {
+    return 'Ahora: $mode';
+  }
+
+  @override
+  String get svPremiumBody =>
+      'Análisis más detallados y más respuestas. El seguimiento sigue siendo gratis.';
+
+  @override
+  String get svPremiumCta => 'Ver Premium';
+
+  @override
+  String get svSecCycle => 'Tu ciclo';
+
+  @override
+  String get svSecApp => 'App';
+
+  @override
+  String get svSecPrivacy => 'Privacidad y datos';
+
+  @override
+  String get svSecSubscription => 'Suscripción';
+
+  @override
+  String get svSecAbout => 'Ayuda e información';
+
+  @override
+  String get svCycleOvulation => 'Ciclo y ovulación';
+
+  @override
+  String svCycleSummary(int cycle, int period) {
+    return 'Ciclo de $cycle días · regla de $period días';
+  }
+
+  @override
+  String get svPrivacyHint => 'En este teléfono · exportar · borrar';
+
+  @override
+  String get svAbout => 'Acerca de LUMA';
+
+  @override
+  String svAboutHint(String version) {
+    return 'Versión $version';
+  }
+
+  @override
+  String get svProtectedTitle => 'Tus datos están protegidos';
+
+  @override
+  String get svProtectedBody =>
+      'Tus registros se quedan en este teléfono. Sin anuncios, sin venta de datos, y puedes borrarlo todo cuando quieras.';
+
+  @override
+  String get svLearnMore => 'Más información';
+
+  @override
+  String get svProfileTitle => 'Perfil';
+
+  @override
+  String get svChooseAvatar => 'Elige una imagen';
+
+  @override
+  String get svAvatarInitial => 'Inicial';
+
+  @override
+  String get svNameLabel => 'Tu nombre';
+
+  @override
+  String get svNameHint => 'Nombre o apodo';
+
+  @override
+  String get svNameSaved => 'Nombre guardado.';
+
+  @override
+  String get svLifestyle => 'Estilo de vida';
+
+  @override
+  String get svLifestyleHint => 'Se usa para las ideas de tu plan diario.';
+
+  @override
+  String get svPrivacyTitle => 'Privacidad y datos';
+
+  @override
+  String get svFactPhone => 'Tus registros se guardan en este teléfono.';
+
+  @override
+  String get svFactNoAds => 'Sin anuncios ni seguimiento publicitario.';
+
+  @override
+  String get svFactConsent => 'Nada sale de tu teléfono sin preguntarte antes.';
+
+  @override
+  String get svFactDelete => 'Puedes borrarlo todo cuando quieras.';
+
+  @override
+  String get svLegal => 'Legal';
+
+  @override
+  String get svAboutBody =>
+      'LUMA te ayuda a entender tu ciclo. Ofrece estimaciones e información, no consejo médico ni diagnóstico, y no es un método anticonceptivo. Si algo te preocupa, habla con un médico o una enfermera.';
+
+  @override
+  String get svLicenses => 'Licencias de código abierto';
+
+  @override
+  String get svCredits =>
+      'Ilustraciones: Microsoft Fluent Emoji (MIT). Iconos: Phosphor (MIT).';
+
+  @override
+  String get svPregnancyDueTitle => '¿Cuándo sales de cuentas?';
 
   @override
   String get shellToday => 'Hoy';

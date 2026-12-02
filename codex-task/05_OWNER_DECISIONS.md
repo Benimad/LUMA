@@ -6,7 +6,7 @@ Write the answer under each question when it is decided.
 
 | # | Question | Needed for | Answer |
 |---|---|---|---|
-| D1 | Which AI provider for the assistant (for example Claude by Anthropic or OpenAI)? It is a paid service with its own API key. | Task 7 | _open_ |
+| D1 | Which AI provider for the assistant (for example Claude by Anthropic or OpenAI)? It is a paid service with its own API key. | Task 7 | **NVIDIA free API (2026-12-02)** for development; pick a paid provider before launch (secrets only) |
 | D2 | The final app name (LUMA is a working name; trademark and App Store name not checked) and the bundle ID (today `com.example.cycleApp`). | Task 11 | _open_ |
 | D3 | RevenueCat account, App Store / Play product IDs for $7.99/month and $39.99/year with a 7-day trial (prices already decided on 2026-11-28). | Task 1 (real purchases) | Owner confirmed 2026-12-01: not available yet; continue implementation and tests without real purchases. |
 | D4 | Apple "Sign in with Apple" and Google OAuth client IDs, entered in the Supabase dashboard (owner does this at the end). | Task 8 | Decided to do at the end |

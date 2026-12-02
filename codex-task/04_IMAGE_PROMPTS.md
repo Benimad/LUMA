@@ -1,5 +1,8 @@
 # Image prompts (illustrations, avatars, app icon)
 
+> **Status 2026-12-02:** 5 of 29 are done. The 24 still to make, with
+> complete copy-paste prompts, are in `08_IMAGES_TODO.md`. Start there.
+
 Use any image generator (OpenArt, Midjourney, ChatGPT images, Figma…).
 Generate the **calendar** first, then give it as the style reference for all
 the others, so the set looks like one family. Save each result with the

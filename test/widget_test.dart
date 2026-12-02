@@ -1,4 +1,5 @@
 import 'package:cycle_app/data/repositories/preferences_app_repository.dart';
+
 import 'dart:convert';
 
 import 'package:cycle_app/application/app_state.dart';
@@ -448,38 +449,81 @@ void main() {
       return state;
     }
 
-    testWidgets('grouped cards, Reminders opens its own screen', (
+    /// Taps a row (scrolling the page to it first) and settles.
+    Future<void> openRow(WidgetTester tester, String label) async {
+      await tester.scrollUntilVisible(find.text(label), 200);
+      await Scrollable.ensureVisible(
+        tester.element(find.text(label)),
+        alignment: 0.5,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(label));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('Flo-style layout: profile, modes, sections, footer', (
       tester,
     ) async {
-      await openSettings(tester);
-
-      expect(find.text('Default cycle length'), findsOneWidget);
-      expect(find.text('Period length'), findsOneWidget);
+      final state = await openSettings(tester);
+      expect(find.text('View profile'), findsWidgets);
+      expect(find.text('Your LUMA experience'), findsOneWidget);
+      expect(find.text('Track my cycle'), findsOneWidget);
+      expect(find.text('Follow my pregnancy'), findsOneWidget);
       await tester.scrollUntilVisible(find.text('Reminders'), 200);
-      expect(find.text('Reminders'), findsOneWidget);
       expect(find.text('All off'), findsOneWidget); // nothing on by default
       expect(find.text('Reduce transparency'), findsNothing);
-      await tester.scrollUntilVisible(
-        find.text('Your data stays on this phone'),
-        200,
-      );
-      expect(find.text('Your data stays on this phone'), findsOneWidget);
-      await tester.scrollUntilVisible(find.text('Delete all my data'), 200);
-      expect(find.text('Delete all my data'), findsOneWidget);
       await scrollToEnd(tester);
+      expect(find.text('Your data is protected'), findsOneWidget);
       expect(
         find.text('LUMA 1.0.0 · Your entries are stored on this device.'),
         findsOneWidget,
       );
+      expect(state.onboarded, isTrue);
     });
 
-    testWidgets('delete asks first, with the themed dialog copy', (
+    testWidgets('Cycle and ovulation holds the default lengths', (
       tester,
     ) async {
       final state = await openSettings(tester);
-      await tester.scrollUntilVisible(find.text('Delete all my data'), 200);
-      await tester.ensureVisible(find.text('Delete all my data'));
+      await openRow(tester, 'Cycle and ovulation');
+      // Section headings are upper case, like the other Settings pages.
+      expect(find.text('DEFAULT CYCLE LENGTH'), findsOneWidget);
+      expect(find.text('PERIOD LENGTH'), findsOneWidget);
+      await tester.tap(find.bySemanticsLabel('More days').first);
       await tester.pumpAndSettle();
+      expect(state.cycleLength, 29);
+    });
+
+    testWidgets('a mode card switches the app mode', (tester) async {
+      final state = await openSettings(tester);
+      await tester.tap(find.text('Trying to conceive'));
+      await tester.pumpAndSettle();
+      expect(state.goal, 'Trying to conceive');
+      expect(find.text('Now: Trying to conceive'), findsOneWidget);
+    });
+
+    testWidgets('profile: avatar and name are saved', (tester) async {
+      final state = await openSettings(tester);
+      await tester.tap(find.text('View profile').last);
+      await tester.pumpAndSettle();
+      expect(find.text('Profile'), findsOneWidget);
+      await tester.tap(find.bySemanticsLabel('tulip'));
+      await tester.pumpAndSettle();
+      expect(state.avatar, 'tulip');
+      await tester.enterText(find.byType(TextField), 'Sam');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(state.displayName, 'Sam');
+      expect(find.text('Lifestyle'.toUpperCase()), findsOneWidget);
+    });
+
+    testWidgets('privacy page: data stays local; delete asks first', (
+      tester,
+    ) async {
+      final state = await openSettings(tester);
+      await openRow(tester, 'Privacy & data');
+      expect(find.text('Your data stays on this phone'), findsOneWidget);
+      expect(find.text('Export my data'), findsOneWidget);
 
       await tester.tap(find.text('Delete all my data'));
       await tester.pumpAndSettle();

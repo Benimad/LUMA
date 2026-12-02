@@ -82,6 +82,35 @@
   "advCatMind": "Mind & mood",
   "advCatNutrition": "Nutrition & movement",
   "advCatApp": "Using LUMA",
+  "askTitle": "Ask LUMA",
+  "askIntro": "Why do you feel like this today? Answers based on your own logs.",
+  "askEducation": "Education only, not medical advice.",
+  "askSuggestToday": "Why do I feel like this today?",
+  "askSuggestTired": "Why am I so tired?",
+  "askSuggestNormal": "What’s normal during my cycle?",
+  "askSuggestCravings": "Why do I get cravings before my period?",
+  "askHint": "Ask about your body or your cycle…",
+  "askSend": "Send",
+  "askThinking": "LUMA is thinking…",
+  "askConsentTitle": "Before your first question",
+  "askConsentBody": "To answer, LUMA sends your question and a short summary of your recent logs (cycle day, phase, symptoms and moods, never your name or notes) to an AI service run by NVIDIA. Nothing is stored. Answers are education only, not medical advice.",
+  "askConsentAgree": "I agree",
+  "askConsentNotNow": "Not now",
+  "askLimit": "You’ve used today’s free questions. Come back tomorrow.",
+  "askErrNotConfigured": "The assistant isn’t ready yet. Please try again later.",
+  "askErrBusy": "Lots of questions right now. Try again in a minute.",
+  "askErrOffline": "Can’t reach the assistant. Check your connection.",
+  "askErrFailed": "Something went wrong. Please try again.",
+  "askNewChat": "New conversation",
+  "askNotSaved": "This conversation is not saved.",
+  "askLeft": "{count, plural, =1{1 free question left today} other{{count} free questions left today}}",
+  "@askLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "appName": "LUMA",
   "commonContinue": "Continue",
   "commonDone": "Done",
@@ -764,6 +793,67 @@
       }
     }
   },
+  "svViewProfile": "View profile",
+  "svAddName": "Add your name",
+  "svExperienceTitle": "Your LUMA experience",
+  "svModeChanged": "Now: {mode}",
+  "@svModeChanged": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "svPremiumBody": "Deeper insights and more answers. Tracking stays free.",
+  "svPremiumCta": "See Premium",
+  "svSecCycle": "Your cycle",
+  "svSecApp": "App",
+  "svSecPrivacy": "Privacy & data",
+  "svSecSubscription": "Subscription",
+  "svSecAbout": "Help & about",
+  "svCycleOvulation": "Cycle and ovulation",
+  "svCycleSummary": "Cycle {cycle} days · period {period} days",
+  "@svCycleSummary": {
+    "placeholders": {
+      "cycle": {
+        "type": "int"
+      },
+      "period": {
+        "type": "int"
+      }
+    }
+  },
+  "svPrivacyHint": "Saved on this phone · export · delete",
+  "svAbout": "About LUMA",
+  "svAboutHint": "Version {version}",
+  "@svAboutHint": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "svProtectedTitle": "Your data is protected",
+  "svProtectedBody": "Your entries stay on this phone. No ads, no data selling, and you can delete everything anytime.",
+  "svLearnMore": "Learn more",
+  "svProfileTitle": "Profile",
+  "svChooseAvatar": "Choose a picture",
+  "svAvatarInitial": "Initial",
+  "svNameLabel": "Your name",
+  "svNameHint": "First name or nickname",
+  "svNameSaved": "Name saved.",
+  "svLifestyle": "Lifestyle",
+  "svLifestyleHint": "Used for the ideas in your daily plan.",
+  "svPrivacyTitle": "Privacy & data",
+  "svFactPhone": "Your entries are saved on this phone.",
+  "svFactNoAds": "No ads and no tracking for advertising.",
+  "svFactConsent": "Nothing leaves your phone without asking you first.",
+  "svFactDelete": "You can delete everything anytime.",
+  "svLegal": "Legal",
+  "svAboutBody": "LUMA helps you understand your cycle. It gives estimates and education, not medical advice or a diagnosis, and it is not a method of contraception. If something worries you, talk to a doctor or nurse.",
+  "svLicenses": "Open-source licenses",
+  "svCredits": "Illustrations: Microsoft Fluent Emoji (MIT). Icons: Phosphor (MIT).",
+  "svPregnancyDueTitle": "When is your due date?",
   "shellToday": "Today",
   "shellCalendar": "Calendar",
   "shellInsights": "Insights",

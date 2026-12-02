@@ -788,3 +788,22 @@ typography and glass controls. Future dates cannot be logged.
 - Notifications are planned in the app language (lookupAppLocalizations), discreet text checked in all 7 languages. Dates use locale-aware `DateFormat` skeletons; `Intl.defaultLocale` follows the app.
 - RTL: directional paddings, mirrored calendar capsules, timeline, tab bar and speech bubble; Phosphor icons mirror themselves.
 - Long words (German) shrink to fit in option cards instead of breaking.
+
+## 22. Settings and Profile v2 (logic from Flo's settings on Mobbin, LUMA look)
+
+- Settings (from the Today avatar): blush page, glass back disc (with the standard Back tooltip), large title. Profile header: 92 px avatar (chosen Fluent art or the initial) with a wine pencil badge, name or "Add your name", Premium badge when active, "View profile" frosted pill.
+- "Your LUMA experience": 2 × 2 mode cards (Track my cycle / Trying to conceive / Follow my pregnancy / Understand my energy) using RefOptionCard; switching to pregnancy offers an optional due-date calendar sheet; a snackbar confirms "Now: …".
+- Premium card: wine → rose gradient, whole card opens Premium, white "See Premium" pill, sparkles art.
+- Grouped frosted sections (upper-case caption titles, hairline dividers inset 58 px, rows with a rose icon disc and a chevron): Your cycle (Cycle and ovulation, Reminders) · App (Language, Units with GlassSwitch) · Privacy & data (Privacy page, Export) · Subscription (Restore, Manage) · Help & about (About LUMA).
+- "Your data is protected" card with a pink shield and "Learn more" (opens Privacy), then Privacy policy · Terms links and the version line.
+- Sub-pages share `SettingsPage` / `SettingsSection` / `SettingsRow` (settings_kit.dart): Profile (avatar picker: initial + 8 art avatars, name field saved on Done/blur, Lifestyle: time to move and food chips), Cycle and ovulation (RefStepper for cycle 21–45 and period 2–10, Energy mode switch), Privacy & data (facts card, Export, Delete all → glass confirm sheet with a red pill), About (logo, version, education-only disclaimer, licenses).
+- Not built (no dead rows): report for a doctor, app lock, help centre, account/log out (come with their features).
+
+## 23. Messages and Ask LUMA (2026-12-02)
+
+- Messages tab: large title and date, then the **Ask LUMA card** (white → blush gradient, 26 radius, white rim, soft wine shadow): sparkles art, title, "Why do you feel like this today? Answers based on your own logs.", chevron; two frosted suggestion pills (sparkle icon, wine label); "Education only, not medical advice." Below: one frosted section with the 3 shortcuts (daily check-in / calendar / guides) using `SettingsRow`.
+- Ask screen: blush page, glass back disc, centred title, "new conversation" disc on the right once there are messages. Empty state: sparkles art, intro, education line, 4 suggestion pills. Her bubbles: wine fill, white text, tail at the bottom end. LUMA bubbles: 86 % white, plum text, soft shadow, tail at the bottom start, a small sparkles disc beside them; text is selectable. "LUMA is thinking…" frosted pill with a rose spinner. Errors: one centred line in the error colour, in plain words (not ready / busy / offline / failed), not counted.
+- Composer: frosted 28-radius pill, multi-line field (500 characters max), 44 px wine send disc with an up arrow (dimmed when empty or busy). Under it: "N free questions left today · This conversation is not saved." (Premium hides the count).
+- Consent (once, before the first question): glass sheet with the shield art, "Before your first question", what is sent (cycle day, phase, symptoms, moods, never the name or notes), to NVIDIA, nothing stored, education only; "I agree" / "Not now".
+- Free: 3 questions a day (`freeAsksPerDay`), counted only when answered; at the limit the composer becomes a frosted card ("You've used today's free questions…") with "See Premium". Premium: no daily limit.
+- The chat lives in memory only. The Edge Function stores nothing.

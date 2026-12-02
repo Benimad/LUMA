@@ -306,6 +306,138 @@ abstract class AppLocalizations {
   /// **'Using LUMA'**
   String get advCatApp;
 
+  /// No description provided for @askTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask LUMA'**
+  String get askTitle;
+
+  /// No description provided for @askIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Why do you feel like this today? Answers based on your own logs.'**
+  String get askIntro;
+
+  /// No description provided for @askEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Education only, not medical advice.'**
+  String get askEducation;
+
+  /// No description provided for @askSuggestToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Why do I feel like this today?'**
+  String get askSuggestToday;
+
+  /// No description provided for @askSuggestTired.
+  ///
+  /// In en, this message translates to:
+  /// **'Why am I so tired?'**
+  String get askSuggestTired;
+
+  /// No description provided for @askSuggestNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'What’s normal during my cycle?'**
+  String get askSuggestNormal;
+
+  /// No description provided for @askSuggestCravings.
+  ///
+  /// In en, this message translates to:
+  /// **'Why do I get cravings before my period?'**
+  String get askSuggestCravings;
+
+  /// No description provided for @askHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about your body or your cycle…'**
+  String get askHint;
+
+  /// No description provided for @askSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get askSend;
+
+  /// No description provided for @askThinking.
+  ///
+  /// In en, this message translates to:
+  /// **'LUMA is thinking…'**
+  String get askThinking;
+
+  /// No description provided for @askConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Before your first question'**
+  String get askConsentTitle;
+
+  /// No description provided for @askConsentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To answer, LUMA sends your question and a short summary of your recent logs (cycle day, phase, symptoms and moods, never your name or notes) to an AI service run by NVIDIA. Nothing is stored. Answers are education only, not medical advice.'**
+  String get askConsentBody;
+
+  /// No description provided for @askConsentAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree'**
+  String get askConsentAgree;
+
+  /// No description provided for @askConsentNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get askConsentNotNow;
+
+  /// No description provided for @askLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ve used today’s free questions. Come back tomorrow.'**
+  String get askLimit;
+
+  /// No description provided for @askErrNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant isn’t ready yet. Please try again later.'**
+  String get askErrNotConfigured;
+
+  /// No description provided for @askErrBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Lots of questions right now. Try again in a minute.'**
+  String get askErrBusy;
+
+  /// No description provided for @askErrOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t reach the assistant. Check your connection.'**
+  String get askErrOffline;
+
+  /// No description provided for @askErrFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get askErrFailed;
+
+  /// No description provided for @askNewChat.
+  ///
+  /// In en, this message translates to:
+  /// **'New conversation'**
+  String get askNewChat;
+
+  /// No description provided for @askNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'This conversation is not saved.'**
+  String get askNotSaved;
+
+  /// No description provided for @askLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 free question left today} other{{count} free questions left today}}'**
+  String askLeft(int count);
+
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
@@ -2657,6 +2789,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 day} other{{count} days}}'**
   String coreDaysCount(int count);
+
+  /// No description provided for @svViewProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'View profile'**
+  String get svViewProfile;
+
+  /// No description provided for @svAddName.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your name'**
+  String get svAddName;
+
+  /// No description provided for @svExperienceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your LUMA experience'**
+  String get svExperienceTitle;
+
+  /// No description provided for @svModeChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Now: {mode}'**
+  String svModeChanged(String mode);
+
+  /// No description provided for @svPremiumBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Deeper insights and more answers. Tracking stays free.'**
+  String get svPremiumBody;
+
+  /// No description provided for @svPremiumCta.
+  ///
+  /// In en, this message translates to:
+  /// **'See Premium'**
+  String get svPremiumCta;
+
+  /// No description provided for @svSecCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cycle'**
+  String get svSecCycle;
+
+  /// No description provided for @svSecApp.
+  ///
+  /// In en, this message translates to:
+  /// **'App'**
+  String get svSecApp;
+
+  /// No description provided for @svSecPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy & data'**
+  String get svSecPrivacy;
+
+  /// No description provided for @svSecSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription'**
+  String get svSecSubscription;
+
+  /// No description provided for @svSecAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Help & about'**
+  String get svSecAbout;
+
+  /// No description provided for @svCycleOvulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle and ovulation'**
+  String get svCycleOvulation;
+
+  /// No description provided for @svCycleSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle {cycle} days · period {period} days'**
+  String svCycleSummary(int cycle, int period);
+
+  /// No description provided for @svPrivacyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this phone · export · delete'**
+  String get svPrivacyHint;
+
+  /// No description provided for @svAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About LUMA'**
+  String get svAbout;
+
+  /// No description provided for @svAboutHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String svAboutHint(String version);
+
+  /// No description provided for @svProtectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is protected'**
+  String get svProtectedTitle;
+
+  /// No description provided for @svProtectedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your entries stay on this phone. No ads, no data selling, and you can delete everything anytime.'**
+  String get svProtectedBody;
+
+  /// No description provided for @svLearnMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn more'**
+  String get svLearnMore;
+
+  /// No description provided for @svProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get svProfileTitle;
+
+  /// No description provided for @svChooseAvatar.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a picture'**
+  String get svChooseAvatar;
+
+  /// No description provided for @svAvatarInitial.
+  ///
+  /// In en, this message translates to:
+  /// **'Initial'**
+  String get svAvatarInitial;
+
+  /// No description provided for @svNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get svNameLabel;
+
+  /// No description provided for @svNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'First name or nickname'**
+  String get svNameHint;
+
+  /// No description provided for @svNameSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Name saved.'**
+  String get svNameSaved;
+
+  /// No description provided for @svLifestyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifestyle'**
+  String get svLifestyle;
+
+  /// No description provided for @svLifestyleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Used for the ideas in your daily plan.'**
+  String get svLifestyleHint;
+
+  /// No description provided for @svPrivacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy & data'**
+  String get svPrivacyTitle;
+
+  /// No description provided for @svFactPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your entries are saved on this phone.'**
+  String get svFactPhone;
+
+  /// No description provided for @svFactNoAds.
+  ///
+  /// In en, this message translates to:
+  /// **'No ads and no tracking for advertising.'**
+  String get svFactNoAds;
+
+  /// No description provided for @svFactConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing leaves your phone without asking you first.'**
+  String get svFactConsent;
+
+  /// No description provided for @svFactDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'You can delete everything anytime.'**
+  String get svFactDelete;
+
+  /// No description provided for @svLegal.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal'**
+  String get svLegal;
+
+  /// No description provided for @svAboutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'LUMA helps you understand your cycle. It gives estimates and education, not medical advice or a diagnosis, and it is not a method of contraception. If something worries you, talk to a doctor or nurse.'**
+  String get svAboutBody;
+
+  /// No description provided for @svLicenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Open-source licenses'**
+  String get svLicenses;
+
+  /// No description provided for @svCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Illustrations: Microsoft Fluent Emoji (MIT). Icons: Phosphor (MIT).'**
+  String get svCredits;
+
+  /// No description provided for @svPregnancyDueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When is your due date?'**
+  String get svPregnancyDueTitle;
 
   /// No description provided for @shellToday.
   ///

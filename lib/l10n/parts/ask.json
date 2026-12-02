@@ -1,0 +1,207 @@
+{
+ "askTitle": {
+  "en": "Ask LUMA",
+  "fr": "Demandez à LUMA",
+  "es": "Pregunta a LUMA",
+  "de": "Frag LUMA",
+  "it": "Chiedi a LUMA",
+  "nb": "Spør LUMA",
+  "ar": "اسألي LUMA"
+ },
+ "askIntro": {
+  "en": "Why do you feel like this today? Answers based on your own logs.",
+  "fr": "Pourquoi vous sentez-vous ainsi aujourd’hui ? Des réponses basées sur vos propres données.",
+  "es": "¿Por qué te sientes así hoy? Respuestas basadas en tus propios registros.",
+  "de": "Warum fühlst du dich heute so? Antworten auf Basis deiner eigenen Einträge.",
+  "it": "Perché ti senti così oggi? Risposte basate sui tuoi dati.",
+  "nb": "Hvorfor føler du deg slik i dag? Svar basert på dine egne registreringer.",
+  "ar": "لماذا تشعرين هكذا اليوم؟ إجابات مبنية على تسجيلاتك أنتِ."
+ },
+ "askEducation": {
+  "en": "Education only, not medical advice.",
+  "fr": "Information uniquement, pas un avis médical.",
+  "es": "Solo información, no es consejo médico.",
+  "de": "Nur Information, keine medizinische Beratung.",
+  "it": "Solo informazione, non un consiglio medico.",
+  "nb": "Kun kunnskap, ikke medisinske råd.",
+  "ar": "للتثقيف فقط، وليست نصيحة طبية."
+ },
+ "askSuggestToday": {
+  "en": "Why do I feel like this today?",
+  "fr": "Pourquoi je me sens comme ça aujourd’hui ?",
+  "es": "¿Por qué me siento así hoy?",
+  "de": "Warum fühle ich mich heute so?",
+  "it": "Perché mi sento così oggi?",
+  "nb": "Hvorfor føler jeg meg slik i dag?",
+  "ar": "لماذا أشعر هكذا اليوم؟"
+ },
+ "askSuggestTired": {
+  "en": "Why am I so tired?",
+  "fr": "Pourquoi suis-je si fatiguée ?",
+  "es": "¿Por qué estoy tan cansada?",
+  "de": "Warum bin ich so müde?",
+  "it": "Perché sono così stanca?",
+  "nb": "Hvorfor er jeg så sliten?",
+  "ar": "لماذا أشعر بكل هذا التعب؟"
+ },
+ "askSuggestNormal": {
+  "en": "What’s normal during my cycle?",
+  "fr": "Qu’est-ce qui est normal pendant mon cycle ?",
+  "es": "¿Qué es normal durante mi ciclo?",
+  "de": "Was ist in meinem Zyklus normal?",
+  "it": "Cosa è normale durante il mio ciclo?",
+  "nb": "Hva er normalt i syklusen min?",
+  "ar": "ما الطبيعي خلال دورتي؟"
+ },
+ "askSuggestCravings": {
+  "en": "Why do I get cravings before my period?",
+  "fr": "Pourquoi ai-je des fringales avant mes règles ?",
+  "es": "¿Por qué tengo antojos antes de la regla?",
+  "de": "Warum habe ich vor meiner Periode Heißhunger?",
+  "it": "Perché ho voglie prima del ciclo?",
+  "nb": "Hvorfor får jeg søtsug før mensen?",
+  "ar": "لماذا أشتهي الطعام قبل الدورة؟"
+ },
+ "askHint": {
+  "en": "Ask about your body or your cycle…",
+  "fr": "Une question sur votre corps ou votre cycle…",
+  "es": "Pregunta sobre tu cuerpo o tu ciclo…",
+  "de": "Frag etwas zu deinem Körper oder Zyklus…",
+  "it": "Chiedi del tuo corpo o del tuo ciclo…",
+  "nb": "Spør om kroppen eller syklusen din…",
+  "ar": "اسألي عن جسمك أو دورتك…"
+ },
+ "askSend": {
+  "en": "Send",
+  "fr": "Envoyer",
+  "es": "Enviar",
+  "de": "Senden",
+  "it": "Invia",
+  "nb": "Send",
+  "ar": "إرسال"
+ },
+ "askThinking": {
+  "en": "LUMA is thinking…",
+  "fr": "LUMA réfléchit…",
+  "es": "LUMA está pensando…",
+  "de": "LUMA denkt nach…",
+  "it": "LUMA sta pensando…",
+  "nb": "LUMA tenker…",
+  "ar": "LUMA تفكّر…"
+ },
+ "askConsentTitle": {
+  "en": "Before your first question",
+  "fr": "Avant votre première question",
+  "es": "Antes de tu primera pregunta",
+  "de": "Vor deiner ersten Frage",
+  "it": "Prima della tua prima domanda",
+  "nb": "Før det første spørsmålet ditt",
+  "ar": "قبل سؤالك الأول"
+ },
+ "askConsentBody": {
+  "en": "To answer, LUMA sends your question and a short summary of your recent logs (cycle day, phase, symptoms and moods, never your name or notes) to an AI service run by NVIDIA. Nothing is stored. Answers are education only, not medical advice.",
+  "fr": "Pour répondre, LUMA envoie votre question et un court résumé de vos données récentes (jour du cycle, phase, symptômes et humeurs, jamais votre prénom ni vos notes) à un service d’IA géré par NVIDIA. Rien n’est conservé. Les réponses sont informatives, pas un avis médical.",
+  "es": "Para responder, LUMA envía tu pregunta y un breve resumen de tus registros recientes (día del ciclo, fase, síntomas y estados de ánimo, nunca tu nombre ni tus notas) a un servicio de IA de NVIDIA. No se guarda nada. Las respuestas son solo informativas, no consejo médico.",
+  "de": "Für die Antwort sendet LUMA deine Frage und eine kurze Zusammenfassung deiner letzten Einträge (Zyklustag, Phase, Symptome und Stimmungen, nie deinen Namen oder deine Notizen) an einen KI-Dienst von NVIDIA. Nichts wird gespeichert. Die Antworten dienen nur der Information und sind keine medizinische Beratung.",
+  "it": "Per rispondere, LUMA invia la tua domanda e un breve riepilogo dei tuoi dati recenti (giorno del ciclo, fase, sintomi e umore, mai il tuo nome o le tue note) a un servizio di IA gestito da NVIDIA. Non viene salvato nulla. Le risposte sono solo informative, non un consiglio medico.",
+  "nb": "For å svare sender LUMA spørsmålet ditt og et kort sammendrag av de siste registreringene dine (syklusdag, fase, symptomer og humør, aldri navnet eller notatene dine) til en KI-tjeneste drevet av NVIDIA. Ingenting lagres. Svarene er kun kunnskap, ikke medisinske råd.",
+  "ar": "للإجابة، يرسل LUMA سؤالك وملخصاً قصيراً لتسجيلاتك الأخيرة (يوم الدورة، والمرحلة، والأعراض، والمزاج، وليس اسمك أو ملاحظاتك أبداً) إلى خدمة ذكاء اصطناعي تديرها NVIDIA. لا يُحفظ أي شيء. الإجابات للتثقيف فقط وليست نصيحة طبية."
+ },
+ "askConsentAgree": {
+  "en": "I agree",
+  "fr": "J’accepte",
+  "es": "Acepto",
+  "de": "Einverstanden",
+  "it": "Accetto",
+  "nb": "Jeg godtar",
+  "ar": "أوافق"
+ },
+ "askConsentNotNow": {
+  "en": "Not now",
+  "fr": "Pas maintenant",
+  "es": "Ahora no",
+  "de": "Nicht jetzt",
+  "it": "Non ora",
+  "nb": "Ikke nå",
+  "ar": "ليس الآن"
+ },
+ "askLimit": {
+  "en": "You’ve used today’s free questions. Come back tomorrow.",
+  "fr": "Vous avez utilisé les questions gratuites du jour. Revenez demain.",
+  "es": "Has usado las preguntas gratis de hoy. Vuelve mañana.",
+  "de": "Du hast die kostenlosen Fragen für heute genutzt. Komm morgen wieder.",
+  "it": "Hai usato le domande gratuite di oggi. Torna domani.",
+  "nb": "Du har brukt dagens gratis spørsmål. Kom tilbake i morgen.",
+  "ar": "استخدمتِ أسئلة اليوم المجانية. عودي غداً."
+ },
+ "askErrNotConfigured": {
+  "en": "The assistant isn’t ready yet. Please try again later.",
+  "fr": "L’assistant n’est pas encore prêt. Réessayez plus tard.",
+  "es": "El asistente aún no está listo. Inténtalo más tarde.",
+  "de": "Der Assistent ist noch nicht bereit. Versuch es später noch einmal.",
+  "it": "L’assistente non è ancora pronto. Riprova più tardi.",
+  "nb": "Assistenten er ikke klar ennå. Prøv igjen senere.",
+  "ar": "المساعدة ليست جاهزة بعد. حاولي لاحقاً."
+ },
+ "askErrBusy": {
+  "en": "Lots of questions right now. Try again in a minute.",
+  "fr": "Beaucoup de questions en ce moment. Réessayez dans une minute.",
+  "es": "Hay muchas preguntas ahora mismo. Inténtalo en un minuto.",
+  "de": "Gerade kommen viele Fragen. Versuch es in einer Minute noch einmal.",
+  "it": "Ci sono molte domande in questo momento. Riprova tra un minuto.",
+  "nb": "Mange spørsmål akkurat nå. Prøv igjen om et minutt.",
+  "ar": "هناك أسئلة كثيرة الآن. حاولي بعد دقيقة."
+ },
+ "askErrOffline": {
+  "en": "Can’t reach the assistant. Check your connection.",
+  "fr": "Impossible de joindre l’assistant. Vérifiez votre connexion.",
+  "es": "No se puede contactar con el asistente. Revisa tu conexión.",
+  "de": "Der Assistent ist nicht erreichbar. Prüfe deine Verbindung.",
+  "it": "Impossibile raggiungere l’assistente. Controlla la connessione.",
+  "nb": "Får ikke kontakt med assistenten. Sjekk tilkoblingen.",
+  "ar": "تعذّر الوصول إلى المساعدة. تحقّقي من اتصالك."
+ },
+ "askErrFailed": {
+  "en": "Something went wrong. Please try again.",
+  "fr": "Un problème est survenu. Réessayez.",
+  "es": "Algo salió mal. Inténtalo de nuevo.",
+  "de": "Etwas ist schiefgelaufen. Versuch es noch einmal.",
+  "it": "Qualcosa è andato storto. Riprova.",
+  "nb": "Noe gikk galt. Prøv igjen.",
+  "ar": "حدث خطأ ما. حاولي مرة أخرى."
+ },
+ "askNewChat": {
+  "en": "New conversation",
+  "fr": "Nouvelle conversation",
+  "es": "Nueva conversación",
+  "de": "Neues Gespräch",
+  "it": "Nuova conversazione",
+  "nb": "Ny samtale",
+  "ar": "محادثة جديدة"
+ },
+ "askNotSaved": {
+  "en": "This conversation is not saved.",
+  "fr": "Cette conversation n’est pas enregistrée.",
+  "es": "Esta conversación no se guarda.",
+  "de": "Dieses Gespräch wird nicht gespeichert.",
+  "it": "Questa conversazione non viene salvata.",
+  "nb": "Denne samtalen lagres ikke.",
+  "ar": "هذه المحادثة لا تُحفظ."
+ },
+ "askLeft": {
+  "en": "{count, plural, =1{1 free question left today} other{{count} free questions left today}}",
+  "fr": "{count, plural, =1{1 question gratuite restante aujourd’hui} other{{count} questions gratuites restantes aujourd’hui}}",
+  "es": "{count, plural, =1{Te queda 1 pregunta gratis hoy} other{Te quedan {count} preguntas gratis hoy}}",
+  "de": "{count, plural, =1{Heute noch 1 kostenlose Frage} other{Heute noch {count} kostenlose Fragen}}",
+  "it": "{count, plural, =1{Ti resta 1 domanda gratuita oggi} other{Ti restano {count} domande gratuite oggi}}",
+  "nb": "{count, plural, =1{1 gratis spørsmål igjen i dag} other{{count} gratis spørsmål igjen i dag}}",
+  "ar": "{count, plural, zero{لم يبقَ سؤال مجاني اليوم} one{بقي سؤال مجاني واحد اليوم} two{بقي سؤالان مجانيان اليوم} few{بقيت {count} أسئلة مجانية اليوم} many{بقي {count} سؤالاً مجانياً اليوم} other{بقي {count} سؤال مجاني اليوم}}",
+  "@": {
+   "placeholders": {
+    "count": {
+     "type": "int"
+    }
+   }
+  }
+ }
+}

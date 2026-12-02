@@ -91,9 +91,13 @@ Done when: tests for the stats; visual check with 0, 1, 3 and 6 cycles.
   after 1 minute in background; blur the app switcher snapshot.
 - iOS `NSFaceIDUsageDescription` in Info.plist with a clear sentence.
 
-## [ ] 7. AI assistant "Why do I feel like this today?"
+## [x] 7. AI assistant "Why do I feel like this today?"
 
-Blocked by owner decision D1 (AI provider).
+Done 2026-12-02 (DESIGN.md 23): `supabase/functions/ask` (deployed, NVIDIA
+free API, needs the `AI_API_KEY` secret), `lib/data/ai/ask_service.dart`,
+`lib/domain/services/ask_context.dart`, Messages → Ask LUMA
+(`lib/features/messages/presentation/ask_screen.dart`), `test/ask_test.dart`.
+Left: a paid provider before launch; Premium "weekly AI report" (later).
 
 - Supabase Edge Function in `supabase/functions/ask/` calls the provider;
   the key lives only in Supabase secrets. The app sends a minimal, anonymised

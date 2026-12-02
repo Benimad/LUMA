@@ -57,6 +57,10 @@ class PreferencesAppRepository implements AppRepository {
       logHidden: _preferences.getStringList('logHidden') ?? const [],
       customPills: _preferences.getStringList('customPills') ?? const [],
       localeCode: _preferences.getString('locale'),
+      avatar: _preferences.getString('avatar'),
+      aiConsent: _preferences.getBool('aiConsent') ?? false,
+      askDay: _preferences.getString('askDay') ?? '',
+      askCount: _preferences.getInt('askCount') ?? 0,
       reminders: ReminderSettings.fromJson(
         jsonDecode(_preferences.getString('reminders') ?? '{}')
             as Map<String, dynamic>,
@@ -92,6 +96,14 @@ class PreferencesAppRepository implements AppRepository {
     await _preferences.setStringList('logOrder', data.logOrder);
     await _preferences.setStringList('logHidden', data.logHidden);
     await _preferences.setStringList('customPills', data.customPills);
+    await _preferences.setBool('aiConsent', data.aiConsent);
+    await _preferences.setString('askDay', data.askDay);
+    await _preferences.setInt('askCount', data.askCount);
+    if (data.avatar == null) {
+      await _preferences.remove('avatar');
+    } else {
+      await _preferences.setString('avatar', data.avatar!);
+    }
     if (data.localeCode == null) {
       await _preferences.remove('locale');
     } else {

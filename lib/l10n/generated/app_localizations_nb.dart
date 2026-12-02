@@ -143,6 +143,86 @@ class AppLocalizationsNb extends AppLocalizations {
   String get advCatApp => 'Bruke LUMA';
 
   @override
+  String get askTitle => 'Spør LUMA';
+
+  @override
+  String get askIntro =>
+      'Hvorfor føler du deg slik i dag? Svar basert på dine egne registreringer.';
+
+  @override
+  String get askEducation => 'Kun kunnskap, ikke medisinske råd.';
+
+  @override
+  String get askSuggestToday => 'Hvorfor føler jeg meg slik i dag?';
+
+  @override
+  String get askSuggestTired => 'Hvorfor er jeg så sliten?';
+
+  @override
+  String get askSuggestNormal => 'Hva er normalt i syklusen min?';
+
+  @override
+  String get askSuggestCravings => 'Hvorfor får jeg søtsug før mensen?';
+
+  @override
+  String get askHint => 'Spør om kroppen eller syklusen din…';
+
+  @override
+  String get askSend => 'Send';
+
+  @override
+  String get askThinking => 'LUMA tenker…';
+
+  @override
+  String get askConsentTitle => 'Før det første spørsmålet ditt';
+
+  @override
+  String get askConsentBody =>
+      'For å svare sender LUMA spørsmålet ditt og et kort sammendrag av de siste registreringene dine (syklusdag, fase, symptomer og humør, aldri navnet eller notatene dine) til en KI-tjeneste drevet av NVIDIA. Ingenting lagres. Svarene er kun kunnskap, ikke medisinske råd.';
+
+  @override
+  String get askConsentAgree => 'Jeg godtar';
+
+  @override
+  String get askConsentNotNow => 'Ikke nå';
+
+  @override
+  String get askLimit =>
+      'Du har brukt dagens gratis spørsmål. Kom tilbake i morgen.';
+
+  @override
+  String get askErrNotConfigured =>
+      'Assistenten er ikke klar ennå. Prøv igjen senere.';
+
+  @override
+  String get askErrBusy =>
+      'Mange spørsmål akkurat nå. Prøv igjen om et minutt.';
+
+  @override
+  String get askErrOffline =>
+      'Får ikke kontakt med assistenten. Sjekk tilkoblingen.';
+
+  @override
+  String get askErrFailed => 'Noe gikk galt. Prøv igjen.';
+
+  @override
+  String get askNewChat => 'Ny samtale';
+
+  @override
+  String get askNotSaved => 'Denne samtalen lagres ikke.';
+
+  @override
+  String askLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gratis spørsmål igjen i dag',
+      one: '1 gratis spørsmål igjen i dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get appName => 'LUMA';
 
   @override
@@ -1517,6 +1597,128 @@ class AppLocalizationsNb extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get svViewProfile => 'Se profil';
+
+  @override
+  String get svAddName => 'Legg til navnet ditt';
+
+  @override
+  String get svExperienceTitle => 'Din LUMA-opplevelse';
+
+  @override
+  String svModeChanged(String mode) {
+    return 'Nå: $mode';
+  }
+
+  @override
+  String get svPremiumBody =>
+      'Dypere innsikt og flere svar. Sporingen er fortsatt gratis.';
+
+  @override
+  String get svPremiumCta => 'Se Premium';
+
+  @override
+  String get svSecCycle => 'Syklusen din';
+
+  @override
+  String get svSecApp => 'App';
+
+  @override
+  String get svSecPrivacy => 'Personvern og data';
+
+  @override
+  String get svSecSubscription => 'Abonnement';
+
+  @override
+  String get svSecAbout => 'Hjelp og om';
+
+  @override
+  String get svCycleOvulation => 'Syklus og eggløsning';
+
+  @override
+  String svCycleSummary(int cycle, int period) {
+    return 'Syklus $cycle dager · mens $period dager';
+  }
+
+  @override
+  String get svPrivacyHint => 'På denne telefonen · eksport · sletting';
+
+  @override
+  String get svAbout => 'Om LUMA';
+
+  @override
+  String svAboutHint(String version) {
+    return 'Versjon $version';
+  }
+
+  @override
+  String get svProtectedTitle => 'Dataene dine er beskyttet';
+
+  @override
+  String get svProtectedBody =>
+      'Oppføringene dine blir på denne telefonen. Ingen reklame, ikke noe salg av data, og du kan slette alt når som helst.';
+
+  @override
+  String get svLearnMore => 'Les mer';
+
+  @override
+  String get svProfileTitle => 'Profil';
+
+  @override
+  String get svChooseAvatar => 'Velg et bilde';
+
+  @override
+  String get svAvatarInitial => 'Forbokstav';
+
+  @override
+  String get svNameLabel => 'Navnet ditt';
+
+  @override
+  String get svNameHint => 'Fornavn eller kallenavn';
+
+  @override
+  String get svNameSaved => 'Navnet er lagret.';
+
+  @override
+  String get svLifestyle => 'Livsstil';
+
+  @override
+  String get svLifestyleHint => 'Brukes til forslagene i dagsplanen din.';
+
+  @override
+  String get svPrivacyTitle => 'Personvern og data';
+
+  @override
+  String get svFactPhone => 'Oppføringene dine lagres på denne telefonen.';
+
+  @override
+  String get svFactNoAds => 'Ingen reklame og ingen sporing for annonser.';
+
+  @override
+  String get svFactConsent =>
+      'Ingenting forlater telefonen uten at du blir spurt først.';
+
+  @override
+  String get svFactDelete => 'Du kan slette alt når som helst.';
+
+  @override
+  String get svLegal => 'Juridisk';
+
+  @override
+  String get svAboutBody =>
+      'LUMA hjelper deg å forstå syklusen din. Appen gir anslag og kunnskap, ikke medisinske råd eller diagnoser, og den er ikke en prevensjonsmetode. Hvis noe bekymrer deg, snakk med en lege eller jordmor.';
+
+  @override
+  String get svLicenses => 'Åpen kildekode-lisenser';
+
+  @override
+  String get svCredits =>
+      'Illustrasjoner: Microsoft Fluent Emoji (MIT). Ikoner: Phosphor (MIT).';
+
+  @override
+  String get svPregnancyDueTitle => 'Når har du termin?';
 
   @override
   String get shellToday => 'I dag';

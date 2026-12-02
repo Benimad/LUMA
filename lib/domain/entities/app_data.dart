@@ -22,6 +22,10 @@ class AppData {
     this.customPills = const [],
     this.reminders = const ReminderSettings(),
     this.localeCode,
+    this.avatar,
+    this.aiConsent = false,
+    this.askDay = '',
+    this.askCount = 0,
     this.cycleLength = 28,
     this.periodLength = 5,
     this.periodStarts = const [],
@@ -64,6 +68,16 @@ class AppData {
 
   /// Language chosen in Settings (en, fr…); null follows the phone.
   final String? localeCode;
+
+  /// Profile picture: a key of `profileAvatars`; null shows the initial.
+  final String? avatar;
+
+  /// She agreed once that questions go to the AI service (Messages).
+  final bool aiConsent;
+
+  /// Questions asked on [askDay] (yyyy-mm-dd), for the free daily limit.
+  final String askDay;
+  final int askCount;
   final int cycleLength;
   final int periodLength;
   final List<DateTime> periodStarts;

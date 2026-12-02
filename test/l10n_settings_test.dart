@@ -46,15 +46,17 @@ void main() {
     final state = await _pumpSettings(tester, 'fr');
     expect(state.localeCode, 'fr');
     expect(find.text('Réglages'), findsOneWidget);
-    expect(find.text('Durée du cycle par défaut'), findsOneWidget);
-    expect(find.text('Restaurer les achats'), findsOneWidget);
+    expect(find.text('Votre expérience LUMA'), findsOneWidget);
+    expect(find.text('Voir le profil'), findsWidgets);
     await tester.scrollUntilVisible(find.text('Rappels'), 200);
     expect(find.text('Tous désactivés'), findsOneWidget);
+    expect(find.text('Cycle et ovulation'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Restaurer les achats'), 200);
     await tester.scrollUntilVisible(
-      find.text('Supprimer toutes mes données'),
+      find.text('Vos données sont protégées'),
       200,
     );
-    expect(find.text('Default cycle length'), findsNothing);
+    expect(find.text('Settings'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -76,9 +78,12 @@ void main() {
     await tester.tap(find.text('Deutsch'));
     await frames();
     expect(state.localeCode, 'de');
-    expect(find.text('Einstellungen'), findsOneWidget);
     expect(find.text('Sprache'), findsOneWidget);
     expect(find.text('Einheiten'), findsOneWidget);
+    // Back to the top, where the page title is.
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, 3000));
+    await frames();
+    expect(find.text('Einstellungen'), findsOneWidget);
     expect(find.text('Settings'), findsNothing);
   });
 

@@ -1,140 +1,338 @@
+import 'package:flutter/cupertino.dart' show CupertinoPageRoute;
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:g1455/g1455.dart' as g;
 import 'package:phosphor_icons/phosphor_icons.dart';
 
-import 'dart:convert';
-
-import 'package:flutter/cupertino.dart' show CupertinoPageRoute;
-import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart' show defaultTargetPlatform;
-import 'package:share_plus/share_plus.dart';
-
-import 'package:cycle_app/data/export/data_export.dart';
+import 'package:cycle_app/application/app_state.dart';
+import 'package:cycle_app/core/config/env.dart';
+import 'package:cycle_app/core/design_system/design_system.dart';
+import 'package:cycle_app/domain/services/cycle_engine.dart';
+import 'package:cycle_app/features/onboarding/presentation/onboarding_draft.dart'
+    show Goals;
+import 'package:cycle_app/features/onboarding/presentation/steps/reference_kit.dart';
+import 'package:cycle_app/features/premium/presentation/premium_screen.dart';
+import 'package:cycle_app/features/settings/presentation/data_actions.dart';
 import 'package:cycle_app/features/settings/presentation/language_sheet.dart';
 import 'package:cycle_app/features/settings/presentation/reminders_screen.dart';
+import 'package:cycle_app/features/settings/presentation/settings_kit.dart';
+import 'package:cycle_app/features/settings/presentation/settings_pages.dart';
 import 'package:cycle_app/l10n/l10n.dart';
-import 'package:cycle_app/features/premium/presentation/premium_screen.dart';
-import 'package:cycle_app/core/config/env.dart';
 
-import 'package:cycle_app/application/app_state.dart';
-import 'package:cycle_app/core/design_system/design_system.dart';
-import 'package:cycle_app/core/widgets/luma_widgets.dart';
-
-/// Pushed from the Today header. Grouped flat cards: design/DESIGN.md 8.7a.
-class SettingsScreen extends StatefulWidget {
+/// Settings, opened from the avatar on Today (DESIGN.md 22). Logic from
+/// Flo's settings on Mobbin: profile header, "Your experience" mode cards,
+/// Premium card, grouped sections, "Your data is protected", legal links.
+class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key, required this.state});
 
   final AppState state;
 
-  @override
-  State<SettingsScreen> createState() => _SettingsScreenState();
-}
+  void _push(BuildContext context, Widget page) =>
+      Navigator.of(context)
+          .push(CupertinoPageRoute<void>(builder: (_) => page));
 
-class _SettingsScreenState extends State<SettingsScreen> {
-  late double _cycle = widget.state.cycleLength.toDouble();
-  late double _period = widget.state.periodLength.toDouble();
+  static const _modes = [
+    (Goals.track, 'calendar'),
+    (Goals.trying, 'heart'),
+    (Goals.pregnancy, 'baby'),
+    (Goals.body, 'lotus'),
+  ];
 
-  Future<void> _reset() async {
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (c) => AlertDialog(
-        title: Text(c.l10n.setDeleteTitle),
-        content: Text(c.l10n.setDeleteBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(c, false),
-            child: Text(c.l10n.commonCancel),
-          ),
-          TextButton(
-            style: TextButton.styleFrom(foregroundColor: AppColors.error),
-            onPressed: () => Navigator.pop(c, true),
-            child: Text(c.l10n.setDeleteConfirm),
-          ),
-        ],
-      ),
-    );
-    if (ok == true) {
-      await widget.state.resetAll();
-      if (mounted) Navigator.of(context).popUntil((r) => r.isFirst);
+  Future<void> _changeMode(BuildContext context, String goal) async {
+    if (goal == state.goal) return;
+    HapticFeedback.selectionClick();
+    await state.changeGoal(goal);
+    if (!context.mounted) return;
+    if (goal == Goals.pregnancy && state.dueDate == null) {
+      await _askDueDate(context);
     }
-  }
-
-  void _saveCycleSettings() => widget.state.updateSettings(
-    cycle: _cycle.round(),
-    period: _period.round(),
-  );
-
-  Future<void> _export(BuildContext rowContext) async {
-    final box = rowContext.findRenderObject() as RenderBox?;
-    final messenger = ScaffoldMessenger.of(context);
-    final l = context.l10n;
-    final s = widget.state;
-    if (s.logs.isEmpty && s.periodStarts.isEmpty) {
-      messenger.showSnackBar(SnackBar(content: Text(l.setExportEmpty)));
-      return;
-    }
-    try {
-      await SharePlus.instance.share(
-        ShareParams(
-          subject: l.setExportSubject,
-          files: [
-            XFile.fromData(utf8.encode(buildLogsCsv(s)), mimeType: 'text/csv'),
-            XFile.fromData(
-              utf8.encode(buildFullJson(s)),
-              mimeType: 'application/json',
-            ),
-          ],
-          fileNameOverrides: const ['luma-logs.csv', 'luma-backup.json'],
-          // iPad needs an anchor for the share popover.
-          sharePositionOrigin: box == null
-              ? null
-              : box.localToGlobal(Offset.zero) & box.size,
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            context.l10n.svModeChanged(goalLabel(context.l10n, goal)),
+          ),
         ),
       );
-    } catch (_) {
-      messenger.showSnackBar(SnackBar(content: Text(l.setExportFailed)));
-    }
+  }
+
+  /// Optional due date when switching to pregnancy (like onboarding).
+  Future<void> _askDueDate(BuildContext context) async {
+    final today = dateOnly(DateTime.now());
+    DateTime? picked;
+    final ok = await g.showGlassSheet<bool>(
+      context: context,
+      builder: (c) => StatefulBuilder(
+        builder: (c, setSheet) => Material(
+          type: MaterialType.transparency,
+          child: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 6, 20, 12),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    c.l10n.svPregnancyDueTitle,
+                    textAlign: TextAlign.center,
+                    style: AppText.hero.copyWith(fontSize: 22),
+                  ),
+                  const SizedBox(height: 14),
+                  LumaMonthCalendar(
+                    firstDate: addDays(today, -35),
+                    lastDate: addDays(today, 310),
+                    selected: picked,
+                    onSelected: (d) => setSheet(() => picked = d),
+                  ),
+                  const SizedBox(height: 14),
+                  LumaButton(
+                    label: c.l10n.commonSave,
+                    arrow: false,
+                    onPressed: picked == null
+                        ? null
+                        : () => Navigator.of(c).pop(true),
+                  ),
+                  LumaButton.text(
+                    label: c.l10n.commonSkipForNow,
+                    onPressed: () => Navigator.of(c).pop(false),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    if (ok == true && picked != null) await state.updateDueDate(picked);
   }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    return Scaffold(
-      appBar: AppBar(title: Text(l.setTitle)),
-      body: ListView(
-        padding: EdgeInsets.fromLTRB(
-          AppSpacing.screen,
-          AppSpacing.sm,
-          AppSpacing.screen,
-          AppSpacing.xl + MediaQuery.paddingOf(context).bottom,
-        ),
-        children: [
-          ListenableBuilder(
-            listenable: widget.state,
-            builder: (context, _) => _RowCard(
-              children: [
-                _SettingsRow(
-                  icon: PhosphorIconsRegular.sparkle,
-                  title: l.premTitle,
-                  subtitle: widget.state.isPremium
-                      ? l.setPremiumActive
-                      : l.setPremiumSoon,
-                  onTap: () => openPremium(context, widget.state),
+    return ListenableBuilder(
+      listenable: state,
+      builder: (context, _) {
+        final s = state;
+        final remindersOn = [
+          s.reminders.periodSoon,
+          s.reminders.periodStart,
+          s.reminders.fertile,
+          s.reminders.dailyLog,
+          s.reminders.pill,
+        ].where((v) => v).length;
+        return SettingsPage(
+          title: l.setTitle,
+          children: [
+            // Profile header.
+            Center(
+              child: Semantics(
+                button: true,
+                label: l.svViewProfile,
+                child: LumaPressable(
+                  pressedScale: 0.96,
+                  onPressed: () => _push(context, ProfileScreen(state: s)),
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      ProfileAvatar(state: s, size: 92),
+                      PositionedDirectional(
+                        end: -2,
+                        bottom: 2,
+                        child: Container(
+                          width: 28,
+                          height: 28,
+                          decoration: BoxDecoration(
+                            color: AppColors.primary,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: Colors.white, width: 2),
+                          ),
+                          child: const Icon(
+                            PhosphorIconsBold.pencilSimple,
+                            size: 13,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-                _SettingsRow(
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              s.displayName.trim().isEmpty ? l.svAddName : s.displayName,
+              textAlign: TextAlign.center,
+              style: AppText.title.copyWith(color: settingsTitleColor),
+            ),
+            if (s.isPremium) ...[
+              const SizedBox(height: 6),
+              Center(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 3,
+                  ),
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      colors: [Color(0xFF8B3A5E), Color(0xFFE07A98)],
+                    ),
+                    borderRadius: AppRadii.pillBorder,
+                  ),
+                  child: Text(
+                    l.premTitle,
+                    style: AppText.caption.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+            const SizedBox(height: 10),
+            Center(
+              child: LumaPressable(
+                semanticLabel: l.svViewProfile,
+                onPressed: () => _push(context, ProfileScreen(state: s)),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
+                  decoration: lumaFrost(radius: 20),
+                  child: ExcludeSemantics(
+                    child: Text(
+                      l.svViewProfile,
+                      style: AppText.label.copyWith(
+                        color: AppColors.primary,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 24),
+
+            // Your LUMA experience: the app mode.
+            Padding(
+              padding: const EdgeInsetsDirectional.only(start: 4, bottom: 10),
+              child: Text(
+                l.svExperienceTitle,
+                style: AppText.title.copyWith(color: settingsTitleColor),
+              ),
+            ),
+            LayoutBuilder(
+              builder: (context, c) {
+                final w = (c.maxWidth - 12) / 2;
+                return Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  children: [
+                    for (final (goal, emoji) in _modes)
+                      SizedBox(
+                        width: w,
+                        child: RefOptionCard(
+                          label: goalLabel(l, goal),
+                          icon: LumaEmoji(
+                            emoji,
+                            size: 40,
+                            pink: emoji == 'calendar',
+                          ),
+                          selected: s.goal == goal,
+                          height: 112,
+                          onTap: () => _changeMode(context, goal),
+                        ),
+                      ),
+                  ],
+                );
+              },
+            ),
+            const SizedBox(height: 22),
+
+            // Premium card.
+            _PremiumCard(state: s),
+            const SizedBox(height: 22),
+
+            SettingsSection(
+              title: l.svSecCycle,
+              children: [
+                SettingsRow(
+                  icon: PhosphorIconsRegular.arrowsClockwise,
+                  title: l.svCycleOvulation,
+                  subtitle: l.svCycleSummary(s.cycleLength, s.periodLength),
+                  onTap: () => _push(context, CycleSettingsScreen(state: s)),
+                ),
+                SettingsRow(
+                  icon: PhosphorIconsRegular.bell,
+                  title: l.remTitle,
+                  subtitle: remindersOn == 0
+                      ? l.setRemindersAllOff
+                      : l.setRemindersOn(remindersOn),
+                  onTap: () => _push(context, RemindersScreen(state: s)),
+                ),
+              ],
+            ),
+            SettingsSection(
+              title: l.svSecApp,
+              children: [
+                SettingsRow(
+                  icon: PhosphorIconsRegular.translate,
+                  title: l.settingsLanguage,
+                  subtitle: languageChoiceLabel(context, s),
+                  onTap: () => showLanguageSheet(context, s),
+                ),
+                SettingsRow(
+                  icon: PhosphorIconsRegular.ruler,
+                  title: l.setUnits,
+                  subtitle: s.imperialUnits
+                      ? l.setUnitsImperial
+                      : l.setUnitsMetric,
+                  trailing: g.GlassSwitch(
+                    value: s.imperialUnits,
+                    activeColor: settingsRose,
+                    semanticLabel: l.setUnits,
+                    onChanged: s.setImperialUnits,
+                  ),
+                ),
+              ],
+            ),
+            SettingsSection(
+              title: l.svSecPrivacy,
+              children: [
+                SettingsRow(
+                  icon: PhosphorIconsRegular.lockKey,
+                  title: l.svPrivacyTitle,
+                  subtitle: l.svPrivacyHint,
+                  onTap: () => _push(context, PrivacySettingsScreen(state: s)),
+                ),
+                Builder(
+                  builder: (rowContext) => SettingsRow(
+                    icon: PhosphorIconsRegular.export,
+                    title: l.setExport,
+                    subtitle: l.setExportHint,
+                    onTap: () => exportMyData(rowContext, s),
+                  ),
+                ),
+              ],
+            ),
+            SettingsSection(
+              title: l.svSecSubscription,
+              children: [
+                SettingsRow(
                   icon: PhosphorIconsRegular.arrowCounterClockwise,
                   title: l.premRestore,
                   onTap: () async {
-                    if (widget.state.billingBusy) return;
-                    await widget.state.restorePurchases();
+                    if (s.billingBusy) return;
+                    await s.restorePurchases();
                     if (!context.mounted) return;
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text(
-                          widget.state.billingIssue != null
-                              ? billingIssueText(
-                                  context.l10n,
-                                  widget.state.billingIssue!,
-                                )
-                              : widget.state.isPremium
+                          s.billingIssue != null
+                              ? billingIssueText(context.l10n, s.billingIssue!)
+                              : s.isPremium
                               ? context.l10n.premRestored
                               : context.l10n.premNoSubscription,
                         ),
@@ -142,370 +340,247 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     );
                   },
                 ),
-                _SettingsRow(
+                SettingsRow(
                   icon: PhosphorIconsRegular.creditCard,
                   title: l.setManageSubscription,
                   onTap: () => openPremiumLink(
                     context,
-                    widget.state.billingStatus.managementUrl ??
+                    s.billingStatus.managementUrl ??
                         (defaultTargetPlatform == TargetPlatform.android
                             ? 'https://play.google.com/store/account/subscriptions'
                             : 'https://apps.apple.com/account/subscriptions'),
                   ),
                 ),
-                _SettingsRow(
-                  icon: PhosphorIconsRegular.shieldCheck,
-                  title: l.setPrivacyPolicy,
+              ],
+            ),
+            SettingsSection(
+              title: l.svSecAbout,
+              children: [
+                SettingsRow(
+                  icon: PhosphorIconsRegular.info,
+                  title: l.svAbout,
+                  subtitle: l.svAboutHint(appVersion),
+                  onTap: () => _push(context, const AboutScreen()),
+                ),
+              ],
+            ),
+
+            // Your data is protected.
+            _ProtectedCard(
+              onLearnMore: () =>
+                  _push(context, PrivacySettingsScreen(state: s)),
+            ),
+            const SizedBox(height: 18),
+            Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                _LegalLink(
+                  label: l.setPrivacyPolicy,
                   onTap: () => openPremiumLink(context, Env.privacyUrl),
                 ),
-                _SettingsRow(
-                  icon: PhosphorIconsRegular.fileText,
-                  title: l.setTerms,
+                Text(
+                  '·',
+                  style: AppText.caption.copyWith(color: settingsBodyColor),
+                ),
+                _LegalLink(
+                  label: l.setTerms,
                   onTap: () => openPremiumLink(context, Env.termsUrl),
                 ),
               ],
             ),
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          LumaCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _ValueRow(label: l.setDefaultCycle, value: _cycle.round()),
-                Slider(
-                  value: _cycle,
-                  min: 21,
-                  max: 45,
-                  divisions: 24,
-                  label: '${_cycle.round()}',
-                  semanticFormatterCallback: (v) => l.coreDaysCount(v.round()),
-                  onChanged: (v) => setState(() => _cycle = v),
-                  onChangeEnd: (_) => _saveCycleSettings(),
-                ),
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
-                  child: Divider(),
-                ),
-                _ValueRow(label: l.setPeriodLength, value: _period.round()),
-                Slider(
-                  value: _period,
-                  min: 2,
-                  max: 10,
-                  divisions: 8,
-                  label: '${_period.round()}',
-                  semanticFormatterCallback: (v) => l.coreDaysCount(v.round()),
-                  onChanged: (v) => setState(() => _period = v),
-                  onChangeEnd: (_) => _saveCycleSettings(),
-                ),
-                const SizedBox(height: AppSpacing.xs),
-                Text(l.setLengthsHint, style: AppText.caption),
-              ],
+            const SizedBox(height: 6),
+            Text(
+              l.setFooter(appVersion),
+              textAlign: TextAlign.center,
+              style: AppText.caption.copyWith(color: settingsBodyColor),
             ),
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          ListenableBuilder(
-            listenable: widget.state,
-            builder: (context, _) => LumaCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(l.setDailyPlan, style: AppText.title),
-                  const SizedBox(height: AppSpacing.md),
-                  DropdownButtonFormField<String>(
-                    initialValue: widget.state.goal.isEmpty
-                        ? null
-                        : widget.state.goal,
-                    decoration: InputDecoration(labelText: l.setTrackingGoal),
-                    isExpanded: true,
-                    items: [
-                      for (final goal in [
-                        'Track my cycle',
-                        'Understand my energy',
-                        'Build a daily routine',
-                        'Trying to conceive',
-                        'Follow my pregnancy',
-                      ])
-                        DropdownMenuItem(
-                          value: goal,
-                          child: Text(_goalText(l, goal)),
-                        ),
-                    ],
-                    onChanged: (goal) {
-                      if (goal != null) widget.state.changeGoal(goal);
-                    },
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  Text(l.setTimeToMove),
-                  Wrap(
-                    spacing: 6,
-                    children: [
-                      for (final minutes in [10, 20, 30])
-                        ChoiceChip(
-                          label: Text(l.setMinutes(minutes)),
-                          selected: widget.state.moveMinutes == minutes,
-                          onSelected: (selected) {
-                            if (selected) {
-                              widget.state.updatePlanPreferences(
-                                minutes: minutes,
-                              );
-                            }
-                          },
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  Text(l.setFoodPreference),
-                  Wrap(
-                    spacing: 6,
-                    children: [
-                      for (final diet in ['Everything', 'Vegetarian', 'Vegan'])
-                        ChoiceChip(
-                          label: Text(_foodText(l, diet)),
-                          selected: widget.state.foodStyle == diet,
-                          onSelected: (selected) {
-                            if (selected) {
-                              widget.state.updatePlanPreferences(diet: diet);
-                            }
-                          },
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  CheckboxListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(l.setEnergyMode),
-                    subtitle: Text(l.setEnergyModeHint),
-                    value: widget.state.energyMode,
-                    onChanged: (value) =>
-                        widget.state.updatePlanPreferences(useEnergy: value),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          _RowCard(
-            children: [
-              Builder(
-                builder: (context) {
-                  final on = [
-                    widget.state.reminders.periodSoon,
-                    widget.state.reminders.periodStart,
-                    widget.state.reminders.fertile,
-                    widget.state.reminders.dailyLog,
-                    widget.state.reminders.pill,
-                  ].where((v) => v).length;
-                  return _SettingsRow(
-                    icon: PhosphorIconsRegular.bell,
-                    title: l.remTitle,
-                    subtitle: on == 0
-                        ? l.setRemindersAllOff
-                        : l.setRemindersOn(on),
-                    onTap: () async {
-                      await Navigator.of(context).push(
-                        CupertinoPageRoute<void>(
-                          builder: (_) => RemindersScreen(state: widget.state),
-                        ),
-                      );
-                      if (mounted) setState(() {});
-                    },
-                  );
-                },
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          _RowCard(
-            children: [
-              Builder(
-                builder: (context) => _SettingsRow(
-                  icon: PhosphorIconsRegular.translate,
-                  title: context.l10n.settingsLanguage,
-                  subtitle: languageChoiceLabel(context, widget.state),
-                  onTap: () async {
-                    await showLanguageSheet(context, widget.state);
-                    if (mounted) setState(() {});
-                  },
-                ),
-              ),
-              _SettingsRow(
-                icon: PhosphorIconsRegular.ruler,
-                title: l.setUnits,
-                subtitle: widget.state.imperialUnits
-                    ? l.setUnitsImperial
-                    : l.setUnitsMetric,
-                trailing: Switch(
-                  value: widget.state.imperialUnits,
-                  onChanged: (v) async {
-                    await widget.state.setImperialUnits(v);
-                    if (mounted) setState(() {});
-                  },
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          _RowCard(
-            children: [
-              _SettingsRow(
-                icon: PhosphorIconsRegular.lock,
-                title: l.setDataLocal,
-                subtitle: l.setDataLocalHint,
-              ),
-              Builder(
-                builder: (context) => _SettingsRow(
-                  icon: PhosphorIconsRegular.export,
-                  title: l.setExport,
-                  subtitle: l.setExportHint,
-                  onTap: () => _export(context),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          LumaCard(
-            child: OutlinedButton(
-              style: AppButtonStyles.destructive,
-              onPressed: _reset,
-              child: Text(l.setDeleteAll),
-            ),
-          ),
-          const SizedBox(height: AppSpacing.xl),
-          Text(
-            l.setFooter('1.0.0'),
-            style: AppText.caption,
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// A goal stored in English, shown in the app language.
-String _goalText(AppLocalizations l, String goal) =>
-    goal == 'Build a daily routine' ? l.setGoalRoutine : goalLabel(l, goal);
-
-/// A food style stored in English, shown in the app language.
-String _foodText(AppLocalizations l, String diet) => switch (diet) {
-  'Everything' => l.setFoodEverything,
-  'Vegetarian' => l.setFoodVegetarian,
-  'Vegan' => l.setFoodVegan,
-  _ => diet,
-};
-
-/// "Default cycle length ........ 28 days": the number in stat type.
-class _ValueRow extends StatelessWidget {
-  const _ValueRow({required this.label, required this.value});
-
-  final String label;
-  final int value;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Expanded(child: Text(label, style: AppText.label)),
-        Text.rich(
-          TextSpan(
-            children: [
-              TextSpan(text: '$value', style: AppText.stat),
-              TextSpan(
-                text: ' ${context.l10n.coreDaysUnit(value)}',
-                style: AppText.body,
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-/// A flat card of list rows with hairline dividers between them.
-class _RowCard extends StatelessWidget {
-  const _RowCard({required this.children});
-
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    return LumaCard(
-      padding: EdgeInsets.zero,
-      child: Column(
-        children: [
-          for (var i = 0; i < children.length; i++) ...[
-            if (i > 0) const Divider(),
-            children[i],
           ],
-        ],
-      ),
+        );
+      },
     );
   }
 }
 
-class _SettingsRow extends StatelessWidget {
-  const _SettingsRow({
-    required this.icon,
-    required this.title,
-    this.subtitle,
-    this.trailing,
-    this.onTap,
-  });
+class _PremiumCard extends StatelessWidget {
+  const _PremiumCard({required this.state});
 
-  /// Makes the row a button with a chevron.
-  final VoidCallback? onTap;
-
-  final IconData icon;
-  final String title;
-  final String? subtitle;
-  final Widget? trailing;
+  final AppState state;
 
   @override
   Widget build(BuildContext context) {
-    const color = AppColors.plum;
-    final row = ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: AppDims.listRowHeight),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.card,
-          vertical: AppSpacing.sm,
+    final l = context.l10n;
+    // The whole card opens Premium (like Flo); the white pill is a cue.
+    return LumaPressable(
+      pressedScale: 0.98,
+      onPressed: () => openPremium(context, state),
+      child: Container(
+        padding: const EdgeInsetsDirectional.fromSTEB(18, 16, 14, 16),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(24),
+          gradient: const LinearGradient(
+            begin: AlignmentDirectional.topStart,
+            end: AlignmentDirectional.bottomEnd,
+            colors: [Color(0xFF6A2045), Color(0xFF9B4370), Color(0xFFE07A98)],
+          ),
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0x337A2E52),
+              blurRadius: 22,
+              offset: Offset(0, 10),
+            ),
+          ],
         ),
         child: Row(
           children: [
-            Icon(icon, color: color, size: 24),
-            const SizedBox(width: AppSpacing.md),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: AppText.label.copyWith(color: color)),
-                  if (subtitle != null)
-                    Text(subtitle!, style: AppText.bodySmall),
+                  Row(
+                    children: [
+                      const Icon(
+                        PhosphorIconsFill.sparkle,
+                        size: 16,
+                        color: Colors.white,
+                      ),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          l.premTitle,
+                          style: AppText.title.copyWith(color: Colors.white),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    state.isPremium ? l.setPremiumActive : l.svPremiumBody,
+                    style: AppText.bodySmall.copyWith(
+                      color: Colors.white.withValues(alpha: 0.9),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: AppRadii.pillBorder,
+                    ),
+                    child: Text(
+                      l.svPremiumCta,
+                      style: AppText.label.copyWith(
+                        color: AppColors.primary,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
-            if (trailing != null) ...[
-              const SizedBox(width: AppSpacing.md),
-              trailing!,
-            ] else if (onTap != null) ...[
-              const SizedBox(width: AppSpacing.md),
-              Icon(
-                // Phosphor mirrors it in RTL by itself.
-                PhosphorIconsRegular.caretRight,
-                color: color,
-                size: 18,
-              ),
-            ],
+            const SizedBox(width: 8),
+            const LumaEmoji('sparkles', size: 64),
           ],
         ),
       ),
     );
-    if (onTap == null) return row;
-    return Semantics(
-      button: true,
-      child: LumaPressable(onPressed: onTap, pressedScale: 0.98, child: row),
+  }
+}
+
+class _ProtectedCard extends StatelessWidget {
+  const _ProtectedCard({required this.onLearnMore});
+
+  final VoidCallback onLearnMore;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
+      decoration: lumaFrost(radius: 22),
+      child: Column(
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const LumaEmoji('shield', size: 52, pink: true),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l.svProtectedTitle,
+                      style: AppText.label.copyWith(
+                        color: settingsTitleColor,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      l.svProtectedBody,
+                      style: AppText.caption.copyWith(color: settingsBodyColor),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          LumaPressable(
+            semanticLabel: l.svLearnMore,
+            onPressed: onLearnMore,
+            child: Container(
+              width: double.infinity,
+              height: 40,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: settingsRoseSoft,
+                borderRadius: AppRadii.pillBorder,
+              ),
+              child: ExcludeSemantics(
+                child: Text(
+                  l.svLearnMore,
+                  style: AppText.label.copyWith(
+                    color: AppColors.primary,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LegalLink extends StatelessWidget {
+  const _LegalLink({required this.label, required this.onTap});
+
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return LumaPressable(
+      semanticLabel: label,
+      onPressed: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+        child: ExcludeSemantics(
+          child: Text(
+            label,
+            style: AppText.caption.copyWith(
+              color: settingsRose,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

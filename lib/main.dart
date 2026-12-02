@@ -1,11 +1,14 @@
 import 'package:flutter/widgets.dart';
+
 import 'dart:async';
+
 import 'package:cycle_app/data/billing/billing_service.dart';
 import 'package:cycle_app/data/billing/revenuecat_billing_service.dart';
 
 import 'package:cycle_app/app/app.dart';
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/application/reminder_sync.dart';
+import 'package:cycle_app/data/ai/ask_service.dart';
 import 'package:cycle_app/data/notifications/reminder_scheduler.dart';
 import 'package:cycle_app/data/remote/supabase_setup.dart';
 import 'package:cycle_app/data/repositories/preferences_app_repository.dart';
@@ -18,7 +21,10 @@ void main() {
   runApp(
     LaunchGate<AppState>(
       startup: () async {
-        await initSupabase();
+        // AI answers (Messages) need Supabase: the provider key stays there.
+        if (await initSupabase()) {
+          AskService.instance = const SupabaseAskService();
+        }
         BillingService billing = const UnavailableBillingService();
         try {
           billing = await RevenueCatBillingService.create().timeout(

@@ -7,6 +7,7 @@ import 'package:cycle_app/domain/entities/app_data.dart';
 import 'package:cycle_app/domain/entities/day_log.dart';
 import 'package:cycle_app/domain/entities/reminder_settings.dart';
 import 'package:cycle_app/domain/repositories/app_repository.dart';
+import 'package:cycle_app/domain/services/ask_context.dart' show freeAsksPerDay;
 import 'package:cycle_app/domain/services/cycle_engine.dart';
 
 /// App-wide state, persisted locally (all data stays on the device).
@@ -133,6 +134,33 @@ class AppState extends ChangeNotifier {
 
   /// Language chosen in Settings; null follows the phone (see CycleApp).
   String? localeCode;
+
+  /// Profile picture key (see profileAvatars); null shows the initial.
+  String? avatar;
+
+  /// Messages / Ask LUMA: consent and the free daily question counter.
+  bool aiConsent = false;
+  String _askDay = '';
+  int _askCount = 0;
+
+  int get asksToday => _askDay == dateKey(DateTime.now()) ? _askCount : 0;
+
+  /// Premium has no daily limit; free users get [freeAsksPerDay].
+  bool get canAsk => isPremium || asksToday < freeAsksPerDay;
+
+  Future<void> setAiConsent(bool value) {
+    aiConsent = value;
+    return _commit();
+  }
+
+  /// Counts one answered question for today.
+  Future<void> recordAsk() {
+    final today = dateKey(DateTime.now());
+    _askCount = _askDay == today ? _askCount + 1 : 1;
+    _askDay = today;
+    return _commit();
+  }
+
   Map<String, dynamic> _plans = {};
 
   Map<String, dynamic> _plan(DateTime day) =>
@@ -224,6 +252,10 @@ class AppState extends ChangeNotifier {
     customPills = List.of(data.customPills);
     reminders = data.reminders;
     localeCode = data.localeCode;
+    avatar = data.avatar;
+    aiConsent = data.aiConsent;
+    _askDay = data.askDay;
+    _askCount = data.askCount;
     _plans = data.plans.map(
       (key, value) => MapEntry(key, Map<String, dynamic>.from(value as Map)),
     );
@@ -265,6 +297,10 @@ class AppState extends ChangeNotifier {
       customPills: List.of(customPills),
       reminders: reminders,
       localeCode: localeCode,
+      avatar: avatar,
+      aiConsent: aiConsent,
+      askDay: _askDay,
+      askCount: _askCount,
       plans: _plans.map(
         (key, value) => MapEntry(key, Map<String, dynamic>.from(value as Map)),
       ),
@@ -425,6 +461,21 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  Future<void> setAvatar(String? key) {
+    if (key == avatar) return Future.value();
+    avatar = key;
+    return _commit();
+  }
+
+  /// Name shown in greetings (trimmed, at most 40 characters).
+  Future<void> setDisplayName(String value) {
+    final v = value.trim();
+    final name = v.length > 40 ? v.substring(0, 40) : v;
+    if (name == displayName) return Future.value();
+    displayName = name;
+    return _commit();
+  }
+
   /// null = follow the phone's language.
   Future<void> setLocale(String? code) {
     if (code == localeCode) return Future.value();
@@ -469,6 +520,10 @@ class AppState extends ChangeNotifier {
   Future<void> resetAll() async {
     onboarded = false;
     localeCode = null;
+    avatar = null;
+    aiConsent = false;
+    _askDay = '';
+    _askCount = 0;
     displayName = '';
     goal = '';
     tryingDuration = '';

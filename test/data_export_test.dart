@@ -38,9 +38,9 @@ void main() {
     final s = await AppState.load(await PreferencesAppRepository.create());
     await s.addCustomPill('Iron');
     await s.saveLog(DateTime(2026, 11, 3), DayLog(pills: {'Iron'}));
-    final json =
-        jsonDecode(buildFullJson(s, now: DateTime.utc(2026, 12, 1)))
-            as Map<String, dynamic>;
+    final json = jsonDecode(
+      buildFullJson(s, now: DateTime.utc(2026, 12, 1)),
+    ) as Map<String, dynamic>;
     expect(json['app'], 'LUMA');
     expect(json['profile']['customPills'], ['Iron']);
     expect(json['logs']['2026-11-03']['pills'], ['Iron']);

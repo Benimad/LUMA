@@ -1,0 +1,218 @@
+import 'dart:convert';
+
+import 'package:cycle_app/application/app_state.dart';
+import 'package:cycle_app/data/ai/ask_service.dart';
+import 'package:cycle_app/data/repositories/preferences_app_repository.dart';
+import 'package:cycle_app/domain/entities/day_log.dart';
+import 'package:cycle_app/domain/services/ask_context.dart';
+import 'package:cycle_app/domain/services/cycle_engine.dart';
+import 'package:cycle_app/features/messages/presentation/ask_screen.dart';
+import 'package:cycle_app/l10n/generated/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:g1455/g1455.dart' as g;
+import 'package:phosphor_icons/phosphor_icons.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class FakeAsk implements AskService {
+  final calls =
+      <
+        ({
+          String question,
+          String language,
+          Map<String, Object> context,
+          int history,
+        })
+      >[];
+  Object? throwThis;
+
+  @override
+  Future<String> ask({
+    required String question,
+    required String language,
+    required Map<String, Object> context,
+    List<AskMessage> history = const [],
+  }) async {
+    calls.add((
+      question: question,
+      language: language,
+      context: context,
+      history: history.length,
+    ));
+    if (throwThis != null) throw throwThis!;
+    return 'Answer to: $question';
+  }
+}
+
+final today = dateOnly(DateTime.now());
+
+Future<AppState> loadState(Map<String, Object> extra) async {
+  SharedPreferences.setMockInitialValues({
+    'onboarded': true,
+    'starts': [dateKey(addDays(today, -5))],
+    ...extra,
+  });
+  return AppState.load(await PreferencesAppRepository.create());
+}
+
+Future<void> pumpAsk(
+  WidgetTester tester,
+  AppState state,
+  FakeAsk fake, {
+  Locale locale = const Locale('en'),
+}) async {
+  tester.view.physicalSize = const Size(430, 900);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(
+    MaterialApp(
+      locale: locale,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
+      builder: (context, child) => g.GlassHost(child: child!),
+      home: AskScreen(state: state, service: fake),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  group('buildAskContext', () {
+    test('sends cycle facts and last-week symptoms, never notes', () {
+      final engine = CycleEngine(
+        starts: [addDays(today, -5)],
+        cycleLength: 28,
+        periodLength: 5,
+      );
+      final logs = {
+        dateKey(today): DayLog(
+          symptoms: {'Cramps', noSymptoms},
+          moods: {'calm'},
+          note: 'private note',
+        ),
+        dateKey(addDays(today, -10)): DayLog(symptoms: {'Acne'}),
+      };
+      final ctx = buildAskContext(
+        engine: engine,
+        logs: logs,
+        goal: 'Track my cycle',
+        energyMode: false,
+        today: today,
+      );
+      expect(ctx['cycleDay'], 6);
+      expect(ctx['goal'], 'Track my cycle');
+      expect(ctx['phase'], isA<String>());
+      expect(ctx['symptoms'], ['Cramps']);
+      expect(ctx['moods'], ['Calm']);
+      expect(jsonEncode(ctx), isNot(contains('private note')));
+      expect(jsonEncode(ctx), isNot(contains('Acne')));
+    });
+
+    test('pregnancy mode sends no cycle estimates', () {
+      final ctx = buildAskContext(
+        engine: CycleEngine(
+          starts: [addDays(today, -5)],
+          cycleLength: 28,
+          periodLength: 5,
+        ),
+        logs: const {},
+        goal: 'Follow my pregnancy',
+        energyMode: false,
+        today: today,
+      );
+      expect(ctx.keys, ['goal']);
+    });
+  });
+
+  group('Ask LUMA screen', () {
+    testWidgets('asks for consent once, then answers in her language', (
+      tester,
+    ) async {
+      final state = await loadState({});
+      final fake = FakeAsk();
+      await pumpAsk(tester, state, fake, locale: const Locale('fr'));
+
+      await tester.tap(find.text('Pourquoi suis-je si fatiguée ?'));
+      await tester.pumpAndSettle();
+      expect(find.text('Avant votre première question'), findsOneWidget);
+      await tester.tap(find.text('Pas maintenant'));
+      await tester.pumpAndSettle();
+      expect(fake.calls, isEmpty);
+      expect(state.aiConsent, isFalse);
+
+      await tester.tap(find.text('Pourquoi suis-je si fatiguée ?'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('J’accepte'));
+      await tester.pumpAndSettle();
+      expect(state.aiConsent, isTrue);
+      expect(fake.calls.single.language, 'fr');
+      expect(fake.calls.single.context['cycleDay'], 6);
+      expect(
+        find.text('Answer to: Pourquoi suis-je si fatiguée ?'),
+        findsOneWidget,
+      );
+      expect(state.asksToday, 1);
+
+      // Follow-up: no second consent, history goes along.
+      await tester.enterText(find.byType(TextField), 'Et demain ?');
+      // A focused field under GlassHost never settles (LESSONS.md).
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.pump();
+      await tester.tap(find.byIcon(PhosphorIconsBold.arrowUp));
+      await tester.pumpAndSettle();
+      expect(fake.calls.last.history, 2);
+      expect(find.text('Answer to: Et demain ?'), findsOneWidget);
+    });
+
+    testWidgets('errors are shown in plain words and not counted', (
+      tester,
+    ) async {
+      final state = await loadState({'aiConsent': true});
+      final fake = FakeAsk()..throwThis = const AskException(AskError.busy);
+      await pumpAsk(tester, state, fake);
+      await tester.tap(find.text('Why am I so tired?'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Lots of questions right now. Try again in a minute.'),
+        findsOneWidget,
+      );
+      expect(state.asksToday, 0);
+    });
+
+    testWidgets('free daily limit replaces the input with Premium', (
+      tester,
+    ) async {
+      final state = await loadState({
+        'aiConsent': true,
+        'askDay': dateKey(today),
+        'askCount': freeAsksPerDay,
+      });
+      final fake = FakeAsk();
+      await pumpAsk(tester, state, fake);
+      expect(state.canAsk, isFalse);
+      expect(find.byType(TextField), findsNothing);
+      expect(
+        find.text('You’ve used today’s free questions. Come back tomorrow.'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Why am I so tired?'), warnIfMissed: false);
+      await tester.pumpAndSettle();
+      expect(fake.calls, isEmpty);
+    });
+
+    testWidgets('the remaining free questions are shown', (tester) async {
+      final state = await loadState({'aiConsent': true});
+      await pumpAsk(tester, state, FakeAsk());
+      expect(
+        find.textContaining('3 free questions left today'),
+        findsOneWidget,
+      );
+    });
+  });
+}

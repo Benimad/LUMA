@@ -110,6 +110,7 @@ class HomeScreen extends StatelessWidget {
           children: [
             _Header(
               name: state.displayName,
+              avatar: state.avatar,
               onCalendar: onOpenCalendar,
               date: DateFormat.MMMMEEEEd().format(today),
               onSettings: () => Navigator.of(context).push(
@@ -463,11 +464,15 @@ class _RingCenter extends StatelessWidget {
 class _Header extends StatelessWidget {
   const _Header({
     required this.name,
+    this.avatar,
     required this.date,
     required this.onSettings,
     required this.onCalendar,
   });
   final String name;
+
+  /// Profile picture chosen in Settings → Profile (a LumaEmoji key).
+  final String? avatar;
   final String date;
   final VoidCallback onSettings;
   final VoidCallback onCalendar;
@@ -483,7 +488,9 @@ class _Header extends StatelessWidget {
             tier: LumaGlassTier.clear,
             borderRadius: AppRadii.pillBorder,
             child: Center(
-              child: name.trim().isEmpty
+              child: avatar != null
+                  ? LumaEmoji(avatar!, size: 26)
+                  : name.trim().isEmpty
                   ? const Icon(
                       PhosphorIconsRegular.user,
                       size: 20,

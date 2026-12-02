@@ -156,6 +156,86 @@ class AppLocalizationsAr extends AppLocalizations {
   String get advCatApp => 'استخدام LUMA';
 
   @override
+  String get askTitle => 'اسألي LUMA';
+
+  @override
+  String get askIntro =>
+      'لماذا تشعرين هكذا اليوم؟ إجابات مبنية على تسجيلاتك أنتِ.';
+
+  @override
+  String get askEducation => 'للتثقيف فقط، وليست نصيحة طبية.';
+
+  @override
+  String get askSuggestToday => 'لماذا أشعر هكذا اليوم؟';
+
+  @override
+  String get askSuggestTired => 'لماذا أشعر بكل هذا التعب؟';
+
+  @override
+  String get askSuggestNormal => 'ما الطبيعي خلال دورتي؟';
+
+  @override
+  String get askSuggestCravings => 'لماذا أشتهي الطعام قبل الدورة؟';
+
+  @override
+  String get askHint => 'اسألي عن جسمك أو دورتك…';
+
+  @override
+  String get askSend => 'إرسال';
+
+  @override
+  String get askThinking => 'LUMA تفكّر…';
+
+  @override
+  String get askConsentTitle => 'قبل سؤالك الأول';
+
+  @override
+  String get askConsentBody =>
+      'للإجابة، يرسل LUMA سؤالك وملخصاً قصيراً لتسجيلاتك الأخيرة (يوم الدورة، والمرحلة، والأعراض، والمزاج، وليس اسمك أو ملاحظاتك أبداً) إلى خدمة ذكاء اصطناعي تديرها NVIDIA. لا يُحفظ أي شيء. الإجابات للتثقيف فقط وليست نصيحة طبية.';
+
+  @override
+  String get askConsentAgree => 'أوافق';
+
+  @override
+  String get askConsentNotNow => 'ليس الآن';
+
+  @override
+  String get askLimit => 'استخدمتِ أسئلة اليوم المجانية. عودي غداً.';
+
+  @override
+  String get askErrNotConfigured => 'المساعدة ليست جاهزة بعد. حاولي لاحقاً.';
+
+  @override
+  String get askErrBusy => 'هناك أسئلة كثيرة الآن. حاولي بعد دقيقة.';
+
+  @override
+  String get askErrOffline => 'تعذّر الوصول إلى المساعدة. تحقّقي من اتصالك.';
+
+  @override
+  String get askErrFailed => 'حدث خطأ ما. حاولي مرة أخرى.';
+
+  @override
+  String get askNewChat => 'محادثة جديدة';
+
+  @override
+  String get askNotSaved => 'هذه المحادثة لا تُحفظ.';
+
+  @override
+  String askLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بقي $count سؤال مجاني اليوم',
+      many: 'بقي $count سؤالاً مجانياً اليوم',
+      few: 'بقيت $count أسئلة مجانية اليوم',
+      two: 'بقي سؤالان مجانيان اليوم',
+      one: 'بقي سؤال مجاني واحد اليوم',
+      zero: 'لم يبقَ سؤال مجاني اليوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get appName => 'LUMA';
 
   @override
@@ -1555,6 +1635,127 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get svViewProfile => 'عرض الملف الشخصي';
+
+  @override
+  String get svAddName => 'أضيفي اسمك';
+
+  @override
+  String get svExperienceTitle => 'تجربتك مع LUMA';
+
+  @override
+  String svModeChanged(String mode) {
+    return 'الآن: $mode';
+  }
+
+  @override
+  String get svPremiumBody =>
+      'إحصاءات أعمق وإجابات أكثر. يبقى التتبّع مجانياً.';
+
+  @override
+  String get svPremiumCta => 'اكتشفي Premium';
+
+  @override
+  String get svSecCycle => 'دورتك';
+
+  @override
+  String get svSecApp => 'التطبيق';
+
+  @override
+  String get svSecPrivacy => 'الخصوصية والبيانات';
+
+  @override
+  String get svSecSubscription => 'الاشتراك';
+
+  @override
+  String get svSecAbout => 'المساعدة وحول التطبيق';
+
+  @override
+  String get svCycleOvulation => 'الدورة والإباضة';
+
+  @override
+  String svCycleSummary(int cycle, int period) {
+    return 'الدورة $cycle يوماً · الحيض $period أيام';
+  }
+
+  @override
+  String get svPrivacyHint => 'على هذا الهاتف · تصدير · حذف';
+
+  @override
+  String get svAbout => 'حول LUMA';
+
+  @override
+  String svAboutHint(String version) {
+    return 'الإصدار $version';
+  }
+
+  @override
+  String get svProtectedTitle => 'بياناتك محمية';
+
+  @override
+  String get svProtectedBody =>
+      'تبقى بياناتك على هذا الهاتف. لا إعلانات ولا بيع للبيانات، ويمكنك حذف كل شيء في أي وقت.';
+
+  @override
+  String get svLearnMore => 'اعرفي المزيد';
+
+  @override
+  String get svProfileTitle => 'الملف الشخصي';
+
+  @override
+  String get svChooseAvatar => 'اختاري صورة';
+
+  @override
+  String get svAvatarInitial => 'الحرف الأول';
+
+  @override
+  String get svNameLabel => 'اسمك';
+
+  @override
+  String get svNameHint => 'الاسم أو اللقب';
+
+  @override
+  String get svNameSaved => 'تم حفظ الاسم.';
+
+  @override
+  String get svLifestyle => 'نمط الحياة';
+
+  @override
+  String get svLifestyleHint => 'تُستخدم لاقتراحات خطتك اليومية.';
+
+  @override
+  String get svPrivacyTitle => 'الخصوصية والبيانات';
+
+  @override
+  String get svFactPhone => 'تُحفظ بياناتك على هذا الهاتف.';
+
+  @override
+  String get svFactNoAds => 'لا إعلانات ولا تتبّع لأغراض إعلانية.';
+
+  @override
+  String get svFactConsent => 'لا يخرج أي شيء من هاتفك دون أن نسألك أولاً.';
+
+  @override
+  String get svFactDelete => 'يمكنك حذف كل شيء في أي وقت.';
+
+  @override
+  String get svLegal => 'قانوني';
+
+  @override
+  String get svAboutBody =>
+      'يساعدك LUMA على فهم دورتك. يقدّم تقديرات ومعلومات، وليس نصيحة طبية أو تشخيصاً، وليس وسيلة لمنع الحمل. إذا كان هناك ما يقلقك، تحدّثي مع طبيبة أو ممرضة.';
+
+  @override
+  String get svLicenses => 'تراخيص المصادر المفتوحة';
+
+  @override
+  String get svCredits =>
+      'الرسوم: Microsoft Fluent Emoji (MIT). الأيقونات: Phosphor (MIT).';
+
+  @override
+  String get svPregnancyDueTitle => 'متى موعد الولادة المتوقع؟';
 
   @override
   String get shellToday => 'اليوم';

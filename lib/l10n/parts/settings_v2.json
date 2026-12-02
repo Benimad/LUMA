@@ -1,0 +1,359 @@
+{
+ "svViewProfile": {
+  "en": "View profile",
+  "fr": "Voir le profil",
+  "es": "Ver perfil",
+  "de": "Profil ansehen",
+  "it": "Vedi profilo",
+  "nb": "Se profil",
+  "ar": "عرض الملف الشخصي"
+ },
+ "svAddName": {
+  "en": "Add your name",
+  "fr": "Ajoutez votre prénom",
+  "es": "Añade tu nombre",
+  "de": "Füge deinen Namen hinzu",
+  "it": "Aggiungi il tuo nome",
+  "nb": "Legg til navnet ditt",
+  "ar": "أضيفي اسمك"
+ },
+ "svExperienceTitle": {
+  "en": "Your LUMA experience",
+  "fr": "Votre expérience LUMA",
+  "es": "Tu experiencia LUMA",
+  "de": "Dein LUMA-Erlebnis",
+  "it": "La tua esperienza LUMA",
+  "nb": "Din LUMA-opplevelse",
+  "ar": "تجربتك مع LUMA"
+ },
+ "svModeChanged": {
+  "en": "Now: {mode}",
+  "fr": "Mode : {mode}",
+  "es": "Ahora: {mode}",
+  "de": "Jetzt: {mode}",
+  "it": "Ora: {mode}",
+  "nb": "Nå: {mode}",
+  "ar": "الآن: {mode}",
+  "@": {
+   "placeholders": {
+    "mode": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "svPremiumBody": {
+  "en": "Deeper insights and more answers. Tracking stays free.",
+  "fr": "Des analyses plus poussées et plus de réponses. Le suivi reste gratuit.",
+  "es": "Análisis más detallados y más respuestas. El seguimiento sigue siendo gratis.",
+  "de": "Tiefere Einblicke und mehr Antworten. Das Tracking bleibt kostenlos.",
+  "it": "Analisi più approfondite e più risposte. Il monitoraggio resta gratuito.",
+  "nb": "Dypere innsikt og flere svar. Sporingen er fortsatt gratis.",
+  "ar": "إحصاءات أعمق وإجابات أكثر. يبقى التتبّع مجانياً."
+ },
+ "svPremiumCta": {
+  "en": "See Premium",
+  "fr": "Voir Premium",
+  "es": "Ver Premium",
+  "de": "Premium ansehen",
+  "it": "Scopri Premium",
+  "nb": "Se Premium",
+  "ar": "اكتشفي Premium"
+ },
+ "svSecCycle": {
+  "en": "Your cycle",
+  "fr": "Votre cycle",
+  "es": "Tu ciclo",
+  "de": "Dein Zyklus",
+  "it": "Il tuo ciclo",
+  "nb": "Syklusen din",
+  "ar": "دورتك"
+ },
+ "svSecApp": {
+  "en": "App",
+  "fr": "Application",
+  "es": "App",
+  "de": "App",
+  "it": "App",
+  "nb": "App",
+  "ar": "التطبيق"
+ },
+ "svSecPrivacy": {
+  "en": "Privacy & data",
+  "fr": "Confidentialité et données",
+  "es": "Privacidad y datos",
+  "de": "Datenschutz & Daten",
+  "it": "Privacy e dati",
+  "nb": "Personvern og data",
+  "ar": "الخصوصية والبيانات"
+ },
+ "svSecSubscription": {
+  "en": "Subscription",
+  "fr": "Abonnement",
+  "es": "Suscripción",
+  "de": "Abo",
+  "it": "Abbonamento",
+  "nb": "Abonnement",
+  "ar": "الاشتراك"
+ },
+ "svSecAbout": {
+  "en": "Help & about",
+  "fr": "Aide et à propos",
+  "es": "Ayuda e información",
+  "de": "Hilfe & Info",
+  "it": "Aiuto e info",
+  "nb": "Hjelp og om",
+  "ar": "المساعدة وحول التطبيق"
+ },
+ "svCycleOvulation": {
+  "en": "Cycle and ovulation",
+  "fr": "Cycle et ovulation",
+  "es": "Ciclo y ovulación",
+  "de": "Zyklus und Eisprung",
+  "it": "Ciclo e ovulazione",
+  "nb": "Syklus og eggløsning",
+  "ar": "الدورة والإباضة"
+ },
+ "svCycleSummary": {
+  "en": "Cycle {cycle} days · period {period} days",
+  "fr": "Cycle de {cycle} jours · règles de {period} jours",
+  "es": "Ciclo de {cycle} días · regla de {period} días",
+  "de": "Zyklus {cycle} Tage · Periode {period} Tage",
+  "it": "Ciclo di {cycle} giorni · mestruazioni di {period} giorni",
+  "nb": "Syklus {cycle} dager · mens {period} dager",
+  "ar": "الدورة {cycle} يوماً · الحيض {period} أيام",
+  "@": {
+   "placeholders": {
+    "cycle": {
+     "type": "int"
+    },
+    "period": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "svPrivacyHint": {
+  "en": "Saved on this phone · export · delete",
+  "fr": "Sur ce téléphone · export · suppression",
+  "es": "En este teléfono · exportar · borrar",
+  "de": "Auf diesem Telefon · Export · Löschen",
+  "it": "Su questo telefono · esporta · elimina",
+  "nb": "På denne telefonen · eksport · sletting",
+  "ar": "على هذا الهاتف · تصدير · حذف"
+ },
+ "svAbout": {
+  "en": "About LUMA",
+  "fr": "À propos de LUMA",
+  "es": "Acerca de LUMA",
+  "de": "Über LUMA",
+  "it": "Informazioni su LUMA",
+  "nb": "Om LUMA",
+  "ar": "حول LUMA"
+ },
+ "svAboutHint": {
+  "en": "Version {version}",
+  "fr": "Version {version}",
+  "es": "Versión {version}",
+  "de": "Version {version}",
+  "it": "Versione {version}",
+  "nb": "Versjon {version}",
+  "ar": "الإصدار {version}",
+  "@": {
+   "placeholders": {
+    "version": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "svProtectedTitle": {
+  "en": "Your data is protected",
+  "fr": "Vos données sont protégées",
+  "es": "Tus datos están protegidos",
+  "de": "Deine Daten sind geschützt",
+  "it": "I tuoi dati sono protetti",
+  "nb": "Dataene dine er beskyttet",
+  "ar": "بياناتك محمية"
+ },
+ "svProtectedBody": {
+  "en": "Your entries stay on this phone. No ads, no data selling, and you can delete everything anytime.",
+  "fr": "Vos données restent sur ce téléphone. Pas de publicité, aucune revente de données, et vous pouvez tout supprimer à tout moment.",
+  "es": "Tus registros se quedan en este teléfono. Sin anuncios, sin venta de datos, y puedes borrarlo todo cuando quieras.",
+  "de": "Deine Einträge bleiben auf diesem Telefon. Keine Werbung, kein Datenverkauf, und du kannst jederzeit alles löschen.",
+  "it": "I tuoi dati restano su questo telefono. Niente pubblicità, nessuna vendita di dati, e puoi eliminare tutto quando vuoi.",
+  "nb": "Oppføringene dine blir på denne telefonen. Ingen reklame, ikke noe salg av data, og du kan slette alt når som helst.",
+  "ar": "تبقى بياناتك على هذا الهاتف. لا إعلانات ولا بيع للبيانات، ويمكنك حذف كل شيء في أي وقت."
+ },
+ "svLearnMore": {
+  "en": "Learn more",
+  "fr": "En savoir plus",
+  "es": "Más información",
+  "de": "Mehr erfahren",
+  "it": "Scopri di più",
+  "nb": "Les mer",
+  "ar": "اعرفي المزيد"
+ },
+ "svProfileTitle": {
+  "en": "Profile",
+  "fr": "Profil",
+  "es": "Perfil",
+  "de": "Profil",
+  "it": "Profilo",
+  "nb": "Profil",
+  "ar": "الملف الشخصي"
+ },
+ "svChooseAvatar": {
+  "en": "Choose a picture",
+  "fr": "Choisissez une image",
+  "es": "Elige una imagen",
+  "de": "Wähle ein Bild",
+  "it": "Scegli un’immagine",
+  "nb": "Velg et bilde",
+  "ar": "اختاري صورة"
+ },
+ "svAvatarInitial": {
+  "en": "Initial",
+  "fr": "Initiale",
+  "es": "Inicial",
+  "de": "Initiale",
+  "it": "Iniziale",
+  "nb": "Forbokstav",
+  "ar": "الحرف الأول"
+ },
+ "svNameLabel": {
+  "en": "Your name",
+  "fr": "Votre prénom",
+  "es": "Tu nombre",
+  "de": "Dein Name",
+  "it": "Il tuo nome",
+  "nb": "Navnet ditt",
+  "ar": "اسمك"
+ },
+ "svNameHint": {
+  "en": "First name or nickname",
+  "fr": "Prénom ou surnom",
+  "es": "Nombre o apodo",
+  "de": "Vorname oder Spitzname",
+  "it": "Nome o soprannome",
+  "nb": "Fornavn eller kallenavn",
+  "ar": "الاسم أو اللقب"
+ },
+ "svNameSaved": {
+  "en": "Name saved.",
+  "fr": "Prénom enregistré.",
+  "es": "Nombre guardado.",
+  "de": "Name gespeichert.",
+  "it": "Nome salvato.",
+  "nb": "Navnet er lagret.",
+  "ar": "تم حفظ الاسم."
+ },
+ "svLifestyle": {
+  "en": "Lifestyle",
+  "fr": "Mode de vie",
+  "es": "Estilo de vida",
+  "de": "Lebensstil",
+  "it": "Stile di vita",
+  "nb": "Livsstil",
+  "ar": "نمط الحياة"
+ },
+ "svLifestyleHint": {
+  "en": "Used for the ideas in your daily plan.",
+  "fr": "Sert aux idées de votre plan du jour.",
+  "es": "Se usa para las ideas de tu plan diario.",
+  "de": "Für die Ideen in deinem Tagesplan.",
+  "it": "Serve per le idee del tuo piano del giorno.",
+  "nb": "Brukes til forslagene i dagsplanen din.",
+  "ar": "تُستخدم لاقتراحات خطتك اليومية."
+ },
+ "svPrivacyTitle": {
+  "en": "Privacy & data",
+  "fr": "Confidentialité et données",
+  "es": "Privacidad y datos",
+  "de": "Datenschutz & Daten",
+  "it": "Privacy e dati",
+  "nb": "Personvern og data",
+  "ar": "الخصوصية والبيانات"
+ },
+ "svFactPhone": {
+  "en": "Your entries are saved on this phone.",
+  "fr": "Vos données sont enregistrées sur ce téléphone.",
+  "es": "Tus registros se guardan en este teléfono.",
+  "de": "Deine Einträge werden auf diesem Telefon gespeichert.",
+  "it": "I tuoi dati sono salvati su questo telefono.",
+  "nb": "Oppføringene dine lagres på denne telefonen.",
+  "ar": "تُحفظ بياناتك على هذا الهاتف."
+ },
+ "svFactNoAds": {
+  "en": "No ads and no tracking for advertising.",
+  "fr": "Pas de publicité ni de suivi publicitaire.",
+  "es": "Sin anuncios ni seguimiento publicitario.",
+  "de": "Keine Werbung und kein Werbe-Tracking.",
+  "it": "Niente pubblicità e nessun tracciamento pubblicitario.",
+  "nb": "Ingen reklame og ingen sporing for annonser.",
+  "ar": "لا إعلانات ولا تتبّع لأغراض إعلانية."
+ },
+ "svFactConsent": {
+  "en": "Nothing leaves your phone without asking you first.",
+  "fr": "Rien ne quitte votre téléphone sans votre accord.",
+  "es": "Nada sale de tu teléfono sin preguntarte antes.",
+  "de": "Nichts verlässt dein Telefon, ohne dich vorher zu fragen.",
+  "it": "Niente lascia il tuo telefono senza chiedertelo prima.",
+  "nb": "Ingenting forlater telefonen uten at du blir spurt først.",
+  "ar": "لا يخرج أي شيء من هاتفك دون أن نسألك أولاً."
+ },
+ "svFactDelete": {
+  "en": "You can delete everything anytime.",
+  "fr": "Vous pouvez tout supprimer à tout moment.",
+  "es": "Puedes borrarlo todo cuando quieras.",
+  "de": "Du kannst jederzeit alles löschen.",
+  "it": "Puoi eliminare tutto quando vuoi.",
+  "nb": "Du kan slette alt når som helst.",
+  "ar": "يمكنك حذف كل شيء في أي وقت."
+ },
+ "svLegal": {
+  "en": "Legal",
+  "fr": "Mentions légales",
+  "es": "Legal",
+  "de": "Rechtliches",
+  "it": "Note legali",
+  "nb": "Juridisk",
+  "ar": "قانوني"
+ },
+ "svAboutBody": {
+  "en": "LUMA helps you understand your cycle. It gives estimates and education, not medical advice or a diagnosis, and it is not a method of contraception. If something worries you, talk to a doctor or nurse.",
+  "fr": "LUMA vous aide à comprendre votre cycle. L’app donne des estimations et des informations, pas un avis médical ni un diagnostic, et ce n’est pas une méthode de contraception. Si quelque chose vous inquiète, parlez-en à un médecin ou à une sage-femme.",
+  "es": "LUMA te ayuda a entender tu ciclo. Ofrece estimaciones e información, no consejo médico ni diagnóstico, y no es un método anticonceptivo. Si algo te preocupa, habla con un médico o una enfermera.",
+  "de": "LUMA hilft dir, deinen Zyklus zu verstehen. Die App gibt Schätzungen und Wissen, keinen medizinischen Rat und keine Diagnose, und sie ist keine Verhütungsmethode. Wenn dich etwas beunruhigt, sprich mit einer Ärztin oder einem Arzt.",
+  "it": "LUMA ti aiuta a capire il tuo ciclo. Offre stime e informazioni, non consigli medici né diagnosi, e non è un metodo contraccettivo. Se qualcosa ti preoccupa, parlane con un medico o un’ostetrica.",
+  "nb": "LUMA hjelper deg å forstå syklusen din. Appen gir anslag og kunnskap, ikke medisinske råd eller diagnoser, og den er ikke en prevensjonsmetode. Hvis noe bekymrer deg, snakk med en lege eller jordmor.",
+  "ar": "يساعدك LUMA على فهم دورتك. يقدّم تقديرات ومعلومات، وليس نصيحة طبية أو تشخيصاً، وليس وسيلة لمنع الحمل. إذا كان هناك ما يقلقك، تحدّثي مع طبيبة أو ممرضة."
+ },
+ "svLicenses": {
+  "en": "Open-source licenses",
+  "fr": "Licences open source",
+  "es": "Licencias de código abierto",
+  "de": "Open-Source-Lizenzen",
+  "it": "Licenze open source",
+  "nb": "Åpen kildekode-lisenser",
+  "ar": "تراخيص المصادر المفتوحة"
+ },
+ "svCredits": {
+  "en": "Illustrations: Microsoft Fluent Emoji (MIT). Icons: Phosphor (MIT).",
+  "fr": "Illustrations : Microsoft Fluent Emoji (MIT). Icônes : Phosphor (MIT).",
+  "es": "Ilustraciones: Microsoft Fluent Emoji (MIT). Iconos: Phosphor (MIT).",
+  "de": "Illustrationen: Microsoft Fluent Emoji (MIT). Icons: Phosphor (MIT).",
+  "it": "Illustrazioni: Microsoft Fluent Emoji (MIT). Icone: Phosphor (MIT).",
+  "nb": "Illustrasjoner: Microsoft Fluent Emoji (MIT). Ikoner: Phosphor (MIT).",
+  "ar": "الرسوم: Microsoft Fluent Emoji (MIT). الأيقونات: Phosphor (MIT)."
+ },
+ "svPregnancyDueTitle": {
+  "en": "When is your due date?",
+  "fr": "Quelle est la date prévue de l’accouchement ?",
+  "es": "¿Cuándo sales de cuentas?",
+  "de": "Wann ist dein Geburtstermin?",
+  "it": "Quando è la data presunta del parto?",
+  "nb": "Når har du termin?",
+  "ar": "متى موعد الولادة المتوقع؟"
+ }
+}
