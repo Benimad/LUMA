@@ -1,21 +1,21 @@
 {
  "wgEmpty": {
-  "en": "Open LUMA to log your period",
-  "fr": "Ouvrez LUMA pour noter vos règles",
-  "es": "Abre LUMA para registrar tu regla",
-  "de": "Öffne LUMA, um deine Periode einzutragen",
-  "it": "Apri LUMA per registrare il ciclo",
-  "nb": "Åpne LUMA for å registrere mensen",
-  "ar": "افتحي LUMA لتسجيل دورتك"
+  "en": "Open Petaly to log your period",
+  "fr": "Ouvrez Petaly pour noter vos règles",
+  "es": "Abre Petaly para registrar tu regla",
+  "de": "Öffne Petaly, um deine Periode einzutragen",
+  "it": "Apri Petaly per registrare il ciclo",
+  "nb": "Åpne Petaly for å registrere mensen",
+  "ar": "افتحي Petaly لتسجيل دورتك"
  },
  "wgUpdate": {
-  "en": "Open LUMA to update",
-  "fr": "Ouvrez LUMA pour mettre à jour",
-  "es": "Abre LUMA para actualizar",
-  "de": "Öffne LUMA zum Aktualisieren",
-  "it": "Apri LUMA per aggiornare",
-  "nb": "Åpne LUMA for å oppdatere",
-  "ar": "افتحي LUMA للتحديث"
+  "en": "Open Petaly to update",
+  "fr": "Ouvrez Petaly pour mettre à jour",
+  "es": "Abre Petaly para actualizar",
+  "de": "Öffne Petaly zum Aktualisieren",
+  "it": "Apri Petaly per aggiornare",
+  "nb": "Åpne Petaly for å oppdatere",
+  "ar": "افتحي Petaly للتحديث"
  },
  "wgPeriodToday": {
   "en": "Period may start today",

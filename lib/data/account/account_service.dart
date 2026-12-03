@@ -10,7 +10,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:cycle_app/core/config/env.dart';
 
 /// The deep link the sign-in email opens (allowed in Supabase Auth).
-const authRedirect = 'lumaapp://auth-callback';
+const authRedirect = 'petaly://auth-callback';
 
 enum AccountError { unavailable, cancelled, offline, failed }
 
@@ -23,7 +23,7 @@ class AccountException implements Exception {
   String toString() => 'AccountException($error)';
 }
 
-/// The signed-in account (no profile data: LUMA keeps that on the phone).
+/// The signed-in account (no profile data: Petaly keeps that on the phone).
 class AccountUser {
   const AccountUser({required this.id, this.email, this.provider});
 
@@ -42,7 +42,7 @@ class RemoteBackup {
   final DateTime updatedAt;
 }
 
-/// Accounts and backups (DESIGN.md 32). Optional: LUMA works without one.
+/// Accounts and backups (DESIGN.md 32). Optional: Petaly works without one.
 abstract class AccountService {
   /// False without Supabase (tests, offline builds).
   bool get available;

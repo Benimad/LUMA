@@ -81,7 +81,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(state.reminders.dailyLog, isFalse);
     expect(
-      find.textContaining('Notifications are off for LUMA'),
+      find.textContaining('Notifications are off for Petaly'),
       findsOneWidget,
     );
   });
@@ -91,7 +91,7 @@ void main() {
   ) async {
     final state = await _state();
     await _open(tester, state);
-    expect(find.text('A gentle reminder from LUMA.'), findsOneWidget);
+    expect(find.text('A gentle reminder from Petaly.'), findsOneWidget);
     await tester.tap(_switch('Discreet text'));
     await tester.pumpAndSettle();
     expect(state.reminders.discreet, isFalse);

@@ -1,4 +1,4 @@
-// LUMA home-screen widget (DESIGN.md 33). The app writes today's and the
+// Petaly home-screen widget (DESIGN.md 33). The app writes today's and the
 // next days' texts, already translated, into the shared App Group
 // ("luma_widget"); this widget shows the entry for the current day and
 // moves to the next one at midnight.
@@ -6,7 +6,7 @@
 import SwiftUI
 import WidgetKit
 
-private let appGroup = "group.com.example.cycleApp"
+private let appGroup = "group.com.petaly.cycle.tracker"
 private let dataKey = "luma_widget"
 
 struct DayText: Decodable {
@@ -48,7 +48,7 @@ struct Provider: TimelineProvider {
         LumaEntry(
             date: Date(),
             day: DayText(d: "", t: "Day 14", s: "Ovulation", n: "Period in 14 days", e: ""),
-            message: "LUMA"
+            message: "Petaly"
         )
     }
 
@@ -65,12 +65,12 @@ struct Provider: TimelineProvider {
     }
 
     /// One entry per day from today; after the last known day, the
-    /// "open LUMA" message.
+    /// "open Petaly" message.
     private func entries() -> [LumaEntry] {
         let cal = Calendar.current
         let today = cal.startOfDay(for: Date())
         guard let feed = loadFeed() else {
-            return [LumaEntry(date: Date(), day: nil, message: "LUMA")]
+            return [LumaEntry(date: Date(), day: nil, message: "Petaly")]
         }
         var out: [LumaEntry] = []
         for day in feed.days {
@@ -95,7 +95,7 @@ struct LumaWidgetView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack {
-                Text("LUMA")
+                Text("Petaly")
                     .font(.system(size: 11, weight: .bold, design: .rounded))
                     .tracking(1.6)
                     .foregroundColor(blush)
@@ -159,7 +159,7 @@ struct LumaWidget: Widget {
         StaticConfiguration(kind: kind, provider: Provider()) { entry in
             LumaWidgetView(entry: entry)
         }
-        .configurationDisplayName("LUMA")
+        .configurationDisplayName("Petaly")
         .description(NSLocalizedString("widget.description", comment: ""))
         .supportedFamilies([.systemSmall, .systemMedium])
     }

@@ -1,12 +1,12 @@
 {
  "askTitle": {
-  "en": "Ask LUMA",
-  "fr": "Demandez à LUMA",
-  "es": "Pregunta a LUMA",
-  "de": "Frag LUMA",
-  "it": "Chiedi a LUMA",
-  "nb": "Spør LUMA",
-  "ar": "اسألي LUMA"
+  "en": "Ask Petaly",
+  "fr": "Demandez à Petaly",
+  "es": "Pregunta a Petaly",
+  "de": "Frag Petaly",
+  "it": "Chiedi a Petaly",
+  "nb": "Spør Petaly",
+  "ar": "اسألي Petaly"
  },
  "askIntro": {
   "en": "Why do you feel like this today? Answers based on your own logs.",
@@ -81,13 +81,13 @@
   "ar": "إرسال"
  },
  "askThinking": {
-  "en": "LUMA is thinking…",
-  "fr": "LUMA réfléchit…",
-  "es": "LUMA está pensando…",
-  "de": "LUMA denkt nach…",
-  "it": "LUMA sta pensando…",
-  "nb": "LUMA tenker…",
-  "ar": "LUMA تفكّر…"
+  "en": "Petaly is thinking…",
+  "fr": "Petaly réfléchit…",
+  "es": "Petaly está pensando…",
+  "de": "Petaly denkt nach…",
+  "it": "Petaly sta pensando…",
+  "nb": "Petaly tenker…",
+  "ar": "Petaly تفكّر…"
  },
  "askConsentTitle": {
   "en": "Before your first question",
@@ -99,13 +99,13 @@
   "ar": "قبل سؤالك الأول"
  },
  "askConsentBody": {
-  "en": "To answer, LUMA sends your question and a short summary of your recent logs (cycle day, phase, symptoms and moods, never your name or notes) to an AI service run by NVIDIA. Nothing is stored. Answers are education only, not medical advice.",
-  "fr": "Pour répondre, LUMA envoie votre question et un court résumé de vos données récentes (jour du cycle, phase, symptômes et humeurs, jamais votre prénom ni vos notes) à un service d’IA géré par NVIDIA. Rien n’est conservé. Les réponses sont informatives, pas un avis médical.",
-  "es": "Para responder, LUMA envía tu pregunta y un breve resumen de tus registros recientes (día del ciclo, fase, síntomas y estados de ánimo, nunca tu nombre ni tus notas) a un servicio de IA de NVIDIA. No se guarda nada. Las respuestas son solo informativas, no consejo médico.",
-  "de": "Für die Antwort sendet LUMA deine Frage und eine kurze Zusammenfassung deiner letzten Einträge (Zyklustag, Phase, Symptome und Stimmungen, nie deinen Namen oder deine Notizen) an einen KI-Dienst von NVIDIA. Nichts wird gespeichert. Die Antworten dienen nur der Information und sind keine medizinische Beratung.",
-  "it": "Per rispondere, LUMA invia la tua domanda e un breve riepilogo dei tuoi dati recenti (giorno del ciclo, fase, sintomi e umore, mai il tuo nome o le tue note) a un servizio di IA gestito da NVIDIA. Non viene salvato nulla. Le risposte sono solo informative, non un consiglio medico.",
-  "nb": "For å svare sender LUMA spørsmålet ditt og et kort sammendrag av de siste registreringene dine (syklusdag, fase, symptomer og humør, aldri navnet eller notatene dine) til en KI-tjeneste drevet av NVIDIA. Ingenting lagres. Svarene er kun kunnskap, ikke medisinske råd.",
-  "ar": "للإجابة، يرسل LUMA سؤالك وملخصاً قصيراً لتسجيلاتك الأخيرة (يوم الدورة، والمرحلة، والأعراض، والمزاج، وليس اسمك أو ملاحظاتك أبداً) إلى خدمة ذكاء اصطناعي تديرها NVIDIA. لا يُحفظ أي شيء. الإجابات للتثقيف فقط وليست نصيحة طبية."
+  "en": "To answer, Petaly sends your question and a short summary of your recent logs (cycle day, phase, symptoms and moods, never your name or notes) to an AI service run by NVIDIA. Nothing is stored. Answers are education only, not medical advice.",
+  "fr": "Pour répondre, Petaly envoie votre question et un court résumé de vos données récentes (jour du cycle, phase, symptômes et humeurs, jamais votre prénom ni vos notes) à un service d’IA géré par NVIDIA. Rien n’est conservé. Les réponses sont informatives, pas un avis médical.",
+  "es": "Para responder, Petaly envía tu pregunta y un breve resumen de tus registros recientes (día del ciclo, fase, síntomas y estados de ánimo, nunca tu nombre ni tus notas) a un servicio de IA de NVIDIA. No se guarda nada. Las respuestas son solo informativas, no consejo médico.",
+  "de": "Für die Antwort sendet Petaly deine Frage und eine kurze Zusammenfassung deiner letzten Einträge (Zyklustag, Phase, Symptome und Stimmungen, nie deinen Namen oder deine Notizen) an einen KI-Dienst von NVIDIA. Nichts wird gespeichert. Die Antworten dienen nur der Information und sind keine medizinische Beratung.",
+  "it": "Per rispondere, Petaly invia la tua domanda e un breve riepilogo dei tuoi dati recenti (giorno del ciclo, fase, sintomi e umore, mai il tuo nome o le tue note) a un servizio di IA gestito da NVIDIA. Non viene salvato nulla. Le risposte sono solo informative, non un consiglio medico.",
+  "nb": "For å svare sender Petaly spørsmålet ditt og et kort sammendrag av de siste registreringene dine (syklusdag, fase, symptomer og humør, aldri navnet eller notatene dine) til en KI-tjeneste drevet av NVIDIA. Ingenting lagres. Svarene er kun kunnskap, ikke medisinske råd.",
+  "ar": "للإجابة، يرسل Petaly سؤالك وملخصاً قصيراً لتسجيلاتك الأخيرة (يوم الدورة، والمرحلة، والأعراض، والمزاج، وليس اسمك أو ملاحظاتك أبداً) إلى خدمة ذكاء اصطناعي تديرها NVIDIA. لا يُحفظ أي شيء. الإجابات للتثقيف فقط وليست نصيحة طبية."
  },
  "askConsentAgree": {
   "en": "I agree",

@@ -90,13 +90,13 @@
   "ar": "جسدكِ.\nبياناتكِ."
  },
  "onbPrivacySubtitle": {
-  "en": "LUMA is private by design.",
-  "fr": "LUMA est conçue pour protéger votre vie privée.",
-  "es": "LUMA está pensada para tu privacidad.",
-  "de": "LUMA ist von Grund auf privat.",
-  "it": "LUMA è privata fin dalla progettazione.",
-  "nb": "LUMA er laget med personvern i fokus.",
-  "ar": "صُمّم LUMA ليحمي خصوصيتكِ."
+  "en": "Petaly is private by design.",
+  "fr": "Petaly est conçue pour protéger votre vie privée.",
+  "es": "Petaly está pensada para tu privacidad.",
+  "de": "Petaly ist von Grund auf privat.",
+  "it": "Petaly è privata fin dalla progettazione.",
+  "nb": "Petaly er laget med personvern i fokus.",
+  "ar": "صُمّم Petaly ليحمي خصوصيتكِ."
  },
  "onbPrivacyFactPhone": {
   "en": "Your entries are saved on this phone.",
@@ -126,13 +126,13 @@
   "ar": "احذفي كل شيء في أي وقت من الإعدادات."
  },
  "onbPrivacyData": {
-  "en": "I agree that LUMA processes my health data (periods, symptoms and notes) to run the app for me.",
-  "fr": "J’accepte que LUMA traite mes données de santé (règles, symptômes et notes) pour faire fonctionner l’application pour moi.",
-  "es": "Acepto que LUMA trate mis datos de salud (regla, síntomas y notas) para que la app funcione para mí.",
-  "de": "Ich stimme zu, dass LUMA meine Gesundheitsdaten (Periode, Symptome und Notizen) verarbeitet, damit die App für mich funktioniert.",
-  "it": "Accetto che LUMA tratti i miei dati sulla salute (mestruazioni, sintomi e note) per far funzionare l’app per me.",
-  "nb": "Jeg godtar at LUMA behandler helsedataene mine (mens, symptomer og notater) for at appen skal fungere for meg.",
-  "ar": "أوافق على أن يعالج LUMA بياناتي الصحية (الدورة الشهرية والأعراض والملاحظات) لتشغيل التطبيق من أجلي."
+  "en": "I agree that Petaly processes my health data (periods, symptoms and notes) to run the app for me.",
+  "fr": "J’accepte que Petaly traite mes données de santé (règles, symptômes et notes) pour faire fonctionner l’application pour moi.",
+  "es": "Acepto que Petaly trate mis datos de salud (regla, síntomas y notas) para que la app funcione para mí.",
+  "de": "Ich stimme zu, dass Petaly meine Gesundheitsdaten (Periode, Symptome und Notizen) verarbeitet, damit die App für mich funktioniert.",
+  "it": "Accetto che Petaly tratti i miei dati sulla salute (mestruazioni, sintomi e note) per far funzionare l’app per me.",
+  "nb": "Jeg godtar at Petaly behandler helsedataene mine (mens, symptomer og notater) for at appen skal fungere for meg.",
+  "ar": "أوافق على أن يعالج Petaly بياناتي الصحية (الدورة الشهرية والأعراض والملاحظات) لتشغيل التطبيق من أجلي."
  },
  "onbPrivacyEstimates": {
   "en": "I understand that predictions are estimates, not medical advice or a method of contraception.",
@@ -358,13 +358,13 @@
   "ar": "قلقة أو متوترة"
  },
  "onbFeelingWorriedDetail": {
-  "en": "You are not alone. Stress is common when trying. LUMA keeps the focus on calm, clear information.",
-  "fr": "Vous n’êtes pas seule. Le stress est fréquent quand on essaie. LUMA mise sur des informations claires et apaisantes.",
-  "es": "No estás sola. El estrés es común cuando lo intentas. LUMA se centra en información clara y tranquila.",
-  "de": "Du bist nicht allein. Stress ist beim Kinderwunsch häufig. LUMA setzt auf ruhige, klare Informationen.",
-  "it": "Non sei sola. Lo stress è comune quando ci si prova. LUMA punta su informazioni chiare e serene.",
-  "nb": "Du er ikke alene. Stress er vanlig når man prøver. LUMA holder fokus på rolig og tydelig informasjon.",
-  "ar": "لستِ وحدكِ. التوتر شائع أثناء المحاولة. يركّز LUMA على معلومات هادئة وواضحة."
+  "en": "You are not alone. Stress is common when trying. Petaly keeps the focus on calm, clear information.",
+  "fr": "Vous n’êtes pas seule. Le stress est fréquent quand on essaie. Petaly mise sur des informations claires et apaisantes.",
+  "es": "No estás sola. El estrés es común cuando lo intentas. Petaly se centra en información clara y tranquila.",
+  "de": "Du bist nicht allein. Stress ist beim Kinderwunsch häufig. Petaly setzt auf ruhige, klare Informationen.",
+  "it": "Non sei sola. Lo stress è comune quando ci si prova. Petaly punta su informazioni chiare e serene.",
+  "nb": "Du er ikke alene. Stress er vanlig når man prøver. Petaly holder fokus på rolig og tydelig informasjon.",
+  "ar": "لستِ وحدكِ. التوتر شائع أثناء المحاولة. يركّز Petaly على معلومات هادئة وواضحة."
  },
  "onbFeelingMixed": {
   "en": "A mix of feelings",
@@ -770,13 +770,13 @@
   "ar": "كل شيء جاهز!"
  },
  "onbAllSetBody": {
-  "en": "Welcome to LUMA.\nLet’s take care of your health\ntogether.",
-  "fr": "Bienvenue sur LUMA.\nPrenons soin de votre santé,\nensemble.",
-  "es": "Te damos la bienvenida a LUMA.\nCuidemos de tu salud\njuntas.",
-  "de": "Willkommen bei LUMA.\nLass uns gemeinsam auf\ndeine Gesundheit achten.",
-  "it": "Benvenuta in LUMA.\nPrendiamoci cura della tua salute,\ninsieme.",
-  "nb": "Velkommen til LUMA.\nLa oss ta vare på helsen din\nsammen.",
-  "ar": "أهلًا بكِ في LUMA.\nلنعتنِ بصحتكِ\nمعًا."
+  "en": "Welcome to Petaly.\nLet’s take care of your health\ntogether.",
+  "fr": "Bienvenue sur Petaly.\nPrenons soin de votre santé,\nensemble.",
+  "es": "Te damos la bienvenida a Petaly.\nCuidemos de tu salud\njuntas.",
+  "de": "Willkommen bei Petaly.\nLass uns gemeinsam auf\ndeine Gesundheit achten.",
+  "it": "Benvenuta in Petaly.\nPrendiamoci cura della tua salute,\ninsieme.",
+  "nb": "Velkommen til Petaly.\nLa oss ta vare på helsen din\nsammen.",
+  "ar": "أهلًا بكِ في Petaly.\nلنعتنِ بصحتكِ\nمعًا."
  },
  "onbStepOf": {
   "en": "Step {step} of {total}",
@@ -848,13 +848,13 @@
   }
  },
  "onbSplashOpening": {
-  "en": "LUMA is opening",
-  "fr": "LUMA s’ouvre",
-  "es": "LUMA se está abriendo",
-  "de": "LUMA wird geöffnet",
-  "it": "LUMA si sta aprendo",
-  "nb": "LUMA åpnes",
-  "ar": "جارٍ فتح LUMA"
+  "en": "Petaly is opening",
+  "fr": "Petaly s’ouvre",
+  "es": "Petaly se está abriendo",
+  "de": "Petaly wird geöffnet",
+  "it": "Petaly si sta aprendo",
+  "nb": "Petaly åpnes",
+  "ar": "جارٍ فتح Petaly"
  },
  "onbSplashTagline": {
   "en": "Your cycle, explained.",
@@ -866,13 +866,13 @@
   "ar": "دورتكِ، بوضوح."
  },
  "onbSplashErrorTitle": {
-  "en": "Couldn't open LUMA",
-  "fr": "Impossible d’ouvrir LUMA",
-  "es": "No se pudo abrir LUMA",
-  "de": "LUMA ließ sich nicht öffnen",
-  "it": "Impossibile aprire LUMA",
-  "nb": "Kunne ikke åpne LUMA",
-  "ar": "تعذّر فتح LUMA"
+  "en": "Couldn't open Petaly",
+  "fr": "Impossible d’ouvrir Petaly",
+  "es": "No se pudo abrir Petaly",
+  "de": "Petaly ließ sich nicht öffnen",
+  "it": "Impossibile aprire Petaly",
+  "nb": "Kunne ikke åpne Petaly",
+  "ar": "تعذّر فتح Petaly"
  },
  "onbSplashErrorBody": {
   "en": "Your entries are still saved on this phone. Try again, and if it keeps happening, restart your phone.",

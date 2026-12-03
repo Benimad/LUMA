@@ -1,6 +1,6 @@
 // "My cycles" on Today (DESIGN.md 24): the last complete cycle and period
 // with a "Normal" / "Outside the usual range" mark, like Flo's card, in
-// LUMA's look. Education only: the usual ranges are stated under it.
+// Petaly's look. Education only: the usual ranges are stated under it.
 
 import 'package:flutter/material.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';

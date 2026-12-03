@@ -397,7 +397,7 @@ class _TimelinePainter extends CustomPainter {
       old.textDirection != textDirection;
 }
 
-/// "How LUMA estimates", in plain words.
+/// "How Petaly estimates", in plain words.
 Future<void> showEstimateExplainer(BuildContext context) {
   final l = l10nOf(context);
   Widget point(IconData icon, String title, String text) => Padding(

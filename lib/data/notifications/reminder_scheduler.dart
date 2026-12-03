@@ -53,7 +53,7 @@ class LocalReminderScheduler implements ReminderScheduler {
     android: AndroidNotificationDetails(
       'reminders',
       'Reminders',
-      channelDescription: 'Only the reminders you turn on in LUMA.',
+      channelDescription: 'Only the reminders you turn on in Petaly.',
     ),
     iOS: DarwinNotificationDetails(),
   );
@@ -168,7 +168,8 @@ class LocalReminderScheduler implements ReminderScheduler {
                 android: AndroidNotificationDetails(
                   'reminders',
                   'Reminders',
-                  channelDescription: 'Only the reminders you turn on in LUMA.',
+                  channelDescription:
+                      'Only the reminders you turn on in Petaly.',
                   actions: [
                     for (final a in r.actions)
                       // Logged in the background, the app stays closed.

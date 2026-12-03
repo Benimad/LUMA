@@ -1,4 +1,4 @@
-// "Ask LUMA" (DESIGN.md 23): the one feature's second half. She asks
+// "Ask Petaly" (DESIGN.md 23): the one feature's second half. She asks
 // "why do I feel like this today?" and gets a short, education-only answer
 // built from an anonymous summary of her own logs. The chat lives in memory
 // only; the first question asks for consent; free users get a daily limit.

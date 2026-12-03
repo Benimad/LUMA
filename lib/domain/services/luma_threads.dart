@@ -3,7 +3,7 @@ import 'package:cycle_app/domain/services/cycle_engine.dart';
 import 'package:cycle_app/domain/services/pregnancy.dart';
 import 'package:cycle_app/domain/services/ttc.dart';
 
-/// Conversations LUMA starts by itself in Messages (Flo's assistant chats),
+/// Conversations Petaly starts by itself in Messages (Flo's assistant chats),
 /// built locally from the user's data: no AI call, works offline.
 enum ThreadKind { phase, symptom, pregnancyWeek, ttcTest }
 

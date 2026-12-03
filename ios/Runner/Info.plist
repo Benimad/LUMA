@@ -7,7 +7,7 @@
 		<key>CFBundleDevelopmentRegion</key>
 		<string>$(DEVELOPMENT_LANGUAGE)</string>
 		<key>CFBundleDisplayName</key>
-		<string>Cycle App</string>
+		<string>Petaly</string>
 		<key>CFBundleExecutable</key>
 		<string>$(EXECUTABLE_NAME)</string>
 		<key>CFBundleIdentifier</key>
@@ -15,7 +15,7 @@
 		<key>CFBundleInfoDictionaryVersion</key>
 		<string>6.0</string>
 		<key>CFBundleName</key>
-		<string>cycle_app</string>
+		<string>Petaly</string>
 		<key>CFBundlePackageType</key>
 		<string>APPL</string>
 		<key>CFBundleShortVersionString</key>
@@ -69,9 +69,9 @@
 		<key>UIStatusBarHidden</key>
 		<false/>
 		<key>NSHealthShareUsageDescription</key>
-		<string>LUMA reads your sleep, steps and weight to show them next to your cycle. Your health data stays on your phone.</string>
+		<string>Petaly reads your sleep, steps and weight to show them next to your cycle. Your health data stays on your phone.</string>
 		<key>NSHealthUpdateUsageDescription</key>
-		<string>LUMA only reads your health data; it does not change it.</string>
+		<string>Petaly only reads your health data; it does not change it.</string>
 		<key>CFBundleURLTypes</key>
 		<array>
 			<dict>
@@ -81,7 +81,7 @@
 				<string>auth-callback</string>
 				<key>CFBundleURLSchemes</key>
 				<array>
-					<string>lumaapp</string>
+					<string>petaly</string>
 				</array>
 			</dict>
 		</array>

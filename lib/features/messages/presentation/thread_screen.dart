@@ -1,7 +1,7 @@
-// LUMA's own conversations (DESIGN.md 30): Flo's proactive assistant
+// Petaly's own conversations (DESIGN.md 30): Flo's proactive assistant
 // chats, scripted and local. Bubbles appear one by one with a typing pill;
 // symptom check-ins offer quick replies (Mild / Strong / Very strong) and
-// answer each; every thread ends with "Ask LUMA more" and "Thanks".
+// answer each; every thread ends with "Ask Petaly more" and "Thanks".
 
 import 'dart:async';
 
@@ -58,10 +58,10 @@ class ThreadScript {
   final String preview;
   final List<String> intro;
 
-  /// What "Ask LUMA more" asks.
+  /// What "Ask Petaly more" asks.
   final String question;
 
-  /// Quick replies and LUMA's answers to them.
+  /// Quick replies and Petaly's answers to them.
   final Map<Strength, List<String>> replies;
 }
 
@@ -177,7 +177,7 @@ class _ThreadScreenState extends State<ThreadScreen> {
 
   bool get _typing => _queue.isNotEmpty;
 
-  /// Queues LUMA's bubbles; with reduced motion they appear at once.
+  /// Queues Petaly's bubbles; with reduced motion they appear at once.
   void _say(List<String> lines) {
     if (MediaQuery.of(context).disableAnimations) {
       setState(() => _said.addAll([for (final s in lines) (false, s)]));
@@ -467,7 +467,7 @@ class _ReplyPill extends StatelessWidget {
   );
 }
 
-/// One row of the "From LUMA" list.
+/// One row of the "From Petaly" list.
 class ThreadRow extends StatelessWidget {
   const ThreadRow({
     super.key,

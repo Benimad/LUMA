@@ -77,6 +77,6 @@ void main() {
     final s = await load({'onboarded': true});
     final feed = widgetFeed(state: s, l: AppLocalizationsAr(), today: today);
     expect(days(feed), isEmpty);
-    expect(feed['empty'], 'افتحي LUMA لتسجيل دورتك');
+    expect(feed['empty'], 'افتحي Petaly لتسجيل دورتك');
   });
 }

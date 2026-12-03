@@ -194,7 +194,7 @@ class AppState extends ChangeNotifier {
   /// Profile picture key (see profileAvatars); null shows the initial.
   String? avatar;
 
-  /// Messages / Ask LUMA: consent and the free daily question counter.
+  /// Messages / Ask Petaly: consent and the free daily question counter.
   bool aiConsent = false;
   String _askDay = '';
   int _askCount = 0;

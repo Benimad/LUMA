@@ -3,7 +3,7 @@
          Inexact alarms only, so no exact-alarm permission is needed. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <application
-        android:label="cycle_app"
+        android:label="Petaly"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
@@ -27,7 +27,7 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
-            <!-- Health Connect: why LUMA asks for health data -->
+            <!-- Health Connect: why Petaly asks for health data -->
             <intent-filter>
                 <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
             </intent-filter>
@@ -36,7 +36,7 @@
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="lumaapp" android:host="auth-callback"/>
+                <data android:scheme="petaly" android:host="auth-callback"/>
             </intent-filter>
         </activity>
         <activity-alias

@@ -1,6 +1,6 @@
 // Insights v2 (DESIGN.md 26): Flo's "My cycles", "Cycle trends", "Cycle
 // history", period length, body patterns and "Report for a doctor", in
-// LUMA's look, with plain-word explanations (ⓘ) and Ask LUMA.
+// Petaly's look, with plain-word explanations (ⓘ) and Ask Petaly.
 
 import 'dart:math' as math;
 
@@ -900,7 +900,7 @@ class _RankedCard extends StatelessWidget {
 }
 
 // ---------------------------------------------------------------------------
-// Report for a doctor / Ask LUMA
+// Report for a doctor / Ask Petaly
 // ---------------------------------------------------------------------------
 
 class _ActionCard extends StatelessWidget {

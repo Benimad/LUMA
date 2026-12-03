@@ -31,7 +31,7 @@ Future<void> exportMyData(BuildContext rowContext, AppState s) async {
             mimeType: 'application/json',
           ),
         ],
-        fileNameOverrides: const ['luma-logs.csv', 'luma-backup.json'],
+        fileNameOverrides: const ['petaly-logs.csv', 'petaly-backup.json'],
         // iPad needs an anchor for the share popover.
         sharePositionOrigin: box == null
             ? null

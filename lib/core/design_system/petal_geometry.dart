@@ -2,7 +2,7 @@ import 'dart:ui';
 
 /// A teardrop petal pointing along +x: sharp tip at [tip], round end at
 /// [end]. [widthRatio] is the half-width as a share of the length.
-/// Shared by the LUMA mark and the petal ring, so both read as one family.
+/// Shared by the Petaly mark and the petal ring, so both read as one family.
 Path petalPath(double tip, double end, {double widthRatio = 0.34}) {
   final l = end - tip;
   final w = l * widthRatio;

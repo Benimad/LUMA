@@ -9,7 +9,7 @@ enum ArticleCategory {
   pregnancy('Pregnancy basics', 'baby', Color(0xFFFCEBDD)),
   mind('Mind & mood', 'lotus', Color(0xFFF1E6F3)),
   nutrition('Nutrition & movement', 'tulip', Color(0xFFFDEBE3)),
-  app('Using LUMA', 'book', Color(0xFFF7F0F2));
+  app('Using Petaly', 'book', Color(0xFFF7F0F2));
 
   const ArticleCategory(this.label, this.emoji, this.tint);
 

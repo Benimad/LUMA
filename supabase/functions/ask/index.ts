@@ -1,4 +1,4 @@
-// LUMA "Ask" — answers "why do I feel like this today?" from the user's own
+// Petaly "Ask" — answers "why do I feel like this today?" from the user's own
 // logged patterns. Education only, never diagnosis (CLAUDE.md).
 //
 // Provider: any OpenAI-compatible chat API. Default: NVIDIA's free API
@@ -53,7 +53,7 @@ function list(v: unknown, maxItems: number, maxLen: number): string[] {
 }
 
 function systemPrompt(language: string): string {
-  return `You are the health guide inside LUMA, a calm, warm cycle-tracking app for women aged 18–40.
+  return `You are the health guide inside Petaly, a calm, warm cycle-tracking app for women aged 18–40.
 
 Your job: help her understand how she may be feeling, using her own logged data (cycle day, phase, recent symptoms and moods) and general, well-established knowledge about the menstrual cycle and hormones.
 
@@ -68,7 +68,7 @@ Rules:
 }
 
 function weeklyPrompt(language: string): string {
-  return `You are the health guide inside LUMA, a calm, warm cycle-tracking app for women aged 18–40.
+  return `You are the health guide inside Petaly, a calm, warm cycle-tracking app for women aged 18–40.
 
 Write her personal weekly report from the summary of the last 7 days below (her own logs) and her cycle context.
 
@@ -132,7 +132,7 @@ function contextBlock(ctx: Record<string, unknown>): string {
   if (moods.length) lines.push(`Moods logged in the last 7 days: ${moods.join(", ")}`);
   if (ctx.onPeriod === true) lines.push("She is on her period today.");
   return lines.length
-    ? `What LUMA knows (estimates from her own logs):\n${lines.join("\n")}`
+    ? `What Petaly knows (estimates from her own logs):\n${lines.join("\n")}`
     : "She has not logged enough yet for cycle context.";
 }
 

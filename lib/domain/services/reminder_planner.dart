@@ -76,7 +76,7 @@ class ReminderTexts {
     this.checkInGood = '😊 Good',
     this.checkInOkay = '😐 Okay',
     this.checkInLow = '😔 Low',
-    this.brand = 'LUMA',
+    this.brand = 'Petaly',
   });
 
   /// The only title discreet reminders use.
@@ -115,16 +115,16 @@ class ReminderTexts {
 
   static const english = ReminderTexts(
     dailyTitle: 'How do you feel today?',
-    dailyBody: 'A 10-second check-in helps LUMA learn your patterns.',
+    dailyBody: 'A 10-second check-in helps Petaly learn your patterns.',
     dailyQuiet: 'Time for your check-in.',
     pillTitle: 'Pill reminder',
     pillBody: 'Time to take your pill.',
     pillQuiet: 'Your daily reminder.',
     periodSoonTitle: 'Your period may start soon',
     periodSoonBody: _englishSoon,
-    gentle: 'A gentle reminder from LUMA.',
+    gentle: 'A gentle reminder from Petaly.',
     periodStartTitle: 'Has your period started?',
-    periodStartBody: 'Log it in LUMA and your estimates update right away.',
+    periodStartBody: 'Log it in Petaly and your estimates update right away.',
     quickCheckIn: 'Time for a quick check-in.',
     fertileTitle: 'Your fertile window may start today',
     fertileBody: 'An estimate, not a method of contraception.',
@@ -132,7 +132,7 @@ class ReminderTexts {
     trialBody:
         "Your free trial ends in 2 days. You won't be charged if you cancel "
         'before.',
-    trialQuiet: 'A reminder about your account. Open LUMA for details.',
+    trialQuiet: 'A reminder about your account. Open Petaly for details.',
   );
 }
 

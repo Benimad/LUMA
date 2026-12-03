@@ -53,7 +53,7 @@ void main() {
       discreet: true,
       now: now,
     )!;
-    expect(plan.title, 'LUMA');
+    expect(plan.title, 'Petaly');
     expect(plan.body.toLowerCase(), isNot(contains('trial')));
     expect(plan.body, isNot(contains('charged')));
   });

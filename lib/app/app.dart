@@ -20,7 +20,7 @@ class CycleApp extends StatelessWidget {
     return ListenableBuilder(
       listenable: state,
       builder: (context, _) => MaterialApp(
-        title: 'LUMA',
+        title: 'Petaly',
         debugShowCheckedModeBanner: false,
         theme: buildAppTheme(),
         scrollBehavior: const LumaScrollBehavior(),

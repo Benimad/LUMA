@@ -9,7 +9,7 @@ import 'package:cycle_app/core/design_system/controls.dart';
 import 'package:cycle_app/core/design_system/core_l10n.dart';
 import 'package:cycle_app/core/design_system/pressable.dart';
 
-/// A one-month date picker in the LUMA style: Monday first, round 40px days,
+/// A one-month date picker in the Petaly style: Monday first, round 40px days,
 /// today ringed, days outside [firstDate]..[lastDate] faded and disabled.
 ///
 /// When [rangeLength] > 1, the days after the selected one are tinted blush,

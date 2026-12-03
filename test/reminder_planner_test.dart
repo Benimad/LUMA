@@ -64,7 +64,7 @@ void main() {
     // Last start 10 days ago, 28-day cycles: likely in 18 days.
     expect(r.id, ReminderIds.periodSoon);
     expect(r.at, DateTime(2026, 12, 17, 8, 30)); // 19th minus 2 days
-    expect(r.title, 'LUMA'); // discreet by default
+    expect(r.title, 'Petaly'); // discreet by default
   });
 
   test('a wide window warns before its first day', () {
@@ -157,7 +157,7 @@ void main() {
       final discreet = _plan(all, engine: _engine(ago: 2), texts: texts);
       expect(discreet, hasLength(5), reason: code);
       for (final r in discreet) {
-        expect(r.title, 'LUMA', reason: '$code $r');
+        expect(r.title, 'Petaly', reason: '$code $r');
         expect(words.hasMatch(r.body), isFalse, reason: '$code $r');
       }
       // The explicit wording does name it, so the check has teeth.

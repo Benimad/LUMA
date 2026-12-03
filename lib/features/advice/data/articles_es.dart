@@ -199,7 +199,7 @@ const List<Article> articlesEs = [
         paragraphs: [
           "Un mes poco habitual dice poco. Varios meses de registros muestran "
               "si tu ciclo varía un poco o cambia mucho. Además, cuando tus "
-              "ciclos varían, las predicciones de LUMA se convierten en "
+              "ciclos varían, las predicciones de Petaly se convierten en "
               "estimaciones con un margen más amplio.",
         ],
       ),
@@ -207,7 +207,7 @@ const List<Article> articlesEs = [
         heading: "Un buen hábito",
         paragraphs: [
           "Registra el inicio de cada regla, aunque se adelante o se retrase. "
-              "Con el tiempo, LUMA puede mostrarte el rango en el que suelen "
+              "Con el tiempo, Petaly puede mostrarte el rango en el que suelen "
               "caer tus ciclos.",
         ],
       ),
@@ -829,7 +829,7 @@ const List<Article> articlesEs = [
       ArticleSection(
         heading: "Estimaciones, no garantías",
         paragraphs: [
-          "LUMA estima tu ventana fértil a partir de las fechas de regla que "
+          "Petaly estima tu ventana fértil a partir de las fechas de regla que "
               "registras. La ovulación puede cambiar de un ciclo a otro, así "
               "que la estimación puede no ser exacta, sobre todo cuando los "
               "ciclos son irregulares. No es un método anticonceptivo.",
@@ -902,7 +902,7 @@ const List<Article> articlesEs = [
               "Algunas afecciones, como el SOP, pueden dar resultados "
               "positivos muchos días. Algunos medicamentos también pueden "
               "afectar a los resultados, así que lee el prospecto. Puedes "
-              "registrar las pruebas en LUMA para verlas junto a tu ciclo.",
+              "registrar las pruebas en Petaly para verlas junto a tu ciclo.",
         ],
       ),
       ArticleSection(

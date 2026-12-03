@@ -1,4 +1,4 @@
-// Notifications centre (DESIGN.md 31): the bell on Today. Everything LUMA
+// Notifications centre (DESIGN.md 31): the bell on Today. Everything Petaly
 // has to say, newest first: its conversations and today's notices (period
 // soon, has it started, fertile window, check-in, pill), then what's coming
 // up, then a link to the reminder settings. Items marked new stay marked

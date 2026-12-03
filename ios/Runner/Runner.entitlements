@@ -8,7 +8,7 @@
 	<array/>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.com.example.cycleApp</string>
+		<string>group.com.petaly.cycle.tracker</string>
 	</array>
 </dict>
 </plist>

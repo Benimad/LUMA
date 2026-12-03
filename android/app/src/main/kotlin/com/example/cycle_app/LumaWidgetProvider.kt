@@ -29,7 +29,7 @@ class LumaWidgetProvider : HomeWidgetProvider() {
         var subtitle = ""
         var next = ""
         var emoji = ""
-        var message = "LUMA"
+        var message = "Petaly"
         widgetData.getString("luma_widget", null)?.let { raw ->
             try {
                 val json = JSONObject(raw)

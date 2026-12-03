@@ -12,7 +12,7 @@ import 'package:cycle_app/features/messages/presentation/thread_screen.dart';
 import 'package:cycle_app/features/settings/presentation/settings_kit.dart';
 import 'package:cycle_app/l10n/l10n.dart';
 
-/// Messages tab (DESIGN.md 23): "Ask LUMA" first, then the daily shortcuts.
+/// Messages tab (DESIGN.md 23): "Ask Petaly" first, then the daily shortcuts.
 class MessagesScreen extends StatelessWidget {
   const MessagesScreen({
     super.key,
@@ -179,7 +179,7 @@ class _AskCard extends StatelessWidget {
   }
 }
 
-/// LUMA's own conversations, newest first, with unread dots.
+/// Petaly's own conversations, newest first, with unread dots.
 class _FromLuma extends StatelessWidget {
   const _FromLuma({required this.state, required this.today});
 

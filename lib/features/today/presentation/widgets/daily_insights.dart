@@ -1,5 +1,5 @@
 // "My daily insights" (DESIGN.md 24): the Flo-style row of story cards,
-// in LUMA's look. First a "Log your symptoms" card, then cards that follow
+// in Petaly's look. First a "Log your symptoms" card, then cards that follow
 // the phase (symptoms to expect, chance of pregnancy), then the guides and
 // patterns shortcuts. Story cards open a full-screen story; a seen story's
 // rose ring fades for the rest of the day.
@@ -43,7 +43,7 @@ class InsightStory {
   /// A short value on the card (the chance level).
   final String? badge;
 
-  /// What "Ask LUMA about it" asks (default: why do I feel like this).
+  /// What "Ask Petaly about it" asks (default: why do I feel like this).
   final String? question;
 }
 
@@ -565,7 +565,7 @@ class _LinkCard extends StatelessWidget {
 }
 
 /// Full-screen story: segment bars, tap the end side for next and the start
-/// side for previous, close disc, "Ask LUMA about it" on the last slide.
+/// side for previous, close disc, "Ask Petaly about it" on the last slide.
 class StoryViewer extends StatefulWidget {
   const StoryViewer({super.key, required this.story, required this.state});
 

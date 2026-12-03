@@ -5,7 +5,7 @@ import 'package:cycle_app/core/config/env.dart';
 
 /// Connects the Supabase client when the build has its settings.
 ///
-/// LUMA is local-first: if this fails (no settings, or the stored session
+/// Petaly is local-first: if this fails (no settings, or the stored session
 /// can't be read) the app still opens and works on the phone. Returns
 /// whether Supabase is ready.
 Future<bool> initSupabase() async {

@@ -1,5 +1,5 @@
 // Weight / basal temperature chart (DESIGN.md 25): Flo's "View chart" from
-// the daily log, in LUMA's look. Last 90 days, period days as rose bands,
+// the daily log, in Petaly's look. Last 90 days, period days as rose bands,
 // a wine line with rose dots, and a short education note.
 
 import 'dart:math' as math;

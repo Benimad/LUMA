@@ -214,7 +214,7 @@ class SettingsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 24),
 
-            // Your LUMA experience: the app mode.
+            // Your Petaly experience: the app mode.
             Padding(
               padding: const EdgeInsetsDirectional.only(start: 4, bottom: 10),
               child: Text(

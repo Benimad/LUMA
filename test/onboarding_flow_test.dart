@@ -84,7 +84,7 @@ void main() {
   testWidgets('welcome matches the reference copy', (tester) async {
     final state = await _start(tester);
     expect(state.onboarded, isFalse);
-    expect(find.text('LUMA'), findsOneWidget);
+    expect(find.text('Petaly'), findsOneWidget);
     expect(find.text('Know your body.\nLove your journey.'), findsOneWidget);
     expect(find.text('Get Started'), findsOneWidget);
   });

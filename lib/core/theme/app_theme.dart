@@ -1,4 +1,4 @@
-// LUMA design tokens and theme. Source of truth: design/DESIGN.md.
+// Petaly design tokens and theme. Source of truth: design/DESIGN.md.
 // If a value is not in this file, do not invent it in a screen. Ask the designer.
 //
 // FONTS (decision): no google_fonts dependency is needed. The styles below

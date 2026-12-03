@@ -46,7 +46,7 @@ void main() {
     final state = await _pumpSettings(tester, 'fr');
     expect(state.localeCode, 'fr');
     expect(find.text('Réglages'), findsOneWidget);
-    expect(find.text('Votre expérience LUMA'), findsOneWidget);
+    expect(find.text('Votre expérience Petaly'), findsOneWidget);
     expect(find.text('Voir le profil'), findsWidgets);
     await tester.scrollUntilVisible(find.text('Rappels'), 200);
     expect(find.text('Tous désactivés'), findsOneWidget);
@@ -159,7 +159,7 @@ void main() {
         ];
         expect(plan, hasLength(6), reason: code);
         for (final r in plan) {
-          expect(r.title, 'LUMA', reason: '$code $r');
+          expect(r.title, 'Petaly', reason: '$code $r');
           expect(
             forbidden[code]!.hasMatch(r.body),
             isFalse,

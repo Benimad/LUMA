@@ -107,7 +107,10 @@ void main() {
       await tester.tapAt(const Offset(330, 450));
       await frames('story next $i');
     }
-    await tapIt(find.text('Why do you feel like this today? Ask LUMA'), 'ask');
+    await tapIt(
+      find.text('Why do you feel like this today? Ask Petaly'),
+      'ask',
+    );
     await back();
 
     // Calendar: tap several days in a row (the red-screen case).
@@ -153,10 +156,10 @@ void main() {
     // Advice and Messages.
     await tab(PhosphorIconsRegular.bookOpenText, 'advice');
     await tab(PhosphorIconsRegular.chatCircleText, 'messages');
-    await tapIt(find.text('Ask LUMA'), 'open ask');
+    await tapIt(find.text('Ask Petaly'), 'open ask');
     await back();
 
-    // A LUMA conversation: bubbles arrive on a timer, every frame checked.
+    // A Petaly conversation: bubbles arrive on a timer, every frame checked.
     await tapIt(find.byType(ThreadRow), 'open thread');
     for (var i = 0; i < 6; i++) {
       await tester.pump(const Duration(milliseconds: 400));

@@ -1,21 +1,21 @@
 {
  "msgFromLuma": {
-  "en": "From LUMA",
-  "fr": "De la part de LUMA",
-  "es": "De LUMA",
-  "de": "Von LUMA",
-  "it": "Da LUMA",
-  "nb": "Fra LUMA",
-  "ar": "من LUMA"
+  "en": "From Petaly",
+  "fr": "De la part de Petaly",
+  "es": "De Petaly",
+  "de": "Von Petaly",
+  "it": "Da Petaly",
+  "nb": "Fra Petaly",
+  "ar": "من Petaly"
  },
  "msgEmpty": {
-  "en": "LUMA will write to you here as your cycle moves on and when you log symptoms.",
-  "fr": "LUMA vous écrira ici au fil de votre cycle et quand vous noterez des symptômes.",
-  "es": "LUMA te escribirá aquí a lo largo de tu ciclo y cuando registres síntomas.",
-  "de": "LUMA schreibt dir hier im Laufe deines Zyklus und wenn du Symptome einträgst.",
-  "it": "LUMA ti scriverà qui durante il ciclo e quando registri dei sintomi.",
-  "nb": "LUMA skriver til deg her gjennom syklusen og når du registrerer symptomer.",
-  "ar": "سيكتب لك LUMA هنا مع تقدّم دورتك وعند تسجيل الأعراض."
+  "en": "Petaly will write to you here as your cycle moves on and when you log symptoms.",
+  "fr": "Petaly vous écrira ici au fil de votre cycle et quand vous noterez des symptômes.",
+  "es": "Petaly te escribirá aquí a lo largo de tu ciclo y cuando registres síntomas.",
+  "de": "Petaly schreibt dir hier im Laufe deines Zyklus und wenn du Symptome einträgst.",
+  "it": "Petaly ti scriverà qui durante il ciclo e quando registri dei sintomi.",
+  "nb": "Petaly skriver til deg her gjennom syklusen og når du registrerer symptomer.",
+  "ar": "سيكتب لك Petaly هنا مع تقدّم دورتك وعند تسجيل الأعراض."
  },
  "msgToday": {
   "en": "Today",
@@ -162,13 +162,13 @@
   "ar": "سؤال سريع وبعض الأفكار التي قد تساعد."
  },
  "msgAskMore": {
-  "en": "Ask LUMA more",
-  "fr": "Poser une question à LUMA",
-  "es": "Preguntar más a LUMA",
-  "de": "LUMA mehr fragen",
-  "it": "Chiedi altro a LUMA",
-  "nb": "Spør LUMA mer",
-  "ar": "اسألي LUMA المزيد"
+  "en": "Ask Petaly more",
+  "fr": "Poser une question à Petaly",
+  "es": "Preguntar más a Petaly",
+  "de": "Petaly mehr fragen",
+  "it": "Chiedi altro a Petaly",
+  "nb": "Spør Petaly mer",
+  "ar": "اسألي Petaly المزيد"
  },
  "msgThanks": {
   "en": "Thanks",
@@ -180,13 +180,13 @@
   "ar": "شكراً"
  },
  "msgTyping": {
-  "en": "LUMA is typing…",
-  "fr": "LUMA écrit…",
-  "es": "LUMA está escribiendo…",
-  "de": "LUMA schreibt…",
-  "it": "LUMA sta scrivendo…",
-  "nb": "LUMA skriver…",
-  "ar": "LUMA تكتب…"
+  "en": "Petaly is typing…",
+  "fr": "Petaly écrit…",
+  "es": "Petaly está escribiendo…",
+  "de": "Petaly schreibt…",
+  "it": "Petaly sta scrivendo…",
+  "nb": "Petaly skriver…",
+  "ar": "Petaly تكتب…"
  },
  "msgTipCramps": {
   "en": "Warmth on your lower belly, gentle stretching or a short walk can ease cramps.",

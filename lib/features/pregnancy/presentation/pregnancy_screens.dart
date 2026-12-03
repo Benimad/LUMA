@@ -1,4 +1,4 @@
-// Pregnancy mode (DESIGN.md 28): Flo's week-by-week logic in LUMA's look.
+// Pregnancy mode (DESIGN.md 28): Flo's week-by-week logic in Petaly's look.
 // Today shows a progress disc (week + day, the baby's size as a fruit, the
 // 40-week ring); a wheel sets the week (or a due date); the week page has
 // the size, "your baby", "your body", a tip, when to call for help, and a

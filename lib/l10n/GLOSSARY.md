@@ -1,4 +1,4 @@
-# LUMA translation glossary and rules
+# Petaly translation glossary and rules
 
 Languages: en (source), fr, es, de, it, nb (Norwegian Bokmål), ar (Arabic, RTL).
 
@@ -31,7 +31,7 @@ Languages: en (source), fr, es, de, it, nb (Norwegian Bokmål), ar (Arabic, RTL)
 - en/es/de/it/nb: informal "you" (tú, du, tu, du). fr: "vous".
   ar: Modern Standard Arabic, addressing a woman (feminine forms:
   اختاري، سجّلي).
-- Keep "LUMA" and "Premium" untranslated. Prices are never translated here.
+- Keep "Petaly" and "Premium" untranslated. Prices are never translated here.
 
 ## Terms
 

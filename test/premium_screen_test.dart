@@ -27,7 +27,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Settings'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('LUMA Premium'));
+      await tester.tap(find.text('Petaly Premium'));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       expect(find.byType(PremiumScreen), findsOneWidget);
@@ -35,7 +35,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(PremiumScreen), findsNothing);
       expect(find.text('Settings'), findsOneWidget);
-      await tester.tap(find.text('LUMA Premium'));
+      await tester.tap(find.text('Petaly Premium'));
       await tester.pumpAndSettle();
       expect(find.byType(PremiumScreen), findsNothing);
       await tester.pageBack();

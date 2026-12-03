@@ -17,7 +17,7 @@ void main() {
 
     // First frame: launch layer only, app not built yet.
     expect(find.byType(SplashBloom), findsOneWidget);
-    expect(find.bySemanticsLabel('LUMA is opening'), findsOneWidget);
+    expect(find.bySemanticsLabel('Petaly is opening'), findsOneWidget);
 
     await tester.pump(); // startup resolves, app mounts underneath
     expect(find.text('ready'), findsOneWidget);
@@ -28,7 +28,7 @@ void main() {
 
     expect(find.byType(SplashBloom), findsNothing);
     expect(find.text('ready'), findsOneWidget);
-    expect(find.text('LUMA'), findsNothing);
+    expect(find.text('Petaly'), findsNothing);
   });
 
   testWidgets('startup error shows plain words and Try again recovers', (
@@ -51,7 +51,7 @@ void main() {
     await tester.pump(SplashBloom.duration);
     await tester.pumpAndSettle();
 
-    expect(find.text("Couldn't open LUMA"), findsOneWidget);
+    expect(find.text("Couldn't open Petaly"), findsOneWidget);
     expect(
       find.textContaining('Your entries are still saved on this phone'),
       findsOneWidget,
@@ -63,7 +63,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(calls, 2);
-    expect(find.text("Couldn't open LUMA"), findsNothing);
+    expect(find.text("Couldn't open Petaly"), findsNothing);
     expect(find.text('recovered'), findsOneWidget);
   });
 

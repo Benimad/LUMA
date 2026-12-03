@@ -505,7 +505,7 @@ void main() {
     ) async {
       final state = await openSettings(tester);
       expect(find.text('View profile'), findsWidgets);
-      expect(find.text('Your LUMA experience'), findsOneWidget);
+      expect(find.text('Your Petaly experience'), findsOneWidget);
       expect(find.text('Track my cycle'), findsOneWidget);
       expect(find.text('Follow my pregnancy'), findsOneWidget);
       await tester.scrollUntilVisible(find.text('Reminders'), 200);
@@ -514,7 +514,7 @@ void main() {
       await scrollToEnd(tester);
       expect(find.text('Your data is protected'), findsOneWidget);
       expect(
-        find.text('LUMA 1.0.0 · Your entries are stored on this device.'),
+        find.text('Petaly 1.0.0 · Your entries are stored on this device.'),
         findsOneWidget,
       );
       expect(state.onboarded, isTrue);

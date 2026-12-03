@@ -208,7 +208,7 @@ const List<Article> articlesDe = [
           "Ein ungewöhnlicher Monat sagt wenig aus. Mehrere Monate an "
               "Einträgen zeigen, ob sich dein Zyklus nur leicht verschiebt "
               "oder stark verändert. Wenn deine Zyklen schwanken, werden die "
-              "Vorhersagen von LUMA außerdem zu Schätzungen mit einer "
+              "Vorhersagen von Petaly außerdem zu Schätzungen mit einer "
               "größeren Spanne.",
         ],
       ),
@@ -216,7 +216,7 @@ const List<Article> articlesDe = [
         heading: "Eine gute Gewohnheit",
         paragraphs: [
           "Trag jeden Periodenbeginn ein, auch wenn er früh oder spät kommt. "
-              "Mit der Zeit kann LUMA dir zeigen, in welcher Spanne deine "
+              "Mit der Zeit kann Petaly dir zeigen, in welcher Spanne deine "
               "Zyklen meist liegen.",
         ],
       ),
@@ -854,7 +854,7 @@ const List<Article> articlesDe = [
       ArticleSection(
         heading: "Schätzungen, keine Garantien",
         paragraphs: [
-          "LUMA schätzt dein fruchtbares Fenster anhand der Periodendaten, die "
+          "Petaly schätzt dein fruchtbares Fenster anhand der Periodendaten, die "
               "du einträgst. Der Eisprung kann sich von Zyklus zu Zyklus "
               "verschieben, deshalb kann die Schätzung danebenliegen, "
               "besonders bei unregelmäßigen Zyklen. Sie ist keine "
@@ -930,7 +930,7 @@ const List<Article> articlesDe = [
               "wurde. Manche Erkrankungen wie PCOS können an vielen Tagen "
               "positive Ergebnisse liefern. Auch manche Medikamente können "
               "die Ergebnisse beeinflussen, also lies die Packungsbeilage. "
-              "Du kannst Tests in LUMA eintragen, um sie neben deinem Zyklus "
+              "Du kannst Tests in Petaly eintragen, um sie neben deinem Zyklus "
               "zu sehen.",
         ],
       ),

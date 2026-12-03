@@ -41,7 +41,7 @@ void main() {
     final json = jsonDecode(
       buildFullJson(s, now: DateTime.utc(2026, 12, 1)),
     ) as Map<String, dynamic>;
-    expect(json['app'], 'LUMA');
+    expect(json['app'], 'Petaly');
     expect(json['profile']['customPills'], ['Iron']);
     expect(json['logs']['2026-11-03']['pills'], ['Iron']);
     final back = DayLog.fromJson(

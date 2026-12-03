@@ -6,7 +6,7 @@ import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/l10n/l10n.dart';
 
 /// The launch animation (design/DESIGN.md 8.0): the wash fades in, the
-/// LUMA mark turns into place while its petals open one by one, the lavender
+/// Petaly mark turns into place while its petals open one by one, the lavender
 /// petal lifts, then the wordmark and tagline rise in.
 ///
 /// Calls [onCompleted] once, when the last frame is on screen. With reduce
@@ -104,7 +104,7 @@ class _SplashBloomState extends State<SplashBloom>
                         child: Transform.translate(
                           offset: Offset(0, 14 * (1 - word)),
                           child: Text(
-                            'LUMA',
+                            'Petaly',
                             style: AppText.headline.copyWith(
                               fontSize: 32,
                               height: 1,

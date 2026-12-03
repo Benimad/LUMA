@@ -15,7 +15,7 @@ class LumaEmoji extends StatelessWidget {
   final String name;
   final double size;
 
-  /// Recolours the art into the LUMA rose/wine range while keeping its 3D
+  /// Recolours the art into the Petaly rose/wine range while keeping its 3D
   /// shading (for blue or yellow objects such as the bell or calendar).
   final bool pink;
 
@@ -125,7 +125,7 @@ class _Check extends StatelessWidget {
 
 const _tileRadius = BorderRadius.all(Radius.circular(18));
 
-/// A full-width answer (Flo pattern, LUMA style): a soft blush-grey tile
+/// A full-width answer (Flo pattern, Petaly style): a soft blush-grey tile
 /// with an optional 3D [emoji] or [icon]. Single choice: when selected the
 /// tile turns berry with white text, and an optional [detail] slides open
 /// under the label. Multi choice: the tile tints and a check appears.

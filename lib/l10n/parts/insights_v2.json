@@ -189,13 +189,13 @@
   "ar": "لديكِ أسئلة عن دورتك؟"
  },
  "ins2AskBody": {
-  "en": "LUMA explains your own patterns in plain words.",
-  "fr": "LUMA explique vos propres données avec des mots simples.",
-  "es": "LUMA explica tus propios datos con palabras sencillas.",
-  "de": "LUMA erklärt deine eigenen Muster in einfachen Worten.",
-  "it": "LUMA spiega i tuoi dati con parole semplici.",
-  "nb": "LUMA forklarer dine egne mønstre med enkle ord.",
-  "ar": "يشرح LUMA أنماطك بكلمات بسيطة."
+  "en": "Petaly explains your own patterns in plain words.",
+  "fr": "Petaly explique vos propres données avec des mots simples.",
+  "es": "Petaly explica tus propios datos con palabras sencillas.",
+  "de": "Petaly erklärt deine eigenen Muster in einfachen Worten.",
+  "it": "Petaly spiega i tuoi dati con parole semplici.",
+  "nb": "Petaly forklarer dine egne mønstre med enkle ord.",
+  "ar": "يشرح Petaly أنماطك بكلمات بسيطة."
  },
  "repPreview": {
   "en": "Report preview",
@@ -306,13 +306,13 @@
   "ar": "لا شيء مسجّل بعد."
  },
  "repDisclaimer": {
-  "en": "Made with LUMA from the user’s own logs. Predictions are estimates. This report is not a diagnosis.",
-  "fr": "Réalisé avec LUMA à partir des données de l’utilisatrice. Les prévisions sont des estimations. Ce rapport n’est pas un diagnostic.",
-  "es": "Hecho con LUMA a partir de los registros de la usuaria. Las predicciones son estimaciones. Este informe no es un diagnóstico.",
-  "de": "Mit LUMA aus den eigenen Einträgen der Nutzerin erstellt. Vorhersagen sind Schätzungen. Dieser Bericht ist keine Diagnose.",
-  "it": "Creato con LUMA dai dati registrati dall’utente. Le previsioni sono stime. Questo report non è una diagnosi.",
-  "nb": "Laget med LUMA fra brukerens egne registreringer. Prognoser er anslag. Denne rapporten er ikke en diagnose.",
-  "ar": "أُعدّ بواسطة LUMA من تسجيلات المستخدمة نفسها. التوقعات تقديرية. هذا التقرير ليس تشخيصاً."
+  "en": "Made with Petaly from the user’s own logs. Predictions are estimates. This report is not a diagnosis.",
+  "fr": "Réalisé avec Petaly à partir des données de l’utilisatrice. Les prévisions sont des estimations. Ce rapport n’est pas un diagnostic.",
+  "es": "Hecho con Petaly a partir de los registros de la usuaria. Las predicciones son estimaciones. Este informe no es un diagnóstico.",
+  "de": "Mit Petaly aus den eigenen Einträgen der Nutzerin erstellt. Vorhersagen sind Schätzungen. Dieser Bericht ist keine Diagnose.",
+  "it": "Creato con Petaly dai dati registrati dall’utente. Le previsioni sono stime. Questo report non è una diagnosi.",
+  "nb": "Laget med Petaly fra brukerens egne registreringer. Prognoser er anslag. Denne rapporten er ikke en diagnose.",
+  "ar": "أُعدّ بواسطة Petaly من تسجيلات المستخدمة نفسها. التوقعات تقديرية. هذا التقرير ليس تشخيصاً."
  },
  "repNoData": {
   "en": "Log at least one period to create a report.",

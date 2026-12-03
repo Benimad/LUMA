@@ -129,7 +129,7 @@ abstract class AppLocalizations {
   /// No description provided for @accHeroBody.
   ///
   /// In en, this message translates to:
-  /// **'LUMA works without an account, and your data stays on this phone. Sign in to keep a private backup and get everything back on a new phone.'**
+  /// **'Petaly works without an account, and your data stays on this phone. Sign in to keep a private backup and get everything back on a new phone.'**
   String get accHeroBody;
 
   /// No description provided for @accPrivacy.
@@ -579,13 +579,13 @@ abstract class AppLocalizations {
   /// No description provided for @advCatApp.
   ///
   /// In en, this message translates to:
-  /// **'Using LUMA'**
+  /// **'Using Petaly'**
   String get advCatApp;
 
   /// No description provided for @askTitle.
   ///
   /// In en, this message translates to:
-  /// **'Ask LUMA'**
+  /// **'Ask Petaly'**
   String get askTitle;
 
   /// No description provided for @askIntro.
@@ -639,7 +639,7 @@ abstract class AppLocalizations {
   /// No description provided for @askThinking.
   ///
   /// In en, this message translates to:
-  /// **'LUMA is thinking…'**
+  /// **'Petaly is thinking…'**
   String get askThinking;
 
   /// No description provided for @askConsentTitle.
@@ -651,7 +651,7 @@ abstract class AppLocalizations {
   /// No description provided for @askConsentBody.
   ///
   /// In en, this message translates to:
-  /// **'To answer, LUMA sends your question and a short summary of your recent logs (cycle day, phase, symptoms and moods, never your name or notes) to an AI service run by NVIDIA. Nothing is stored. Answers are education only, not medical advice.'**
+  /// **'To answer, Petaly sends your question and a short summary of your recent logs (cycle day, phase, symptoms and moods, never your name or notes) to an AI service run by NVIDIA. Nothing is stored. Answers are education only, not medical advice.'**
   String get askConsentBody;
 
   /// No description provided for @askConsentAgree.
@@ -717,7 +717,7 @@ abstract class AppLocalizations {
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
-  /// **'LUMA'**
+  /// **'Petaly'**
   String get appName;
 
   /// No description provided for @commonContinue.
@@ -1245,7 +1245,7 @@ abstract class AppLocalizations {
   /// No description provided for @hlIntro.
   ///
   /// In en, this message translates to:
-  /// **'Connect to see your sleep and steps next to your cycle, and to add your weight to your log automatically. LUMA only reads this data, and it stays on your phone.'**
+  /// **'Connect to see your sleep and steps next to your cycle, and to add your weight to your log automatically. Petaly only reads this data, and it stays on your phone.'**
   String get hlIntro;
 
   /// No description provided for @hlConnect.
@@ -1443,7 +1443,7 @@ abstract class AppLocalizations {
   /// No description provided for @ins2AskBody.
   ///
   /// In en, this message translates to:
-  /// **'LUMA explains your own patterns in plain words.'**
+  /// **'Petaly explains your own patterns in plain words.'**
   String get ins2AskBody;
 
   /// No description provided for @repPreview.
@@ -1521,7 +1521,7 @@ abstract class AppLocalizations {
   /// No description provided for @repDisclaimer.
   ///
   /// In en, this message translates to:
-  /// **'Made with LUMA from the user’s own logs. Predictions are estimates. This report is not a diagnosis.'**
+  /// **'Made with Petaly from the user’s own logs. Predictions are estimates. This report is not a diagnosis.'**
   String get repDisclaimer;
 
   /// No description provided for @repNoData.
@@ -2157,7 +2157,7 @@ abstract class AppLocalizations {
   /// No description provided for @patAsk.
   ///
   /// In en, this message translates to:
-  /// **'Ask LUMA about this'**
+  /// **'Ask Petaly about this'**
   String get patAsk;
 
   /// No description provided for @patEmptyTitle.
@@ -2181,7 +2181,7 @@ abstract class AppLocalizations {
   /// No description provided for @patEmpty3.
   ///
   /// In en, this message translates to:
-  /// **'Understand them with LUMA'**
+  /// **'Understand them with Petaly'**
   String get patEmpty3;
 
   /// No description provided for @patPeriod.
@@ -2229,13 +2229,13 @@ abstract class AppLocalizations {
   /// No description provided for @msgFromLuma.
   ///
   /// In en, this message translates to:
-  /// **'From LUMA'**
+  /// **'From Petaly'**
   String get msgFromLuma;
 
   /// No description provided for @msgEmpty.
   ///
   /// In en, this message translates to:
-  /// **'LUMA will write to you here as your cycle moves on and when you log symptoms.'**
+  /// **'Petaly will write to you here as your cycle moves on and when you log symptoms.'**
   String get msgEmpty;
 
   /// No description provided for @msgToday.
@@ -2337,7 +2337,7 @@ abstract class AppLocalizations {
   /// No description provided for @msgAskMore.
   ///
   /// In en, this message translates to:
-  /// **'Ask LUMA more'**
+  /// **'Ask Petaly more'**
   String get msgAskMore;
 
   /// No description provided for @msgThanks.
@@ -2349,7 +2349,7 @@ abstract class AppLocalizations {
   /// No description provided for @msgTyping.
   ///
   /// In en, this message translates to:
-  /// **'LUMA is typing…'**
+  /// **'Petaly is typing…'**
   String get msgTyping;
 
   /// No description provided for @msgTipCramps.
@@ -2547,7 +2547,7 @@ abstract class AppLocalizations {
   /// No description provided for @onbPrivacySubtitle.
   ///
   /// In en, this message translates to:
-  /// **'LUMA is private by design.'**
+  /// **'Petaly is private by design.'**
   String get onbPrivacySubtitle;
 
   /// No description provided for @onbPrivacyFactPhone.
@@ -2571,7 +2571,7 @@ abstract class AppLocalizations {
   /// No description provided for @onbPrivacyData.
   ///
   /// In en, this message translates to:
-  /// **'I agree that LUMA processes my health data (periods, symptoms and notes) to run the app for me.'**
+  /// **'I agree that Petaly processes my health data (periods, symptoms and notes) to run the app for me.'**
   String get onbPrivacyData;
 
   /// No description provided for @onbPrivacyEstimates.
@@ -2721,7 +2721,7 @@ abstract class AppLocalizations {
   /// No description provided for @onbFeelingWorriedDetail.
   ///
   /// In en, this message translates to:
-  /// **'You are not alone. Stress is common when trying. LUMA keeps the focus on calm, clear information.'**
+  /// **'You are not alone. Stress is common when trying. Petaly keeps the focus on calm, clear information.'**
   String get onbFeelingWorriedDetail;
 
   /// No description provided for @onbFeelingMixed.
@@ -2991,7 +2991,7 @@ abstract class AppLocalizations {
   /// No description provided for @onbAllSetBody.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to LUMA.\nLet’s take care of your health\ntogether.'**
+  /// **'Welcome to Petaly.\nLet’s take care of your health\ntogether.'**
   String get onbAllSetBody;
 
   /// No description provided for @onbStepOf.
@@ -3027,7 +3027,7 @@ abstract class AppLocalizations {
   /// No description provided for @onbSplashOpening.
   ///
   /// In en, this message translates to:
-  /// **'LUMA is opening'**
+  /// **'Petaly is opening'**
   String get onbSplashOpening;
 
   /// No description provided for @onbSplashTagline.
@@ -3039,7 +3039,7 @@ abstract class AppLocalizations {
   /// No description provided for @onbSplashErrorTitle.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t open LUMA'**
+  /// **'Couldn\'t open Petaly'**
   String get onbSplashErrorTitle;
 
   /// No description provided for @onbSplashErrorBody.
@@ -3957,7 +3957,7 @@ abstract class AppLocalizations {
   /// No description provided for @rcSymptomB.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{Logged once. Ask LUMA what may help next time.} other{Logged {count} times. Ask LUMA what may help next time.}}'**
+  /// **'{count, plural, =1{Logged once. Ask Petaly what may help next time.} other{Logged {count} times. Ask Petaly what may help next time.}}'**
   String rcSymptomB(int count);
 
   /// No description provided for @rcMoodT.
@@ -4149,7 +4149,7 @@ abstract class AppLocalizations {
   /// No description provided for @setExportSubject.
   ///
   /// In en, this message translates to:
-  /// **'My LUMA data'**
+  /// **'My Petaly data'**
   String get setExportSubject;
 
   /// No description provided for @setExportFailed.
@@ -4185,7 +4185,7 @@ abstract class AppLocalizations {
   /// No description provided for @setFooter.
   ///
   /// In en, this message translates to:
-  /// **'LUMA {version} · Your entries are stored on this device.'**
+  /// **'Petaly {version} · Your entries are stored on this device.'**
   String setFooter(String version);
 
   /// No description provided for @remTitle.
@@ -4203,7 +4203,7 @@ abstract class AppLocalizations {
   /// No description provided for @remBlocked.
   ///
   /// In en, this message translates to:
-  /// **'Notifications are off for LUMA. Turn them on in your phone’s Settings → LUMA → Notifications, then try again.'**
+  /// **'Notifications are off for Petaly. Turn them on in your phone’s Settings → Petaly → Notifications, then try again.'**
   String get remBlocked;
 
   /// No description provided for @remSectionCycle.
@@ -4371,7 +4371,7 @@ abstract class AppLocalizations {
   /// No description provided for @notifDailyBody.
   ///
   /// In en, this message translates to:
-  /// **'A 10-second check-in helps LUMA learn your patterns.'**
+  /// **'A 10-second check-in helps Petaly learn your patterns.'**
   String get notifDailyBody;
 
   /// No description provided for @notifDailyQuiet.
@@ -4413,7 +4413,7 @@ abstract class AppLocalizations {
   /// No description provided for @notifGentle.
   ///
   /// In en, this message translates to:
-  /// **'A gentle reminder from LUMA.'**
+  /// **'A gentle reminder from Petaly.'**
   String get notifGentle;
 
   /// No description provided for @notifPeriodStartTitle.
@@ -4425,7 +4425,7 @@ abstract class AppLocalizations {
   /// No description provided for @notifPeriodStartBody.
   ///
   /// In en, this message translates to:
-  /// **'Log it in LUMA and your estimates update right away.'**
+  /// **'Log it in Petaly and your estimates update right away.'**
   String get notifPeriodStartBody;
 
   /// No description provided for @notifQuickCheckIn.
@@ -4461,13 +4461,13 @@ abstract class AppLocalizations {
   /// No description provided for @notifTrialQuiet.
   ///
   /// In en, this message translates to:
-  /// **'A reminder about your account. Open LUMA for details.'**
+  /// **'A reminder about your account. Open Petaly for details.'**
   String get notifTrialQuiet;
 
   /// No description provided for @premTitle.
   ///
   /// In en, this message translates to:
-  /// **'LUMA Premium'**
+  /// **'Petaly Premium'**
   String get premTitle;
 
   /// No description provided for @premClose.
@@ -4485,7 +4485,7 @@ abstract class AppLocalizations {
   /// No description provided for @premHeadline.
   ///
   /// In en, this message translates to:
-  /// **'A little more insight,\nwith LUMA Premium'**
+  /// **'A little more insight,\nwith Petaly Premium'**
   String get premHeadline;
 
   /// No description provided for @premFree.
@@ -4851,7 +4851,7 @@ abstract class AppLocalizations {
   /// No description provided for @svExperienceTitle.
   ///
   /// In en, this message translates to:
-  /// **'Your LUMA experience'**
+  /// **'Your Petaly experience'**
   String get svExperienceTitle;
 
   /// No description provided for @svModeChanged.
@@ -4923,7 +4923,7 @@ abstract class AppLocalizations {
   /// No description provided for @svAbout.
   ///
   /// In en, this message translates to:
-  /// **'About LUMA'**
+  /// **'About Petaly'**
   String get svAbout;
 
   /// No description provided for @svAboutHint.
@@ -5037,7 +5037,7 @@ abstract class AppLocalizations {
   /// No description provided for @svAboutBody.
   ///
   /// In en, this message translates to:
-  /// **'LUMA helps you understand your cycle. It gives estimates and education, not medical advice or a diagnosis, and it is not a method of contraception. If something worries you, talk to a doctor or nurse.'**
+  /// **'Petaly helps you understand your cycle. It gives estimates and education, not medical advice or a diagnosis, and it is not a method of contraception. If something worries you, talk to a doctor or nurse.'**
   String get svAboutBody;
 
   /// No description provided for @svLicenses.
@@ -5415,13 +5415,13 @@ abstract class AppLocalizations {
   /// No description provided for @todayHowLumaEstimates.
   ///
   /// In en, this message translates to:
-  /// **'How LUMA estimates'**
+  /// **'How Petaly estimates'**
   String get todayHowLumaEstimates;
 
   /// No description provided for @todayWhyLearning.
   ///
   /// In en, this message translates to:
-  /// **'{days, plural, =1{Based on your cycle length setting (1 day). Log your next period and LUMA starts learning your rhythm.} other{Based on your cycle length setting ({days} days). Log your next period and LUMA starts learning your rhythm.}}'**
+  /// **'{days, plural, =1{Based on your cycle length setting (1 day). Log your next period and Petaly starts learning your rhythm.} other{Based on your cycle length setting ({days} days). Log your next period and Petaly starts learning your rhythm.}}'**
   String todayWhyLearning(int days);
 
   /// No description provided for @todaySpanRange.
@@ -6237,7 +6237,7 @@ abstract class AppLocalizations {
   /// No description provided for @tdAskDefault.
   ///
   /// In en, this message translates to:
-  /// **'Why do you feel like this today? Ask LUMA'**
+  /// **'Why do you feel like this today? Ask Petaly'**
   String get tdAskDefault;
 
   /// No description provided for @tdAskPeriodQ.
@@ -6309,7 +6309,7 @@ abstract class AppLocalizations {
   /// No description provided for @tdStEstimateB.
   ///
   /// In en, this message translates to:
-  /// **'These days are estimated from your own logs and can be wrong. LUMA is not a form of contraception.'**
+  /// **'These days are estimated from your own logs and can be wrong. Petaly is not a form of contraception.'**
   String get tdStEstimateB;
 
   /// No description provided for @tdStMen1T.
@@ -6489,7 +6489,7 @@ abstract class AppLocalizations {
   /// No description provided for @tdStoryAsk.
   ///
   /// In en, this message translates to:
-  /// **'Ask LUMA about it'**
+  /// **'Ask Petaly about it'**
   String get tdStoryAsk;
 
   /// No description provided for @tdMyCycles.
@@ -6543,7 +6543,7 @@ abstract class AppLocalizations {
   /// No description provided for @tdAskSymptom.
   ///
   /// In en, this message translates to:
-  /// **'{symptom} today? Ask LUMA why'**
+  /// **'{symptom} today? Ask Petaly why'**
   String tdAskSymptom(String symptom);
 
   /// No description provided for @tdAskSymptomQ.
@@ -6555,7 +6555,7 @@ abstract class AppLocalizations {
   /// No description provided for @tdAskPeriod.
   ///
   /// In en, this message translates to:
-  /// **'Day {day} of your period? Ask LUMA what helps'**
+  /// **'Day {day} of your period? Ask Petaly what helps'**
   String tdAskPeriod(int day);
 
   /// No description provided for @tdStoryOf.
@@ -6609,7 +6609,7 @@ abstract class AppLocalizations {
   /// No description provided for @ttcPositiveBody.
   ///
   /// In en, this message translates to:
-  /// **'Congratulations! Even a faint line usually means pregnant. Book an appointment to confirm, and let LUMA follow your pregnancy.'**
+  /// **'Congratulations! Even a faint line usually means pregnant. Book an appointment to confirm, and let Petaly follow your pregnancy.'**
   String get ttcPositiveBody;
 
   /// No description provided for @ttcSwitch.
@@ -6717,7 +6717,7 @@ abstract class AppLocalizations {
   /// No description provided for @wrLockedBody.
   ///
   /// In en, this message translates to:
-  /// **'Every week, LUMA reads your logs and writes a short, personal summary: what changed, what stood out, and one tip for the week ahead.'**
+  /// **'Every week, Petaly reads your logs and writes a short, personal summary: what changed, what stood out, and one tip for the week ahead.'**
   String get wrLockedBody;
 
   /// No description provided for @wrCreate.
@@ -6729,7 +6729,7 @@ abstract class AppLocalizations {
   /// No description provided for @wrWriting.
   ///
   /// In en, this message translates to:
-  /// **'LUMA is writing your report…'**
+  /// **'Petaly is writing your report…'**
   String get wrWriting;
 
   /// No description provided for @wrNotEnough.
@@ -6759,13 +6759,13 @@ abstract class AppLocalizations {
   /// No description provided for @wgEmpty.
   ///
   /// In en, this message translates to:
-  /// **'Open LUMA to log your period'**
+  /// **'Open Petaly to log your period'**
   String get wgEmpty;
 
   /// No description provided for @wgUpdate.
   ///
   /// In en, this message translates to:
-  /// **'Open LUMA to update'**
+  /// **'Open Petaly to update'**
   String get wgUpdate;
 
   /// No description provided for @wgPeriodToday.

@@ -1,4 +1,4 @@
-// The Today entry to "Ask LUMA" (DESIGN.md 24): a speech bubble that
+// The Today entry to "Ask Petaly" (DESIGN.md 24): a speech bubble that
 // reacts to the day (a logged symptom, the period day, or the default
 // "why do I feel like this today?") and opens the chat with that question.
 

@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
-/// The lit rim of LUMA's glass (DESIGN.md 14). Adapted from the team's nodo
+/// The lit rim of Petaly's glass (DESIGN.md 14). Adapted from the team's nodo
 /// app (`GlassEdgePainter`): a thin white stroke whose opacity follows the
 /// light around the shape — bright at the top-left and bottom-right, almost
 /// nothing at the other two corners — so a flat shape reads as a pane of
@@ -27,7 +27,7 @@ class GlassRimPainter extends CustomPainter {
   /// right (SweepGradient convention), with the right repeated last.
   final List<double> alphas;
 
-  /// nodo's dark-theme light, lifted for LUMA's blush backdrop where a faint
+  /// nodo's dark-theme light, lifted for Petaly's blush backdrop where a faint
   /// white rim would vanish.
   static const lightTheme = [
     0.55, 0.80, 0.55, 0.10, 0.60, 0.95, 0.60, 0.10, 0.55, //

@@ -27,13 +27,13 @@
   "ar": "حافظي على بياناتك"
  },
  "accHeroBody": {
-  "en": "LUMA works without an account, and your data stays on this phone. Sign in to keep a private backup and get everything back on a new phone.",
-  "fr": "LUMA fonctionne sans compte et vos données restent sur ce téléphone. Connectez-vous pour garder une sauvegarde privée et tout retrouver sur un nouveau téléphone.",
-  "es": "LUMA funciona sin cuenta y tus datos se quedan en este teléfono. Inicia sesión para guardar una copia privada y recuperarlo todo en un teléfono nuevo.",
-  "de": "LUMA funktioniert ohne Konto, und deine Daten bleiben auf diesem Handy. Melde dich an, um ein privates Backup zu behalten und alles auf einem neuen Handy zurückzubekommen.",
-  "it": "LUMA funziona senza account e i tuoi dati restano su questo telefono. Accedi per tenere un backup privato e ritrovare tutto su un nuovo telefono.",
-  "nb": "LUMA fungerer uten konto, og dataene blir på denne telefonen. Logg inn for å ha en privat sikkerhetskopi og få alt tilbake på en ny telefon.",
-  "ar": "يعمل LUMA دون حساب، وتبقى بياناتك على هذا الهاتف. سجّلي الدخول للاحتفاظ بنسخة خاصة واستعادة كل شيء على هاتف جديد."
+  "en": "Petaly works without an account, and your data stays on this phone. Sign in to keep a private backup and get everything back on a new phone.",
+  "fr": "Petaly fonctionne sans compte et vos données restent sur ce téléphone. Connectez-vous pour garder une sauvegarde privée et tout retrouver sur un nouveau téléphone.",
+  "es": "Petaly funciona sin cuenta y tus datos se quedan en este teléfono. Inicia sesión para guardar una copia privada y recuperarlo todo en un teléfono nuevo.",
+  "de": "Petaly funktioniert ohne Konto, und deine Daten bleiben auf diesem Handy. Melde dich an, um ein privates Backup zu behalten und alles auf einem neuen Handy zurückzubekommen.",
+  "it": "Petaly funziona senza account e i tuoi dati restano su questo telefono. Accedi per tenere un backup privato e ritrovare tutto su un nuovo telefono.",
+  "nb": "Petaly fungerer uten konto, og dataene blir på denne telefonen. Logg inn for å ha en privat sikkerhetskopi og få alt tilbake på en ny telefon.",
+  "ar": "يعمل Petaly دون حساب، وتبقى بياناتك على هذا الهاتف. سجّلي الدخول للاحتفاظ بنسخة خاصة واستعادة كل شيء على هاتف جديد."
  },
  "accPrivacy": {
   "en": "Only your account can read your backup, and you can delete it anytime.",

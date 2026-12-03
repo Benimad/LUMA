@@ -81,7 +81,7 @@ void main() {
     await tester.tap(find.byIcon(PhosphorIconsRegular.chatCircleText));
     await tester.pumpAndSettle();
 
-    expect(find.text('From LUMA'.toUpperCase()), findsOneWidget);
+    expect(find.text('From Petaly'.toUpperCase()), findsOneWidget);
     final row = find.text('Cramps: a quick check-in');
     await tester.scrollUntilVisible(
       row,
@@ -109,7 +109,7 @@ void main() {
     await tester.tap(find.text('Very strong'));
     await beats();
     expect(find.textContaining('please contact a doctor'), findsOneWidget);
-    expect(find.text('Ask LUMA more'), findsOneWidget);
+    expect(find.text('Ask Petaly more'), findsOneWidget);
 
     await tester.tap(find.text('Thanks'));
     await tester.pumpAndSettle();

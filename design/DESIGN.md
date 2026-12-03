@@ -1,3 +1,5 @@
+> **Naming (2026-12-03):** the app is now called **Petaly** (bundle id `com.petaly.cycle.tracker`). "LUMA" in this document is the former working name; code identifiers keep the `Luma` prefix.
+
 # LUMA: design system
 
 Source of truth for every screen. Tokens live in `lib/theme/app_theme.dart`. If a value is not in that file, don't make one up. Ask the designer first.

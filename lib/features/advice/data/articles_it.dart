@@ -140,13 +140,13 @@ const List<Article> articlesIt = [
       ArticleSection(
         heading: "Cosa può mostrare il tracciamento",
         paragraphs: [
-          "Un solo mese insolito dice poco. Diversi mesi di registrazioni mostrano se il tuo ciclo si sposta di poco o cambia molto. Quando i tuoi cicli variano, anche le previsioni di LUMA diventano stime con un intervallo più ampio.",
+          "Un solo mese insolito dice poco. Diversi mesi di registrazioni mostrano se il tuo ciclo si sposta di poco o cambia molto. Quando i tuoi cicli variano, anche le previsioni di Petaly diventano stime con un intervallo più ampio.",
         ],
       ),
       ArticleSection(
         heading: "Una buona abitudine",
         paragraphs: [
-          "Registra ogni inizio delle mestruazioni, anche quando è in anticipo o in ritardo. Col tempo LUMA può mostrarti l'intervallo in cui di solito cadono i tuoi cicli.",
+          "Registra ogni inizio delle mestruazioni, anche quando è in anticipo o in ritardo. Col tempo Petaly può mostrarti l'intervallo in cui di solito cadono i tuoi cicli.",
         ],
       ),
     ],
@@ -591,7 +591,7 @@ const List<Article> articlesIt = [
       ArticleSection(
         heading: "Stime, non garanzie",
         paragraphs: [
-          "LUMA stima la tua finestra fertile a partire dalle date delle mestruazioni che registri. L'ovulazione può spostarsi da un ciclo all'altro, quindi la stima può non essere precisa, soprattutto quando i cicli sono irregolari. Non è un metodo contraccettivo.",
+          "Petaly stima la tua finestra fertile a partire dalle date delle mestruazioni che registri. L'ovulazione può spostarsi da un ciclo all'altro, quindi la stima può non essere precisa, soprattutto quando i cicli sono irregolari. Non è un metodo contraccettivo.",
         ],
       ),
       ArticleSection(
@@ -641,7 +641,7 @@ const List<Article> articlesIt = [
       ArticleSection(
         heading: "Limiti da conoscere",
         paragraphs: [
-          "Un test positivo non dimostra che un ovulo sia stato rilasciato. Alcune condizioni, come la PCOS, possono dare risultati positivi per molti giorni. Anche alcuni farmaci possono influire sui risultati, quindi leggi il foglietto illustrativo. Puoi registrare i test in LUMA per vederli accanto al tuo ciclo.",
+          "Un test positivo non dimostra che un ovulo sia stato rilasciato. Alcune condizioni, come la PCOS, possono dare risultati positivi per molti giorni. Anche alcuni farmaci possono influire sui risultati, quindi leggi il foglietto illustrativo. Puoi registrare i test in Petaly per vederli accanto al tuo ciclo.",
         ],
       ),
       ArticleSection(

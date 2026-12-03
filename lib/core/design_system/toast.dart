@@ -1,4 +1,4 @@
-// LUMA toast (DESIGN.md 27): the app's one way to confirm or warn, instead
+// Petaly toast (DESIGN.md 27): the app's one way to confirm or warn, instead
 // of Material snackbars. A frosted pill drops in under the status bar,
 // above sheets, with a coloured icon (success / info / error); it leaves
 // after a few seconds, on tap, or when swiped up. One at a time.

@@ -43,7 +43,7 @@ class WelcomeScreen extends StatelessWidget {
           child: Semantics(
             header: true,
             child: Text(
-              'LUMA',
+              'Petaly',
               style: AppText.display.copyWith(
                 fontSize: 52,
                 height: 1.05,

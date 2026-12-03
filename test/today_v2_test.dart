@@ -44,13 +44,13 @@ void main() {
           }),
         });
         final p = askPromptFor(l, s, today: today, periodDay: 3);
-        expect(p.text, 'Cramps today? Ask LUMA why');
+        expect(p.text, 'Cramps today? Ask Petaly why');
         expect(p.question, contains('Cramps'));
 
         final s2 = await load({'onboarded': true});
         expect(
           askPromptFor(l, s2, today: today, periodDay: 3).text,
-          'Day 3 of your period? Ask LUMA what helps',
+          'Day 3 of your period? Ask Petaly what helps',
         );
         expect(
           askPromptFor(l, s2, today: today, periodDay: null).question,
@@ -95,7 +95,7 @@ void main() {
   });
 
   group('Today v2', () {
-    testWidgets('a phase story opens, steps through and offers Ask LUMA', (
+    testWidgets('a phase story opens, steps through and offers Ask Petaly', (
       tester,
     ) async {
       await pumpApp(tester, {
@@ -103,7 +103,7 @@ void main() {
         'starts': [dateKey(addDays(today, -5))],
       });
       expect(
-        find.text('Why do you feel like this today? Ask LUMA'),
+        find.text('Why do you feel like this today? Ask Petaly'),
         findsOneWidget,
       );
 
@@ -114,14 +114,14 @@ void main() {
       await tester.tap(card);
       await tester.pumpAndSettle();
       expect(find.text('Energy coming back'), findsOneWidget);
-      expect(find.text('Ask LUMA about it'), findsOneWidget); // faded out
+      expect(find.text('Ask Petaly about it'), findsOneWidget); // faded out
       for (var i = 0; i < 2; i++) {
         await tester.tapAt(const Offset(380, 500));
         await tester.pumpAndSettle();
       }
-      await tester.tap(find.text('Ask LUMA about it'));
+      await tester.tap(find.text('Ask Petaly about it'));
       await tester.pumpAndSettle();
-      expect(find.text('Ask LUMA'), findsOneWidget);
+      expect(find.text('Ask Petaly'), findsOneWidget);
     });
 
     testWidgets('My cycles shows the last cycle with its range mark', (

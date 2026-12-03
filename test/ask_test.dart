@@ -136,7 +136,7 @@ void main() {
     });
   });
 
-  group('Ask LUMA screen', () {
+  group('Ask Petaly screen', () {
     testWidgets('asks for consent once, then answers in her language', (
       tester,
     ) async {

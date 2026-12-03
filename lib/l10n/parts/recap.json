@@ -136,13 +136,13 @@
   }
  },
  "rcSymptomB": {
-  "en": "{count, plural, =1{Logged once. Ask LUMA what may help next time.} other{Logged {count} times. Ask LUMA what may help next time.}}",
-  "fr": "{count, plural, =1{Noté une fois. Demandez à LUMA ce qui peut aider la prochaine fois.} other{Noté {count} fois. Demandez à LUMA ce qui peut aider la prochaine fois.}}",
-  "es": "{count, plural, =1{Registrado una vez. Pregunta a LUMA qué puede ayudar la próxima vez.} other{Registrado {count} veces. Pregunta a LUMA qué puede ayudar la próxima vez.}}",
-  "de": "{count, plural, =1{Einmal eingetragen. Frag LUMA, was beim nächsten Mal helfen kann.} other{{count}-mal eingetragen. Frag LUMA, was beim nächsten Mal helfen kann.}}",
-  "it": "{count, plural, =1{Registrato una volta. Chiedi a LUMA cosa può aiutare la prossima volta.} other{Registrato {count} volte. Chiedi a LUMA cosa può aiutare la prossima volta.}}",
-  "nb": "{count, plural, =1{Registrert én gang. Spør LUMA hva som kan hjelpe neste gang.} other{Registrert {count} ganger. Spør LUMA hva som kan hjelpe neste gang.}}",
-  "ar": "{count, plural, one{سُجّل مرة واحدة. اسألي LUMA عمّا قد يساعد في المرة القادمة.} two{سُجّل مرتين. اسألي LUMA عمّا قد يساعد في المرة القادمة.} few{سُجّل {count} مرات. اسألي LUMA عمّا قد يساعد في المرة القادمة.} other{سُجّل {count} مرة. اسألي LUMA عمّا قد يساعد في المرة القادمة.}}",
+  "en": "{count, plural, =1{Logged once. Ask Petaly what may help next time.} other{Logged {count} times. Ask Petaly what may help next time.}}",
+  "fr": "{count, plural, =1{Noté une fois. Demandez à Petaly ce qui peut aider la prochaine fois.} other{Noté {count} fois. Demandez à Petaly ce qui peut aider la prochaine fois.}}",
+  "es": "{count, plural, =1{Registrado una vez. Pregunta a Petaly qué puede ayudar la próxima vez.} other{Registrado {count} veces. Pregunta a Petaly qué puede ayudar la próxima vez.}}",
+  "de": "{count, plural, =1{Einmal eingetragen. Frag Petaly, was beim nächsten Mal helfen kann.} other{{count}-mal eingetragen. Frag Petaly, was beim nächsten Mal helfen kann.}}",
+  "it": "{count, plural, =1{Registrato una volta. Chiedi a Petaly cosa può aiutare la prossima volta.} other{Registrato {count} volte. Chiedi a Petaly cosa può aiutare la prossima volta.}}",
+  "nb": "{count, plural, =1{Registrert én gang. Spør Petaly hva som kan hjelpe neste gang.} other{Registrert {count} ganger. Spør Petaly hva som kan hjelpe neste gang.}}",
+  "ar": "{count, plural, one{سُجّل مرة واحدة. اسألي Petaly عمّا قد يساعد في المرة القادمة.} two{سُجّل مرتين. اسألي Petaly عمّا قد يساعد في المرة القادمة.} few{سُجّل {count} مرات. اسألي Petaly عمّا قد يساعد في المرة القادمة.} other{سُجّل {count} مرة. اسألي Petaly عمّا قد يساعد في المرة القادمة.}}",
   "@": {
    "placeholders": {
     "count": {

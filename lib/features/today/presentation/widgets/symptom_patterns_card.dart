@@ -1,7 +1,7 @@
 // "My symptom patterns" on Today (DESIGN.md 25): Flo's pattern card in
-// LUMA's look. One symptom at a time (swipe or ‹ ›): its art and name, a
+// Petaly's look. One symptom at a time (swipe or ‹ ›): its art and name, a
 // plain sentence about when it comes back, a dot grid (one row per cycle,
-// period / fertile days tinted, logged days in wine) and "Ask LUMA".
+// period / fertile days tinted, logged days in wine) and "Ask Petaly".
 
 import 'dart:math' as math;
 

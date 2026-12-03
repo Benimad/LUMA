@@ -49,7 +49,7 @@ void main() {
     expect(plan(const ReminderSettings()), isEmpty); // off by default
     final quiet = plan(const ReminderSettings(patterns: true)).single;
     expect(quiet.id, ReminderIds.pattern);
-    expect(quiet.title, 'LUMA');
+    expect(quiet.title, 'Petaly');
     final open = plan(const ReminderSettings(patterns: true, discreet: false))
         .single;
     expect(open.title, 'Cramps may come back today');

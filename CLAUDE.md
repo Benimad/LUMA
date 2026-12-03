@@ -1,4 +1,4 @@
-# LUMA (working name): project instructions
+# Petaly: project instructions
 
 Full product brief: `design/BRIEF.md`. Design system: `design/DESIGN.md`.
 
@@ -8,7 +8,7 @@ Full product brief: `design/BRIEF.md`. Design system: `design/DESIGN.md`.
 - Audience: women 18-40 - Markets: global (start: US / France / Morocco)
 - The one feature: open the app -> see your cycle day, phase and next-period estimate at a glance, and ask the AI "why do I feel like this today?".
 - Price (decided 2026-11-28): monthly $7.99 and annual $39.99 with a 7-day free trial. Freemium: tracking is free; expanded AI, advanced insights and weekly AI reports are Premium.
-- "LUMA" is a working name until trademark / App Store checks are done.
+- Name decided 2026-12-03: **Petaly**, bundle id `com.petaly.cycle.tracker` (widget `.PetalyWidget`, App Group `group.com.petaly.cycle.tracker`, deep link `petaly://auth-callback`). It replaced the working name LUMA, which was taken in the App Store (4 period apps). Code identifiers keep the `Luma` prefix (`LumaButton`, `lumaFrost`…): internal, never shown to users. Still to do: trademark checks (USPTO, EUIPO, INPI, OMPIC) and "Petala: Cycle Tracker" is a close existing app (one letter away).
 
 ## Stack
 

@@ -1,4 +1,4 @@
-// Account & backup (DESIGN.md 32). Optional: LUMA works without it.
+// Account & backup (DESIGN.md 32). Optional: Petaly works without it.
 // Signed out: why (private backup, new phone), Apple / Google when they are
 // configured, and a sign-in link by email. Signed in: backup status,
 // automatic backup, back up now, restore, sign out, delete account. When

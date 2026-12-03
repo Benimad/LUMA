@@ -18,13 +18,13 @@
   "ar": "أضيفي اسمك"
  },
  "svExperienceTitle": {
-  "en": "Your LUMA experience",
-  "fr": "Votre expérience LUMA",
-  "es": "Tu experiencia LUMA",
-  "de": "Dein LUMA-Erlebnis",
-  "it": "La tua esperienza LUMA",
-  "nb": "Din LUMA-opplevelse",
-  "ar": "تجربتك مع LUMA"
+  "en": "Your Petaly experience",
+  "fr": "Votre expérience Petaly",
+  "es": "Tu experiencia Petaly",
+  "de": "Dein Petaly-Erlebnis",
+  "it": "La tua esperienza Petaly",
+  "nb": "Din Petaly-opplevelse",
+  "ar": "تجربتك مع Petaly"
  },
  "svModeChanged": {
   "en": "Now: {mode}",
@@ -143,13 +143,13 @@
   "ar": "على هذا الهاتف · تصدير · حذف"
  },
  "svAbout": {
-  "en": "About LUMA",
-  "fr": "À propos de LUMA",
-  "es": "Acerca de LUMA",
-  "de": "Über LUMA",
-  "it": "Informazioni su LUMA",
-  "nb": "Om LUMA",
-  "ar": "حول LUMA"
+  "en": "About Petaly",
+  "fr": "À propos de Petaly",
+  "es": "Acerca de Petaly",
+  "de": "Über Petaly",
+  "it": "Informazioni su Petaly",
+  "nb": "Om Petaly",
+  "ar": "حول Petaly"
  },
  "svAboutHint": {
   "en": "Version {version}",
@@ -321,13 +321,13 @@
   "ar": "قانوني"
  },
  "svAboutBody": {
-  "en": "LUMA helps you understand your cycle. It gives estimates and education, not medical advice or a diagnosis, and it is not a method of contraception. If something worries you, talk to a doctor or nurse.",
-  "fr": "LUMA vous aide à comprendre votre cycle. L’app donne des estimations et des informations, pas un avis médical ni un diagnostic, et ce n’est pas une méthode de contraception. Si quelque chose vous inquiète, parlez-en à un médecin ou à une sage-femme.",
-  "es": "LUMA te ayuda a entender tu ciclo. Ofrece estimaciones e información, no consejo médico ni diagnóstico, y no es un método anticonceptivo. Si algo te preocupa, habla con un médico o una enfermera.",
-  "de": "LUMA hilft dir, deinen Zyklus zu verstehen. Die App gibt Schätzungen und Wissen, keinen medizinischen Rat und keine Diagnose, und sie ist keine Verhütungsmethode. Wenn dich etwas beunruhigt, sprich mit einer Ärztin oder einem Arzt.",
-  "it": "LUMA ti aiuta a capire il tuo ciclo. Offre stime e informazioni, non consigli medici né diagnosi, e non è un metodo contraccettivo. Se qualcosa ti preoccupa, parlane con un medico o un’ostetrica.",
-  "nb": "LUMA hjelper deg å forstå syklusen din. Appen gir anslag og kunnskap, ikke medisinske råd eller diagnoser, og den er ikke en prevensjonsmetode. Hvis noe bekymrer deg, snakk med en lege eller jordmor.",
-  "ar": "يساعدك LUMA على فهم دورتك. يقدّم تقديرات ومعلومات، وليس نصيحة طبية أو تشخيصاً، وليس وسيلة لمنع الحمل. إذا كان هناك ما يقلقك، تحدّثي مع طبيبة أو ممرضة."
+  "en": "Petaly helps you understand your cycle. It gives estimates and education, not medical advice or a diagnosis, and it is not a method of contraception. If something worries you, talk to a doctor or nurse.",
+  "fr": "Petaly vous aide à comprendre votre cycle. L’app donne des estimations et des informations, pas un avis médical ni un diagnostic, et ce n’est pas une méthode de contraception. Si quelque chose vous inquiète, parlez-en à un médecin ou à une sage-femme.",
+  "es": "Petaly te ayuda a entender tu ciclo. Ofrece estimaciones e información, no consejo médico ni diagnóstico, y no es un método anticonceptivo. Si algo te preocupa, habla con un médico o una enfermera.",
+  "de": "Petaly hilft dir, deinen Zyklus zu verstehen. Die App gibt Schätzungen und Wissen, keinen medizinischen Rat und keine Diagnose, und sie ist keine Verhütungsmethode. Wenn dich etwas beunruhigt, sprich mit einer Ärztin oder einem Arzt.",
+  "it": "Petaly ti aiuta a capire il tuo ciclo. Offre stime e informazioni, non consigli medici né diagnosi, e non è un metodo contraccettivo. Se qualcosa ti preoccupa, parlane con un medico o un’ostetrica.",
+  "nb": "Petaly hjelper deg å forstå syklusen din. Appen gir anslag og kunnskap, ikke medisinske råd eller diagnoser, og den er ikke en prevensjonsmetode. Hvis noe bekymrer deg, snakk med en lege eller jordmor.",
+  "ar": "يساعدك Petaly على فهم دورتك. يقدّم تقديرات ومعلومات، وليس نصيحة طبية أو تشخيصاً، وليس وسيلة لمنع الحمل. إذا كان هناك ما يقلقك، تحدّثي مع طبيبة أو ممرضة."
  },
  "svLicenses": {
   "en": "Open-source licenses",

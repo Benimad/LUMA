@@ -146,7 +146,7 @@ const List<Article> articlesNb = [
       ArticleSection(
         heading: "En god vane",
         paragraphs: [
-          "Registrer hver mensstart, også når den kommer tidlig eller sent. Over tid kan LUMA vise deg spennet syklusene dine vanligvis ligger innenfor.",
+          "Registrer hver mensstart, også når den kommer tidlig eller sent. Over tid kan Petaly vise deg spennet syklusene dine vanligvis ligger innenfor.",
         ],
       ),
     ],
@@ -591,7 +591,7 @@ const List<Article> articlesNb = [
       ArticleSection(
         heading: "Anslag, ikke garantier",
         paragraphs: [
-          "LUMA anslår det fruktbare vinduet ditt ut fra mensdatoene du registrerer. Eggløsningen kan flytte seg fra syklus til syklus, så anslaget kan bomme, særlig når syklusene er uregelmessige. Det er ikke en prevensjonsmetode.",
+          "Petaly anslår det fruktbare vinduet ditt ut fra mensdatoene du registrerer. Eggløsningen kan flytte seg fra syklus til syklus, så anslaget kan bomme, særlig når syklusene er uregelmessige. Det er ikke en prevensjonsmetode.",
         ],
       ),
       ArticleSection(
@@ -641,7 +641,7 @@ const List<Article> articlesNb = [
       ArticleSection(
         heading: "Begrensninger du bør kjenne til",
         paragraphs: [
-          "En positiv test beviser ikke at et egg ble sluppet. Noen tilstander, som PCOS, kan gi positive resultater mange dager. Også noen legemidler kan påvirke resultatene, så les pakningsvedlegget. Du kan registrere tester i LUMA for å se dem ved siden av syklusen din.",
+          "En positiv test beviser ikke at et egg ble sluppet. Noen tilstander, som PCOS, kan gi positive resultater mange dager. Også noen legemidler kan påvirke resultatene, så les pakningsvedlegget. Du kan registrere tester i Petaly for å se dem ved siden av syklusen din.",
         ],
       ),
       ArticleSection(

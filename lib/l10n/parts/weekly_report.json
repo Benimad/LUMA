@@ -9,13 +9,13 @@
   "ar": "تقريرك الأسبوعي"
  },
  "wrLockedBody": {
-  "en": "Every week, LUMA reads your logs and writes a short, personal summary: what changed, what stood out, and one tip for the week ahead.",
-  "fr": "Chaque semaine, LUMA lit vos données et écrit un court bilan personnel : ce qui a changé, ce qui ressort, et un conseil pour la semaine à venir.",
-  "es": "Cada semana, LUMA lee tus registros y escribe un breve resumen personal: qué cambió, qué destacó y un consejo para la semana siguiente.",
-  "de": "Jede Woche liest LUMA deine Einträge und schreibt eine kurze, persönliche Zusammenfassung: was sich verändert hat, was auffiel, und einen Tipp für die kommende Woche.",
-  "it": "Ogni settimana LUMA legge i tuoi dati e scrive un breve riepilogo personale: cosa è cambiato, cosa è emerso e un consiglio per la settimana successiva.",
-  "nb": "Hver uke leser LUMA registreringene dine og skriver et kort, personlig sammendrag: hva som endret seg, hva som skilte seg ut, og ett tips for uken som kommer.",
-  "ar": "كل أسبوع يقرأ LUMA تسجيلاتك ويكتب ملخّصاً شخصياً قصيراً: ما الذي تغيّر، وما الذي برز، ونصيحة للأسبوع القادم."
+  "en": "Every week, Petaly reads your logs and writes a short, personal summary: what changed, what stood out, and one tip for the week ahead.",
+  "fr": "Chaque semaine, Petaly lit vos données et écrit un court bilan personnel : ce qui a changé, ce qui ressort, et un conseil pour la semaine à venir.",
+  "es": "Cada semana, Petaly lee tus registros y escribe un breve resumen personal: qué cambió, qué destacó y un consejo para la semana siguiente.",
+  "de": "Jede Woche liest Petaly deine Einträge und schreibt eine kurze, persönliche Zusammenfassung: was sich verändert hat, was auffiel, und einen Tipp für die kommende Woche.",
+  "it": "Ogni settimana Petaly legge i tuoi dati e scrive un breve riepilogo personale: cosa è cambiato, cosa è emerso e un consiglio per la settimana successiva.",
+  "nb": "Hver uke leser Petaly registreringene dine og skriver et kort, personlig sammendrag: hva som endret seg, hva som skilte seg ut, og ett tips for uken som kommer.",
+  "ar": "كل أسبوع يقرأ Petaly تسجيلاتك ويكتب ملخّصاً شخصياً قصيراً: ما الذي تغيّر، وما الذي برز، ونصيحة للأسبوع القادم."
  },
  "wrCreate": {
   "en": "Write my report",
@@ -27,13 +27,13 @@
   "ar": "اكتبي تقريري"
  },
  "wrWriting": {
-  "en": "LUMA is writing your report…",
-  "fr": "LUMA écrit votre bilan…",
-  "es": "LUMA está escribiendo tu informe…",
-  "de": "LUMA schreibt deinen Bericht…",
-  "it": "LUMA sta scrivendo il tuo report…",
-  "nb": "LUMA skriver rapporten din…",
-  "ar": "LUMA تكتب تقريرك…"
+  "en": "Petaly is writing your report…",
+  "fr": "Petaly écrit votre bilan…",
+  "es": "Petaly está escribiendo tu informe…",
+  "de": "Petaly schreibt deinen Bericht…",
+  "it": "Petaly sta scrivendo il tuo report…",
+  "nb": "Petaly skriver rapporten din…",
+  "ar": "Petaly تكتب تقريرك…"
  },
  "wrNotEnough": {
   "en": "Log at least 2 days this week to get your report.",

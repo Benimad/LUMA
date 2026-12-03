@@ -20,7 +20,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get accHeroBody =>
-      'LUMA funktioniert ohne Konto, und deine Daten bleiben auf diesem Handy. Melde dich an, um ein privates Backup zu behalten und alles auf einem neuen Handy zurückzubekommen.';
+      'Petaly funktioniert ohne Konto, und deine Daten bleiben auf diesem Handy. Melde dich an, um ein privates Backup zu behalten und alles auf einem neuen Handy zurückzubekommen.';
 
   @override
   String get accPrivacy =>
@@ -297,10 +297,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get advCatNutrition => 'Ernährung & Bewegung';
 
   @override
-  String get advCatApp => 'LUMA nutzen';
+  String get advCatApp => 'Petaly nutzen';
 
   @override
-  String get askTitle => 'Frag LUMA';
+  String get askTitle => 'Frag Petaly';
 
   @override
   String get askIntro =>
@@ -329,14 +329,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get askSend => 'Senden';
 
   @override
-  String get askThinking => 'LUMA denkt nach…';
+  String get askThinking => 'Petaly denkt nach…';
 
   @override
   String get askConsentTitle => 'Vor deiner ersten Frage';
 
   @override
   String get askConsentBody =>
-      'Für die Antwort sendet LUMA deine Frage und eine kurze Zusammenfassung deiner letzten Einträge (Zyklustag, Phase, Symptome und Stimmungen, nie deinen Namen oder deine Notizen) an einen KI-Dienst von NVIDIA. Nichts wird gespeichert. Die Antworten dienen nur der Information und sind keine medizinische Beratung.';
+      'Für die Antwort sendet Petaly deine Frage und eine kurze Zusammenfassung deiner letzten Einträge (Zyklustag, Phase, Symptome und Stimmungen, nie deinen Namen oder deine Notizen) an einen KI-Dienst von NVIDIA. Nichts wird gespeichert. Die Antworten dienen nur der Information und sind keine medizinische Beratung.';
 
   @override
   String get askConsentAgree => 'Einverstanden';
@@ -382,7 +382,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get appName => 'LUMA';
+  String get appName => 'Petaly';
 
   @override
   String get commonContinue => 'Weiter';
@@ -685,7 +685,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hlIntro =>
-      'Verbinde dich, um Schlaf und Schritte neben deinem Zyklus zu sehen und dein Gewicht automatisch einzutragen. LUMA liest diese Daten nur, und sie bleiben auf deinem Handy.';
+      'Verbinde dich, um Schlaf und Schritte neben deinem Zyklus zu sehen und dein Gewicht automatisch einzutragen. Petaly liest diese Daten nur, und sie bleiben auf deinem Handy.';
 
   @override
   String get hlConnect => 'Verbinden';
@@ -811,7 +811,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get ins2AskBody =>
-      'LUMA erklärt deine eigenen Muster in einfachen Worten.';
+      'Petaly erklärt deine eigenen Muster in einfachen Worten.';
 
   @override
   String get repPreview => 'Berichtsvorschau';
@@ -851,7 +851,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get repDisclaimer =>
-      'Mit LUMA aus den eigenen Einträgen der Nutzerin erstellt. Vorhersagen sind Schätzungen. Dieser Bericht ist keine Diagnose.';
+      'Mit Petaly aus den eigenen Einträgen der Nutzerin erstellt. Vorhersagen sind Schätzungen. Dieser Bericht ist keine Diagnose.';
 
   @override
   String get repNoData =>
@@ -1225,7 +1225,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get patLegLogged => 'Eingetragen';
 
   @override
-  String get patAsk => 'LUMA dazu fragen';
+  String get patAsk => 'Petaly dazu fragen';
 
   @override
   String get patEmptyTitle => 'Trage deine Symptome ein, um:';
@@ -1237,7 +1237,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get patEmpty2 => 'zu erkennen, wann sie wiederkommen';
 
   @override
-  String get patEmpty3 => 'sie mit LUMA zu verstehen';
+  String get patEmpty3 => 'sie mit Petaly zu verstehen';
 
   @override
   String patPeriod(int count, int total) {
@@ -1306,11 +1306,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get msgFromLuma => 'Von LUMA';
+  String get msgFromLuma => 'Von Petaly';
 
   @override
   String get msgEmpty =>
-      'LUMA schreibt dir hier im Laufe deines Zyklus und wenn du Symptome einträgst.';
+      'Petaly schreibt dir hier im Laufe deines Zyklus und wenn du Symptome einträgst.';
 
   @override
   String get msgToday => 'Heute';
@@ -1364,13 +1364,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine kurze Nachfrage und ein paar Dinge, die helfen können.';
 
   @override
-  String get msgAskMore => 'LUMA mehr fragen';
+  String get msgAskMore => 'Petaly mehr fragen';
 
   @override
   String get msgThanks => 'Danke';
 
   @override
-  String get msgTyping => 'LUMA schreibt…';
+  String get msgTyping => 'Petaly schreibt…';
 
   @override
   String get msgTipCramps =>
@@ -1501,7 +1501,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get onbPrivacyTitle => 'Dein Körper.\nDeine Daten.';
 
   @override
-  String get onbPrivacySubtitle => 'LUMA ist von Grund auf privat.';
+  String get onbPrivacySubtitle => 'Petaly ist von Grund auf privat.';
 
   @override
   String get onbPrivacyFactPhone =>
@@ -1517,7 +1517,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onbPrivacyData =>
-      'Ich stimme zu, dass LUMA meine Gesundheitsdaten (Periode, Symptome und Notizen) verarbeitet, damit die App für mich funktioniert.';
+      'Ich stimme zu, dass Petaly meine Gesundheitsdaten (Periode, Symptome und Notizen) verarbeitet, damit die App für mich funktioniert.';
 
   @override
   String get onbPrivacyEstimates =>
@@ -1599,7 +1599,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onbFeelingWorriedDetail =>
-      'Du bist nicht allein. Stress ist beim Kinderwunsch häufig. LUMA setzt auf ruhige, klare Informationen.';
+      'Du bist nicht allein. Stress ist beim Kinderwunsch häufig. Petaly setzt auf ruhige, klare Informationen.';
 
   @override
   String get onbFeelingMixed => 'Gemischte Gefühle';
@@ -1752,7 +1752,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onbAllSetBody =>
-      'Willkommen bei LUMA.\nLass uns gemeinsam auf\ndeine Gesundheit achten.';
+      'Willkommen bei Petaly.\nLass uns gemeinsam auf\ndeine Gesundheit achten.';
 
   @override
   String onbStepOf(int step, int total) {
@@ -1788,13 +1788,13 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get onbSplashOpening => 'LUMA wird geöffnet';
+  String get onbSplashOpening => 'Petaly wird geöffnet';
 
   @override
   String get onbSplashTagline => 'Dein Zyklus, erklärt.';
 
   @override
-  String get onbSplashErrorTitle => 'LUMA ließ sich nicht öffnen';
+  String get onbSplashErrorTitle => 'Petaly ließ sich nicht öffnen';
 
   @override
   String get onbSplashErrorBody =>
@@ -2372,8 +2372,9 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count-mal eingetragen. Frag LUMA, was beim nächsten Mal helfen kann.',
-      one: 'Einmal eingetragen. Frag LUMA, was beim nächsten Mal helfen kann.',
+          '$count-mal eingetragen. Frag Petaly, was beim nächsten Mal helfen kann.',
+      one:
+          'Einmal eingetragen. Frag Petaly, was beim nächsten Mal helfen kann.',
     );
     return '$_temp0';
   }
@@ -2482,7 +2483,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Noch nichts zu exportieren. Trag zuerst einen Tag ein.';
 
   @override
-  String get setExportSubject => 'Meine LUMA-Daten';
+  String get setExportSubject => 'Meine Petaly-Daten';
 
   @override
   String get setExportFailed =>
@@ -2503,7 +2504,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String setFooter(String version) {
-    return 'LUMA $version · Deine Einträge werden auf diesem Gerät gespeichert.';
+    return 'Petaly $version · Deine Einträge werden auf diesem Gerät gespeichert.';
   }
 
   @override
@@ -2515,7 +2516,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get remBlocked =>
-      'Mitteilungen für LUMA sind aus. Schalte sie in den Einstellungen deines Telefons → LUMA → Mitteilungen ein und versuch es dann noch einmal.';
+      'Mitteilungen für Petaly sind aus. Schalte sie in den Einstellungen deines Telefons → Petaly → Mitteilungen ein und versuch es dann noch einmal.';
 
   @override
   String get remSectionCycle => 'Dein Zyklus';
@@ -2616,7 +2617,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get notifDailyBody =>
-      'Ein Check-in von 10 Sekunden hilft LUMA, deine Muster kennenzulernen.';
+      'Ein Check-in von 10 Sekunden hilft Petaly, deine Muster kennenzulernen.';
 
   @override
   String get notifDailyQuiet => 'Zeit für deinen Check-in.';
@@ -2646,14 +2647,14 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get notifGentle => 'Eine sanfte Erinnerung von LUMA.';
+  String get notifGentle => 'Eine sanfte Erinnerung von Petaly.';
 
   @override
   String get notifPeriodStartTitle => 'Hat deine Periode begonnen?';
 
   @override
   String get notifPeriodStartBody =>
-      'Trag es in LUMA ein, dann werden deine Schätzungen sofort aktualisiert.';
+      'Trag es in Petaly ein, dann werden deine Schätzungen sofort aktualisiert.';
 
   @override
   String get notifQuickCheckIn => 'Zeit für einen kurzen Check-in.';
@@ -2675,10 +2676,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get notifTrialQuiet =>
-      'Eine Erinnerung zu deinem Konto. Öffne LUMA für Details.';
+      'Eine Erinnerung zu deinem Konto. Öffne Petaly für Details.';
 
   @override
-  String get premTitle => 'LUMA Premium';
+  String get premTitle => 'Petaly Premium';
 
   @override
   String get premClose => 'Premium schließen';
@@ -2687,7 +2688,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get premHeadlineActive => 'Dein Raum für mehr Einblick';
 
   @override
-  String get premHeadline => 'Ein bisschen mehr Einblick,\nmit LUMA Premium';
+  String get premHeadline => 'Ein bisschen mehr Einblick,\nmit Petaly Premium';
 
   @override
   String get premFree => 'Dein Zyklus-Tracking bleibt kostenlos. Immer.';
@@ -2951,7 +2952,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get svAddName => 'Füge deinen Namen hinzu';
 
   @override
-  String get svExperienceTitle => 'Dein LUMA-Erlebnis';
+  String get svExperienceTitle => 'Dein Petaly-Erlebnis';
 
   @override
   String svModeChanged(String mode) {
@@ -2992,7 +2993,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get svPrivacyHint => 'Auf diesem Telefon · Export · Löschen';
 
   @override
-  String get svAbout => 'Über LUMA';
+  String get svAbout => 'Über Petaly';
 
   @override
   String svAboutHint(String version) {
@@ -3055,7 +3056,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get svAboutBody =>
-      'LUMA hilft dir, deinen Zyklus zu verstehen. Die App gibt Schätzungen und Wissen, keinen medizinischen Rat und keine Diagnose, und sie ist keine Verhütungsmethode. Wenn dich etwas beunruhigt, sprich mit einer Ärztin oder einem Arzt.';
+      'Petaly hilft dir, deinen Zyklus zu verstehen. Die App gibt Schätzungen und Wissen, keinen medizinischen Rat und keine Diagnose, und sie ist keine Verhütungsmethode. Wenn dich etwas beunruhigt, sprich mit einer Ärztin oder einem Arzt.';
 
   @override
   String get svLicenses => 'Open-Source-Lizenzen';
@@ -3308,7 +3309,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get todayHowEstimate => 'So schätzen wir';
 
   @override
-  String get todayHowLumaEstimates => 'So schätzt LUMA';
+  String get todayHowLumaEstimates => 'So schätzt Petaly';
 
   @override
   String todayWhyLearning(int days) {
@@ -3316,8 +3317,8 @@ class AppLocalizationsDe extends AppLocalizations {
       days,
       locale: localeName,
       other:
-          'Basierend auf deiner eingestellten Zykluslänge ($days Tage). Trag deine nächste Periode ein, dann lernt LUMA deinen Rhythmus.',
-      one: 'Basierend auf deiner eingestellten Zykluslänge (1 Tag). Trag deine nächste Periode ein, dann lernt LUMA deinen Rhythmus.',
+          'Basierend auf deiner eingestellten Zykluslänge ($days Tage). Trag deine nächste Periode ein, dann lernt Petaly deinen Rhythmus.',
+      one: 'Basierend auf deiner eingestellten Zykluslänge (1 Tag). Trag deine nächste Periode ein, dann lernt Petaly deinen Rhythmus.',
     );
     return '$_temp0';
   }
@@ -3866,7 +3867,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Lies über deinen Kalender, Bewegung und Mahlzeiten.';
 
   @override
-  String get tdAskDefault => 'Warum fühlst du dich heute so? Frag LUMA';
+  String get tdAskDefault => 'Warum fühlst du dich heute so? Frag Petaly';
 
   @override
   String get tdAskPeriodQ =>
@@ -3906,7 +3907,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tdStEstimateB =>
-      'Diese Tage werden aus deinen Einträgen geschätzt und können falsch sein. LUMA ist kein Verhütungsmittel.';
+      'Diese Tage werden aus deinen Einträgen geschätzt und können falsch sein. Petaly ist kein Verhütungsmittel.';
 
   @override
   String get tdStMen1T => 'Während deiner Periode';
@@ -4009,7 +4010,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tdStoryPrev => 'Zurück';
 
   @override
-  String get tdStoryAsk => 'LUMA dazu fragen';
+  String get tdStoryAsk => 'Petaly dazu fragen';
 
   @override
   String get tdMyCycles => 'Meine Zyklen';
@@ -4039,7 +4040,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String tdAskSymptom(String symptom) {
-    return '$symptom heute? Frag LUMA, warum';
+    return '$symptom heute? Frag Petaly, warum';
   }
 
   @override
@@ -4049,7 +4050,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String tdAskPeriod(int day) {
-    return 'Tag $day deiner Periode? Frag LUMA, was hilft';
+    return 'Tag $day deiner Periode? Frag Petaly, was hilft';
   }
 
   @override
@@ -4084,7 +4085,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get ttcPositiveBody =>
-      'Herzlichen Glückwunsch! Auch eine schwache Linie bedeutet meist schwanger. Vereinbare einen Termin zur Bestätigung und lass LUMA deine Schwangerschaft begleiten.';
+      'Herzlichen Glückwunsch! Auch eine schwache Linie bedeutet meist schwanger. Vereinbare einen Termin zur Bestätigung und lass Petaly deine Schwangerschaft begleiten.';
 
   @override
   String get ttcSwitch => 'Zum Schwangerschaftsmodus wechseln';
@@ -4169,13 +4170,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wrLockedBody =>
-      'Jede Woche liest LUMA deine Einträge und schreibt eine kurze, persönliche Zusammenfassung: was sich verändert hat, was auffiel, und einen Tipp für die kommende Woche.';
+      'Jede Woche liest Petaly deine Einträge und schreibt eine kurze, persönliche Zusammenfassung: was sich verändert hat, was auffiel, und einen Tipp für die kommende Woche.';
 
   @override
   String get wrCreate => 'Bericht schreiben';
 
   @override
-  String get wrWriting => 'LUMA schreibt deinen Bericht…';
+  String get wrWriting => 'Petaly schreibt deinen Bericht…';
 
   @override
   String get wrNotEnough =>
@@ -4194,10 +4195,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get wgEmpty => 'Öffne LUMA, um deine Periode einzutragen';
+  String get wgEmpty => 'Öffne Petaly, um deine Periode einzutragen';
 
   @override
-  String get wgUpdate => 'Öffne LUMA zum Aktualisieren';
+  String get wgUpdate => 'Öffne Petaly zum Aktualisieren';
 
   @override
   String get wgPeriodToday => 'Periode kann heute beginnen';

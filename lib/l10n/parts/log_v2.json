@@ -198,13 +198,13 @@
   "ar": "مسجّل"
  },
  "patAsk": {
-  "en": "Ask LUMA about this",
-  "fr": "Demander à LUMA",
-  "es": "Preguntar a LUMA",
-  "de": "LUMA dazu fragen",
-  "it": "Chiedi a LUMA",
-  "nb": "Spør LUMA om dette",
-  "ar": "اسألي LUMA عن هذا"
+  "en": "Ask Petaly about this",
+  "fr": "Demander à Petaly",
+  "es": "Preguntar a Petaly",
+  "de": "Petaly dazu fragen",
+  "it": "Chiedi a Petaly",
+  "nb": "Spør Petaly om dette",
+  "ar": "اسألي Petaly عن هذا"
  },
  "patEmptyTitle": {
   "en": "Track your symptoms to:",
@@ -234,13 +234,13 @@
   "ar": "تعرفي متى تعود"
  },
  "patEmpty3": {
-  "en": "Understand them with LUMA",
-  "fr": "Les comprendre avec LUMA",
-  "es": "Entenderlos con LUMA",
-  "de": "sie mit LUMA zu verstehen",
-  "it": "Capirli con LUMA",
-  "nb": "forstå dem med LUMA",
-  "ar": "تفهميها مع LUMA"
+  "en": "Understand them with Petaly",
+  "fr": "Les comprendre avec Petaly",
+  "es": "Entenderlos con Petaly",
+  "de": "sie mit Petaly zu verstehen",
+  "it": "Capirli con Petaly",
+  "nb": "forstå dem med Petaly",
+  "ar": "تفهميها مع Petaly"
  },
  "patPeriod": {
   "en": "{total, plural, other{You logged it during your period in {count} of your last {total} cycles.}}",

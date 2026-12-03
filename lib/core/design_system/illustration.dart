@@ -3,7 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:cycle_app/core/design_system/art_motion.dart';
 import 'package:cycle_app/core/design_system/selection.dart';
 
-/// Original LUMA illustrations in `assets/illustrations/<name>.png`
+/// Original Petaly illustrations in `assets/illustrations/<name>.png`
 /// (design/ILLUSTRATION_BRIEF.md). Add a name here when its PNG lands; until
 /// then every caller falls back to its Fluent 3D emoji.
 abstract final class LumaIllustrations {

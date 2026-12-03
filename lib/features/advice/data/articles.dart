@@ -193,14 +193,14 @@ const List<Article> articles = [
         paragraphs: [
           "One unusual month tells you little. Several months of logs show "
               "whether your cycle is shifting a little or changing a lot. "
-              "LUMA's predictions also become estimates with a wider range "
+              "Petaly's predictions also become estimates with a wider range "
               "when your cycles vary.",
         ],
       ),
       ArticleSection(
         heading: "A good habit",
         paragraphs: [
-          "Log each period start, even when it is early or late. Over time, LUMA can show you the range your cycles usually fall into.",
+          "Log each period start, even when it is early or late. Over time, Petaly can show you the range your cycles usually fall into.",
         ],
       ),
     ],
@@ -776,7 +776,7 @@ const List<Article> articles = [
       ArticleSection(
         heading: 'Estimates, not guarantees',
         paragraphs: [
-          "LUMA estimates your fertile window from the period dates you log. "
+          "Petaly estimates your fertile window from the period dates you log. "
               "Ovulation can move from cycle to cycle, so the estimate can be "
               "off, especially when cycles are irregular. It is not a method "
               "of contraception.",
@@ -843,7 +843,7 @@ const List<Article> articles = [
           "A positive test does not prove that an egg was released. Some "
               "conditions, such as PCOS, can give positive results on many "
               "days. Some medicines can affect results too, so read the "
-              "leaflet. You can log tests in LUMA to see them next to your "
+              "leaflet. You can log tests in Petaly to see them next to your "
               "cycle.",
         ],
       ),

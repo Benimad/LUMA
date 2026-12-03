@@ -5,7 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:cycle_app/core/theme/app_theme.dart';
 import 'package:cycle_app/core/design_system/petal_geometry.dart';
 
-/// The LUMA mark: six pressed-paper petals around a small open centre, with
+/// The Petaly mark: six pressed-paper petals around a small open centre, with
 /// one lavender petal lifted. Drawn in code so it stays sharp at any size and
 /// can bloom (design/DESIGN.md 8.0).
 ///

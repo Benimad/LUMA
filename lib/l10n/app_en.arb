@@ -3,7 +3,7 @@
   "accTitle": "Account & backup",
   "accRowSignedOut": "Back up your data",
   "accHeroTitle": "Keep your data safe",
-  "accHeroBody": "LUMA works without an account, and your data stays on this phone. Sign in to keep a private backup and get everything back on a new phone.",
+  "accHeroBody": "Petaly works without an account, and your data stays on this phone. Sign in to keep a private backup and get everything back on a new phone.",
   "accPrivacy": "Only your account can read your backup, and you can delete it anytime.",
   "accApple": "Continue with Apple",
   "accGoogle": "Continue with Google",
@@ -155,8 +155,8 @@
   "advCatPregnancy": "Pregnancy basics",
   "advCatMind": "Mind & mood",
   "advCatNutrition": "Nutrition & movement",
-  "advCatApp": "Using LUMA",
-  "askTitle": "Ask LUMA",
+  "advCatApp": "Using Petaly",
+  "askTitle": "Ask Petaly",
   "askIntro": "Why do you feel like this today? Answers based on your own logs.",
   "askEducation": "Education only, not medical advice.",
   "askSuggestToday": "Why do I feel like this today?",
@@ -165,9 +165,9 @@
   "askSuggestCravings": "Why do I get cravings before my period?",
   "askHint": "Ask about your body or your cycle…",
   "askSend": "Send",
-  "askThinking": "LUMA is thinking…",
+  "askThinking": "Petaly is thinking…",
   "askConsentTitle": "Before your first question",
-  "askConsentBody": "To answer, LUMA sends your question and a short summary of your recent logs (cycle day, phase, symptoms and moods, never your name or notes) to an AI service run by NVIDIA. Nothing is stored. Answers are education only, not medical advice.",
+  "askConsentBody": "To answer, Petaly sends your question and a short summary of your recent logs (cycle day, phase, symptoms and moods, never your name or notes) to an AI service run by NVIDIA. Nothing is stored. Answers are education only, not medical advice.",
   "askConsentAgree": "I agree",
   "askConsentNotNow": "Not now",
   "askLimit": "You’ve used today’s free questions. Come back tomorrow.",
@@ -185,7 +185,7 @@
       }
     }
   },
-  "appName": "LUMA",
+  "appName": "Petaly",
   "commonContinue": "Continue",
   "commonDone": "Done",
   "commonCancel": "Cancel",
@@ -346,7 +346,7 @@
     }
   },
   "hlRowHint": "Sleep, steps and weight",
-  "hlIntro": "Connect to see your sleep and steps next to your cycle, and to add your weight to your log automatically. LUMA only reads this data, and it stays on your phone.",
+  "hlIntro": "Connect to see your sleep and steps next to your cycle, and to add your weight to your log automatically. Petaly only reads this data, and it stays on your phone.",
   "hlConnect": "Connect",
   "hlConnected": "Connected",
   "hlDisconnect": "Disconnect",
@@ -403,7 +403,7 @@
   "ins2ReportBody": "A clear summary of your cycles and symptoms to share at your next appointment.",
   "ins2ReportCta": "Create report",
   "ins2AskTitle": "Questions about your cycle?",
-  "ins2AskBody": "LUMA explains your own patterns in plain words.",
+  "ins2AskBody": "Petaly explains your own patterns in plain words.",
   "repPreview": "Report preview",
   "repShare": "Share PDF",
   "repTitle": "Cycle report",
@@ -416,7 +416,7 @@
   "repSymptoms": "Most logged symptoms",
   "repMoods": "Most logged moods",
   "repNone": "Nothing logged yet.",
-  "repDisclaimer": "Made with LUMA from the user’s own logs. Predictions are estimates. This report is not a diagnosis.",
+  "repDisclaimer": "Made with Petaly from the user’s own logs. Predictions are estimates. This report is not a diagnosis.",
   "repNoData": "Log at least one period to create a report.",
   "repError": "Couldn’t create the report. Please try again.",
   "ins2Based": "{count, plural, =0{Log your periods to see your insights} =1{Based on 1 cycle you logged} other{Based on {count} cycles you logged}}",
@@ -590,11 +590,11 @@
   "patLegPeriod": "Period",
   "patLegFertile": "Fertile days",
   "patLegLogged": "Logged",
-  "patAsk": "Ask LUMA about this",
+  "patAsk": "Ask Petaly about this",
   "patEmptyTitle": "Track your symptoms to:",
   "patEmpty1": "See them across your cycles",
   "patEmpty2": "Spot when they come back",
-  "patEmpty3": "Understand them with LUMA",
+  "patEmpty3": "Understand them with Petaly",
   "patPeriod": "{total, plural, other{You logged it during your period in {count} of your last {total} cycles.}}",
   "@patPeriod": {
     "placeholders": {
@@ -666,8 +666,8 @@
       }
     }
   },
-  "msgFromLuma": "From LUMA",
-  "msgEmpty": "LUMA will write to you here as your cycle moves on and when you log symptoms.",
+  "msgFromLuma": "From Petaly",
+  "msgEmpty": "Petaly will write to you here as your cycle moves on and when you log symptoms.",
   "msgToday": "Today",
   "msgYesterday": "Yesterday",
   "msgUnread": "Unread",
@@ -684,9 +684,9 @@
   "msgRespStrong": "Sorry it’s strong today. Rest if you can. A pharmacist can advise on pain relief that suits you. This often helps too:",
   "msgRespSevere": "If it’s very strong, sudden, or not like your usual, please contact a doctor. Get urgent help for severe pain with fever, fainting, or very heavy bleeding.",
   "msgSymPreview": "A quick check-in, and a few things that can help.",
-  "msgAskMore": "Ask LUMA more",
+  "msgAskMore": "Ask Petaly more",
   "msgThanks": "Thanks",
-  "msgTyping": "LUMA is typing…",
+  "msgTyping": "Petaly is typing…",
   "msgTipCramps": "Warmth on your lower belly, gentle stretching or a short walk can ease cramps.",
   "msgTipHeadache": "Drink water, rest in a quiet, dim room, and try to keep regular meals and sleep.",
   "msgTipBloating": "Less salt, small meals, plenty of water and a gentle walk often help with bloating.",
@@ -768,11 +768,11 @@
   "onbWelcomeTagline": "Know your body.\nLove your journey.",
   "onbWelcomeSubtitle": "Track your cycle, understand\nyour health, and feel your best.",
   "onbPrivacyTitle": "Your body.\nYour data.",
-  "onbPrivacySubtitle": "LUMA is private by design.",
+  "onbPrivacySubtitle": "Petaly is private by design.",
   "onbPrivacyFactPhone": "Your entries are saved on this phone.",
   "onbPrivacyFactShare": "Nothing is shared unless you ask the assistant, and we ask you first.",
   "onbPrivacyFactDelete": "Delete everything anytime in Settings.",
-  "onbPrivacyData": "I agree that LUMA processes my health data (periods, symptoms and notes) to run the app for me.",
+  "onbPrivacyData": "I agree that Petaly processes my health data (periods, symptoms and notes) to run the app for me.",
   "onbPrivacyEstimates": "I understand that predictions are estimates, not medical advice or a method of contraception.",
   "onbAcceptAll": "Accept all",
   "onbNameTitle": "What should we\ncall you?",
@@ -804,7 +804,7 @@
   "onbFeelingUnsure": "A little unsure",
   "onbFeelingUnsureDetail": "That is very common. We will keep things simple and explain what each day of your cycle means.",
   "onbFeelingWorried": "Worried or stressed",
-  "onbFeelingWorriedDetail": "You are not alone. Stress is common when trying. LUMA keeps the focus on calm, clear information.",
+  "onbFeelingWorriedDetail": "You are not alone. Stress is common when trying. Petaly keeps the focus on calm, clear information.",
   "onbFeelingMixed": "A mix of feelings",
   "onbFeelingMixedDetail": "All of it is valid. You can log how you feel each day and see how it changes with your cycle.",
   "onbTimingTitle": "When would you\nlike to conceive?",
@@ -856,7 +856,7 @@
   "onbAskTired": "“Why am I feeling tired?”",
   "onbAskNormal": "“What’s normal during my cycle?”",
   "onbAllSetTitle": "You’re all set!",
-  "onbAllSetBody": "Welcome to LUMA.\nLet’s take care of your health\ntogether.",
+  "onbAllSetBody": "Welcome to Petaly.\nLet’s take care of your health\ntogether.",
   "onbStepOf": "Step {step} of {total}",
   "@onbStepOf": {
     "placeholders": {
@@ -886,9 +886,9 @@
       }
     }
   },
-  "onbSplashOpening": "LUMA is opening",
+  "onbSplashOpening": "Petaly is opening",
   "onbSplashTagline": "Your cycle, explained.",
-  "onbSplashErrorTitle": "Couldn't open LUMA",
+  "onbSplashErrorTitle": "Couldn't open Petaly",
   "onbSplashErrorBody": "Your entries are still saved on this phone. Try again, and if it keeps happening, restart your phone.",
   "onbSplashTryAgain": "Try again",
   "pgTri1": "First trimester",
@@ -1128,7 +1128,7 @@
       }
     }
   },
-  "rcSymptomB": "{count, plural, =1{Logged once. Ask LUMA what may help next time.} other{Logged {count} times. Ask LUMA what may help next time.}}",
+  "rcSymptomB": "{count, plural, =1{Logged once. Ask Petaly what may help next time.} other{Logged {count} times. Ask Petaly what may help next time.}}",
   "@rcSymptomB": {
     "placeholders": {
       "count": {
@@ -1188,13 +1188,13 @@
   "setExport": "Export my data",
   "setExportHint": "A spreadsheet (CSV) and a full copy (JSON).",
   "setExportEmpty": "Nothing to export yet. Log a day first.",
-  "setExportSubject": "My LUMA data",
+  "setExportSubject": "My Petaly data",
   "setExportFailed": "Couldn't open sharing. Try again.",
   "setDeleteAll": "Delete all my data",
   "setDeleteTitle": "Delete everything?",
   "setDeleteBody": "This removes all periods, logs and settings from this phone. It can't be undone.",
   "setDeleteConfirm": "Delete everything",
-  "setFooter": "LUMA {version} · Your entries are stored on this device.",
+  "setFooter": "Petaly {version} · Your entries are stored on this device.",
   "@setFooter": {
     "placeholders": {
       "version": {
@@ -1204,7 +1204,7 @@
   },
   "remTitle": "Reminders",
   "remIntro": "Only the ones you turn on. No ads, no marketing, ever.",
-  "remBlocked": "Notifications are off for LUMA. Turn them on in your phone’s Settings → LUMA → Notifications, then try again.",
+  "remBlocked": "Notifications are off for Petaly. Turn them on in your phone’s Settings → Petaly → Notifications, then try again.",
   "remSectionCycle": "Your cycle",
   "remPregnancyPaused": "Cycle reminders are paused while you follow your pregnancy.",
   "remPeriodSoon": "Period coming soon",
@@ -1266,7 +1266,7 @@
   },
   "remNow": "now",
   "notifDailyTitle": "How do you feel today?",
-  "notifDailyBody": "A 10-second check-in helps LUMA learn your patterns.",
+  "notifDailyBody": "A 10-second check-in helps Petaly learn your patterns.",
   "notifDailyQuiet": "Time for your check-in.",
   "notifPillTitle": "Pill reminder",
   "notifPillBody": "Time to take your pill.",
@@ -1280,19 +1280,19 @@
       }
     }
   },
-  "notifGentle": "A gentle reminder from LUMA.",
+  "notifGentle": "A gentle reminder from Petaly.",
   "notifPeriodStartTitle": "Has your period started?",
-  "notifPeriodStartBody": "Log it in LUMA and your estimates update right away.",
+  "notifPeriodStartBody": "Log it in Petaly and your estimates update right away.",
   "notifQuickCheckIn": "Time for a quick check-in.",
   "notifFertileTitle": "Your fertile window may start today",
   "notifFertileBody": "An estimate, not a method of contraception.",
   "notifTrialTitle": "Your free trial ends in 2 days",
   "notifTrialBody": "Your free trial ends in 2 days. You won't be charged if you cancel before.",
-  "notifTrialQuiet": "A reminder about your account. Open LUMA for details.",
-  "premTitle": "LUMA Premium",
+  "notifTrialQuiet": "A reminder about your account. Open Petaly for details.",
+  "premTitle": "Petaly Premium",
   "premClose": "Close Premium",
   "premHeadlineActive": "Your space for more insight",
-  "premHeadline": "A little more insight,\nwith LUMA Premium",
+  "premHeadline": "A little more insight,\nwith Petaly Premium",
   "premFree": "Your cycle tracking stays free. Always.",
   "premBenefitAi": "More room for your questions",
   "premBenefitAiDetail": "Expanded AI conversations · Coming soon",
@@ -1477,7 +1477,7 @@
   },
   "svViewProfile": "View profile",
   "svAddName": "Add your name",
-  "svExperienceTitle": "Your LUMA experience",
+  "svExperienceTitle": "Your Petaly experience",
   "svModeChanged": "Now: {mode}",
   "@svModeChanged": {
     "placeholders": {
@@ -1506,7 +1506,7 @@
     }
   },
   "svPrivacyHint": "Saved on this phone · export · delete",
-  "svAbout": "About LUMA",
+  "svAbout": "About Petaly",
   "svAboutHint": "Version {version}",
   "@svAboutHint": {
     "placeholders": {
@@ -1532,7 +1532,7 @@
   "svFactConsent": "Nothing leaves your phone without asking you first.",
   "svFactDelete": "You can delete everything anytime.",
   "svLegal": "Legal",
-  "svAboutBody": "LUMA helps you understand your cycle. It gives estimates and education, not medical advice or a diagnosis, and it is not a method of contraception. If something worries you, talk to a doctor or nurse.",
+  "svAboutBody": "Petaly helps you understand your cycle. It gives estimates and education, not medical advice or a diagnosis, and it is not a method of contraception. If something worries you, talk to a doctor or nurse.",
   "svLicenses": "Open-source licenses",
   "svCredits": "Illustrations: Microsoft Fluent Emoji (MIT). Icons: Phosphor (MIT).",
   "svPregnancyDueTitle": "When is your due date?",
@@ -1670,8 +1670,8 @@
   },
   "todayEnergyModeNote": "Energy mode is on, so Today shows no single date.",
   "todayHowEstimate": "How we estimate",
-  "todayHowLumaEstimates": "How LUMA estimates",
-  "todayWhyLearning": "{days, plural, =1{Based on your cycle length setting (1 day). Log your next period and LUMA starts learning your rhythm.} other{Based on your cycle length setting ({days} days). Log your next period and LUMA starts learning your rhythm.}}",
+  "todayHowLumaEstimates": "How Petaly estimates",
+  "todayWhyLearning": "{days, plural, =1{Based on your cycle length setting (1 day). Log your next period and Petaly starts learning your rhythm.} other{Based on your cycle length setting ({days} days). Log your next period and Petaly starts learning your rhythm.}}",
   "@todayWhyLearning": {
     "placeholders": {
       "days": {
@@ -1959,7 +1959,7 @@
   "msgCalendarSub": "Browse previous days and edit an entry.",
   "msgGuides": "Guides for your day",
   "msgGuidesSub": "Read about your calendar, movement and meals.",
-  "tdAskDefault": "Why do you feel like this today? Ask LUMA",
+  "tdAskDefault": "Why do you feel like this today? Ask Petaly",
   "tdAskPeriodQ": "What can help me feel better during my period?",
   "tdLogSymptoms": "Log your symptoms",
   "tdLoggedToday": "Logged today",
@@ -1971,7 +1971,7 @@
   "tdChanceLowBody": "You are outside your estimated fertile window. The chance is lower, but never zero.",
   "tdChanceHighBody": "You are in your estimated fertile window. Sperm can live up to 5 days, and the egg about 1 day after ovulation.",
   "tdStEstimateT": "Only an estimate",
-  "tdStEstimateB": "These days are estimated from your own logs and can be wrong. LUMA is not a form of contraception.",
+  "tdStEstimateB": "These days are estimated from your own logs and can be wrong. Petaly is not a form of contraception.",
   "tdStMen1T": "During your period",
   "tdStMen1B": "Cramps, low energy and lower back pain are common in the first days, as the uterus sheds its lining.",
   "tdStMen2T": "What can help",
@@ -2001,7 +2001,7 @@
   "tdStoryClose": "Close",
   "tdStoryNext": "Next",
   "tdStoryPrev": "Previous",
-  "tdStoryAsk": "Ask LUMA about it",
+  "tdStoryAsk": "Ask Petaly about it",
   "tdMyCycles": "My cycles",
   "tdPrevCycle": "Previous cycle length",
   "tdPrevPeriod": "Previous period length",
@@ -2010,7 +2010,7 @@
   "tdRangesNote": "Usual ranges: cycle 21–35 days, period 2–7 days. Education only, not a diagnosis.",
   "tdCyclesEmpty": "Log two periods to see your cycle length here.",
   "tdLogPast": "Log past periods",
-  "tdAskSymptom": "{symptom} today? Ask LUMA why",
+  "tdAskSymptom": "{symptom} today? Ask Petaly why",
   "@tdAskSymptom": {
     "placeholders": {
       "symptom": {
@@ -2026,7 +2026,7 @@
       }
     }
   },
-  "tdAskPeriod": "Day {day} of your period? Ask LUMA what helps",
+  "tdAskPeriod": "Day {day} of your period? Ask Petaly what helps",
   "@tdAskPeriod": {
     "placeholders": {
       "day": {
@@ -2052,7 +2052,7 @@
   "ttcTestNow": "You can take a pregnancy test now",
   "ttcTestNowBody": "Your period is due. Most tests are reliable from today, and morning urine gives the clearest result.",
   "ttcPositiveTitle": "A positive pregnancy test?",
-  "ttcPositiveBody": "Congratulations! Even a faint line usually means pregnant. Book an appointment to confirm, and let LUMA follow your pregnancy.",
+  "ttcPositiveBody": "Congratulations! Even a faint line usually means pregnant. Book an appointment to confirm, and let Petaly follow your pregnancy.",
   "ttcSwitch": "Switch to pregnancy mode",
   "ttcLogOvu": "Log ovulation test",
   "ttcLogPreg": "Log pregnancy test",
@@ -2098,9 +2098,9 @@
     }
   },
   "wrTitle": "Your weekly report",
-  "wrLockedBody": "Every week, LUMA reads your logs and writes a short, personal summary: what changed, what stood out, and one tip for the week ahead.",
+  "wrLockedBody": "Every week, Petaly reads your logs and writes a short, personal summary: what changed, what stood out, and one tip for the week ahead.",
   "wrCreate": "Write my report",
-  "wrWriting": "LUMA is writing your report…",
+  "wrWriting": "Petaly is writing your report…",
   "wrNotEnough": "Log at least 2 days this week to get your report.",
   "wrUpdate": "Update the report",
   "wrNote": "Written by AI from your logs. Education only, not medical advice.",
@@ -2112,8 +2112,8 @@
       }
     }
   },
-  "wgEmpty": "Open LUMA to log your period",
-  "wgUpdate": "Open LUMA to update",
+  "wgEmpty": "Open Petaly to log your period",
+  "wgUpdate": "Open Petaly to update",
   "wgPeriodToday": "Period may start today",
   "wgDiscreetToday": "Next: today",
   "wgEnergy": "Plan your day with your energy",

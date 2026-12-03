@@ -12,7 +12,7 @@ extension L10nContext on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);
 }
 
-/// Languages LUMA ships, in the order of the language sheet.
+/// Languages Petaly ships, in the order of the language sheet.
 const supportedLanguageCodes = ['en', 'fr', 'es', 'de', 'it', 'nb', 'ar'];
 
 /// Each language in its own name (never translated).

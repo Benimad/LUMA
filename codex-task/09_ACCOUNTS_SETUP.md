@@ -9,8 +9,7 @@
 - Database: table `backups` (RLS, own row only) + `delete_my_account()`.
 
 ## Sign in with Apple (needed before the App Store if Google is offered)
-1. Apple Developer → Identifiers → your App ID (final bundle id, not
-   `com.example.cycleApp`) → enable **Sign in with Apple**.
+1. Apple Developer → Identifiers → your App ID (`com.petaly.cycle.tracker`) → enable **Sign in with Apple**.
 2. Xcode → Runner → Signing & Capabilities → **+ Sign in with Apple**.
 3. Supabase → Authentication → Providers → **Apple** → enable, Client IDs:
    your bundle id.
@@ -32,11 +31,8 @@ edited. This is a paid/third-party service decision: ask before adding.
 
 ## Home-screen widget (iOS) — before TestFlight
 The widget is an app extension (`LumaWidget`, bundle id
-`<app bundle id>.LumaWidget`) that reads the app's data through an
+`com.petaly.cycle.tracker.PetalyWidget`) that reads the app's data through an
 **App Group**. In Apple Developer:
-1. Identifiers → **App Groups** → create `group.<app bundle id>`
-   (today the code uses `group.com.example.cycleApp`: change it in
-   `lib/application/widget_sync.dart`, `ios/LumaWidget/LumaWidget.swift`
-   and both `.entitlements` files when the bundle id changes).
+1. Identifiers → **App Groups** → create `group.com.petaly.cycle.tracker` (already in the code).
 2. Enable App Groups on **both** App IDs (app + widget) and tick the group.
 3. Codemagic: signing must include profiles for **both** bundle ids.

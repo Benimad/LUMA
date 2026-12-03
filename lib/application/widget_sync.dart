@@ -13,14 +13,14 @@ import 'package:cycle_app/features/pregnancy/presentation/pregnancy_copy.dart';
 import 'package:cycle_app/l10n/l10n.dart';
 
 /// The App Group the iOS widget reads from (DESIGN.md 33).
-const widgetAppGroup = 'group.com.example.cycleApp';
+const widgetAppGroup = 'group.com.petaly.cycle.tracker';
 const widgetDataKey = 'luma_widget';
 const widgetIosName = 'LumaWidget';
 const widgetAndroidName = 'com.example.cycle_app.LumaWidgetProvider';
 
 /// The home-screen widget's text for today and the next days, already in
 /// the app language (so the widget needs no translations): one entry per
-/// day while the estimate holds, then the widget asks to open LUMA.
+/// day while the estimate holds, then the widget asks to open Petaly.
 Map<String, Object> widgetFeed({
   required AppState state,
   required AppLocalizations l,

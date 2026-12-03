@@ -1,12 +1,12 @@
 {
  "tdAskDefault": {
-  "en": "Why do you feel like this today? Ask LUMA",
-  "fr": "Pourquoi vous sentez-vous ainsi aujourd’hui ? Demandez à LUMA",
-  "es": "¿Por qué te sientes así hoy? Pregunta a LUMA",
-  "de": "Warum fühlst du dich heute so? Frag LUMA",
-  "it": "Perché ti senti così oggi? Chiedi a LUMA",
-  "nb": "Hvorfor føler du deg slik i dag? Spør LUMA",
-  "ar": "لماذا تشعرين هكذا اليوم؟ اسألي LUMA"
+  "en": "Why do you feel like this today? Ask Petaly",
+  "fr": "Pourquoi vous sentez-vous ainsi aujourd’hui ? Demandez à Petaly",
+  "es": "¿Por qué te sientes así hoy? Pregunta a Petaly",
+  "de": "Warum fühlst du dich heute so? Frag Petaly",
+  "it": "Perché ti senti così oggi? Chiedi a Petaly",
+  "nb": "Hvorfor føler du deg slik i dag? Spør Petaly",
+  "ar": "لماذا تشعرين هكذا اليوم؟ اسألي Petaly"
  },
  "tdAskPeriodQ": {
   "en": "What can help me feel better during my period?",
@@ -108,13 +108,13 @@
   "ar": "مجرد تقدير"
  },
  "tdStEstimateB": {
-  "en": "These days are estimated from your own logs and can be wrong. LUMA is not a form of contraception.",
-  "fr": "Ces jours sont estimés à partir de vos données et peuvent être faux. LUMA n’est pas un moyen de contraception.",
-  "es": "Estos días se estiman a partir de tus registros y pueden fallar. LUMA no es un método anticonceptivo.",
-  "de": "Diese Tage werden aus deinen Einträgen geschätzt und können falsch sein. LUMA ist kein Verhütungsmittel.",
-  "it": "Questi giorni sono stimati dai tuoi dati e possono essere sbagliati. LUMA non è un metodo contraccettivo.",
-  "nb": "Disse dagene er beregnet ut fra registreringene dine og kan være feil. LUMA er ikke et prevensjonsmiddel.",
-  "ar": "تُقدَّر هذه الأيام من تسجيلاتك وقد تكون خاطئة. LUMA ليس وسيلة لمنع الحمل."
+  "en": "These days are estimated from your own logs and can be wrong. Petaly is not a form of contraception.",
+  "fr": "Ces jours sont estimés à partir de vos données et peuvent être faux. Petaly n’est pas un moyen de contraception.",
+  "es": "Estos días se estiman a partir de tus registros y pueden fallar. Petaly no es un método anticonceptivo.",
+  "de": "Diese Tage werden aus deinen Einträgen geschätzt und können falsch sein. Petaly ist kein Verhütungsmittel.",
+  "it": "Questi giorni sono stimati dai tuoi dati e possono essere sbagliati. Petaly non è un metodo contraccettivo.",
+  "nb": "Disse dagene er beregnet ut fra registreringene dine og kan være feil. Petaly er ikke et prevensjonsmiddel.",
+  "ar": "تُقدَّر هذه الأيام من تسجيلاتك وقد تكون خاطئة. Petaly ليس وسيلة لمنع الحمل."
  },
  "tdStMen1T": {
   "en": "During your period",
@@ -378,13 +378,13 @@
   "ar": "السابق"
  },
  "tdStoryAsk": {
-  "en": "Ask LUMA about it",
-  "fr": "En parler à LUMA",
-  "es": "Preguntar a LUMA",
-  "de": "LUMA dazu fragen",
-  "it": "Chiedi a LUMA",
-  "nb": "Spør LUMA om dette",
-  "ar": "اسألي LUMA عن ذلك"
+  "en": "Ask Petaly about it",
+  "fr": "En parler à Petaly",
+  "es": "Preguntar a Petaly",
+  "de": "Petaly dazu fragen",
+  "it": "Chiedi a Petaly",
+  "nb": "Spør Petaly om dette",
+  "ar": "اسألي Petaly عن ذلك"
  },
  "tdMyCycles": {
   "en": "My cycles",
@@ -459,13 +459,13 @@
   "ar": "سجّلي دورات سابقة"
  },
  "tdAskSymptom": {
-  "en": "{symptom} today? Ask LUMA why",
-  "fr": "{symptom} aujourd’hui ? Demandez à LUMA pourquoi",
-  "es": "¿{symptom} hoy? Pregunta a LUMA por qué",
-  "de": "{symptom} heute? Frag LUMA, warum",
-  "it": "{symptom} oggi? Chiedi a LUMA perché",
-  "nb": "{symptom} i dag? Spør LUMA hvorfor",
-  "ar": "{symptom} اليوم؟ اسألي LUMA عن السبب",
+  "en": "{symptom} today? Ask Petaly why",
+  "fr": "{symptom} aujourd’hui ? Demandez à Petaly pourquoi",
+  "es": "¿{symptom} hoy? Pregunta a Petaly por qué",
+  "de": "{symptom} heute? Frag Petaly, warum",
+  "it": "{symptom} oggi? Chiedi a Petaly perché",
+  "nb": "{symptom} i dag? Spør Petaly hvorfor",
+  "ar": "{symptom} اليوم؟ اسألي Petaly عن السبب",
   "@": {
    "placeholders": {
     "symptom": {
@@ -491,13 +491,13 @@
   }
  },
  "tdAskPeriod": {
-  "en": "Day {day} of your period? Ask LUMA what helps",
-  "fr": "Jour {day} de vos règles ? Demandez à LUMA ce qui aide",
-  "es": "¿Día {day} de tu regla? Pregunta a LUMA qué ayuda",
-  "de": "Tag {day} deiner Periode? Frag LUMA, was hilft",
-  "it": "Giorno {day} del ciclo? Chiedi a LUMA cosa aiuta",
-  "nb": "Dag {day} av mensen? Spør LUMA hva som hjelper",
-  "ar": "اليوم {day} من دورتك؟ اسألي LUMA عمّا يساعد",
+  "en": "Day {day} of your period? Ask Petaly what helps",
+  "fr": "Jour {day} de vos règles ? Demandez à Petaly ce qui aide",
+  "es": "¿Día {day} de tu regla? Pregunta a Petaly qué ayuda",
+  "de": "Tag {day} deiner Periode? Frag Petaly, was hilft",
+  "it": "Giorno {day} del ciclo? Chiedi a Petaly cosa aiuta",
+  "nb": "Dag {day} av mensen? Spør Petaly hva som hjelper",
+  "ar": "اليوم {day} من دورتك؟ اسألي Petaly عمّا يساعد",
   "@": {
    "placeholders": {
     "day": {

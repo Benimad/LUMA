@@ -81,7 +81,9 @@ void main() {
     expect(pts.map((p) => p.value), [60, 60.6]);
   });
 
-  testWidgets('Today shows the pattern and asks LUMA about it', (tester) async {
+  testWidgets('Today shows the pattern and asks Petaly about it', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(430, 1000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -98,11 +100,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Fatigue'), findsOneWidget);
     expect(find.text('1 of 2'), findsOneWidget);
-    final ask = find.text('Ask LUMA about this');
+    final ask = find.text('Ask Petaly about this');
     await Scrollable.ensureVisible(tester.element(ask), alignment: 0.5);
     await tester.pumpAndSettle();
     await tester.tap(ask);
     await tester.pumpAndSettle();
-    expect(find.text('Ask LUMA'), findsOneWidget);
+    expect(find.text('Ask Petaly'), findsOneWidget);
   });
 }

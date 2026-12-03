@@ -1,4 +1,4 @@
-// "Report for a doctor" (DESIGN.md 26): an A4 preview built from LUMA's own
+// "Report for a doctor" (DESIGN.md 26): an A4 preview built from Petaly's own
 // widgets, shared as a PDF. The pages are rendered by Flutter and embedded
 // as images, so every language (Arabic included) prints exactly as shown.
 
@@ -28,7 +28,7 @@ const _pageSize = Size(595, 842);
 
 /// Builds the PDF from rendered page images (PNG bytes).
 Future<Uint8List> buildReportPdf(List<Uint8List> pages) async {
-  final doc = pw.Document(title: 'LUMA cycle report', author: 'LUMA');
+  final doc = pw.Document(title: 'Petaly cycle report', author: 'Petaly');
   for (final png in pages) {
     doc.addPage(
       pw.Page(
@@ -77,7 +77,7 @@ class _ReportScreenState extends State<ReportScreen> {
         ShareParams(
           subject: l.repTitle,
           files: [XFile.fromData(bytes, mimeType: 'application/pdf')],
-          fileNameOverrides: const ['luma-cycle-report.pdf'],
+          fileNameOverrides: const ['petaly-cycle-report.pdf'],
           sharePositionOrigin: box == null
               ? null
               : box.localToGlobal(Offset.zero) & box.size,
@@ -292,7 +292,7 @@ class _Header extends StatelessWidget {
             const LumaMark(size: 30),
             const SizedBox(width: 10),
             Text(
-              'LUMA',
+              'Petaly',
               style: AppText.display.copyWith(
                 fontSize: 20,
                 color: AppColors.primary,

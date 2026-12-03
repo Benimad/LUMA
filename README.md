@@ -1,4 +1,4 @@
-# LUMA
+# Petaly
 
 Flutter cycle-tracking application for iOS and Android. User data is currently stored locally on the device.
 

@@ -56,7 +56,7 @@ void main() {
           ReminderScheduler.instance = await LocalReminderScheduler.create(
             checkIn: (good: l.ciGood, okay: l.ciOkay, low: l.ciLow),
           );
-          // A check-in button tapped while LUMA is open: log it live.
+          // A check-in button tapped while Petaly is open: log it live.
           LocalReminderScheduler.onAction = (id) async {
             if (await logCheckIn(state, id, DateTime.now())) {
               HapticFeedback.lightImpact();
@@ -76,7 +76,7 @@ void main() {
           await SharedPreferences.getInstance(),
         );
         unawaited(health.refresh());
-        // A check-in logged from a notification while LUMA was in the
+        // A check-in logged from a notification while Petaly was in the
         // background wrote to disk directly: read it back on return.
         AppLifecycleListener(
           onResume: () async {

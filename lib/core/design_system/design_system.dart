@@ -1,4 +1,4 @@
-// LUMA design system: one import for screens.
+// Petaly design system: one import for screens.
 // Tokens (colours, type, spacing) stay in lib/core/theme/app_theme.dart.
 
 export 'package:cycle_app/core/theme/app_theme.dart';

@@ -141,13 +141,13 @@ const List<Article> articlesFr = [
       ArticleSection(
         heading: 'Ce que le suivi peut montrer',
         paragraphs: [
-          "Un seul mois inhabituel en dit peu. Plusieurs mois de notes montrent si votre cycle se décale un peu ou change beaucoup. Quand vos cycles varient, les prévisions de LUMA deviennent aussi des estimations avec une fourchette plus large.",
+          "Un seul mois inhabituel en dit peu. Plusieurs mois de notes montrent si votre cycle se décale un peu ou change beaucoup. Quand vos cycles varient, les prévisions de Petaly deviennent aussi des estimations avec une fourchette plus large.",
         ],
       ),
       ArticleSection(
         heading: 'Une bonne habitude',
         paragraphs: [
-          "Notez chaque début de règles, même en avance ou en retard. Avec le temps, LUMA peut vous montrer la fourchette dans laquelle vos cycles se situent habituellement.",
+          "Notez chaque début de règles, même en avance ou en retard. Avec le temps, Petaly peut vous montrer la fourchette dans laquelle vos cycles se situent habituellement.",
         ],
       ),
     ],
@@ -591,7 +591,7 @@ const List<Article> articlesFr = [
       ArticleSection(
         heading: 'Des estimations, pas des garanties',
         paragraphs: [
-          "LUMA estime votre fenêtre fertile à partir des dates de règles que vous notez. L'ovulation peut se décaler d'un cycle à l'autre, donc l'estimation peut être fausse, surtout quand les cycles sont irréguliers. Ce n'est pas une méthode de contraception.",
+          "Petaly estime votre fenêtre fertile à partir des dates de règles que vous notez. L'ovulation peut se décaler d'un cycle à l'autre, donc l'estimation peut être fausse, surtout quand les cycles sont irréguliers. Ce n'est pas une méthode de contraception.",
         ],
       ),
       ArticleSection(
@@ -641,7 +641,7 @@ const List<Article> articlesFr = [
       ArticleSection(
         heading: 'Les limites à connaître',
         paragraphs: [
-          "Un test positif ne prouve pas qu'un ovule a été libéré. Certaines affections, comme le SOPK, peuvent donner des résultats positifs plusieurs jours. Certains médicaments peuvent aussi fausser les résultats : lisez la notice. Vous pouvez noter vos tests dans LUMA pour les voir à côté de votre cycle.",
+          "Un test positif ne prouve pas qu'un ovule a été libéré. Certaines affections, comme le SOPK, peuvent donner des résultats positifs plusieurs jours. Certains médicaments peuvent aussi fausser les résultats : lisez la notice. Vous pouvez noter vos tests dans Petaly pour les voir à côté de votre cycle.",
         ],
       ),
       ArticleSection(

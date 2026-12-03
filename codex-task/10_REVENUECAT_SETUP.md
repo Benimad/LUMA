@@ -15,13 +15,12 @@ It only needs these names to match, in this order.
 | Switch | `"PREMIUM_SALES_ENABLED": "true"` once everything below is done |
 
 ## Steps
-1. **Final bundle id first.** Products are tied to the app in App Store
-   Connect, and `com.example.cycleApp` can't be used (decision D, app name /
-   bundle id).
+1. **Bundle id** (decided 2026-12-03): `com.petaly.cycle.tracker`. Register
+   the App ID first (Team ID 7P6TU85895), then create the app in App Store Connect.
 2. **App Store Connect** → your app → Subscriptions → create a group
-   `LUMA Premium`, then two auto-renewable subscriptions:
-   - `luma_premium_monthly`, 1 month, $7.99
-   - `luma_premium_annual`, 1 year, $39.99
+   `Petaly Premium`, then two auto-renewable subscriptions:
+   - `petaly_premium_monthly`, 1 month, $7.99
+   - `petaly_premium_annual`, 1 year, $39.99
    Add an **introductory offer: free, 7 days** (new subscribers), the
    display names and descriptions, and a review screenshot of the paywall.
 3. **RevenueCat** (app.revenuecat.com) → New project "LUMA" → add the

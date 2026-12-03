@@ -284,13 +284,13 @@
   "ar": "لا يوجد ما يُصدَّر بعد. سجّلي يومًا أولًا."
  },
  "setExportSubject": {
-  "en": "My LUMA data",
-  "fr": "Mes données LUMA",
-  "es": "Mis datos de LUMA",
-  "de": "Meine LUMA-Daten",
-  "it": "I miei dati LUMA",
-  "nb": "Mine LUMA-data",
-  "ar": "بياناتي في LUMA"
+  "en": "My Petaly data",
+  "fr": "Mes données Petaly",
+  "es": "Mis datos de Petaly",
+  "de": "Meine Petaly-Daten",
+  "it": "I miei dati Petaly",
+  "nb": "Mine Petaly-data",
+  "ar": "بياناتي في Petaly"
  },
  "setExportFailed": {
   "en": "Couldn't open sharing. Try again.",
@@ -338,13 +338,13 @@
   "ar": "حذف كل شيء"
  },
  "setFooter": {
-  "en": "LUMA {version} · Your entries are stored on this device.",
-  "fr": "LUMA {version} · Vos données sont enregistrées sur cet appareil.",
-  "es": "LUMA {version} · Tus registros se guardan en este dispositivo.",
-  "de": "LUMA {version} · Deine Einträge werden auf diesem Gerät gespeichert.",
-  "it": "LUMA {version} · Le tue registrazioni sono salvate su questo dispositivo.",
-  "nb": "LUMA {version} · Oppføringene dine lagres på denne enheten.",
-  "ar": "LUMA {version} · تُحفظ تسجيلاتك على هذا الجهاز.",
+  "en": "Petaly {version} · Your entries are stored on this device.",
+  "fr": "Petaly {version} · Vos données sont enregistrées sur cet appareil.",
+  "es": "Petaly {version} · Tus registros se guardan en este dispositivo.",
+  "de": "Petaly {version} · Deine Einträge werden auf diesem Gerät gespeichert.",
+  "it": "Petaly {version} · Le tue registrazioni sono salvate su questo dispositivo.",
+  "nb": "Petaly {version} · Oppføringene dine lagres på denne enheten.",
+  "ar": "Petaly {version} · تُحفظ تسجيلاتك على هذا الجهاز.",
   "@": {
    "placeholders": {
     "version": {
@@ -372,13 +372,13 @@
   "ar": "فقط ما تفعّلينه. بلا إعلانات ولا تسويق، أبدًا."
  },
  "remBlocked": {
-  "en": "Notifications are off for LUMA. Turn them on in your phone’s Settings → LUMA → Notifications, then try again.",
-  "fr": "Les notifications sont désactivées pour LUMA. Activez-les dans Réglages du téléphone → LUMA → Notifications, puis réessayez.",
-  "es": "Las notificaciones de LUMA están desactivadas. Actívalas en Ajustes del teléfono → LUMA → Notificaciones y vuelve a intentarlo.",
-  "de": "Mitteilungen für LUMA sind aus. Schalte sie in den Einstellungen deines Telefons → LUMA → Mitteilungen ein und versuch es dann noch einmal.",
-  "it": "Le notifiche di LUMA sono disattivate. Attivale in Impostazioni del telefono → LUMA → Notifiche, poi riprova.",
-  "nb": "Varsler er slått av for LUMA. Slå dem på i telefonens Innstillinger → LUMA → Varsler, og prøv igjen.",
-  "ar": "الإشعارات متوقفة لتطبيق LUMA. فعّليها من إعدادات الهاتف ← LUMA ← الإشعارات، ثم حاولي مرة أخرى."
+  "en": "Notifications are off for Petaly. Turn them on in your phone’s Settings → Petaly → Notifications, then try again.",
+  "fr": "Les notifications sont désactivées pour Petaly. Activez-les dans Réglages du téléphone → Petaly → Notifications, puis réessayez.",
+  "es": "Las notificaciones de Petaly están desactivadas. Actívalas en Ajustes del teléfono → Petaly → Notificaciones y vuelve a intentarlo.",
+  "de": "Mitteilungen für Petaly sind aus. Schalte sie in den Einstellungen deines Telefons → Petaly → Mitteilungen ein und versuch es dann noch einmal.",
+  "it": "Le notifiche di Petaly sono disattivate. Attivale in Impostazioni del telefono → Petaly → Notifiche, poi riprova.",
+  "nb": "Varsler er slått av for Petaly. Slå dem på i telefonens Innstillinger → Petaly → Varsler, og prøv igjen.",
+  "ar": "الإشعارات متوقفة لتطبيق Petaly. فعّليها من إعدادات الهاتف ← Petaly ← الإشعارات، ثم حاولي مرة أخرى."
  },
  "remSectionCycle": {
   "en": "Your cycle",
@@ -658,13 +658,13 @@
   "ar": "كيف تشعرين اليوم؟"
  },
  "notifDailyBody": {
-  "en": "A 10-second check-in helps LUMA learn your patterns.",
-  "fr": "Un bilan de 10 secondes aide LUMA à connaître vos tendances.",
-  "es": "Un registro de 10 segundos ayuda a LUMA a conocer tus patrones.",
-  "de": "Ein Check-in von 10 Sekunden hilft LUMA, deine Muster kennenzulernen.",
-  "it": "Un check-in di 10 secondi aiuta LUMA a conoscere le tue tendenze.",
-  "nb": "En innsjekk på 10 sekunder hjelper LUMA å lære mønstrene dine.",
-  "ar": "تسجيل لمدة 10 ثوانٍ يساعد LUMA على فهم أنماطك."
+  "en": "A 10-second check-in helps Petaly learn your patterns.",
+  "fr": "Un bilan de 10 secondes aide Petaly à connaître vos tendances.",
+  "es": "Un registro de 10 segundos ayuda a Petaly a conocer tus patrones.",
+  "de": "Ein Check-in von 10 Sekunden hilft Petaly, deine Muster kennenzulernen.",
+  "it": "Un check-in di 10 secondi aiuta Petaly a conoscere le tue tendenze.",
+  "nb": "En innsjekk på 10 sekunder hjelper Petaly å lære mønstrene dine.",
+  "ar": "تسجيل لمدة 10 ثوانٍ يساعد Petaly على فهم أنماطك."
  },
  "notifDailyQuiet": {
   "en": "Time for your check-in.",
@@ -728,13 +728,13 @@
   }
  },
  "notifGentle": {
-  "en": "A gentle reminder from LUMA.",
-  "fr": "Un petit rappel de LUMA.",
-  "es": "Un recordatorio amable de LUMA.",
-  "de": "Eine sanfte Erinnerung von LUMA.",
-  "it": "Un piccolo promemoria da LUMA.",
-  "nb": "En vennlig påminnelse fra LUMA.",
-  "ar": "تذكير لطيف من LUMA."
+  "en": "A gentle reminder from Petaly.",
+  "fr": "Un petit rappel de Petaly.",
+  "es": "Un recordatorio amable de Petaly.",
+  "de": "Eine sanfte Erinnerung von Petaly.",
+  "it": "Un piccolo promemoria da Petaly.",
+  "nb": "En vennlig påminnelse fra Petaly.",
+  "ar": "تذكير لطيف من Petaly."
  },
  "notifPeriodStartTitle": {
   "en": "Has your period started?",
@@ -746,13 +746,13 @@
   "ar": "هل بدأت دورتك الشهرية؟"
  },
  "notifPeriodStartBody": {
-  "en": "Log it in LUMA and your estimates update right away.",
-  "fr": "Notez-le dans LUMA et vos estimations se mettent à jour aussitôt.",
-  "es": "Regístralo en LUMA y tus estimaciones se actualizan al instante.",
-  "de": "Trag es in LUMA ein, dann werden deine Schätzungen sofort aktualisiert.",
-  "it": "Registralo in LUMA e le tue stime si aggiornano subito.",
-  "nb": "Registrer det i LUMA, så oppdateres anslagene med en gang.",
-  "ar": "سجّليها في LUMA وستتحدّث تقديراتك فورًا."
+  "en": "Log it in Petaly and your estimates update right away.",
+  "fr": "Notez-le dans Petaly et vos estimations se mettent à jour aussitôt.",
+  "es": "Regístralo en Petaly y tus estimaciones se actualizan al instante.",
+  "de": "Trag es in Petaly ein, dann werden deine Schätzungen sofort aktualisiert.",
+  "it": "Registralo in Petaly e le tue stime si aggiornano subito.",
+  "nb": "Registrer det i Petaly, så oppdateres anslagene med en gang.",
+  "ar": "سجّليها في Petaly وستتحدّث تقديراتك فورًا."
  },
  "notifQuickCheckIn": {
   "en": "Time for a quick check-in.",
@@ -800,22 +800,22 @@
   "ar": "تنتهي تجربتك المجانية بعد يومين. لن يتم تحصيل أي مبلغ إذا ألغيتِ قبل ذلك."
  },
  "notifTrialQuiet": {
-  "en": "A reminder about your account. Open LUMA for details.",
-  "fr": "Un rappel concernant votre compte. Ouvrez LUMA pour en savoir plus.",
-  "es": "Un recordatorio sobre tu cuenta. Abre LUMA para ver los detalles.",
-  "de": "Eine Erinnerung zu deinem Konto. Öffne LUMA für Details.",
-  "it": "Un promemoria sul tuo account. Apri LUMA per i dettagli.",
-  "nb": "En påminnelse om kontoen din. Åpne LUMA for detaljer.",
-  "ar": "تذكير بخصوص حسابك. افتحي LUMA لمعرفة التفاصيل."
+  "en": "A reminder about your account. Open Petaly for details.",
+  "fr": "Un rappel concernant votre compte. Ouvrez Petaly pour en savoir plus.",
+  "es": "Un recordatorio sobre tu cuenta. Abre Petaly para ver los detalles.",
+  "de": "Eine Erinnerung zu deinem Konto. Öffne Petaly für Details.",
+  "it": "Un promemoria sul tuo account. Apri Petaly per i dettagli.",
+  "nb": "En påminnelse om kontoen din. Åpne Petaly for detaljer.",
+  "ar": "تذكير بخصوص حسابك. افتحي Petaly لمعرفة التفاصيل."
  },
  "premTitle": {
-  "en": "LUMA Premium",
-  "fr": "LUMA Premium",
-  "es": "LUMA Premium",
-  "de": "LUMA Premium",
-  "it": "LUMA Premium",
-  "nb": "LUMA Premium",
-  "ar": "LUMA Premium"
+  "en": "Petaly Premium",
+  "fr": "Petaly Premium",
+  "es": "Petaly Premium",
+  "de": "Petaly Premium",
+  "it": "Petaly Premium",
+  "nb": "Petaly Premium",
+  "ar": "Petaly Premium"
  },
  "premClose": {
   "en": "Close Premium",
@@ -836,13 +836,13 @@
   "ar": "مساحتك لفهم أعمق"
  },
  "premHeadline": {
-  "en": "A little more insight,\nwith LUMA Premium",
-  "fr": "Un peu plus de clarté,\navec LUMA Premium",
-  "es": "Un poco más de claridad,\ncon LUMA Premium",
-  "de": "Ein bisschen mehr Einblick,\nmit LUMA Premium",
-  "it": "Un po' più di chiarezza,\ncon LUMA Premium",
-  "nb": "Litt mer innsikt,\nmed LUMA Premium",
-  "ar": "فهم أعمق قليلًا،\nمع LUMA Premium"
+  "en": "A little more insight,\nwith Petaly Premium",
+  "fr": "Un peu plus de clarté,\navec Petaly Premium",
+  "es": "Un poco más de claridad,\ncon Petaly Premium",
+  "de": "Ein bisschen mehr Einblick,\nmit Petaly Premium",
+  "it": "Un po' più di chiarezza,\ncon Petaly Premium",
+  "nb": "Litt mer innsikt,\nmed Petaly Premium",
+  "ar": "فهم أعمق قليلًا،\nمع Petaly Premium"
  },
  "premFree": {
   "en": "Your cycle tracking stays free. Always.",
