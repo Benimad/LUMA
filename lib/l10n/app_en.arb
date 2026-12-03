@@ -1003,6 +1003,110 @@
       }
     }
   },
+  "progSection": "7-day programs",
+  "progStart": "Start the program",
+  "progDoneButton": "Mark today as done",
+  "progDoneToday": "Done for today. See you tomorrow!",
+  "progComplete": "Program complete! 🎉",
+  "progCompleteBody": "You kept going for 7 days. Keep what helped you most.",
+  "progStop": "Stop the program",
+  "progAgain": "Start again",
+  "progSleepName": "Sleep better before your period",
+  "progSleepDesc": "7 small steps for calmer evenings and deeper sleep.",
+  "progSleepD1T": "Set a wind-down time",
+  "progSleepD1B": "Pick a time 30 minutes before bed to dim the lights and put screens away.",
+  "progSleepD2T": "Cool, dark, quiet",
+  "progSleepD2B": "Make your room a little cooler and darker tonight. Body temperature often rises before your period.",
+  "progSleepD3T": "Caffeine curfew",
+  "progSleepD3B": "No caffeine after 2 pm today, and notice how you fall asleep.",
+  "progSleepD4T": "A short evening walk",
+  "progSleepD4B": "Ten minutes of gentle walking in the early evening can help you sleep more deeply.",
+  "progSleepD5T": "A magnesium-rich dinner",
+  "progSleepD5B": "Add leafy greens, nuts or legumes to dinner. Many people find it calming.",
+  "progSleepD6T": "Write it down",
+  "progSleepD6B": "Spend five minutes writing tomorrow’s to-dos so your mind can rest.",
+  "progSleepD7T": "Keep the rhythm",
+  "progSleepD7B": "Go to bed and wake up at the same time, even at the weekend. You’ve built a routine!",
+  "progPmsName": "Ease PMS naturally",
+  "progPmsDesc": "7 days of small habits for the week before your period.",
+  "progPmsD1T": "Notice your signs",
+  "progPmsD1B": "Log how you feel today. Knowing your own signs is the first step.",
+  "progPmsD2T": "Less salt, more water",
+  "progPmsD2B": "Choose fresh foods over salty snacks and drink water through the day to ease bloating.",
+  "progPmsD3T": "Move gently",
+  "progPmsD3B": "Twenty minutes of walking, yoga or dancing can lift your mood and ease cramps.",
+  "progPmsD4T": "Steady meals",
+  "progPmsD4B": "Eat regular meals with protein and fibre to keep energy and cravings steadier.",
+  "progPmsD5T": "Breathe out stress",
+  "progPmsD5B": "Try 4-7-8 breathing for two minutes: in for 4, hold for 7, out for 8.",
+  "progPmsD6T": "Warmth and rest",
+  "progPmsD6B": "Plan a cosy evening: a warm drink, a heat pad and an early night.",
+  "progPmsD7T": "Plan ahead",
+  "progPmsD7B": "Note what helped most this week and plan it for the days before your next period.",
+  "progDayOf": "Day {day} of 7",
+  "@progDayOf": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "rcCard": "Your last cycle in review",
+  "rcInRange": "That’s within the usual range of 21 to 35 days.",
+  "rcOutRange": "That’s outside the usual 21 to 35 days. One cycle like this can happen; if it repeats, talk to a doctor.",
+  "rcPeriodBody": "A usual period lasts 2 to 7 days.",
+  "rcLoggedBody": "Every day you log makes your estimates and patterns more accurate.",
+  "rcMoodBody": "Moods often follow your hormones across the cycle.",
+  "rcEndT": "Ready for a new cycle",
+  "rcEndB": "Your estimates are updated. See you at your next review.",
+  "rcLengthT": "{days, plural, =1{Your cycle lasted 1 day} other{Your cycle lasted {days} days}}",
+  "@rcLengthT": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "rcPeriodT": "{days, plural, =1{Your period lasted 1 day} other{Your period lasted {days} days}}",
+  "@rcPeriodT": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "rcLoggedT": "{days, plural, =0{No days logged this time} =1{You logged 1 day} other{You logged {days} days}}",
+  "@rcLoggedT": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "rcSymptomT": "Most logged: {symptom}",
+  "@rcSymptomT": {
+    "placeholders": {
+      "symptom": {
+        "type": "String"
+      }
+    }
+  },
+  "rcSymptomB": "{count, plural, =1{Logged once. Ask LUMA what may help next time.} other{Logged {count} times. Ask LUMA what may help next time.}}",
+  "@rcSymptomB": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rcMoodT": "Your most common mood: {mood}",
+  "@rcMoodT": {
+    "placeholders": {
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
   "setTitle": "Settings",
   "setPremiumActive": "Active",
   "setPremiumSoon": "Coming soon · Tracking stays free",
@@ -1950,6 +2054,21 @@
   },
   "ttcLhPositive": "Positive on {date}. Ovulation usually follows within 1 to 2 days (estimate).",
   "@ttcLhPositive": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "wrTitle": "Your weekly report",
+  "wrLockedBody": "Every week, LUMA reads your logs and writes a short, personal summary: what changed, what stood out, and one tip for the week ahead.",
+  "wrCreate": "Write my report",
+  "wrWriting": "LUMA is writing your report…",
+  "wrNotEnough": "Log at least 2 days this week to get your report.",
+  "wrUpdate": "Update the report",
+  "wrNote": "Written by AI from your logs. Education only, not medical advice.",
+  "wrWeekOf": "Week of {date}",
+  "@wrWeekOf": {
     "placeholders": {
       "date": {
         "type": "String"

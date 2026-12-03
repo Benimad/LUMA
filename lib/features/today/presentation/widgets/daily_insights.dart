@@ -15,6 +15,7 @@ import 'package:cycle_app/domain/services/cycle_engine.dart';
 import 'package:cycle_app/features/day_log/presentation/day_sheet.dart';
 import 'package:cycle_app/features/settings/presentation/settings_kit.dart';
 import 'package:cycle_app/features/messages/presentation/ask_screen.dart';
+import 'package:cycle_app/domain/services/cycle_recap.dart';
 import 'package:cycle_app/domain/services/pregnancy.dart';
 import 'package:cycle_app/features/pregnancy/presentation/pregnancy_copy.dart';
 import 'package:cycle_app/l10n/l10n.dart';
@@ -44,6 +45,35 @@ class InsightStory {
 
   /// What "Ask LUMA about it" asks (default: why do I feel like this).
   final String? question;
+}
+
+/// "Your last cycle in review" (DESIGN.md 35): Wrapped-style slides.
+InsightStory recapStory(AppLocalizations l, CycleRecap r) {
+  final inRange = r.length >= 21 && r.length <= 35;
+  return InsightStory(
+    id: 'recap-${dateKey(r.start)}',
+    label: l.rcCard,
+    emoji: 'party',
+    tint: AppColors.phaseFollicular,
+    question: l.askSuggestNormal,
+    slides: [
+      (
+        title: l.rcLengthT(r.length),
+        body: inRange ? l.rcInRange : l.rcOutRange,
+      ),
+      if (r.periodDays != null)
+        (title: l.rcPeriodT(r.periodDays!), body: l.rcPeriodBody),
+      (title: l.rcLoggedT(r.loggedDays), body: l.rcLoggedBody),
+      if (r.topSymptom != null)
+        (
+          title: l.rcSymptomT(symptomLabel(l, r.topSymptom!)),
+          body: l.rcSymptomB(r.topSymptomCount),
+        ),
+      if (r.topMood != null)
+        (title: l.rcMoodT(moodLabel(l, r.topMood!)), body: l.rcMoodBody),
+      (title: l.rcEndT, body: l.rcEndB),
+    ],
+  );
 }
 
 /// "This week" of the pregnancy: baby, body, tip, when to call for help.
@@ -231,6 +261,9 @@ class _DailyInsightsState extends State<DailyInsights> {
     final s = widget.state;
     final pregnant = s.goal == 'Follow my pregnancy';
     final due = s.dueDate;
+    final recap = pregnant
+        ? null
+        : cycleRecap(engine: s.engine, logs: s.logs, today: widget.today);
     final stories = pregnant
         ? [
             if (due != null)
@@ -239,12 +272,16 @@ class _DailyInsightsState extends State<DailyInsights> {
                 PregnancyProgress.fromDue(due, widget.today).week.clamp(4, 42),
               ),
           ]
-        : storiesFor(
-            l,
-            phase: widget.phase,
-            dayType: s.engine.typeOf(widget.today),
-            showChance: !s.energyMode,
-          );
+        : [
+            // The review of the cycle that just ended comes first.
+            if (recap != null) recapStory(l, recap),
+            ...storiesFor(
+              l,
+              phase: widget.phase,
+              dayType: s.engine.typeOf(widget.today),
+              showChance: !s.energyMode,
+            ),
+          ];
     final log = s.logFor(widget.today);
     final art = [
       for (final sym in log?.symptoms ?? const <String>{}) ?_symptomArt[sym],

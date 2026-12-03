@@ -2080,6 +2080,230 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get progSection => '7-day programs';
+
+  @override
+  String get progStart => 'Start the program';
+
+  @override
+  String get progDoneButton => 'Mark today as done';
+
+  @override
+  String get progDoneToday => 'Done for today. See you tomorrow!';
+
+  @override
+  String get progComplete => 'Program complete! 🎉';
+
+  @override
+  String get progCompleteBody =>
+      'You kept going for 7 days. Keep what helped you most.';
+
+  @override
+  String get progStop => 'Stop the program';
+
+  @override
+  String get progAgain => 'Start again';
+
+  @override
+  String get progSleepName => 'Sleep better before your period';
+
+  @override
+  String get progSleepDesc =>
+      '7 small steps for calmer evenings and deeper sleep.';
+
+  @override
+  String get progSleepD1T => 'Set a wind-down time';
+
+  @override
+  String get progSleepD1B =>
+      'Pick a time 30 minutes before bed to dim the lights and put screens away.';
+
+  @override
+  String get progSleepD2T => 'Cool, dark, quiet';
+
+  @override
+  String get progSleepD2B =>
+      'Make your room a little cooler and darker tonight. Body temperature often rises before your period.';
+
+  @override
+  String get progSleepD3T => 'Caffeine curfew';
+
+  @override
+  String get progSleepD3B =>
+      'No caffeine after 2 pm today, and notice how you fall asleep.';
+
+  @override
+  String get progSleepD4T => 'A short evening walk';
+
+  @override
+  String get progSleepD4B =>
+      'Ten minutes of gentle walking in the early evening can help you sleep more deeply.';
+
+  @override
+  String get progSleepD5T => 'A magnesium-rich dinner';
+
+  @override
+  String get progSleepD5B =>
+      'Add leafy greens, nuts or legumes to dinner. Many people find it calming.';
+
+  @override
+  String get progSleepD6T => 'Write it down';
+
+  @override
+  String get progSleepD6B =>
+      'Spend five minutes writing tomorrow’s to-dos so your mind can rest.';
+
+  @override
+  String get progSleepD7T => 'Keep the rhythm';
+
+  @override
+  String get progSleepD7B =>
+      'Go to bed and wake up at the same time, even at the weekend. You’ve built a routine!';
+
+  @override
+  String get progPmsName => 'Ease PMS naturally';
+
+  @override
+  String get progPmsDesc =>
+      '7 days of small habits for the week before your period.';
+
+  @override
+  String get progPmsD1T => 'Notice your signs';
+
+  @override
+  String get progPmsD1B =>
+      'Log how you feel today. Knowing your own signs is the first step.';
+
+  @override
+  String get progPmsD2T => 'Less salt, more water';
+
+  @override
+  String get progPmsD2B =>
+      'Choose fresh foods over salty snacks and drink water through the day to ease bloating.';
+
+  @override
+  String get progPmsD3T => 'Move gently';
+
+  @override
+  String get progPmsD3B =>
+      'Twenty minutes of walking, yoga or dancing can lift your mood and ease cramps.';
+
+  @override
+  String get progPmsD4T => 'Steady meals';
+
+  @override
+  String get progPmsD4B =>
+      'Eat regular meals with protein and fibre to keep energy and cravings steadier.';
+
+  @override
+  String get progPmsD5T => 'Breathe out stress';
+
+  @override
+  String get progPmsD5B =>
+      'Try 4-7-8 breathing for two minutes: in for 4, hold for 7, out for 8.';
+
+  @override
+  String get progPmsD6T => 'Warmth and rest';
+
+  @override
+  String get progPmsD6B =>
+      'Plan a cosy evening: a warm drink, a heat pad and an early night.';
+
+  @override
+  String get progPmsD7T => 'Plan ahead';
+
+  @override
+  String get progPmsD7B =>
+      'Note what helped most this week and plan it for the days before your next period.';
+
+  @override
+  String progDayOf(int day) {
+    return 'Day $day of 7';
+  }
+
+  @override
+  String get rcCard => 'Your last cycle in review';
+
+  @override
+  String get rcInRange => 'That’s within the usual range of 21 to 35 days.';
+
+  @override
+  String get rcOutRange =>
+      'That’s outside the usual 21 to 35 days. One cycle like this can happen; if it repeats, talk to a doctor.';
+
+  @override
+  String get rcPeriodBody => 'A usual period lasts 2 to 7 days.';
+
+  @override
+  String get rcLoggedBody =>
+      'Every day you log makes your estimates and patterns more accurate.';
+
+  @override
+  String get rcMoodBody => 'Moods often follow your hormones across the cycle.';
+
+  @override
+  String get rcEndT => 'Ready for a new cycle';
+
+  @override
+  String get rcEndB =>
+      'Your estimates are updated. See you at your next review.';
+
+  @override
+  String rcLengthT(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Your cycle lasted $days days',
+      one: 'Your cycle lasted 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rcPeriodT(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Your period lasted $days days',
+      one: 'Your period lasted 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rcLoggedT(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'You logged $days days',
+      one: 'You logged 1 day',
+      zero: 'No days logged this time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rcSymptomT(String symptom) {
+    return 'Most logged: $symptom';
+  }
+
+  @override
+  String rcSymptomB(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Logged $count times. Ask LUMA what may help next time.',
+      one: 'Logged once. Ask LUMA what may help next time.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rcMoodT(String mood) {
+    return 'Your most common mood: $mood';
+  }
+
+  @override
   String get setTitle => 'Settings';
 
   @override
@@ -3828,6 +4052,34 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String ttcLhPositive(String date) {
     return 'Positive on $date. Ovulation usually follows within 1 to 2 days (estimate).';
+  }
+
+  @override
+  String get wrTitle => 'Your weekly report';
+
+  @override
+  String get wrLockedBody =>
+      'Every week, LUMA reads your logs and writes a short, personal summary: what changed, what stood out, and one tip for the week ahead.';
+
+  @override
+  String get wrCreate => 'Write my report';
+
+  @override
+  String get wrWriting => 'LUMA is writing your report…';
+
+  @override
+  String get wrNotEnough => 'Log at least 2 days this week to get your report.';
+
+  @override
+  String get wrUpdate => 'Update the report';
+
+  @override
+  String get wrNote =>
+      'Written by AI from your logs. Education only, not medical advice.';
+
+  @override
+  String wrWeekOf(String date) {
+    return 'Week of $date';
   }
 
   @override

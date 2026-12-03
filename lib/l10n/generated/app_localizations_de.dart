@@ -2098,6 +2098,231 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get progSection => '7-Tage-Programme';
+
+  @override
+  String get progStart => 'Programm starten';
+
+  @override
+  String get progDoneButton => 'Heute als erledigt markieren';
+
+  @override
+  String get progDoneToday => 'Für heute erledigt. Bis morgen!';
+
+  @override
+  String get progComplete => 'Programm geschafft! 🎉';
+
+  @override
+  String get progCompleteBody =>
+      'Du hast 7 Tage durchgehalten. Behalte, was dir am meisten geholfen hat.';
+
+  @override
+  String get progStop => 'Programm beenden';
+
+  @override
+  String get progAgain => 'Neu starten';
+
+  @override
+  String get progSleepName => 'Besser schlafen vor der Periode';
+
+  @override
+  String get progSleepDesc =>
+      '7 kleine Schritte für ruhigere Abende und tieferen Schlaf.';
+
+  @override
+  String get progSleepD1T => 'Leg eine Ruhezeit fest';
+
+  @override
+  String get progSleepD1B =>
+      'Wähle eine Zeit 30 Minuten vor dem Schlafen, um das Licht zu dimmen und Bildschirme wegzulegen.';
+
+  @override
+  String get progSleepD2T => 'Kühl, dunkel, ruhig';
+
+  @override
+  String get progSleepD2B =>
+      'Mach dein Zimmer heute Abend etwas kühler und dunkler. Die Körpertemperatur steigt vor der Periode oft an.';
+
+  @override
+  String get progSleepD3T => 'Koffein-Sperrstunde';
+
+  @override
+  String get progSleepD3B =>
+      'Heute kein Koffein nach 14 Uhr, und achte darauf, wie du einschläfst.';
+
+  @override
+  String get progSleepD4T => 'Ein kurzer Abendspaziergang';
+
+  @override
+  String get progSleepD4B =>
+      'Zehn Minuten ruhiges Gehen am frühen Abend können dir helfen, tiefer zu schlafen.';
+
+  @override
+  String get progSleepD5T => 'Ein magnesiumreiches Abendessen';
+
+  @override
+  String get progSleepD5B =>
+      'Ergänze dein Abendessen um Blattgemüse, Nüsse oder Hülsenfrüchte. Viele empfinden das als beruhigend.';
+
+  @override
+  String get progSleepD6T => 'Schreib es auf';
+
+  @override
+  String get progSleepD6B =>
+      'Nimm dir fünf Minuten, um die Aufgaben für morgen aufzuschreiben, damit dein Kopf zur Ruhe kommt.';
+
+  @override
+  String get progSleepD7T => 'Bleib im Rhythmus';
+
+  @override
+  String get progSleepD7B =>
+      'Geh zur gleichen Zeit schlafen und steh zur gleichen Zeit auf, auch am Wochenende. Du hast eine Routine aufgebaut!';
+
+  @override
+  String get progPmsName => 'PMS natürlich lindern';
+
+  @override
+  String get progPmsDesc =>
+      '7 Tage kleine Gewohnheiten für die Woche vor der Periode.';
+
+  @override
+  String get progPmsD1T => 'Erkenne deine Zeichen';
+
+  @override
+  String get progPmsD1B =>
+      'Trag ein, wie du dich heute fühlst. Deine Zeichen zu kennen ist der erste Schritt.';
+
+  @override
+  String get progPmsD2T => 'Weniger Salz, mehr Wasser';
+
+  @override
+  String get progPmsD2B =>
+      'Greif zu frischen Lebensmitteln statt salziger Snacks und trink über den Tag Wasser gegen Blähungen.';
+
+  @override
+  String get progPmsD3T => 'Beweg dich sanft';
+
+  @override
+  String get progPmsD3B =>
+      'Zwanzig Minuten Gehen, Yoga oder Tanzen können die Stimmung heben und Krämpfe lindern.';
+
+  @override
+  String get progPmsD4T => 'Regelmäßige Mahlzeiten';
+
+  @override
+  String get progPmsD4B =>
+      'Iss regelmäßig mit Eiweiß und Ballaststoffen, damit Energie und Heißhunger stabiler bleiben.';
+
+  @override
+  String get progPmsD5T => 'Atme Stress weg';
+
+  @override
+  String get progPmsD5B =>
+      'Probier zwei Minuten 4-7-8-Atmung: 4 ein, 7 halten, 8 aus.';
+
+  @override
+  String get progPmsD6T => 'Wärme und Ruhe';
+
+  @override
+  String get progPmsD6B =>
+      'Plane einen gemütlichen Abend: ein warmes Getränk, eine Wärmflasche und früh ins Bett.';
+
+  @override
+  String get progPmsD7T => 'Plane voraus';
+
+  @override
+  String get progPmsD7B =>
+      'Notiere, was dir diese Woche am meisten geholfen hat, und plane es für die Tage vor der nächsten Periode.';
+
+  @override
+  String progDayOf(int day) {
+    return 'Tag $day von 7';
+  }
+
+  @override
+  String get rcCard => 'Dein letzter Zyklus im Rückblick';
+
+  @override
+  String get rcInRange => 'Das liegt im üblichen Bereich von 21 bis 35 Tagen.';
+
+  @override
+  String get rcOutRange =>
+      'Das liegt außerhalb der üblichen 21 bis 35 Tage. Das kann vorkommen; wenn es sich wiederholt, sprich mit einer Ärztin oder einem Arzt.';
+
+  @override
+  String get rcPeriodBody => 'Eine Periode dauert meist 2 bis 7 Tage.';
+
+  @override
+  String get rcLoggedBody =>
+      'Jeder eingetragene Tag macht deine Schätzungen und Muster genauer.';
+
+  @override
+  String get rcMoodBody => 'Stimmungen folgen oft deinen Hormonen im Zyklus.';
+
+  @override
+  String get rcEndT => 'Bereit für einen neuen Zyklus';
+
+  @override
+  String get rcEndB =>
+      'Deine Schätzungen sind aktualisiert. Bis zum nächsten Rückblick.';
+
+  @override
+  String rcLengthT(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Dein Zyklus dauerte $days Tage',
+      one: 'Dein Zyklus dauerte 1 Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rcPeriodT(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Deine Periode dauerte $days Tage',
+      one: 'Deine Periode dauerte 1 Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rcLoggedT(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Du hast $days Tage eingetragen',
+      one: 'Du hast 1 Tag eingetragen',
+      zero: 'Diesmal keine Tage eingetragen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rcSymptomT(String symptom) {
+    return 'Am häufigsten: $symptom';
+  }
+
+  @override
+  String rcSymptomB(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count-mal eingetragen. Frag LUMA, was beim nächsten Mal helfen kann.',
+      one: 'Einmal eingetragen. Frag LUMA, was beim nächsten Mal helfen kann.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rcMoodT(String mood) {
+    return 'Deine häufigste Stimmung: $mood';
+  }
+
+  @override
   String get setTitle => 'Einstellungen';
 
   @override
@@ -3876,6 +4101,35 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String ttcLhPositive(String date) {
     return 'Positiv am $date. Der Eisprung folgt meist innerhalb von 1 bis 2 Tagen (Schätzung).';
+  }
+
+  @override
+  String get wrTitle => 'Dein Wochenbericht';
+
+  @override
+  String get wrLockedBody =>
+      'Jede Woche liest LUMA deine Einträge und schreibt eine kurze, persönliche Zusammenfassung: was sich verändert hat, was auffiel, und einen Tipp für die kommende Woche.';
+
+  @override
+  String get wrCreate => 'Bericht schreiben';
+
+  @override
+  String get wrWriting => 'LUMA schreibt deinen Bericht…';
+
+  @override
+  String get wrNotEnough =>
+      'Trag diese Woche mindestens 2 Tage ein, um deinen Bericht zu bekommen.';
+
+  @override
+  String get wrUpdate => 'Bericht aktualisieren';
+
+  @override
+  String get wrNote =>
+      'Von einer KI aus deinen Einträgen geschrieben. Nur Information, keine medizinische Beratung.';
+
+  @override
+  String wrWeekOf(String date) {
+    return 'Woche vom $date';
   }
 
   @override

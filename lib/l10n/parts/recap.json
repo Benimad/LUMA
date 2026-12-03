@@ -1,0 +1,170 @@
+{
+ "rcCard": {
+  "en": "Your last cycle in review",
+  "fr": "Votre dernier cycle en résumé",
+  "es": "Tu último ciclo en resumen",
+  "de": "Dein letzter Zyklus im Rückblick",
+  "it": "Il tuo ultimo ciclo in sintesi",
+  "nb": "Den siste syklusen din oppsummert",
+  "ar": "ملخّص دورتك الأخيرة"
+ },
+ "rcInRange": {
+  "en": "That’s within the usual range of 21 to 35 days.",
+  "fr": "C’est dans la plage habituelle de 21 à 35 jours.",
+  "es": "Está dentro del rango habitual de 21 a 35 días.",
+  "de": "Das liegt im üblichen Bereich von 21 bis 35 Tagen.",
+  "it": "È nell’intervallo abituale di 21–35 giorni.",
+  "nb": "Det er innenfor vanlig område på 21 til 35 dager.",
+  "ar": "هذا ضمن النطاق المعتاد من 21 إلى 35 يوماً."
+ },
+ "rcOutRange": {
+  "en": "That’s outside the usual 21 to 35 days. One cycle like this can happen; if it repeats, talk to a doctor.",
+  "fr": "C’est hors des 21 à 35 jours habituels. Un cycle comme celui-ci peut arriver ; si cela se répète, parlez-en à un médecin.",
+  "es": "Está fuera de los 21 a 35 días habituales. Puede pasar un ciclo así; si se repite, habla con un médico.",
+  "de": "Das liegt außerhalb der üblichen 21 bis 35 Tage. Das kann vorkommen; wenn es sich wiederholt, sprich mit einer Ärztin oder einem Arzt.",
+  "it": "È fuori dai 21–35 giorni abituali. Può capitare; se si ripete, parlane con un medico.",
+  "nb": "Det er utenfor de vanlige 21 til 35 dagene. Det kan skje; hvis det gjentar seg, snakk med en lege.",
+  "ar": "هذا خارج النطاق المعتاد من 21 إلى 35 يوماً. قد يحدث ذلك مرة؛ وإذا تكرّر فتحدّثي مع طبيب."
+ },
+ "rcPeriodBody": {
+  "en": "A usual period lasts 2 to 7 days.",
+  "fr": "Des règles durent en général de 2 à 7 jours.",
+  "es": "Una regla suele durar de 2 a 7 días.",
+  "de": "Eine Periode dauert meist 2 bis 7 Tage.",
+  "it": "Le mestruazioni durano di solito 2–7 giorni.",
+  "nb": "Mensen varer vanligvis 2 til 7 dager.",
+  "ar": "يستمر الحيض عادة من 2 إلى 7 أيام."
+ },
+ "rcLoggedBody": {
+  "en": "Every day you log makes your estimates and patterns more accurate.",
+  "fr": "Chaque jour noté rend vos estimations et vos schémas plus précis.",
+  "es": "Cada día que registras hace tus estimaciones y patrones más precisos.",
+  "de": "Jeder eingetragene Tag macht deine Schätzungen und Muster genauer.",
+  "it": "Ogni giorno registrato rende stime e schemi più precisi.",
+  "nb": "Hver dag du registrerer gjør anslagene og mønstrene mer presise.",
+  "ar": "كل يوم تسجّلينه يجعل تقديراتك وأنماطك أدق."
+ },
+ "rcMoodBody": {
+  "en": "Moods often follow your hormones across the cycle.",
+  "fr": "L’humeur suit souvent vos hormones au fil du cycle.",
+  "es": "El ánimo suele seguir a tus hormonas a lo largo del ciclo.",
+  "de": "Stimmungen folgen oft deinen Hormonen im Zyklus.",
+  "it": "L’umore spesso segue gli ormoni durante il ciclo.",
+  "nb": "Humøret følger ofte hormonene gjennom syklusen.",
+  "ar": "غالباً ما يتبع المزاج هرموناتك على مدار الدورة."
+ },
+ "rcEndT": {
+  "en": "Ready for a new cycle",
+  "fr": "Prête pour un nouveau cycle",
+  "es": "Lista para un nuevo ciclo",
+  "de": "Bereit für einen neuen Zyklus",
+  "it": "Pronta per un nuovo ciclo",
+  "nb": "Klar for en ny syklus",
+  "ar": "مستعدة لدورة جديدة"
+ },
+ "rcEndB": {
+  "en": "Your estimates are updated. See you at your next review.",
+  "fr": "Vos estimations sont à jour. Rendez-vous au prochain résumé.",
+  "es": "Tus estimaciones están actualizadas. Nos vemos en el próximo resumen.",
+  "de": "Deine Schätzungen sind aktualisiert. Bis zum nächsten Rückblick.",
+  "it": "Le tue stime sono aggiornate. Ci vediamo al prossimo riepilogo.",
+  "nb": "Anslagene er oppdatert. Vi ses ved neste oppsummering.",
+  "ar": "تم تحديث تقديراتك. نلتقي في الملخّص القادم."
+ },
+ "rcLengthT": {
+  "en": "{days, plural, =1{Your cycle lasted 1 day} other{Your cycle lasted {days} days}}",
+  "fr": "{days, plural, =1{Votre cycle a duré 1 jour} other{Votre cycle a duré {days} jours}}",
+  "es": "{days, plural, =1{Tu ciclo duró 1 día} other{Tu ciclo duró {days} días}}",
+  "de": "{days, plural, =1{Dein Zyklus dauerte 1 Tag} other{Dein Zyklus dauerte {days} Tage}}",
+  "it": "{days, plural, =1{Il tuo ciclo è durato 1 giorno} other{Il tuo ciclo è durato {days} giorni}}",
+  "nb": "{days, plural, =1{Syklusen varte 1 dag} other{Syklusen varte {days} dager}}",
+  "ar": "{days, plural, one{استمرت دورتك يوماً واحداً} two{استمرت دورتك يومين} few{استمرت دورتك {days} أيام} other{استمرت دورتك {days} يوماً}}",
+  "@": {
+   "placeholders": {
+    "days": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "rcPeriodT": {
+  "en": "{days, plural, =1{Your period lasted 1 day} other{Your period lasted {days} days}}",
+  "fr": "{days, plural, =1{Vos règles ont duré 1 jour} other{Vos règles ont duré {days} jours}}",
+  "es": "{days, plural, =1{Tu regla duró 1 día} other{Tu regla duró {days} días}}",
+  "de": "{days, plural, =1{Deine Periode dauerte 1 Tag} other{Deine Periode dauerte {days} Tage}}",
+  "it": "{days, plural, =1{Le mestruazioni sono durate 1 giorno} other{Le mestruazioni sono durate {days} giorni}}",
+  "nb": "{days, plural, =1{Mensen varte 1 dag} other{Mensen varte {days} dager}}",
+  "ar": "{days, plural, one{استمر حيضك يوماً واحداً} two{استمر حيضك يومين} few{استمر حيضك {days} أيام} other{استمر حيضك {days} يوماً}}",
+  "@": {
+   "placeholders": {
+    "days": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "rcLoggedT": {
+  "en": "{days, plural, =0{No days logged this time} =1{You logged 1 day} other{You logged {days} days}}",
+  "fr": "{days, plural, =0{Aucun jour noté cette fois} =1{Vous avez noté 1 jour} other{Vous avez noté {days} jours}}",
+  "es": "{days, plural, =0{Ningún día registrado esta vez} =1{Registraste 1 día} other{Registraste {days} días}}",
+  "de": "{days, plural, =0{Diesmal keine Tage eingetragen} =1{Du hast 1 Tag eingetragen} other{Du hast {days} Tage eingetragen}}",
+  "it": "{days, plural, =0{Nessun giorno registrato questa volta} =1{Hai registrato 1 giorno} other{Hai registrato {days} giorni}}",
+  "nb": "{days, plural, =0{Ingen dager registrert denne gangen} =1{Du registrerte 1 dag} other{Du registrerte {days} dager}}",
+  "ar": "{days, plural, zero{لم تسجّلي أي يوم هذه المرة} one{سجّلتِ يوماً واحداً} two{سجّلتِ يومين} few{سجّلتِ {days} أيام} other{سجّلتِ {days} يوماً}}",
+  "@": {
+   "placeholders": {
+    "days": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "rcSymptomT": {
+  "en": "Most logged: {symptom}",
+  "fr": "Le plus noté : {symptom}",
+  "es": "Lo más registrado: {symptom}",
+  "de": "Am häufigsten: {symptom}",
+  "it": "Il più registrato: {symptom}",
+  "nb": "Mest registrert: {symptom}",
+  "ar": "الأكثر تسجيلاً: {symptom}",
+  "@": {
+   "placeholders": {
+    "symptom": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "rcSymptomB": {
+  "en": "{count, plural, =1{Logged once. Ask LUMA what may help next time.} other{Logged {count} times. Ask LUMA what may help next time.}}",
+  "fr": "{count, plural, =1{Noté une fois. Demandez à LUMA ce qui peut aider la prochaine fois.} other{Noté {count} fois. Demandez à LUMA ce qui peut aider la prochaine fois.}}",
+  "es": "{count, plural, =1{Registrado una vez. Pregunta a LUMA qué puede ayudar la próxima vez.} other{Registrado {count} veces. Pregunta a LUMA qué puede ayudar la próxima vez.}}",
+  "de": "{count, plural, =1{Einmal eingetragen. Frag LUMA, was beim nächsten Mal helfen kann.} other{{count}-mal eingetragen. Frag LUMA, was beim nächsten Mal helfen kann.}}",
+  "it": "{count, plural, =1{Registrato una volta. Chiedi a LUMA cosa può aiutare la prossima volta.} other{Registrato {count} volte. Chiedi a LUMA cosa può aiutare la prossima volta.}}",
+  "nb": "{count, plural, =1{Registrert én gang. Spør LUMA hva som kan hjelpe neste gang.} other{Registrert {count} ganger. Spør LUMA hva som kan hjelpe neste gang.}}",
+  "ar": "{count, plural, one{سُجّل مرة واحدة. اسألي LUMA عمّا قد يساعد في المرة القادمة.} two{سُجّل مرتين. اسألي LUMA عمّا قد يساعد في المرة القادمة.} few{سُجّل {count} مرات. اسألي LUMA عمّا قد يساعد في المرة القادمة.} other{سُجّل {count} مرة. اسألي LUMA عمّا قد يساعد في المرة القادمة.}}",
+  "@": {
+   "placeholders": {
+    "count": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "rcMoodT": {
+  "en": "Your most common mood: {mood}",
+  "fr": "Votre humeur la plus fréquente : {mood}",
+  "es": "Tu estado de ánimo más común: {mood}",
+  "de": "Deine häufigste Stimmung: {mood}",
+  "it": "Il tuo umore più frequente: {mood}",
+  "nb": "Det vanligste humøret ditt: {mood}",
+  "ar": "مزاجك الأكثر تكراراً: {mood}",
+  "@": {
+   "placeholders": {
+    "mood": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

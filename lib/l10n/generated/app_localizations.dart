@@ -3558,6 +3558,336 @@ abstract class AppLocalizations {
   /// **'I’m in week {week} of my pregnancy. What’s normal to feel this week, and what can help?'**
   String pgAskQ(int week);
 
+  /// No description provided for @progSection.
+  ///
+  /// In en, this message translates to:
+  /// **'7-day programs'**
+  String get progSection;
+
+  /// No description provided for @progStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the program'**
+  String get progStart;
+
+  /// No description provided for @progDoneButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark today as done'**
+  String get progDoneButton;
+
+  /// No description provided for @progDoneToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Done for today. See you tomorrow!'**
+  String get progDoneToday;
+
+  /// No description provided for @progComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Program complete! 🎉'**
+  String get progComplete;
+
+  /// No description provided for @progCompleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You kept going for 7 days. Keep what helped you most.'**
+  String get progCompleteBody;
+
+  /// No description provided for @progStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the program'**
+  String get progStop;
+
+  /// No description provided for @progAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Start again'**
+  String get progAgain;
+
+  /// No description provided for @progSleepName.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep better before your period'**
+  String get progSleepName;
+
+  /// No description provided for @progSleepDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'7 small steps for calmer evenings and deeper sleep.'**
+  String get progSleepDesc;
+
+  /// No description provided for @progSleepD1T.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a wind-down time'**
+  String get progSleepD1T;
+
+  /// No description provided for @progSleepD1B.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a time 30 minutes before bed to dim the lights and put screens away.'**
+  String get progSleepD1B;
+
+  /// No description provided for @progSleepD2T.
+  ///
+  /// In en, this message translates to:
+  /// **'Cool, dark, quiet'**
+  String get progSleepD2T;
+
+  /// No description provided for @progSleepD2B.
+  ///
+  /// In en, this message translates to:
+  /// **'Make your room a little cooler and darker tonight. Body temperature often rises before your period.'**
+  String get progSleepD2B;
+
+  /// No description provided for @progSleepD3T.
+  ///
+  /// In en, this message translates to:
+  /// **'Caffeine curfew'**
+  String get progSleepD3T;
+
+  /// No description provided for @progSleepD3B.
+  ///
+  /// In en, this message translates to:
+  /// **'No caffeine after 2 pm today, and notice how you fall asleep.'**
+  String get progSleepD3B;
+
+  /// No description provided for @progSleepD4T.
+  ///
+  /// In en, this message translates to:
+  /// **'A short evening walk'**
+  String get progSleepD4T;
+
+  /// No description provided for @progSleepD4B.
+  ///
+  /// In en, this message translates to:
+  /// **'Ten minutes of gentle walking in the early evening can help you sleep more deeply.'**
+  String get progSleepD4B;
+
+  /// No description provided for @progSleepD5T.
+  ///
+  /// In en, this message translates to:
+  /// **'A magnesium-rich dinner'**
+  String get progSleepD5T;
+
+  /// No description provided for @progSleepD5B.
+  ///
+  /// In en, this message translates to:
+  /// **'Add leafy greens, nuts or legumes to dinner. Many people find it calming.'**
+  String get progSleepD5B;
+
+  /// No description provided for @progSleepD6T.
+  ///
+  /// In en, this message translates to:
+  /// **'Write it down'**
+  String get progSleepD6T;
+
+  /// No description provided for @progSleepD6B.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend five minutes writing tomorrow’s to-dos so your mind can rest.'**
+  String get progSleepD6B;
+
+  /// No description provided for @progSleepD7T.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the rhythm'**
+  String get progSleepD7T;
+
+  /// No description provided for @progSleepD7B.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to bed and wake up at the same time, even at the weekend. You’ve built a routine!'**
+  String get progSleepD7B;
+
+  /// No description provided for @progPmsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Ease PMS naturally'**
+  String get progPmsName;
+
+  /// No description provided for @progPmsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'7 days of small habits for the week before your period.'**
+  String get progPmsDesc;
+
+  /// No description provided for @progPmsD1T.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice your signs'**
+  String get progPmsD1T;
+
+  /// No description provided for @progPmsD1B.
+  ///
+  /// In en, this message translates to:
+  /// **'Log how you feel today. Knowing your own signs is the first step.'**
+  String get progPmsD1B;
+
+  /// No description provided for @progPmsD2T.
+  ///
+  /// In en, this message translates to:
+  /// **'Less salt, more water'**
+  String get progPmsD2T;
+
+  /// No description provided for @progPmsD2B.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose fresh foods over salty snacks and drink water through the day to ease bloating.'**
+  String get progPmsD2B;
+
+  /// No description provided for @progPmsD3T.
+  ///
+  /// In en, this message translates to:
+  /// **'Move gently'**
+  String get progPmsD3T;
+
+  /// No description provided for @progPmsD3B.
+  ///
+  /// In en, this message translates to:
+  /// **'Twenty minutes of walking, yoga or dancing can lift your mood and ease cramps.'**
+  String get progPmsD3B;
+
+  /// No description provided for @progPmsD4T.
+  ///
+  /// In en, this message translates to:
+  /// **'Steady meals'**
+  String get progPmsD4T;
+
+  /// No description provided for @progPmsD4B.
+  ///
+  /// In en, this message translates to:
+  /// **'Eat regular meals with protein and fibre to keep energy and cravings steadier.'**
+  String get progPmsD4B;
+
+  /// No description provided for @progPmsD5T.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe out stress'**
+  String get progPmsD5T;
+
+  /// No description provided for @progPmsD5B.
+  ///
+  /// In en, this message translates to:
+  /// **'Try 4-7-8 breathing for two minutes: in for 4, hold for 7, out for 8.'**
+  String get progPmsD5B;
+
+  /// No description provided for @progPmsD6T.
+  ///
+  /// In en, this message translates to:
+  /// **'Warmth and rest'**
+  String get progPmsD6T;
+
+  /// No description provided for @progPmsD6B.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan a cosy evening: a warm drink, a heat pad and an early night.'**
+  String get progPmsD6B;
+
+  /// No description provided for @progPmsD7T.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan ahead'**
+  String get progPmsD7T;
+
+  /// No description provided for @progPmsD7B.
+  ///
+  /// In en, this message translates to:
+  /// **'Note what helped most this week and plan it for the days before your next period.'**
+  String get progPmsD7B;
+
+  /// No description provided for @progDayOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} of 7'**
+  String progDayOf(int day);
+
+  /// No description provided for @rcCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last cycle in review'**
+  String get rcCard;
+
+  /// No description provided for @rcInRange.
+  ///
+  /// In en, this message translates to:
+  /// **'That’s within the usual range of 21 to 35 days.'**
+  String get rcInRange;
+
+  /// No description provided for @rcOutRange.
+  ///
+  /// In en, this message translates to:
+  /// **'That’s outside the usual 21 to 35 days. One cycle like this can happen; if it repeats, talk to a doctor.'**
+  String get rcOutRange;
+
+  /// No description provided for @rcPeriodBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A usual period lasts 2 to 7 days.'**
+  String get rcPeriodBody;
+
+  /// No description provided for @rcLoggedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day you log makes your estimates and patterns more accurate.'**
+  String get rcLoggedBody;
+
+  /// No description provided for @rcMoodBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Moods often follow your hormones across the cycle.'**
+  String get rcMoodBody;
+
+  /// No description provided for @rcEndT.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for a new cycle'**
+  String get rcEndT;
+
+  /// No description provided for @rcEndB.
+  ///
+  /// In en, this message translates to:
+  /// **'Your estimates are updated. See you at your next review.'**
+  String get rcEndB;
+
+  /// No description provided for @rcLengthT.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Your cycle lasted 1 day} other{Your cycle lasted {days} days}}'**
+  String rcLengthT(int days);
+
+  /// No description provided for @rcPeriodT.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Your period lasted 1 day} other{Your period lasted {days} days}}'**
+  String rcPeriodT(int days);
+
+  /// No description provided for @rcLoggedT.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{No days logged this time} =1{You logged 1 day} other{You logged {days} days}}'**
+  String rcLoggedT(int days);
+
+  /// No description provided for @rcSymptomT.
+  ///
+  /// In en, this message translates to:
+  /// **'Most logged: {symptom}'**
+  String rcSymptomT(String symptom);
+
+  /// No description provided for @rcSymptomB.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Logged once. Ask LUMA what may help next time.} other{Logged {count} times. Ask LUMA what may help next time.}}'**
+  String rcSymptomB(int count);
+
+  /// No description provided for @rcMoodT.
+  ///
+  /// In en, this message translates to:
+  /// **'Your most common mood: {mood}'**
+  String rcMoodT(String mood);
+
   /// No description provided for @setTitle.
   ///
   /// In en, this message translates to:
@@ -6299,6 +6629,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Positive on {date}. Ovulation usually follows within 1 to 2 days (estimate).'**
   String ttcLhPositive(String date);
+
+  /// No description provided for @wrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your weekly report'**
+  String get wrTitle;
+
+  /// No description provided for @wrLockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every week, LUMA reads your logs and writes a short, personal summary: what changed, what stood out, and one tip for the week ahead.'**
+  String get wrLockedBody;
+
+  /// No description provided for @wrCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Write my report'**
+  String get wrCreate;
+
+  /// No description provided for @wrWriting.
+  ///
+  /// In en, this message translates to:
+  /// **'LUMA is writing your report…'**
+  String get wrWriting;
+
+  /// No description provided for @wrNotEnough.
+  ///
+  /// In en, this message translates to:
+  /// **'Log at least 2 days this week to get your report.'**
+  String get wrNotEnough;
+
+  /// No description provided for @wrUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update the report'**
+  String get wrUpdate;
+
+  /// No description provided for @wrNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Written by AI from your logs. Education only, not medical advice.'**
+  String get wrNote;
+
+  /// No description provided for @wrWeekOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Week of {date}'**
+  String wrWeekOf(String date);
 
   /// No description provided for @wgEmpty.
   ///

@@ -2120,6 +2120,233 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get progSection => 'برامج 7 أيام';
+
+  @override
+  String get progStart => 'ابدئي البرنامج';
+
+  @override
+  String get progDoneButton => 'تحديد اليوم كمنجز';
+
+  @override
+  String get progDoneToday => 'تم لليوم. نراكِ غداً!';
+
+  @override
+  String get progComplete => 'اكتمل البرنامج! 🎉';
+
+  @override
+  String get progCompleteBody => 'واصلتِ 7 أيام. احتفظي بما ساعدك أكثر.';
+
+  @override
+  String get progStop => 'إيقاف البرنامج';
+
+  @override
+  String get progAgain => 'البدء من جديد';
+
+  @override
+  String get progSleepName => 'نوم أفضل قبل الدورة';
+
+  @override
+  String get progSleepDesc => '7 خطوات صغيرة لأمسيات أهدأ ونوم أعمق.';
+
+  @override
+  String get progSleepD1T => 'حدّدي وقتاً للاسترخاء';
+
+  @override
+  String get progSleepD1B =>
+      'اختاري وقتاً قبل النوم بثلاثين دقيقة لتخفيف الإضاءة وإبعاد الشاشات.';
+
+  @override
+  String get progSleepD2T => 'بارد ومظلم وهادئ';
+
+  @override
+  String get progSleepD2B =>
+      'اجعلي غرفتك أبرد وأظلم قليلاً الليلة، فحرارة الجسم ترتفع غالباً قبل الدورة.';
+
+  @override
+  String get progSleepD3T => 'وقف الكافيين';
+
+  @override
+  String get progSleepD3B =>
+      'لا كافيين بعد الثانية ظهراً اليوم، ولاحظي كيف تنامين.';
+
+  @override
+  String get progSleepD4T => 'نزهة مسائية قصيرة';
+
+  @override
+  String get progSleepD4B =>
+      'عشر دقائق من المشي الهادئ في بداية المساء قد تساعدك على نوم أعمق.';
+
+  @override
+  String get progSleepD5T => 'عشاء غني بالمغنيسيوم';
+
+  @override
+  String get progSleepD5B =>
+      'أضيفي الخضار الورقية أو المكسّرات أو البقوليات إلى العشاء، فكثيرات يجدنها مهدّئة.';
+
+  @override
+  String get progSleepD6T => 'اكتبيه';
+
+  @override
+  String get progSleepD6B => 'خصّصي خمس دقائق لكتابة مهام الغد لكي يرتاح ذهنك.';
+
+  @override
+  String get progSleepD7T => 'حافظي على الإيقاع';
+
+  @override
+  String get progSleepD7B =>
+      'نامي واستيقظي في الوقت نفسه حتى في عطلة نهاية الأسبوع. لقد بنيتِ روتيناً!';
+
+  @override
+  String get progPmsName => 'تخفيف متلازمة ما قبل الدورة طبيعياً';
+
+  @override
+  String get progPmsDesc =>
+      '7 أيام من العادات الصغيرة للأسبوع الذي يسبق الدورة.';
+
+  @override
+  String get progPmsD1T => 'لاحظي علاماتك';
+
+  @override
+  String get progPmsD1B =>
+      'سجّلي شعورك اليوم، فمعرفة علاماتك هي الخطوة الأولى.';
+
+  @override
+  String get progPmsD2T => 'ملح أقل وماء أكثر';
+
+  @override
+  String get progPmsD2B =>
+      'اختاري الأطعمة الطازجة بدل الوجبات المالحة، واشربي الماء طوال اليوم لتخفيف الانتفاخ.';
+
+  @override
+  String get progPmsD3T => 'تحرّكي بلطف';
+
+  @override
+  String get progPmsD3B =>
+      'عشرون دقيقة من المشي أو اليوغا أو الرقص قد ترفع مزاجك وتخفف التقلصات.';
+
+  @override
+  String get progPmsD4T => 'وجبات منتظمة';
+
+  @override
+  String get progPmsD4B =>
+      'تناولي وجبات منتظمة غنية بالبروتين والألياف للحفاظ على استقرار الطاقة والرغبة في الأكل.';
+
+  @override
+  String get progPmsD5T => 'أخرجي التوتر مع الزفير';
+
+  @override
+  String get progPmsD5B =>
+      'جرّبي تنفّس 4-7-8 لمدة دقيقتين: شهيق 4، حبس 7، زفير 8.';
+
+  @override
+  String get progPmsD6T => 'دفء وراحة';
+
+  @override
+  String get progPmsD6B =>
+      'خطّطي لأمسية دافئة: مشروب ساخن وكمّادة دافئة ونوم مبكر.';
+
+  @override
+  String get progPmsD7T => 'خطّطي مسبقاً';
+
+  @override
+  String get progPmsD7B =>
+      'دوّني ما ساعدك أكثر هذا الأسبوع وخطّطي له للأيام التي تسبق دورتك القادمة.';
+
+  @override
+  String progDayOf(int day) {
+    return 'اليوم $day من 7';
+  }
+
+  @override
+  String get rcCard => 'ملخّص دورتك الأخيرة';
+
+  @override
+  String get rcInRange => 'هذا ضمن النطاق المعتاد من 21 إلى 35 يوماً.';
+
+  @override
+  String get rcOutRange =>
+      'هذا خارج النطاق المعتاد من 21 إلى 35 يوماً. قد يحدث ذلك مرة؛ وإذا تكرّر فتحدّثي مع طبيب.';
+
+  @override
+  String get rcPeriodBody => 'يستمر الحيض عادة من 2 إلى 7 أيام.';
+
+  @override
+  String get rcLoggedBody => 'كل يوم تسجّلينه يجعل تقديراتك وأنماطك أدق.';
+
+  @override
+  String get rcMoodBody => 'غالباً ما يتبع المزاج هرموناتك على مدار الدورة.';
+
+  @override
+  String get rcEndT => 'مستعدة لدورة جديدة';
+
+  @override
+  String get rcEndB => 'تم تحديث تقديراتك. نلتقي في الملخّص القادم.';
+
+  @override
+  String rcLengthT(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'استمرت دورتك $days يوماً',
+      few: 'استمرت دورتك $days أيام',
+      two: 'استمرت دورتك يومين',
+      one: 'استمرت دورتك يوماً واحداً',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rcPeriodT(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'استمر حيضك $days يوماً',
+      few: 'استمر حيضك $days أيام',
+      two: 'استمر حيضك يومين',
+      one: 'استمر حيضك يوماً واحداً',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rcLoggedT(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'سجّلتِ $days يوماً',
+      few: 'سجّلتِ $days أيام',
+      two: 'سجّلتِ يومين',
+      one: 'سجّلتِ يوماً واحداً',
+      zero: 'لم تسجّلي أي يوم هذه المرة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rcSymptomT(String symptom) {
+    return 'الأكثر تسجيلاً: $symptom';
+  }
+
+  @override
+  String rcSymptomB(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'سُجّل $count مرة. اسألي LUMA عمّا قد يساعد في المرة القادمة.',
+      few: 'سُجّل $count مرات. اسألي LUMA عمّا قد يساعد في المرة القادمة.',
+      two: 'سُجّل مرتين. اسألي LUMA عمّا قد يساعد في المرة القادمة.',
+      one: 'سُجّل مرة واحدة. اسألي LUMA عمّا قد يساعد في المرة القادمة.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rcMoodT(String mood) {
+    return 'مزاجك الأكثر تكراراً: $mood';
+  }
+
+  @override
   String get setTitle => 'الإعدادات';
 
   @override
@@ -3976,6 +4203,35 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String ttcLhPositive(String date) {
     return 'إيجابي في $date. تحدث الإباضة عادة خلال يوم إلى يومين (تقدير).';
+  }
+
+  @override
+  String get wrTitle => 'تقريرك الأسبوعي';
+
+  @override
+  String get wrLockedBody =>
+      'كل أسبوع يقرأ LUMA تسجيلاتك ويكتب ملخّصاً شخصياً قصيراً: ما الذي تغيّر، وما الذي برز، ونصيحة للأسبوع القادم.';
+
+  @override
+  String get wrCreate => 'اكتبي تقريري';
+
+  @override
+  String get wrWriting => 'LUMA تكتب تقريرك…';
+
+  @override
+  String get wrNotEnough =>
+      'سجّلي يومين على الأقل هذا الأسبوع للحصول على تقريرك.';
+
+  @override
+  String get wrUpdate => 'تحديث التقرير';
+
+  @override
+  String get wrNote =>
+      'كتبه الذكاء الاصطناعي من تسجيلاتك. للتثقيف فقط، وليس نصيحة طبية.';
+
+  @override
+  String wrWeekOf(String date) {
+    return 'أسبوع $date';
   }
 
   @override

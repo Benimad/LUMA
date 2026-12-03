@@ -2083,6 +2083,228 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
+  String get progSection => '7-dagersprogrammer';
+
+  @override
+  String get progStart => 'Start programmet';
+
+  @override
+  String get progDoneButton => 'Merk i dag som gjort';
+
+  @override
+  String get progDoneToday => 'Ferdig for i dag. Vi ses i morgen!';
+
+  @override
+  String get progComplete => 'Programmet er fullført! 🎉';
+
+  @override
+  String get progCompleteBody =>
+      'Du holdt det gående i 7 dager. Behold det som hjalp mest.';
+
+  @override
+  String get progStop => 'Avslutt programmet';
+
+  @override
+  String get progAgain => 'Start på nytt';
+
+  @override
+  String get progSleepName => 'Sov bedre før mensen';
+
+  @override
+  String get progSleepDesc => '7 små steg for roligere kvelder og dypere søvn.';
+
+  @override
+  String get progSleepD1T => 'Sett av tid til å roe ned';
+
+  @override
+  String get progSleepD1B =>
+      'Velg et tidspunkt 30 minutter før leggetid for å dempe lyset og legge bort skjermer.';
+
+  @override
+  String get progSleepD2T => 'Kjølig, mørkt, stille';
+
+  @override
+  String get progSleepD2B =>
+      'Gjør rommet litt kjøligere og mørkere i kveld. Kroppstemperaturen stiger ofte før mensen.';
+
+  @override
+  String get progSleepD3T => 'Koffeinstopp';
+
+  @override
+  String get progSleepD3B =>
+      'Ingen koffein etter kl. 14 i dag, og legg merke til hvordan du sovner.';
+
+  @override
+  String get progSleepD4T => 'En kort kveldstur';
+
+  @override
+  String get progSleepD4B =>
+      'Ti minutter rolig gange tidlig på kvelden kan hjelpe deg å sove dypere.';
+
+  @override
+  String get progSleepD5T => 'En magnesiumrik middag';
+
+  @override
+  String get progSleepD5B =>
+      'Legg til grønne bladgrønnsaker, nøtter eller belgfrukter til middag. Mange synes det er beroligende.';
+
+  @override
+  String get progSleepD6T => 'Skriv det ned';
+
+  @override
+  String get progSleepD6B =>
+      'Bruk fem minutter på å skrive morgendagens gjøremål, så hodet kan hvile.';
+
+  @override
+  String get progSleepD7T => 'Hold rytmen';
+
+  @override
+  String get progSleepD7B =>
+      'Legg deg og stå opp til samme tid, også i helgen. Du har bygget en rutine!';
+
+  @override
+  String get progPmsName => 'Lindre PMS naturlig';
+
+  @override
+  String get progPmsDesc => '7 dager med små vaner for uken før mensen.';
+
+  @override
+  String get progPmsD1T => 'Legg merke til tegnene';
+
+  @override
+  String get progPmsD1B =>
+      'Registrer hvordan du har det i dag. Å kjenne tegnene dine er første steg.';
+
+  @override
+  String get progPmsD2T => 'Mindre salt, mer vann';
+
+  @override
+  String get progPmsD2B =>
+      'Velg fersk mat fremfor salt snacks, og drikk vann gjennom dagen mot oppblåsthet.';
+
+  @override
+  String get progPmsD3T => 'Beveg deg rolig';
+
+  @override
+  String get progPmsD3B =>
+      'Tjue minutter med gange, yoga eller dans kan løfte humøret og lindre kramper.';
+
+  @override
+  String get progPmsD4T => 'Jevne måltider';
+
+  @override
+  String get progPmsD4B =>
+      'Spis jevne måltider med protein og fiber for jevnere energi og mindre søtsug.';
+
+  @override
+  String get progPmsD5T => 'Pust ut stress';
+
+  @override
+  String get progPmsD5B =>
+      'Prøv 4-7-8-pusting i to minutter: inn på 4, hold i 7, ut på 8.';
+
+  @override
+  String get progPmsD6T => 'Varme og hvile';
+
+  @override
+  String get progPmsD6B =>
+      'Planlegg en koselig kveld: en varm drikke, en varmepute og tidlig i seng.';
+
+  @override
+  String get progPmsD7T => 'Planlegg fremover';
+
+  @override
+  String get progPmsD7B =>
+      'Noter hva som hjalp mest denne uken, og planlegg det til dagene før neste mens.';
+
+  @override
+  String progDayOf(int day) {
+    return 'Dag $day av 7';
+  }
+
+  @override
+  String get rcCard => 'Den siste syklusen din oppsummert';
+
+  @override
+  String get rcInRange => 'Det er innenfor vanlig område på 21 til 35 dager.';
+
+  @override
+  String get rcOutRange =>
+      'Det er utenfor de vanlige 21 til 35 dagene. Det kan skje; hvis det gjentar seg, snakk med en lege.';
+
+  @override
+  String get rcPeriodBody => 'Mensen varer vanligvis 2 til 7 dager.';
+
+  @override
+  String get rcLoggedBody =>
+      'Hver dag du registrerer gjør anslagene og mønstrene mer presise.';
+
+  @override
+  String get rcMoodBody => 'Humøret følger ofte hormonene gjennom syklusen.';
+
+  @override
+  String get rcEndT => 'Klar for en ny syklus';
+
+  @override
+  String get rcEndB => 'Anslagene er oppdatert. Vi ses ved neste oppsummering.';
+
+  @override
+  String rcLengthT(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Syklusen varte $days dager',
+      one: 'Syklusen varte 1 dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rcPeriodT(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Mensen varte $days dager',
+      one: 'Mensen varte 1 dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rcLoggedT(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Du registrerte $days dager',
+      one: 'Du registrerte 1 dag',
+      zero: 'Ingen dager registrert denne gangen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rcSymptomT(String symptom) {
+    return 'Mest registrert: $symptom';
+  }
+
+  @override
+  String rcSymptomB(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Registrert $count ganger. Spør LUMA hva som kan hjelpe neste gang.',
+      one: 'Registrert én gang. Spør LUMA hva som kan hjelpe neste gang.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rcMoodT(String mood) {
+    return 'Det vanligste humøret ditt: $mood';
+  }
+
+  @override
   String get setTitle => 'Innstillinger';
 
   @override
@@ -3850,6 +4072,35 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String ttcLhPositive(String date) {
     return 'Positiv $date. Eggløsning følger vanligvis innen 1 til 2 dager (anslag).';
+  }
+
+  @override
+  String get wrTitle => 'Ukesrapporten din';
+
+  @override
+  String get wrLockedBody =>
+      'Hver uke leser LUMA registreringene dine og skriver et kort, personlig sammendrag: hva som endret seg, hva som skilte seg ut, og ett tips for uken som kommer.';
+
+  @override
+  String get wrCreate => 'Skriv rapporten min';
+
+  @override
+  String get wrWriting => 'LUMA skriver rapporten din…';
+
+  @override
+  String get wrNotEnough =>
+      'Registrer minst 2 dager denne uken for å få rapporten.';
+
+  @override
+  String get wrUpdate => 'Oppdater rapporten';
+
+  @override
+  String get wrNote =>
+      'Skrevet av KI ut fra registreringene dine. Kun kunnskap, ikke medisinske råd.';
+
+  @override
+  String wrWeekOf(String date) {
+    return 'Uken fra $date';
   }
 
   @override

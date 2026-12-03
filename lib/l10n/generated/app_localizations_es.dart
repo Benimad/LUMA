@@ -2089,6 +2089,232 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get progSection => 'Programas de 7 días';
+
+  @override
+  String get progStart => 'Empezar el programa';
+
+  @override
+  String get progDoneButton => 'Marcar hoy como hecho';
+
+  @override
+  String get progDoneToday => 'Hecho por hoy. ¡Hasta mañana!';
+
+  @override
+  String get progComplete => '¡Programa completado! 🎉';
+
+  @override
+  String get progCompleteBody =>
+      'Lo mantuviste 7 días. Quédate con lo que más te ayudó.';
+
+  @override
+  String get progStop => 'Dejar el programa';
+
+  @override
+  String get progAgain => 'Empezar de nuevo';
+
+  @override
+  String get progSleepName => 'Dormir mejor antes de la regla';
+
+  @override
+  String get progSleepDesc =>
+      '7 pasos pequeños para noches más tranquilas y un sueño más profundo.';
+
+  @override
+  String get progSleepD1T => 'Fija una hora para desconectar';
+
+  @override
+  String get progSleepD1B =>
+      'Elige un momento 30 minutos antes de dormir para bajar la luz y dejar las pantallas.';
+
+  @override
+  String get progSleepD2T => 'Fresco, oscuro, tranquilo';
+
+  @override
+  String get progSleepD2B =>
+      'Esta noche deja tu habitación un poco más fresca y oscura. La temperatura corporal suele subir antes de la regla.';
+
+  @override
+  String get progSleepD3T => 'Toque de queda de cafeína';
+
+  @override
+  String get progSleepD3B =>
+      'Nada de cafeína después de las 14 h hoy, y fíjate en cómo te duermes.';
+
+  @override
+  String get progSleepD4T => 'Un paseo corto al atardecer';
+
+  @override
+  String get progSleepD4B =>
+      'Diez minutos de paseo suave al atardecer pueden ayudarte a dormir más profundamente.';
+
+  @override
+  String get progSleepD5T => 'Una cena rica en magnesio';
+
+  @override
+  String get progSleepD5B =>
+      'Añade verduras de hoja, frutos secos o legumbres a la cena. A muchas personas les resulta relajante.';
+
+  @override
+  String get progSleepD6T => 'Escríbelo';
+
+  @override
+  String get progSleepD6B =>
+      'Dedica cinco minutos a escribir las tareas de mañana para que tu mente descanse.';
+
+  @override
+  String get progSleepD7T => 'Mantén el ritmo';
+
+  @override
+  String get progSleepD7B =>
+      'Acuéstate y levántate a la misma hora, incluso el fin de semana. ¡Has creado una rutina!';
+
+  @override
+  String get progPmsName => 'Aliviar el SPM de forma natural';
+
+  @override
+  String get progPmsDesc =>
+      '7 días de pequeños hábitos para la semana antes de la regla.';
+
+  @override
+  String get progPmsD1T => 'Reconoce tus señales';
+
+  @override
+  String get progPmsD1B =>
+      'Registra cómo te sientes hoy. Conocer tus señales es el primer paso.';
+
+  @override
+  String get progPmsD2T => 'Menos sal, más agua';
+
+  @override
+  String get progPmsD2B =>
+      'Elige alimentos frescos en lugar de snacks salados y bebe agua durante el día para aliviar la hinchazón.';
+
+  @override
+  String get progPmsD3T => 'Muévete con suavidad';
+
+  @override
+  String get progPmsD3B =>
+      'Veinte minutos de paseo, yoga o baile pueden mejorar el ánimo y aliviar los cólicos.';
+
+  @override
+  String get progPmsD4T => 'Comidas regulares';
+
+  @override
+  String get progPmsD4B =>
+      'Haz comidas regulares con proteína y fibra para mantener estables la energía y los antojos.';
+
+  @override
+  String get progPmsD5T => 'Exhala el estrés';
+
+  @override
+  String get progPmsD5B =>
+      'Prueba la respiración 4-7-8 durante dos minutos: inhala 4, mantén 7, exhala 8.';
+
+  @override
+  String get progPmsD6T => 'Calor y descanso';
+
+  @override
+  String get progPmsD6B =>
+      'Planea una noche acogedora: una bebida caliente, una bolsa de calor y acostarte pronto.';
+
+  @override
+  String get progPmsD7T => 'Planifica';
+
+  @override
+  String get progPmsD7B =>
+      'Apunta lo que más te ayudó esta semana y planéalo para los días antes de tu próxima regla.';
+
+  @override
+  String progDayOf(int day) {
+    return 'Día $day de 7';
+  }
+
+  @override
+  String get rcCard => 'Tu último ciclo en resumen';
+
+  @override
+  String get rcInRange => 'Está dentro del rango habitual de 21 a 35 días.';
+
+  @override
+  String get rcOutRange =>
+      'Está fuera de los 21 a 35 días habituales. Puede pasar un ciclo así; si se repite, habla con un médico.';
+
+  @override
+  String get rcPeriodBody => 'Una regla suele durar de 2 a 7 días.';
+
+  @override
+  String get rcLoggedBody =>
+      'Cada día que registras hace tus estimaciones y patrones más precisos.';
+
+  @override
+  String get rcMoodBody =>
+      'El ánimo suele seguir a tus hormonas a lo largo del ciclo.';
+
+  @override
+  String get rcEndT => 'Lista para un nuevo ciclo';
+
+  @override
+  String get rcEndB =>
+      'Tus estimaciones están actualizadas. Nos vemos en el próximo resumen.';
+
+  @override
+  String rcLengthT(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Tu ciclo duró $days días',
+      one: 'Tu ciclo duró 1 día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rcPeriodT(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Tu regla duró $days días',
+      one: 'Tu regla duró 1 día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rcLoggedT(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Registraste $days días',
+      one: 'Registraste 1 día',
+      zero: 'Ningún día registrado esta vez',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rcSymptomT(String symptom) {
+    return 'Lo más registrado: $symptom';
+  }
+
+  @override
+  String rcSymptomB(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Registrado $count veces. Pregunta a LUMA qué puede ayudar la próxima vez.',
+      one: 'Registrado una vez. Pregunta a LUMA qué puede ayudar la próxima vez.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rcMoodT(String mood) {
+    return 'Tu estado de ánimo más común: $mood';
+  }
+
+  @override
   String get setTitle => 'Ajustes';
 
   @override
@@ -3871,6 +4097,35 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String ttcLhPositive(String date) {
     return 'Positivo el $date. La ovulación suele llegar en 1 a 2 días (estimación).';
+  }
+
+  @override
+  String get wrTitle => 'Tu informe semanal';
+
+  @override
+  String get wrLockedBody =>
+      'Cada semana, LUMA lee tus registros y escribe un breve resumen personal: qué cambió, qué destacó y un consejo para la semana siguiente.';
+
+  @override
+  String get wrCreate => 'Escribir mi informe';
+
+  @override
+  String get wrWriting => 'LUMA está escribiendo tu informe…';
+
+  @override
+  String get wrNotEnough =>
+      'Registra al menos 2 días esta semana para recibir tu informe.';
+
+  @override
+  String get wrUpdate => 'Actualizar el informe';
+
+  @override
+  String get wrNote =>
+      'Escrito por IA a partir de tus registros. Solo información, no consejo médico.';
+
+  @override
+  String wrWeekOf(String date) {
+    return 'Semana del $date';
   }
 
   @override

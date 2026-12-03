@@ -1,0 +1,81 @@
+{
+ "wrTitle": {
+  "en": "Your weekly report",
+  "fr": "Votre bilan de la semaine",
+  "es": "Tu informe semanal",
+  "de": "Dein Wochenbericht",
+  "it": "Il tuo report settimanale",
+  "nb": "Ukesrapporten din",
+  "ar": "تقريرك الأسبوعي"
+ },
+ "wrLockedBody": {
+  "en": "Every week, LUMA reads your logs and writes a short, personal summary: what changed, what stood out, and one tip for the week ahead.",
+  "fr": "Chaque semaine, LUMA lit vos données et écrit un court bilan personnel : ce qui a changé, ce qui ressort, et un conseil pour la semaine à venir.",
+  "es": "Cada semana, LUMA lee tus registros y escribe un breve resumen personal: qué cambió, qué destacó y un consejo para la semana siguiente.",
+  "de": "Jede Woche liest LUMA deine Einträge und schreibt eine kurze, persönliche Zusammenfassung: was sich verändert hat, was auffiel, und einen Tipp für die kommende Woche.",
+  "it": "Ogni settimana LUMA legge i tuoi dati e scrive un breve riepilogo personale: cosa è cambiato, cosa è emerso e un consiglio per la settimana successiva.",
+  "nb": "Hver uke leser LUMA registreringene dine og skriver et kort, personlig sammendrag: hva som endret seg, hva som skilte seg ut, og ett tips for uken som kommer.",
+  "ar": "كل أسبوع يقرأ LUMA تسجيلاتك ويكتب ملخّصاً شخصياً قصيراً: ما الذي تغيّر، وما الذي برز، ونصيحة للأسبوع القادم."
+ },
+ "wrCreate": {
+  "en": "Write my report",
+  "fr": "Écrire mon bilan",
+  "es": "Escribir mi informe",
+  "de": "Bericht schreiben",
+  "it": "Scrivi il mio report",
+  "nb": "Skriv rapporten min",
+  "ar": "اكتبي تقريري"
+ },
+ "wrWriting": {
+  "en": "LUMA is writing your report…",
+  "fr": "LUMA écrit votre bilan…",
+  "es": "LUMA está escribiendo tu informe…",
+  "de": "LUMA schreibt deinen Bericht…",
+  "it": "LUMA sta scrivendo il tuo report…",
+  "nb": "LUMA skriver rapporten din…",
+  "ar": "LUMA تكتب تقريرك…"
+ },
+ "wrNotEnough": {
+  "en": "Log at least 2 days this week to get your report.",
+  "fr": "Notez au moins 2 jours cette semaine pour recevoir votre bilan.",
+  "es": "Registra al menos 2 días esta semana para recibir tu informe.",
+  "de": "Trag diese Woche mindestens 2 Tage ein, um deinen Bericht zu bekommen.",
+  "it": "Registra almeno 2 giorni questa settimana per ricevere il report.",
+  "nb": "Registrer minst 2 dager denne uken for å få rapporten.",
+  "ar": "سجّلي يومين على الأقل هذا الأسبوع للحصول على تقريرك."
+ },
+ "wrUpdate": {
+  "en": "Update the report",
+  "fr": "Mettre à jour le bilan",
+  "es": "Actualizar el informe",
+  "de": "Bericht aktualisieren",
+  "it": "Aggiorna il report",
+  "nb": "Oppdater rapporten",
+  "ar": "تحديث التقرير"
+ },
+ "wrNote": {
+  "en": "Written by AI from your logs. Education only, not medical advice.",
+  "fr": "Rédigé par une IA à partir de vos données. Information uniquement, pas un avis médical.",
+  "es": "Escrito por IA a partir de tus registros. Solo información, no consejo médico.",
+  "de": "Von einer KI aus deinen Einträgen geschrieben. Nur Information, keine medizinische Beratung.",
+  "it": "Scritto dall’IA dai tuoi dati. Solo informazione, non un consiglio medico.",
+  "nb": "Skrevet av KI ut fra registreringene dine. Kun kunnskap, ikke medisinske råd.",
+  "ar": "كتبه الذكاء الاصطناعي من تسجيلاتك. للتثقيف فقط، وليس نصيحة طبية."
+ },
+ "wrWeekOf": {
+  "en": "Week of {date}",
+  "fr": "Semaine du {date}",
+  "es": "Semana del {date}",
+  "de": "Woche vom {date}",
+  "it": "Settimana del {date}",
+  "nb": "Uken fra {date}",
+  "ar": "أسبوع {date}",
+  "@": {
+   "placeholders": {
+    "date": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}
