@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:flutter/widgets.dart';
 
 import 'dart:async';
@@ -10,6 +11,7 @@ import 'package:cycle_app/data/billing/revenuecat_billing_service.dart';
 import 'package:cycle_app/app/app.dart';
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/application/backup_controller.dart';
+import 'package:cycle_app/application/check_in.dart';
 import 'package:cycle_app/application/reminder_sync.dart';
 import 'package:cycle_app/application/widget_sync.dart';
 import 'package:cycle_app/data/account/account_service.dart';
@@ -17,6 +19,7 @@ import 'package:cycle_app/data/ai/ask_service.dart';
 import 'package:cycle_app/data/notifications/reminder_scheduler.dart';
 import 'package:cycle_app/data/remote/supabase_setup.dart';
 import 'package:cycle_app/data/repositories/preferences_app_repository.dart';
+import 'package:cycle_app/l10n/l10n.dart';
 import 'package:cycle_app/features/splash/presentation/launch_gate.dart';
 
 export 'package:cycle_app/app/app.dart';
@@ -47,13 +50,30 @@ void main() {
         // Reminders: set up quietly (no permission prompt here), then kept
         // in step with the settings and the estimates.
         try {
-          ReminderScheduler.instance = await LocalReminderScheduler.create();
+          final l = lookupAppLocalizations(reminderLocale(state.localeCode));
+          ReminderScheduler.instance = await LocalReminderScheduler.create(
+            checkIn: (good: l.ciGood, okay: l.ciOkay, low: l.ciLow),
+          );
+          // A check-in button tapped while LUMA is open: log it live.
+          LocalReminderScheduler.onAction = (id) async {
+            if (await logCheckIn(state, id, DateTime.now())) {
+              HapticFeedback.lightImpact();
+            }
+          };
         } catch (_) {
           // No notifications on this device: the app works without them.
         }
         ReminderSync(state, ReminderScheduler.instance);
         // Home-screen widget: today's cycle day, phase and next period.
         WidgetSync(state);
+        // A check-in logged from a notification while LUMA was in the
+        // background wrote to disk directly: read it back on return.
+        AppLifecycleListener(
+          onResume: () async {
+            await (await SharedPreferences.getInstance()).reload();
+            await state.reload();
+          },
+        );
         // Optional account backup: only does something once signed in.
         BackupController.instance = BackupController(
           state,

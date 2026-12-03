@@ -13,6 +13,7 @@ class ReminderSettings {
     this.pillMinutes = 9 * 60,
     this.cycleMinutes = 9 * 60,
     this.discreet = true,
+    this.patterns = false,
   });
 
   /// "Your period may start in about 2 days".
@@ -39,7 +40,11 @@ class ReminderSettings {
   /// Lock-screen text that says nothing about periods or fertility.
   final bool discreet;
 
-  bool get anyOn => periodSoon || periodStart || fertile || dailyLog || pill;
+  /// "Cramps may come back today", from the symptom patterns.
+  final bool patterns;
+
+  bool get anyOn =>
+      periodSoon || periodStart || fertile || dailyLog || pill || patterns;
 
   ReminderSettings copyWith({
     bool? periodSoon,
@@ -52,6 +57,7 @@ class ReminderSettings {
     int? pillMinutes,
     int? cycleMinutes,
     bool? discreet,
+    bool? patterns,
   }) => ReminderSettings(
     periodSoon: periodSoon ?? this.periodSoon,
     periodSoonDays: periodSoonDays ?? this.periodSoonDays,
@@ -63,6 +69,7 @@ class ReminderSettings {
     pillMinutes: pillMinutes ?? this.pillMinutes,
     cycleMinutes: cycleMinutes ?? this.cycleMinutes,
     discreet: discreet ?? this.discreet,
+    patterns: patterns ?? this.patterns,
   );
 
   Map<String, dynamic> toJson() => {
@@ -76,6 +83,7 @@ class ReminderSettings {
     'pillMinutes': pillMinutes,
     'cycleMinutes': cycleMinutes,
     'discreet': discreet,
+    'patterns': patterns,
   };
 
   static ReminderSettings fromJson(Map<String, dynamic> j) => ReminderSettings(
@@ -89,6 +97,7 @@ class ReminderSettings {
     pillMinutes: j['pillMinutes'] as int? ?? 9 * 60,
     cycleMinutes: j['cycleMinutes'] as int? ?? 9 * 60,
     discreet: j['discreet'] as bool? ?? true,
+    patterns: j['patterns'] as bool? ?? false,
   );
 
   @override

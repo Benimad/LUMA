@@ -331,6 +331,20 @@
       }
     }
   },
+  "remPatterns": "Symptom heads-up",
+  "remPatternsHint": "The morning a symptom you often log may come back (from your patterns).",
+  "notifPatternBody": "You often log it at this point in your cycle. Plan something gentle for yourself today.",
+  "ciGood": "😊 Good",
+  "ciOkay": "😐 Okay",
+  "ciLow": "😔 Low",
+  "notifPatternTitle": "{symptom} may come back today",
+  "@notifPatternTitle": {
+    "placeholders": {
+      "symptom": {
+        "type": "String"
+      }
+    }
+  },
   "ins2AvgCycle": "Average cycle length",
   "ins2AvgPeriod": "Average period length",
   "ins2Variation": "Cycle length variation",

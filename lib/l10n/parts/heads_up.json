@@ -1,0 +1,72 @@
+{
+ "remPatterns": {
+  "en": "Symptom heads-up",
+  "fr": "Alerte symptômes",
+  "es": "Aviso de síntomas",
+  "de": "Symptom-Hinweis",
+  "it": "Avviso sintomi",
+  "nb": "Symptomvarsel",
+  "ar": "تنبيه الأعراض"
+ },
+ "remPatternsHint": {
+  "en": "The morning a symptom you often log may come back (from your patterns).",
+  "fr": "Le matin où un symptôme fréquent pourrait revenir (selon vos schémas).",
+  "es": "La mañana en que un síntoma habitual podría volver (según tus patrones).",
+  "de": "Am Morgen, an dem ein häufiges Symptom zurückkommen könnte (aus deinen Mustern).",
+  "it": "Il mattino in cui un sintomo frequente potrebbe tornare (dai tuoi schemi).",
+  "nb": "Morgenen et symptom du ofte registrerer kan komme tilbake (fra mønstrene dine).",
+  "ar": "صباح اليوم الذي قد يعود فيه عرض تسجّلينه كثيراً (حسب أنماطك)."
+ },
+ "notifPatternBody": {
+  "en": "You often log it at this point in your cycle. Plan something gentle for yourself today.",
+  "fr": "Vous le notez souvent à ce moment du cycle. Prévoyez quelque chose de doux pour vous aujourd’hui.",
+  "es": "Sueles registrarlo en este momento del ciclo. Planea algo amable para ti hoy.",
+  "de": "Du trägst es oft an diesem Punkt deines Zyklus ein. Plane heute etwas Sanftes für dich.",
+  "it": "Lo registri spesso in questo momento del ciclo. Prevedi qualcosa di dolce per te oggi.",
+  "nb": "Du registrerer det ofte på dette tidspunktet i syklusen. Planlegg noe godt for deg selv i dag.",
+  "ar": "كثيراً ما تسجّلينه في هذه المرحلة من دورتك. خطّطي لشيء لطيف لنفسك اليوم."
+ },
+ "ciGood": {
+  "en": "😊 Good",
+  "fr": "😊 Bien",
+  "es": "😊 Bien",
+  "de": "😊 Gut",
+  "it": "😊 Bene",
+  "nb": "😊 Bra",
+  "ar": "😊 جيدة"
+ },
+ "ciOkay": {
+  "en": "😐 Okay",
+  "fr": "😐 Ça va",
+  "es": "😐 Normal",
+  "de": "😐 Okay",
+  "it": "😐 Così così",
+  "nb": "😐 Grei",
+  "ar": "😐 عادية"
+ },
+ "ciLow": {
+  "en": "😔 Low",
+  "fr": "😔 Bas",
+  "es": "😔 Baja",
+  "de": "😔 Gedrückt",
+  "it": "😔 Giù",
+  "nb": "😔 Lav",
+  "ar": "😔 منخفضة"
+ },
+ "notifPatternTitle": {
+  "en": "{symptom} may come back today",
+  "fr": "{symptom} : retour possible aujourd’hui",
+  "es": "{symptom}: podría volver hoy",
+  "de": "{symptom} könnte heute zurückkommen",
+  "it": "{symptom}: potrebbe tornare oggi",
+  "nb": "{symptom} kan komme tilbake i dag",
+  "ar": "{symptom}: قد يعود اليوم",
+  "@": {
+   "placeholders": {
+    "symptom": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

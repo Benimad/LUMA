@@ -4,6 +4,7 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
+import 'package:cycle_app/application/check_in.dart';
 import 'package:cycle_app/domain/services/reminder_planner.dart';
 
 /// Shows reminders on the phone. Swappable so tests run without a plugin.
@@ -45,6 +46,9 @@ class LocalReminderScheduler implements ReminderScheduler {
 
   final FlutterLocalNotificationsPlugin _plugin;
 
+  /// Called when a check-in button is tapped while the app is running.
+  static Future<void> Function(String actionId)? onAction;
+
   static const _details = NotificationDetails(
     android: AndroidNotificationDetails(
       'reminders',
@@ -54,7 +58,11 @@ class LocalReminderScheduler implements ReminderScheduler {
     iOS: DarwinNotificationDetails(),
   );
 
-  static Future<ReminderScheduler> create() async {
+  /// [checkIn] are the check-in button labels in the app language (iOS
+  /// registers them once, at start).
+  static Future<ReminderScheduler> create({
+    ({String good, String okay, String low})? checkIn,
+  }) async {
     if (kIsWeb ||
         !(defaultTargetPlatform == TargetPlatform.iOS ||
             defaultTargetPlatform == TargetPlatform.android)) {
@@ -69,15 +77,39 @@ class LocalReminderScheduler implements ReminderScheduler {
     }
     final plugin = FlutterLocalNotificationsPlugin();
     await plugin.initialize(
-      settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+      settings: InitializationSettings(
+        android: const AndroidInitializationSettings('@mipmap/ic_launcher'),
         // Never ask at launch: only when the user turns a reminder on.
         iOS: DarwinInitializationSettings(
           requestAlertPermission: false,
           requestSoundPermission: false,
           requestBadgePermission: false,
+          notificationCategories: [
+            DarwinNotificationCategory(
+              checkInCategory,
+              actions: [
+                DarwinNotificationAction.plain(
+                  'checkin_good',
+                  checkIn?.good ?? '😊',
+                ),
+                DarwinNotificationAction.plain(
+                  'checkin_okay',
+                  checkIn?.okay ?? '😐',
+                ),
+                DarwinNotificationAction.plain(
+                  'checkin_low',
+                  checkIn?.low ?? '😔',
+                ),
+              ],
+            ),
+          ],
         ),
       ),
+      onDidReceiveNotificationResponse: (r) async {
+        final id = r.actionId;
+        if (id != null && id.isNotEmpty) await onAction?.call(id);
+      },
+      onDidReceiveBackgroundNotificationResponse: checkInInBackground,
     );
     return LocalReminderScheduler._(plugin);
   }
@@ -130,7 +162,28 @@ class LocalReminderScheduler implements ReminderScheduler {
       await _plugin.zonedSchedule(
         id: r.id,
         scheduledDate: when,
-        notificationDetails: _details,
+        notificationDetails: r.actions.isEmpty
+            ? _details
+            : NotificationDetails(
+                android: AndroidNotificationDetails(
+                  'reminders',
+                  'Reminders',
+                  channelDescription: 'Only the reminders you turn on in LUMA.',
+                  actions: [
+                    for (final a in r.actions)
+                      // Logged in the background, the app stays closed.
+                      AndroidNotificationAction(
+                        a.id,
+                        a.label,
+                        showsUserInterface: false,
+                        cancelNotification: true,
+                      ),
+                  ],
+                ),
+                iOS: const DarwinNotificationDetails(
+                  categoryIdentifier: checkInCategory,
+                ),
+              ),
         // Inexact: no exact-alarm permission; a few minutes late is fine.
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
         title: r.title,

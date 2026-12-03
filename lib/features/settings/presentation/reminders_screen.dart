@@ -59,6 +59,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
     r.fertile,
     r.dailyLog,
     r.pill,
+    r.patterns,
   ].where((v) => v).length;
 
   String _time(int minutes) =>
@@ -194,6 +195,13 @@ class _RemindersScreenState extends State<RemindersScreen> {
                             onChanged: _s.energyMode
                                 ? null
                                 : (v) => _set(r.copyWith(fertile: v)),
+                          ),
+                          _ToggleRow(
+                            icon: PhosphorIconsRegular.sparkle,
+                            title: l.remPatterns,
+                            subtitle: l.remPatternsHint,
+                            value: r.patterns,
+                            onChanged: (v) => _set(r.copyWith(patterns: v)),
                           ),
                           _TimeRow(
                             label: l.remCycleAt,

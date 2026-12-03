@@ -1194,6 +1194,48 @@ abstract class AppLocalizations {
   /// **'Remove {pill}'**
   String logRemovePill(String pill);
 
+  /// No description provided for @remPatterns.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptom heads-up'**
+  String get remPatterns;
+
+  /// No description provided for @remPatternsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The morning a symptom you often log may come back (from your patterns).'**
+  String get remPatternsHint;
+
+  /// No description provided for @notifPatternBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You often log it at this point in your cycle. Plan something gentle for yourself today.'**
+  String get notifPatternBody;
+
+  /// No description provided for @ciGood.
+  ///
+  /// In en, this message translates to:
+  /// **'😊 Good'**
+  String get ciGood;
+
+  /// No description provided for @ciOkay.
+  ///
+  /// In en, this message translates to:
+  /// **'😐 Okay'**
+  String get ciOkay;
+
+  /// No description provided for @ciLow.
+  ///
+  /// In en, this message translates to:
+  /// **'😔 Low'**
+  String get ciLow;
+
+  /// No description provided for @notifPatternTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{symptom} may come back today'**
+  String notifPatternTitle(String symptom);
+
   /// No description provided for @ins2AvgCycle.
   ///
   /// In en, this message translates to:

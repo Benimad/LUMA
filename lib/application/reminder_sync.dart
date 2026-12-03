@@ -3,6 +3,7 @@ import 'dart:ui' show Locale, PlatformDispatcher;
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/data/notifications/reminder_scheduler.dart';
+import 'package:cycle_app/domain/services/heads_up.dart';
 import 'package:cycle_app/domain/services/reminder_planner.dart';
 import 'package:cycle_app/domain/services/trial_reminder.dart';
 import 'package:cycle_app/l10n/l10n.dart';
@@ -26,6 +27,11 @@ ReminderTexts reminderTextsOf(AppLocalizations l) => ReminderTexts(
   trialTitle: l.notifTrialTitle,
   trialBody: l.notifTrialBody,
   trialQuiet: l.notifTrialQuiet,
+  patternTitle: (s) => l.notifPatternTitle(symptomLabel(l, s)),
+  patternBody: l.notifPatternBody,
+  checkInGood: l.ciGood,
+  checkInOkay: l.ciOkay,
+  checkInLow: l.ciLow,
 );
 
 /// The app language: the one picked in Settings, else the phone's.
@@ -67,6 +73,13 @@ class ReminderSync {
             energyMode: state.energyMode,
             now: now ?? DateTime.now(),
             texts: texts,
+            headsUps: state.reminders.patterns
+                ? headsUps(
+                    engine: state.engine,
+                    logs: state.logs,
+                    today: now ?? DateTime.now(),
+                  )
+                : const [],
           )
         : const <PlannedReminder>[];
     final trial = planTrialReminder(

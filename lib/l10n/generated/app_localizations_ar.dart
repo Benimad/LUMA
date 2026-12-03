@@ -669,6 +669,31 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get remPatterns => 'تنبيه الأعراض';
+
+  @override
+  String get remPatternsHint =>
+      'صباح اليوم الذي قد يعود فيه عرض تسجّلينه كثيراً (حسب أنماطك).';
+
+  @override
+  String get notifPatternBody =>
+      'كثيراً ما تسجّلينه في هذه المرحلة من دورتك. خطّطي لشيء لطيف لنفسك اليوم.';
+
+  @override
+  String get ciGood => '😊 جيدة';
+
+  @override
+  String get ciOkay => '😐 عادية';
+
+  @override
+  String get ciLow => '😔 منخفضة';
+
+  @override
+  String notifPatternTitle(String symptom) {
+    return '$symptom: قد يعود اليوم';
+  }
+
+  @override
   String get ins2AvgCycle => 'متوسط طول الدورة';
 
   @override

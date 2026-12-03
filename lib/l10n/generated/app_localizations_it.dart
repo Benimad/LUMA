@@ -651,6 +651,31 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get remPatterns => 'Avviso sintomi';
+
+  @override
+  String get remPatternsHint =>
+      'Il mattino in cui un sintomo frequente potrebbe tornare (dai tuoi schemi).';
+
+  @override
+  String get notifPatternBody =>
+      'Lo registri spesso in questo momento del ciclo. Prevedi qualcosa di dolce per te oggi.';
+
+  @override
+  String get ciGood => '😊 Bene';
+
+  @override
+  String get ciOkay => '😐 Così così';
+
+  @override
+  String get ciLow => '😔 Giù';
+
+  @override
+  String notifPatternTitle(String symptom) {
+    return '$symptom: potrebbe tornare oggi';
+  }
+
+  @override
   String get ins2AvgCycle => 'Durata media del ciclo';
 
   @override

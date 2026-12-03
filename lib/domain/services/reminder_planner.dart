@@ -10,6 +10,7 @@ class PlannedReminder {
     required this.body,
     this.at,
     this.dailyMinutes,
+    this.actions = const [],
   }) : assert((at == null) != (dailyMinutes == null));
 
   final int id;
@@ -18,8 +19,12 @@ class PlannedReminder {
   final DateTime? at;
   final int? dailyMinutes;
 
+  /// Buttons on the notification (the check-in moods), id and label.
+  final List<({String id, String label})> actions;
+
   @override
-  String toString() => '$id|$title|$body|$at|$dailyMinutes';
+  String toString() =>
+      '$id|$title|$body|$at|$dailyMinutes|${actions.map((a) => a.label)}';
 }
 
 /// Stable ids, so rescheduling replaces instead of duplicating.
@@ -29,7 +34,18 @@ abstract final class ReminderIds {
   static const periodSoon = 10;
   static const periodStart = 11;
   static const fertile = 12;
+  static const pattern = 13;
 }
+
+/// Check-in buttons on the daily reminder: action id -> stored mood key.
+const checkInActions = {
+  'checkin_good': 'happy',
+  'checkin_okay': 'calm',
+  'checkin_low': 'sad',
+};
+
+/// iOS notification category for the check-in buttons.
+const checkInCategory = 'checkin';
 
 /// The words of every reminder, so the planner stays pure and the app can
 /// pass them in the user's language (built from AppLocalizations in
@@ -53,6 +69,13 @@ class ReminderTexts {
     required this.trialTitle,
     required this.trialBody,
     required this.trialQuiet,
+    this.patternTitle = _englishPattern,
+    this.patternBody =
+        'You often log it at this point in your cycle. Plan something '
+        'gentle for yourself today.',
+    this.checkInGood = '😊 Good',
+    this.checkInOkay = '😐 Okay',
+    this.checkInLow = '😔 Low',
     this.brand = 'LUMA',
   });
 
@@ -75,6 +98,16 @@ class ReminderTexts {
   final String trialTitle;
   final String trialBody;
   final String trialQuiet;
+
+  /// Heads-up from the patterns ([symptom] is the stored English name).
+  final String Function(String symptom) patternTitle;
+  final String patternBody;
+  final String checkInGood;
+  final String checkInOkay;
+  final String checkInLow;
+
+  static String _englishPattern(String symptom) =>
+      '$symptom may come back today';
 
   static String _englishSoon(int days) =>
       'It may start in about $days ${days == 1 ? 'day' : 'days'}. '
@@ -112,6 +145,7 @@ List<PlannedReminder> planReminders({
   required bool energyMode,
   required DateTime now,
   ReminderTexts texts = ReminderTexts.english,
+  List<({String symptom, DateTime date})> headsUps = const [],
 }) {
   final t = texts;
   final out = <PlannedReminder>[];
@@ -126,6 +160,12 @@ List<PlannedReminder> planReminders({
         title: quiet ? t.brand : t.dailyTitle,
         body: quiet ? t.dailyQuiet : t.dailyBody,
         dailyMinutes: settings.dailyLogMinutes,
+        // Log the mood from the notification, without opening the app.
+        actions: [
+          (id: 'checkin_good', label: t.checkInGood),
+          (id: 'checkin_okay', label: t.checkInOkay),
+          (id: 'checkin_low', label: t.checkInLow),
+        ],
       ),
     );
   }
@@ -175,6 +215,23 @@ List<PlannedReminder> planReminders({
           at: when,
         ),
       );
+    }
+  }
+
+  if (settings.patterns && !energyMode) {
+    // Only the next one: one gentle heads-up at a time.
+    for (final h in headsUps) {
+      final when = at(h.date, settings.cycleMinutes);
+      if (!when.isAfter(now)) continue;
+      out.add(
+        PlannedReminder(
+          id: ReminderIds.pattern,
+          title: quiet ? t.brand : t.patternTitle(h.symptom),
+          body: quiet ? t.gentle : t.patternBody,
+          at: when,
+        ),
+      );
+      break;
     }
   }
 

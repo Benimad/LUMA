@@ -1,11 +1,12 @@
 import 'package:cycle_app/domain/entities/day_log.dart';
 import 'package:cycle_app/domain/entities/reminder_settings.dart';
 import 'package:cycle_app/domain/services/cycle_engine.dart';
+import 'package:cycle_app/domain/services/heads_up.dart';
 
 /// In-app notices for the notifications centre (the bell on Today): what
 /// matters today, in full words (the in-app list is private, unlike the
 /// lock screen).
-enum NoticeKind { periodSoon, periodStart, fertile, checkIn, pill }
+enum NoticeKind { periodSoon, periodStart, fertile, checkIn, pill, headsUp }
 
 class Notice {
   const Notice({
@@ -13,6 +14,7 @@ class Notice {
     required this.kind,
     required this.date,
     this.days = 0,
+    this.symptom,
   });
 
   /// Stable id: the read state is saved per id.
@@ -22,6 +24,9 @@ class Notice {
 
   /// Days until the period (periodSoon).
   final int days;
+
+  /// The symptom that may come back (headsUp), stored English name.
+  final String? symptom;
 }
 
 /// "Coming up" lines: what and when.
@@ -58,6 +63,17 @@ List<Notice> noticesFor({
       } else if (until <= 0 && engine.typeOf(today) != DayType.period) {
         out.add(
           Notice(id: 'n-start-$key', kind: NoticeKind.periodStart, date: today),
+        );
+      }
+      for (final h in headsUps(engine: engine, logs: logs, today: today)) {
+        if (diffDays(h.date, today) != 0) break;
+        out.add(
+          Notice(
+            id: 'n-heads-${h.symptom}-${dateKey(today)}',
+            kind: NoticeKind.headsUp,
+            date: today,
+            symptom: h.symptom,
+          ),
         );
       }
       final ovulation = engine.nextOvulation;

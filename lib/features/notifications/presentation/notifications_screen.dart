@@ -163,6 +163,14 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             date: n.date,
             onTap: () => showDaySheet(context, _s, today, moodFirst: true),
           ),
+          NoticeKind.headsUp => (
+            id: n.id,
+            art: 'sparkles',
+            title: l.notifPatternTitle(symptomLabel(l, n.symptom!)),
+            body: l.notifPatternBody,
+            date: n.date,
+            onTap: () => showDaySheet(context, _s, today),
+          ),
           NoticeKind.pill => (
             id: n.id,
             art: 'bell',

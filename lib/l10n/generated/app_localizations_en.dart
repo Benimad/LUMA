@@ -649,6 +649,31 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get remPatterns => 'Symptom heads-up';
+
+  @override
+  String get remPatternsHint =>
+      'The morning a symptom you often log may come back (from your patterns).';
+
+  @override
+  String get notifPatternBody =>
+      'You often log it at this point in your cycle. Plan something gentle for yourself today.';
+
+  @override
+  String get ciGood => '😊 Good';
+
+  @override
+  String get ciOkay => '😐 Okay';
+
+  @override
+  String get ciLow => '😔 Low';
+
+  @override
+  String notifPatternTitle(String symptom) {
+    return '$symptom may come back today';
+  }
+
+  @override
   String get ins2AvgCycle => 'Average cycle length';
 
   @override
