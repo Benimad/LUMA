@@ -2,12 +2,16 @@ import 'package:flutter/widgets.dart';
 
 import 'dart:async';
 
+import 'package:shared_preferences/shared_preferences.dart';
+
 import 'package:cycle_app/data/billing/billing_service.dart';
 import 'package:cycle_app/data/billing/revenuecat_billing_service.dart';
 
 import 'package:cycle_app/app/app.dart';
 import 'package:cycle_app/application/app_state.dart';
+import 'package:cycle_app/application/backup_controller.dart';
 import 'package:cycle_app/application/reminder_sync.dart';
+import 'package:cycle_app/data/account/account_service.dart';
 import 'package:cycle_app/data/ai/ask_service.dart';
 import 'package:cycle_app/data/notifications/reminder_scheduler.dart';
 import 'package:cycle_app/data/remote/supabase_setup.dart';
@@ -24,6 +28,7 @@ void main() {
         // AI answers (Messages) need Supabase: the provider key stays there.
         if (await initSupabase()) {
           AskService.instance = const SupabaseAskService();
+          AccountService.instance = SupabaseAccountService();
         }
         BillingService billing = const UnavailableBillingService();
         try {
@@ -46,6 +51,12 @@ void main() {
           // No notifications on this device: the app works without them.
         }
         ReminderSync(state, ReminderScheduler.instance);
+        // Optional account backup: only does something once signed in.
+        BackupController.instance = BackupController(
+          state,
+          AccountService.instance,
+          await SharedPreferences.getInstance(),
+        );
         return state;
       },
       onReady: (state) => CycleApp(state: state),

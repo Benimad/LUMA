@@ -10,6 +10,159 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get accTitle => 'Account & backup';
+
+  @override
+  String get accRowSignedOut => 'Back up your data';
+
+  @override
+  String get accHeroTitle => 'Keep your data safe';
+
+  @override
+  String get accHeroBody =>
+      'LUMA works without an account, and your data stays on this phone. Sign in to keep a private backup and get everything back on a new phone.';
+
+  @override
+  String get accPrivacy =>
+      'Only your account can read your backup, and you can delete it anytime.';
+
+  @override
+  String get accApple => 'Continue with Apple';
+
+  @override
+  String get accGoogle => 'Continue with Google';
+
+  @override
+  String get accOr => 'or';
+
+  @override
+  String get accEmailHint => 'Your email';
+
+  @override
+  String get accSendLink => 'Email me a sign-in link';
+
+  @override
+  String get accEmailInvalid => 'Enter a valid email address.';
+
+  @override
+  String get accSentTitle => 'Check your email';
+
+  @override
+  String get accResend => 'Send again';
+
+  @override
+  String get accUseOther => 'Use another email';
+
+  @override
+  String get accBackupTitle => 'Backup';
+
+  @override
+  String get accNever => 'Not backed up yet';
+
+  @override
+  String get accSaving => 'Backing up…';
+
+  @override
+  String get accFailed => 'Backup failed. Check your connection and try again.';
+
+  @override
+  String get accAuto => 'Automatic backup';
+
+  @override
+  String get accAutoHint => 'A few seconds after each change.';
+
+  @override
+  String get accBackUpNow => 'Back up now';
+
+  @override
+  String get accRestore => 'Restore from backup';
+
+  @override
+  String get accRestoreTitle => 'Restore your backup?';
+
+  @override
+  String get accRestoreBody =>
+      'The data on this phone will be replaced by your account’s backup.';
+
+  @override
+  String get accRestoreConfirm => 'Restore';
+
+  @override
+  String get accSignOut => 'Sign out';
+
+  @override
+  String get accSignOutHint => 'Your data stays on this phone.';
+
+  @override
+  String get accDelete => 'Delete account';
+
+  @override
+  String get accDeleteTitle => 'Delete your account?';
+
+  @override
+  String get accDeleteBody =>
+      'This deletes your account and its backup for good. The data on this phone stays.';
+
+  @override
+  String get accDeleted => 'Your account was deleted.';
+
+  @override
+  String get accSignedOutToast =>
+      'Signed out. Your data is still on this phone.';
+
+  @override
+  String get accRestored => 'Your backup is restored.';
+
+  @override
+  String get accBackedUp => 'Backed up.';
+
+  @override
+  String get accChoiceTitle => 'A backup was found';
+
+  @override
+  String get accUseBackup => 'Use the backup';
+
+  @override
+  String get accKeepPhone => 'Keep this phone’s data';
+
+  @override
+  String get accKeepPhoneHint =>
+      'The backup will be replaced by this phone’s data.';
+
+  @override
+  String get accErrUnavailable => 'Accounts aren’t available in this version.';
+
+  @override
+  String get accErrOffline =>
+      'Can’t connect. Check your internet and try again.';
+
+  @override
+  String get accErrFailed => 'Something went wrong. Please try again.';
+
+  @override
+  String get accCancel => 'Cancel';
+
+  @override
+  String accSentBody(String email) {
+    return 'We sent a sign-in link to $email. Open it on this phone to sign in. It may take a minute.';
+  }
+
+  @override
+  String accSignedInAs(String name) {
+    return 'Signed in as $name';
+  }
+
+  @override
+  String accLast(String time) {
+    return 'Last backup: $time';
+  }
+
+  @override
+  String accChoiceBody(String date) {
+    return 'Your account has a backup from $date, and this phone has data too. Which one do you want to keep?';
+  }
+
+  @override
   String get advTitle => 'Daily advice';
 
   @override

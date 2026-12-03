@@ -1,0 +1,444 @@
+{
+ "accTitle": {
+  "en": "Account & backup",
+  "fr": "Compte et sauvegarde",
+  "es": "Cuenta y copia de seguridad",
+  "de": "Konto & Backup",
+  "it": "Account e backup",
+  "nb": "Konto og sikkerhetskopi",
+  "ar": "الحساب والنسخ الاحتياطي"
+ },
+ "accRowSignedOut": {
+  "en": "Back up your data",
+  "fr": "Sauvegardez vos données",
+  "es": "Haz una copia de tus datos",
+  "de": "Sichere deine Daten",
+  "it": "Fai il backup dei tuoi dati",
+  "nb": "Ta sikkerhetskopi av dataene",
+  "ar": "احفظي نسخة من بياناتك"
+ },
+ "accHeroTitle": {
+  "en": "Keep your data safe",
+  "fr": "Gardez vos données en sécurité",
+  "es": "Mantén tus datos a salvo",
+  "de": "Halte deine Daten sicher",
+  "it": "Tieni al sicuro i tuoi dati",
+  "nb": "Hold dataene dine trygge",
+  "ar": "حافظي على بياناتك"
+ },
+ "accHeroBody": {
+  "en": "LUMA works without an account, and your data stays on this phone. Sign in to keep a private backup and get everything back on a new phone.",
+  "fr": "LUMA fonctionne sans compte et vos données restent sur ce téléphone. Connectez-vous pour garder une sauvegarde privée et tout retrouver sur un nouveau téléphone.",
+  "es": "LUMA funciona sin cuenta y tus datos se quedan en este teléfono. Inicia sesión para guardar una copia privada y recuperarlo todo en un teléfono nuevo.",
+  "de": "LUMA funktioniert ohne Konto, und deine Daten bleiben auf diesem Handy. Melde dich an, um ein privates Backup zu behalten und alles auf einem neuen Handy zurückzubekommen.",
+  "it": "LUMA funziona senza account e i tuoi dati restano su questo telefono. Accedi per tenere un backup privato e ritrovare tutto su un nuovo telefono.",
+  "nb": "LUMA fungerer uten konto, og dataene blir på denne telefonen. Logg inn for å ha en privat sikkerhetskopi og få alt tilbake på en ny telefon.",
+  "ar": "يعمل LUMA دون حساب، وتبقى بياناتك على هذا الهاتف. سجّلي الدخول للاحتفاظ بنسخة خاصة واستعادة كل شيء على هاتف جديد."
+ },
+ "accPrivacy": {
+  "en": "Only your account can read your backup, and you can delete it anytime.",
+  "fr": "Seul votre compte peut lire votre sauvegarde, et vous pouvez la supprimer à tout moment.",
+  "es": "Solo tu cuenta puede leer tu copia, y puedes borrarla cuando quieras.",
+  "de": "Nur dein Konto kann dein Backup lesen, und du kannst es jederzeit löschen.",
+  "it": "Solo il tuo account può leggere il backup, e puoi eliminarlo quando vuoi.",
+  "nb": "Bare kontoen din kan lese sikkerhetskopien, og du kan slette den når som helst.",
+  "ar": "لا يمكن قراءة نسختك الاحتياطية إلا من حسابك، ويمكنك حذفها في أي وقت."
+ },
+ "accApple": {
+  "en": "Continue with Apple",
+  "fr": "Continuer avec Apple",
+  "es": "Continuar con Apple",
+  "de": "Mit Apple fortfahren",
+  "it": "Continua con Apple",
+  "nb": "Fortsett med Apple",
+  "ar": "المتابعة باستخدام Apple"
+ },
+ "accGoogle": {
+  "en": "Continue with Google",
+  "fr": "Continuer avec Google",
+  "es": "Continuar con Google",
+  "de": "Mit Google fortfahren",
+  "it": "Continua con Google",
+  "nb": "Fortsett med Google",
+  "ar": "المتابعة باستخدام Google"
+ },
+ "accOr": {
+  "en": "or",
+  "fr": "ou",
+  "es": "o",
+  "de": "oder",
+  "it": "oppure",
+  "nb": "eller",
+  "ar": "أو"
+ },
+ "accEmailHint": {
+  "en": "Your email",
+  "fr": "Votre e-mail",
+  "es": "Tu correo",
+  "de": "Deine E-Mail",
+  "it": "La tua email",
+  "nb": "E-posten din",
+  "ar": "بريدك الإلكتروني"
+ },
+ "accSendLink": {
+  "en": "Email me a sign-in link",
+  "fr": "M’envoyer un lien de connexion",
+  "es": "Enviarme un enlace de acceso",
+  "de": "Anmeldelink senden",
+  "it": "Inviami un link di accesso",
+  "nb": "Send meg en påloggingslenke",
+  "ar": "أرسلي لي رابط الدخول"
+ },
+ "accEmailInvalid": {
+  "en": "Enter a valid email address.",
+  "fr": "Saisissez une adresse e-mail valide.",
+  "es": "Escribe un correo válido.",
+  "de": "Gib eine gültige E-Mail-Adresse ein.",
+  "it": "Inserisci un indirizzo email valido.",
+  "nb": "Skriv inn en gyldig e-postadresse.",
+  "ar": "أدخلي بريداً إلكترونياً صحيحاً."
+ },
+ "accSentTitle": {
+  "en": "Check your email",
+  "fr": "Consultez vos e-mails",
+  "es": "Revisa tu correo",
+  "de": "Schau in dein Postfach",
+  "it": "Controlla la tua email",
+  "nb": "Sjekk e-posten din",
+  "ar": "تحقّقي من بريدك"
+ },
+ "accResend": {
+  "en": "Send again",
+  "fr": "Renvoyer",
+  "es": "Volver a enviar",
+  "de": "Erneut senden",
+  "it": "Invia di nuovo",
+  "nb": "Send på nytt",
+  "ar": "إعادة الإرسال"
+ },
+ "accUseOther": {
+  "en": "Use another email",
+  "fr": "Utiliser une autre adresse",
+  "es": "Usar otro correo",
+  "de": "Andere E-Mail verwenden",
+  "it": "Usa un’altra email",
+  "nb": "Bruk en annen e-post",
+  "ar": "استخدام بريد آخر"
+ },
+ "accBackupTitle": {
+  "en": "Backup",
+  "fr": "Sauvegarde",
+  "es": "Copia de seguridad",
+  "de": "Backup",
+  "it": "Backup",
+  "nb": "Sikkerhetskopi",
+  "ar": "النسخ الاحتياطي"
+ },
+ "accNever": {
+  "en": "Not backed up yet",
+  "fr": "Pas encore sauvegardé",
+  "es": "Aún sin copia",
+  "de": "Noch nicht gesichert",
+  "it": "Nessun backup ancora",
+  "nb": "Ikke sikkerhetskopiert ennå",
+  "ar": "لم تُحفظ نسخة بعد"
+ },
+ "accSaving": {
+  "en": "Backing up…",
+  "fr": "Sauvegarde…",
+  "es": "Guardando copia…",
+  "de": "Wird gesichert…",
+  "it": "Backup in corso…",
+  "nb": "Tar sikkerhetskopi…",
+  "ar": "جارٍ الحفظ…"
+ },
+ "accFailed": {
+  "en": "Backup failed. Check your connection and try again.",
+  "fr": "Échec de la sauvegarde. Vérifiez votre connexion et réessayez.",
+  "es": "No se pudo guardar la copia. Revisa tu conexión e inténtalo de nuevo.",
+  "de": "Backup fehlgeschlagen. Prüfe deine Verbindung und versuch es erneut.",
+  "it": "Backup non riuscito. Controlla la connessione e riprova.",
+  "nb": "Sikkerhetskopien mislyktes. Sjekk tilkoblingen og prøv igjen.",
+  "ar": "فشل الحفظ. تحقّقي من اتصالك وحاولي مرة أخرى."
+ },
+ "accAuto": {
+  "en": "Automatic backup",
+  "fr": "Sauvegarde automatique",
+  "es": "Copia automática",
+  "de": "Automatisches Backup",
+  "it": "Backup automatico",
+  "nb": "Automatisk sikkerhetskopi",
+  "ar": "نسخ احتياطي تلقائي"
+ },
+ "accAutoHint": {
+  "en": "A few seconds after each change.",
+  "fr": "Quelques secondes après chaque modification.",
+  "es": "Unos segundos después de cada cambio.",
+  "de": "Ein paar Sekunden nach jeder Änderung.",
+  "it": "Pochi secondi dopo ogni modifica.",
+  "nb": "Noen sekunder etter hver endring.",
+  "ar": "بعد ثوانٍ من كل تغيير."
+ },
+ "accBackUpNow": {
+  "en": "Back up now",
+  "fr": "Sauvegarder maintenant",
+  "es": "Guardar copia ahora",
+  "de": "Jetzt sichern",
+  "it": "Esegui backup ora",
+  "nb": "Ta sikkerhetskopi nå",
+  "ar": "احفظي الآن"
+ },
+ "accRestore": {
+  "en": "Restore from backup",
+  "fr": "Restaurer la sauvegarde",
+  "es": "Restaurar copia",
+  "de": "Aus Backup wiederherstellen",
+  "it": "Ripristina dal backup",
+  "nb": "Gjenopprett fra sikkerhetskopi",
+  "ar": "الاستعادة من النسخة"
+ },
+ "accRestoreTitle": {
+  "en": "Restore your backup?",
+  "fr": "Restaurer votre sauvegarde ?",
+  "es": "¿Restaurar tu copia?",
+  "de": "Backup wiederherstellen?",
+  "it": "Ripristinare il backup?",
+  "nb": "Gjenopprette sikkerhetskopien?",
+  "ar": "استعادة نسختك الاحتياطية؟"
+ },
+ "accRestoreBody": {
+  "en": "The data on this phone will be replaced by your account’s backup.",
+  "fr": "Les données de ce téléphone seront remplacées par la sauvegarde de votre compte.",
+  "es": "Los datos de este teléfono se reemplazarán por la copia de tu cuenta.",
+  "de": "Die Daten auf diesem Handy werden durch das Backup deines Kontos ersetzt.",
+  "it": "I dati su questo telefono saranno sostituiti dal backup del tuo account.",
+  "nb": "Dataene på denne telefonen erstattes av sikkerhetskopien i kontoen.",
+  "ar": "ستُستبدل بيانات هذا الهاتف بالنسخة الاحتياطية من حسابك."
+ },
+ "accRestoreConfirm": {
+  "en": "Restore",
+  "fr": "Restaurer",
+  "es": "Restaurar",
+  "de": "Wiederherstellen",
+  "it": "Ripristina",
+  "nb": "Gjenopprett",
+  "ar": "استعادة"
+ },
+ "accSignOut": {
+  "en": "Sign out",
+  "fr": "Se déconnecter",
+  "es": "Cerrar sesión",
+  "de": "Abmelden",
+  "it": "Esci",
+  "nb": "Logg ut",
+  "ar": "تسجيل الخروج"
+ },
+ "accSignOutHint": {
+  "en": "Your data stays on this phone.",
+  "fr": "Vos données restent sur ce téléphone.",
+  "es": "Tus datos se quedan en este teléfono.",
+  "de": "Deine Daten bleiben auf diesem Handy.",
+  "it": "I tuoi dati restano su questo telefono.",
+  "nb": "Dataene blir på denne telefonen.",
+  "ar": "تبقى بياناتك على هذا الهاتف."
+ },
+ "accDelete": {
+  "en": "Delete account",
+  "fr": "Supprimer le compte",
+  "es": "Eliminar cuenta",
+  "de": "Konto löschen",
+  "it": "Elimina account",
+  "nb": "Slett konto",
+  "ar": "حذف الحساب"
+ },
+ "accDeleteTitle": {
+  "en": "Delete your account?",
+  "fr": "Supprimer votre compte ?",
+  "es": "¿Eliminar tu cuenta?",
+  "de": "Konto löschen?",
+  "it": "Eliminare l’account?",
+  "nb": "Slette kontoen?",
+  "ar": "حذف حسابك؟"
+ },
+ "accDeleteBody": {
+  "en": "This deletes your account and its backup for good. The data on this phone stays.",
+  "fr": "Cela supprime définitivement votre compte et sa sauvegarde. Les données de ce téléphone restent.",
+  "es": "Esto elimina para siempre tu cuenta y su copia. Los datos de este teléfono se quedan.",
+  "de": "Damit werden dein Konto und sein Backup endgültig gelöscht. Die Daten auf diesem Handy bleiben.",
+  "it": "Così elimini per sempre l’account e il suo backup. I dati su questo telefono restano.",
+  "nb": "Dette sletter kontoen og sikkerhetskopien for godt. Dataene på denne telefonen blir.",
+  "ar": "سيؤدي هذا إلى حذف حسابك ونسخته الاحتياطية نهائياً. تبقى بيانات هذا الهاتف."
+ },
+ "accDeleted": {
+  "en": "Your account was deleted.",
+  "fr": "Votre compte a été supprimé.",
+  "es": "Tu cuenta se eliminó.",
+  "de": "Dein Konto wurde gelöscht.",
+  "it": "Il tuo account è stato eliminato.",
+  "nb": "Kontoen din ble slettet.",
+  "ar": "تم حذف حسابك."
+ },
+ "accSignedOutToast": {
+  "en": "Signed out. Your data is still on this phone.",
+  "fr": "Déconnectée. Vos données sont toujours sur ce téléphone.",
+  "es": "Sesión cerrada. Tus datos siguen en este teléfono.",
+  "de": "Abgemeldet. Deine Daten sind noch auf diesem Handy.",
+  "it": "Disconnessa. I tuoi dati sono ancora su questo telefono.",
+  "nb": "Logget ut. Dataene er fortsatt på denne telefonen.",
+  "ar": "تم تسجيل الخروج. ما زالت بياناتك على هذا الهاتف."
+ },
+ "accRestored": {
+  "en": "Your backup is restored.",
+  "fr": "Votre sauvegarde est restaurée.",
+  "es": "Tu copia se ha restaurado.",
+  "de": "Dein Backup wurde wiederhergestellt.",
+  "it": "Il backup è stato ripristinato.",
+  "nb": "Sikkerhetskopien er gjenopprettet.",
+  "ar": "تمت استعادة نسختك الاحتياطية."
+ },
+ "accBackedUp": {
+  "en": "Backed up.",
+  "fr": "Sauvegardé.",
+  "es": "Copia guardada.",
+  "de": "Gesichert.",
+  "it": "Backup completato.",
+  "nb": "Sikkerhetskopiert.",
+  "ar": "تم الحفظ."
+ },
+ "accChoiceTitle": {
+  "en": "A backup was found",
+  "fr": "Une sauvegarde a été trouvée",
+  "es": "Se encontró una copia",
+  "de": "Ein Backup wurde gefunden",
+  "it": "È stato trovato un backup",
+  "nb": "Fant en sikkerhetskopi",
+  "ar": "تم العثور على نسخة احتياطية"
+ },
+ "accUseBackup": {
+  "en": "Use the backup",
+  "fr": "Utiliser la sauvegarde",
+  "es": "Usar la copia",
+  "de": "Backup verwenden",
+  "it": "Usa il backup",
+  "nb": "Bruk sikkerhetskopien",
+  "ar": "استخدام النسخة الاحتياطية"
+ },
+ "accKeepPhone": {
+  "en": "Keep this phone’s data",
+  "fr": "Garder les données de ce téléphone",
+  "es": "Conservar los datos de este teléfono",
+  "de": "Daten dieses Handys behalten",
+  "it": "Tieni i dati di questo telefono",
+  "nb": "Behold dataene på denne telefonen",
+  "ar": "الاحتفاظ ببيانات هذا الهاتف"
+ },
+ "accKeepPhoneHint": {
+  "en": "The backup will be replaced by this phone’s data.",
+  "fr": "La sauvegarde sera remplacée par les données de ce téléphone.",
+  "es": "La copia se reemplazará por los datos de este teléfono.",
+  "de": "Das Backup wird durch die Daten dieses Handys ersetzt.",
+  "it": "Il backup sarà sostituito dai dati di questo telefono.",
+  "nb": "Sikkerhetskopien erstattes av dataene på denne telefonen.",
+  "ar": "ستُستبدل النسخة الاحتياطية ببيانات هذا الهاتف."
+ },
+ "accErrUnavailable": {
+  "en": "Accounts aren’t available in this version.",
+  "fr": "Les comptes ne sont pas disponibles dans cette version.",
+  "es": "Las cuentas no están disponibles en esta versión.",
+  "de": "Konten sind in dieser Version nicht verfügbar.",
+  "it": "Gli account non sono disponibili in questa versione.",
+  "nb": "Kontoer er ikke tilgjengelige i denne versjonen.",
+  "ar": "الحسابات غير متاحة في هذا الإصدار."
+ },
+ "accErrOffline": {
+  "en": "Can’t connect. Check your internet and try again.",
+  "fr": "Connexion impossible. Vérifiez votre connexion internet et réessayez.",
+  "es": "No se puede conectar. Revisa tu internet e inténtalo de nuevo.",
+  "de": "Keine Verbindung. Prüfe dein Internet und versuch es erneut.",
+  "it": "Impossibile connettersi. Controlla internet e riprova.",
+  "nb": "Får ikke kontakt. Sjekk internett og prøv igjen.",
+  "ar": "تعذّر الاتصال. تحقّقي من الإنترنت وحاولي مرة أخرى."
+ },
+ "accErrFailed": {
+  "en": "Something went wrong. Please try again.",
+  "fr": "Un problème est survenu. Réessayez.",
+  "es": "Algo salió mal. Inténtalo de nuevo.",
+  "de": "Etwas ist schiefgelaufen. Versuch es noch einmal.",
+  "it": "Qualcosa è andato storto. Riprova.",
+  "nb": "Noe gikk galt. Prøv igjen.",
+  "ar": "حدث خطأ ما. حاولي مرة أخرى."
+ },
+ "accCancel": {
+  "en": "Cancel",
+  "fr": "Annuler",
+  "es": "Cancelar",
+  "de": "Abbrechen",
+  "it": "Annulla",
+  "nb": "Avbryt",
+  "ar": "إلغاء"
+ },
+ "accSentBody": {
+  "en": "We sent a sign-in link to {email}. Open it on this phone to sign in. It may take a minute.",
+  "fr": "Nous avons envoyé un lien de connexion à {email}. Ouvrez-le sur ce téléphone pour vous connecter. Cela peut prendre une minute.",
+  "es": "Enviamos un enlace de acceso a {email}. Ábrelo en este teléfono para iniciar sesión. Puede tardar un minuto.",
+  "de": "Wir haben einen Anmeldelink an {email} gesendet. Öffne ihn auf diesem Handy, um dich anzumelden. Das kann eine Minute dauern.",
+  "it": "Abbiamo inviato un link di accesso a {email}. Aprilo su questo telefono per accedere. Può volerci un minuto.",
+  "nb": "Vi sendte en påloggingslenke til {email}. Åpne den på denne telefonen for å logge inn. Det kan ta et minutt.",
+  "ar": "أرسلنا رابط الدخول إلى {email}. افتحيه على هذا الهاتف لتسجيل الدخول. قد يستغرق ذلك دقيقة.",
+  "@": {
+   "placeholders": {
+    "email": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "accSignedInAs": {
+  "en": "Signed in as {name}",
+  "fr": "Connectée en tant que {name}",
+  "es": "Sesión iniciada como {name}",
+  "de": "Angemeldet als {name}",
+  "it": "Accesso come {name}",
+  "nb": "Logget inn som {name}",
+  "ar": "تم الدخول باسم {name}",
+  "@": {
+   "placeholders": {
+    "name": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "accLast": {
+  "en": "Last backup: {time}",
+  "fr": "Dernière sauvegarde : {time}",
+  "es": "Última copia: {time}",
+  "de": "Letztes Backup: {time}",
+  "it": "Ultimo backup: {time}",
+  "nb": "Siste sikkerhetskopi: {time}",
+  "ar": "آخر نسخة: {time}",
+  "@": {
+   "placeholders": {
+    "time": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "accChoiceBody": {
+  "en": "Your account has a backup from {date}, and this phone has data too. Which one do you want to keep?",
+  "fr": "Votre compte a une sauvegarde du {date}, et ce téléphone contient aussi des données. Lesquelles voulez-vous garder ?",
+  "es": "Tu cuenta tiene una copia del {date} y este teléfono también tiene datos. ¿Cuáles quieres conservar?",
+  "de": "Dein Konto hat ein Backup vom {date}, und auf diesem Handy sind auch Daten. Welche möchtest du behalten?",
+  "it": "Il tuo account ha un backup del {date} e anche questo telefono ha dei dati. Quali vuoi tenere?",
+  "nb": "Kontoen har en sikkerhetskopi fra {date}, og denne telefonen har også data. Hvilke vil du beholde?",
+  "ar": "في حسابك نسخة احتياطية من {date}، وفي هذا الهاتف بيانات أيضاً. أيّها تريدين الاحتفاظ به؟",
+  "@": {
+   "placeholders": {
+    "date": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

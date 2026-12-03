@@ -10,6 +10,162 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
+  String get accTitle => 'Konto & Backup';
+
+  @override
+  String get accRowSignedOut => 'Sichere deine Daten';
+
+  @override
+  String get accHeroTitle => 'Halte deine Daten sicher';
+
+  @override
+  String get accHeroBody =>
+      'LUMA funktioniert ohne Konto, und deine Daten bleiben auf diesem Handy. Melde dich an, um ein privates Backup zu behalten und alles auf einem neuen Handy zurückzubekommen.';
+
+  @override
+  String get accPrivacy =>
+      'Nur dein Konto kann dein Backup lesen, und du kannst es jederzeit löschen.';
+
+  @override
+  String get accApple => 'Mit Apple fortfahren';
+
+  @override
+  String get accGoogle => 'Mit Google fortfahren';
+
+  @override
+  String get accOr => 'oder';
+
+  @override
+  String get accEmailHint => 'Deine E-Mail';
+
+  @override
+  String get accSendLink => 'Anmeldelink senden';
+
+  @override
+  String get accEmailInvalid => 'Gib eine gültige E-Mail-Adresse ein.';
+
+  @override
+  String get accSentTitle => 'Schau in dein Postfach';
+
+  @override
+  String get accResend => 'Erneut senden';
+
+  @override
+  String get accUseOther => 'Andere E-Mail verwenden';
+
+  @override
+  String get accBackupTitle => 'Backup';
+
+  @override
+  String get accNever => 'Noch nicht gesichert';
+
+  @override
+  String get accSaving => 'Wird gesichert…';
+
+  @override
+  String get accFailed =>
+      'Backup fehlgeschlagen. Prüfe deine Verbindung und versuch es erneut.';
+
+  @override
+  String get accAuto => 'Automatisches Backup';
+
+  @override
+  String get accAutoHint => 'Ein paar Sekunden nach jeder Änderung.';
+
+  @override
+  String get accBackUpNow => 'Jetzt sichern';
+
+  @override
+  String get accRestore => 'Aus Backup wiederherstellen';
+
+  @override
+  String get accRestoreTitle => 'Backup wiederherstellen?';
+
+  @override
+  String get accRestoreBody =>
+      'Die Daten auf diesem Handy werden durch das Backup deines Kontos ersetzt.';
+
+  @override
+  String get accRestoreConfirm => 'Wiederherstellen';
+
+  @override
+  String get accSignOut => 'Abmelden';
+
+  @override
+  String get accSignOutHint => 'Deine Daten bleiben auf diesem Handy.';
+
+  @override
+  String get accDelete => 'Konto löschen';
+
+  @override
+  String get accDeleteTitle => 'Konto löschen?';
+
+  @override
+  String get accDeleteBody =>
+      'Damit werden dein Konto und sein Backup endgültig gelöscht. Die Daten auf diesem Handy bleiben.';
+
+  @override
+  String get accDeleted => 'Dein Konto wurde gelöscht.';
+
+  @override
+  String get accSignedOutToast =>
+      'Abgemeldet. Deine Daten sind noch auf diesem Handy.';
+
+  @override
+  String get accRestored => 'Dein Backup wurde wiederhergestellt.';
+
+  @override
+  String get accBackedUp => 'Gesichert.';
+
+  @override
+  String get accChoiceTitle => 'Ein Backup wurde gefunden';
+
+  @override
+  String get accUseBackup => 'Backup verwenden';
+
+  @override
+  String get accKeepPhone => 'Daten dieses Handys behalten';
+
+  @override
+  String get accKeepPhoneHint =>
+      'Das Backup wird durch die Daten dieses Handys ersetzt.';
+
+  @override
+  String get accErrUnavailable =>
+      'Konten sind in dieser Version nicht verfügbar.';
+
+  @override
+  String get accErrOffline =>
+      'Keine Verbindung. Prüfe dein Internet und versuch es erneut.';
+
+  @override
+  String get accErrFailed =>
+      'Etwas ist schiefgelaufen. Versuch es noch einmal.';
+
+  @override
+  String get accCancel => 'Abbrechen';
+
+  @override
+  String accSentBody(String email) {
+    return 'Wir haben einen Anmeldelink an $email gesendet. Öffne ihn auf diesem Handy, um dich anzumelden. Das kann eine Minute dauern.';
+  }
+
+  @override
+  String accSignedInAs(String name) {
+    return 'Angemeldet als $name';
+  }
+
+  @override
+  String accLast(String time) {
+    return 'Letztes Backup: $time';
+  }
+
+  @override
+  String accChoiceBody(String date) {
+    return 'Dein Konto hat ein Backup vom $date, und auf diesem Handy sind auch Daten. Welche möchtest du behalten?';
+  }
+
+  @override
   String get advTitle => 'Tägliche Tipps';
 
   @override

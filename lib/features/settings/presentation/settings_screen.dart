@@ -6,6 +6,8 @@ import 'package:g1455/g1455.dart' as g;
 import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/application/app_state.dart';
+import 'package:cycle_app/application/backup_controller.dart';
+import 'package:cycle_app/features/account/presentation/account_screen.dart';
 import 'package:cycle_app/core/config/env.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/domain/services/cycle_engine.dart';
@@ -296,6 +298,24 @@ class SettingsScreen extends StatelessWidget {
             SettingsSection(
               title: l.svSecPrivacy,
               children: [
+                ListenableBuilder(
+                  listenable:
+                      BackupController.instance ?? const _NoListenable(),
+                  builder: (context, _) {
+                    final user = BackupController.instance?.user;
+                    return SettingsRow(
+                      icon: PhosphorIconsRegular.cloudArrowUp,
+                      title: l.accTitle,
+                      subtitle: user == null
+                          ? l.accRowSignedOut
+                          : l.accSignedInAs(user.email ?? ''),
+                      onTap: () => _push(
+                        context,
+                        AccountScreen(controller: BackupController.instance),
+                      ),
+                    );
+                  },
+                ),
                 SettingsRow(
                   icon: PhosphorIconsRegular.lockKey,
                   title: l.svPrivacyTitle,
@@ -580,4 +600,13 @@ class _LegalLink extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Stands in for the backup controller when there is none (tests, offline).
+class _NoListenable implements Listenable {
+  const _NoListenable();
+  @override
+  void addListener(VoidCallback listener) {}
+  @override
+  void removeListener(VoidCallback listener) {}
 }

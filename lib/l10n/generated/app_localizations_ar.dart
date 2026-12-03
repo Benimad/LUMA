@@ -10,6 +10,159 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
+  String get accTitle => 'الحساب والنسخ الاحتياطي';
+
+  @override
+  String get accRowSignedOut => 'احفظي نسخة من بياناتك';
+
+  @override
+  String get accHeroTitle => 'حافظي على بياناتك';
+
+  @override
+  String get accHeroBody =>
+      'يعمل LUMA دون حساب، وتبقى بياناتك على هذا الهاتف. سجّلي الدخول للاحتفاظ بنسخة خاصة واستعادة كل شيء على هاتف جديد.';
+
+  @override
+  String get accPrivacy =>
+      'لا يمكن قراءة نسختك الاحتياطية إلا من حسابك، ويمكنك حذفها في أي وقت.';
+
+  @override
+  String get accApple => 'المتابعة باستخدام Apple';
+
+  @override
+  String get accGoogle => 'المتابعة باستخدام Google';
+
+  @override
+  String get accOr => 'أو';
+
+  @override
+  String get accEmailHint => 'بريدك الإلكتروني';
+
+  @override
+  String get accSendLink => 'أرسلي لي رابط الدخول';
+
+  @override
+  String get accEmailInvalid => 'أدخلي بريداً إلكترونياً صحيحاً.';
+
+  @override
+  String get accSentTitle => 'تحقّقي من بريدك';
+
+  @override
+  String get accResend => 'إعادة الإرسال';
+
+  @override
+  String get accUseOther => 'استخدام بريد آخر';
+
+  @override
+  String get accBackupTitle => 'النسخ الاحتياطي';
+
+  @override
+  String get accNever => 'لم تُحفظ نسخة بعد';
+
+  @override
+  String get accSaving => 'جارٍ الحفظ…';
+
+  @override
+  String get accFailed => 'فشل الحفظ. تحقّقي من اتصالك وحاولي مرة أخرى.';
+
+  @override
+  String get accAuto => 'نسخ احتياطي تلقائي';
+
+  @override
+  String get accAutoHint => 'بعد ثوانٍ من كل تغيير.';
+
+  @override
+  String get accBackUpNow => 'احفظي الآن';
+
+  @override
+  String get accRestore => 'الاستعادة من النسخة';
+
+  @override
+  String get accRestoreTitle => 'استعادة نسختك الاحتياطية؟';
+
+  @override
+  String get accRestoreBody =>
+      'ستُستبدل بيانات هذا الهاتف بالنسخة الاحتياطية من حسابك.';
+
+  @override
+  String get accRestoreConfirm => 'استعادة';
+
+  @override
+  String get accSignOut => 'تسجيل الخروج';
+
+  @override
+  String get accSignOutHint => 'تبقى بياناتك على هذا الهاتف.';
+
+  @override
+  String get accDelete => 'حذف الحساب';
+
+  @override
+  String get accDeleteTitle => 'حذف حسابك؟';
+
+  @override
+  String get accDeleteBody =>
+      'سيؤدي هذا إلى حذف حسابك ونسخته الاحتياطية نهائياً. تبقى بيانات هذا الهاتف.';
+
+  @override
+  String get accDeleted => 'تم حذف حسابك.';
+
+  @override
+  String get accSignedOutToast =>
+      'تم تسجيل الخروج. ما زالت بياناتك على هذا الهاتف.';
+
+  @override
+  String get accRestored => 'تمت استعادة نسختك الاحتياطية.';
+
+  @override
+  String get accBackedUp => 'تم الحفظ.';
+
+  @override
+  String get accChoiceTitle => 'تم العثور على نسخة احتياطية';
+
+  @override
+  String get accUseBackup => 'استخدام النسخة الاحتياطية';
+
+  @override
+  String get accKeepPhone => 'الاحتفاظ ببيانات هذا الهاتف';
+
+  @override
+  String get accKeepPhoneHint =>
+      'ستُستبدل النسخة الاحتياطية ببيانات هذا الهاتف.';
+
+  @override
+  String get accErrUnavailable => 'الحسابات غير متاحة في هذا الإصدار.';
+
+  @override
+  String get accErrOffline =>
+      'تعذّر الاتصال. تحقّقي من الإنترنت وحاولي مرة أخرى.';
+
+  @override
+  String get accErrFailed => 'حدث خطأ ما. حاولي مرة أخرى.';
+
+  @override
+  String get accCancel => 'إلغاء';
+
+  @override
+  String accSentBody(String email) {
+    return 'أرسلنا رابط الدخول إلى $email. افتحيه على هذا الهاتف لتسجيل الدخول. قد يستغرق ذلك دقيقة.';
+  }
+
+  @override
+  String accSignedInAs(String name) {
+    return 'تم الدخول باسم $name';
+  }
+
+  @override
+  String accLast(String time) {
+    return 'آخر نسخة: $time';
+  }
+
+  @override
+  String accChoiceBody(String date) {
+    return 'في حسابك نسخة احتياطية من $date، وفي هذا الهاتف بيانات أيضاً. أيّها تريدين الاحتفاظ به؟';
+  }
+
+  @override
   String get advTitle => 'نصائح يومية';
 
   @override

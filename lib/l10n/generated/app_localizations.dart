@@ -108,6 +108,282 @@ abstract class AppLocalizations {
     Locale('nb'),
   ];
 
+  /// No description provided for @accTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account & backup'**
+  String get accTitle;
+
+  /// No description provided for @accRowSignedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up your data'**
+  String get accRowSignedOut;
+
+  /// No description provided for @accHeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your data safe'**
+  String get accHeroTitle;
+
+  /// No description provided for @accHeroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'LUMA works without an account, and your data stays on this phone. Sign in to keep a private backup and get everything back on a new phone.'**
+  String get accHeroBody;
+
+  /// No description provided for @accPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Only your account can read your backup, and you can delete it anytime.'**
+  String get accPrivacy;
+
+  /// No description provided for @accApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Apple'**
+  String get accApple;
+
+  /// No description provided for @accGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get accGoogle;
+
+  /// No description provided for @accOr.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get accOr;
+
+  /// No description provided for @accEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your email'**
+  String get accEmailHint;
+
+  /// No description provided for @accSendLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Email me a sign-in link'**
+  String get accSendLink;
+
+  /// No description provided for @accEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get accEmailInvalid;
+
+  /// No description provided for @accSentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email'**
+  String get accSentTitle;
+
+  /// No description provided for @accResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get accResend;
+
+  /// No description provided for @accUseOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Use another email'**
+  String get accUseOther;
+
+  /// No description provided for @accBackupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get accBackupTitle;
+
+  /// No description provided for @accNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Not backed up yet'**
+  String get accNever;
+
+  /// No description provided for @accSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Backing up…'**
+  String get accSaving;
+
+  /// No description provided for @accFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup failed. Check your connection and try again.'**
+  String get accFailed;
+
+  /// No description provided for @accAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic backup'**
+  String get accAuto;
+
+  /// No description provided for @accAutoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A few seconds after each change.'**
+  String get accAutoHint;
+
+  /// No description provided for @accBackUpNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now'**
+  String get accBackUpNow;
+
+  /// No description provided for @accRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from backup'**
+  String get accRestore;
+
+  /// No description provided for @accRestoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore your backup?'**
+  String get accRestoreTitle;
+
+  /// No description provided for @accRestoreBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The data on this phone will be replaced by your account’s backup.'**
+  String get accRestoreBody;
+
+  /// No description provided for @accRestoreConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get accRestoreConfirm;
+
+  /// No description provided for @accSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get accSignOut;
+
+  /// No description provided for @accSignOutHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data stays on this phone.'**
+  String get accSignOutHint;
+
+  /// No description provided for @accDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get accDelete;
+
+  /// No description provided for @accDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get accDeleteTitle;
+
+  /// No description provided for @accDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This deletes your account and its backup for good. The data on this phone stays.'**
+  String get accDeleteBody;
+
+  /// No description provided for @accDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was deleted.'**
+  String get accDeleted;
+
+  /// No description provided for @accSignedOutToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed out. Your data is still on this phone.'**
+  String get accSignedOutToast;
+
+  /// No description provided for @accRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Your backup is restored.'**
+  String get accRestored;
+
+  /// No description provided for @accBackedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Backed up.'**
+  String get accBackedUp;
+
+  /// No description provided for @accChoiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A backup was found'**
+  String get accChoiceTitle;
+
+  /// No description provided for @accUseBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the backup'**
+  String get accUseBackup;
+
+  /// No description provided for @accKeepPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this phone’s data'**
+  String get accKeepPhone;
+
+  /// No description provided for @accKeepPhoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup will be replaced by this phone’s data.'**
+  String get accKeepPhoneHint;
+
+  /// No description provided for @accErrUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts aren’t available in this version.'**
+  String get accErrUnavailable;
+
+  /// No description provided for @accErrOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t connect. Check your internet and try again.'**
+  String get accErrOffline;
+
+  /// No description provided for @accErrFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get accErrFailed;
+
+  /// No description provided for @accCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get accCancel;
+
+  /// No description provided for @accSentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a sign-in link to {email}. Open it on this phone to sign in. It may take a minute.'**
+  String accSentBody(String email);
+
+  /// No description provided for @accSignedInAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as {name}'**
+  String accSignedInAs(String name);
+
+  /// No description provided for @accLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup: {time}'**
+  String accLast(String time);
+
+  /// No description provided for @accChoiceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has a backup from {date}, and this phone has data too. Which one do you want to keep?'**
+  String accChoiceBody(String date);
+
   /// No description provided for @advTitle.
   ///
   /// In en, this message translates to:

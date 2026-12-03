@@ -24,6 +24,20 @@ abstract final class Env {
     'SUPABASE_PUBLISHABLE_KEY',
   );
 
+  /// Sign in with Apple: turn on once the Apple provider is enabled in
+  /// Supabase (Auth → Providers) with the app's bundle id.
+  static const appleSignIn = bool.fromEnvironment('APPLE_SIGN_IN');
+
+  /// Google sign-in: the iOS and Web OAuth client ids from Google Cloud
+  /// (the Web one is also set in Supabase → Auth → Providers → Google).
+  static const googleIosClientId = String.fromEnvironment(
+    'GOOGLE_IOS_CLIENT_ID',
+  );
+  static const googleWebClientId = String.fromEnvironment(
+    'GOOGLE_WEB_CLIENT_ID',
+  );
+  static bool get hasGoogle => googleWebClientId.isNotEmpty;
+
   /// False in tests and in builds made without the env file: the app then
   /// runs fully offline, as before.
   static bool get hasSupabase =>

@@ -10,6 +10,161 @@ class AppLocalizationsIt extends AppLocalizations {
   AppLocalizationsIt([String locale = 'it']) : super(locale);
 
   @override
+  String get accTitle => 'Account e backup';
+
+  @override
+  String get accRowSignedOut => 'Fai il backup dei tuoi dati';
+
+  @override
+  String get accHeroTitle => 'Tieni al sicuro i tuoi dati';
+
+  @override
+  String get accHeroBody =>
+      'LUMA funziona senza account e i tuoi dati restano su questo telefono. Accedi per tenere un backup privato e ritrovare tutto su un nuovo telefono.';
+
+  @override
+  String get accPrivacy =>
+      'Solo il tuo account può leggere il backup, e puoi eliminarlo quando vuoi.';
+
+  @override
+  String get accApple => 'Continua con Apple';
+
+  @override
+  String get accGoogle => 'Continua con Google';
+
+  @override
+  String get accOr => 'oppure';
+
+  @override
+  String get accEmailHint => 'La tua email';
+
+  @override
+  String get accSendLink => 'Inviami un link di accesso';
+
+  @override
+  String get accEmailInvalid => 'Inserisci un indirizzo email valido.';
+
+  @override
+  String get accSentTitle => 'Controlla la tua email';
+
+  @override
+  String get accResend => 'Invia di nuovo';
+
+  @override
+  String get accUseOther => 'Usa un’altra email';
+
+  @override
+  String get accBackupTitle => 'Backup';
+
+  @override
+  String get accNever => 'Nessun backup ancora';
+
+  @override
+  String get accSaving => 'Backup in corso…';
+
+  @override
+  String get accFailed =>
+      'Backup non riuscito. Controlla la connessione e riprova.';
+
+  @override
+  String get accAuto => 'Backup automatico';
+
+  @override
+  String get accAutoHint => 'Pochi secondi dopo ogni modifica.';
+
+  @override
+  String get accBackUpNow => 'Esegui backup ora';
+
+  @override
+  String get accRestore => 'Ripristina dal backup';
+
+  @override
+  String get accRestoreTitle => 'Ripristinare il backup?';
+
+  @override
+  String get accRestoreBody =>
+      'I dati su questo telefono saranno sostituiti dal backup del tuo account.';
+
+  @override
+  String get accRestoreConfirm => 'Ripristina';
+
+  @override
+  String get accSignOut => 'Esci';
+
+  @override
+  String get accSignOutHint => 'I tuoi dati restano su questo telefono.';
+
+  @override
+  String get accDelete => 'Elimina account';
+
+  @override
+  String get accDeleteTitle => 'Eliminare l’account?';
+
+  @override
+  String get accDeleteBody =>
+      'Così elimini per sempre l’account e il suo backup. I dati su questo telefono restano.';
+
+  @override
+  String get accDeleted => 'Il tuo account è stato eliminato.';
+
+  @override
+  String get accSignedOutToast =>
+      'Disconnessa. I tuoi dati sono ancora su questo telefono.';
+
+  @override
+  String get accRestored => 'Il backup è stato ripristinato.';
+
+  @override
+  String get accBackedUp => 'Backup completato.';
+
+  @override
+  String get accChoiceTitle => 'È stato trovato un backup';
+
+  @override
+  String get accUseBackup => 'Usa il backup';
+
+  @override
+  String get accKeepPhone => 'Tieni i dati di questo telefono';
+
+  @override
+  String get accKeepPhoneHint =>
+      'Il backup sarà sostituito dai dati di questo telefono.';
+
+  @override
+  String get accErrUnavailable =>
+      'Gli account non sono disponibili in questa versione.';
+
+  @override
+  String get accErrOffline =>
+      'Impossibile connettersi. Controlla internet e riprova.';
+
+  @override
+  String get accErrFailed => 'Qualcosa è andato storto. Riprova.';
+
+  @override
+  String get accCancel => 'Annulla';
+
+  @override
+  String accSentBody(String email) {
+    return 'Abbiamo inviato un link di accesso a $email. Aprilo su questo telefono per accedere. Può volerci un minuto.';
+  }
+
+  @override
+  String accSignedInAs(String name) {
+    return 'Accesso come $name';
+  }
+
+  @override
+  String accLast(String time) {
+    return 'Ultimo backup: $time';
+  }
+
+  @override
+  String accChoiceBody(String date) {
+    return 'Il tuo account ha un backup del $date e anche questo telefono ha dei dati. Quali vuoi tenere?';
+  }
+
+  @override
   String get advTitle => 'Consigli del giorno';
 
   @override

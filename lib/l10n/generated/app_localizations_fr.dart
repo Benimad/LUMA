@@ -10,6 +10,161 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
+  String get accTitle => 'Compte et sauvegarde';
+
+  @override
+  String get accRowSignedOut => 'Sauvegardez vos données';
+
+  @override
+  String get accHeroTitle => 'Gardez vos données en sécurité';
+
+  @override
+  String get accHeroBody =>
+      'LUMA fonctionne sans compte et vos données restent sur ce téléphone. Connectez-vous pour garder une sauvegarde privée et tout retrouver sur un nouveau téléphone.';
+
+  @override
+  String get accPrivacy =>
+      'Seul votre compte peut lire votre sauvegarde, et vous pouvez la supprimer à tout moment.';
+
+  @override
+  String get accApple => 'Continuer avec Apple';
+
+  @override
+  String get accGoogle => 'Continuer avec Google';
+
+  @override
+  String get accOr => 'ou';
+
+  @override
+  String get accEmailHint => 'Votre e-mail';
+
+  @override
+  String get accSendLink => 'M’envoyer un lien de connexion';
+
+  @override
+  String get accEmailInvalid => 'Saisissez une adresse e-mail valide.';
+
+  @override
+  String get accSentTitle => 'Consultez vos e-mails';
+
+  @override
+  String get accResend => 'Renvoyer';
+
+  @override
+  String get accUseOther => 'Utiliser une autre adresse';
+
+  @override
+  String get accBackupTitle => 'Sauvegarde';
+
+  @override
+  String get accNever => 'Pas encore sauvegardé';
+
+  @override
+  String get accSaving => 'Sauvegarde…';
+
+  @override
+  String get accFailed =>
+      'Échec de la sauvegarde. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get accAuto => 'Sauvegarde automatique';
+
+  @override
+  String get accAutoHint => 'Quelques secondes après chaque modification.';
+
+  @override
+  String get accBackUpNow => 'Sauvegarder maintenant';
+
+  @override
+  String get accRestore => 'Restaurer la sauvegarde';
+
+  @override
+  String get accRestoreTitle => 'Restaurer votre sauvegarde ?';
+
+  @override
+  String get accRestoreBody =>
+      'Les données de ce téléphone seront remplacées par la sauvegarde de votre compte.';
+
+  @override
+  String get accRestoreConfirm => 'Restaurer';
+
+  @override
+  String get accSignOut => 'Se déconnecter';
+
+  @override
+  String get accSignOutHint => 'Vos données restent sur ce téléphone.';
+
+  @override
+  String get accDelete => 'Supprimer le compte';
+
+  @override
+  String get accDeleteTitle => 'Supprimer votre compte ?';
+
+  @override
+  String get accDeleteBody =>
+      'Cela supprime définitivement votre compte et sa sauvegarde. Les données de ce téléphone restent.';
+
+  @override
+  String get accDeleted => 'Votre compte a été supprimé.';
+
+  @override
+  String get accSignedOutToast =>
+      'Déconnectée. Vos données sont toujours sur ce téléphone.';
+
+  @override
+  String get accRestored => 'Votre sauvegarde est restaurée.';
+
+  @override
+  String get accBackedUp => 'Sauvegardé.';
+
+  @override
+  String get accChoiceTitle => 'Une sauvegarde a été trouvée';
+
+  @override
+  String get accUseBackup => 'Utiliser la sauvegarde';
+
+  @override
+  String get accKeepPhone => 'Garder les données de ce téléphone';
+
+  @override
+  String get accKeepPhoneHint =>
+      'La sauvegarde sera remplacée par les données de ce téléphone.';
+
+  @override
+  String get accErrUnavailable =>
+      'Les comptes ne sont pas disponibles dans cette version.';
+
+  @override
+  String get accErrOffline =>
+      'Connexion impossible. Vérifiez votre connexion internet et réessayez.';
+
+  @override
+  String get accErrFailed => 'Un problème est survenu. Réessayez.';
+
+  @override
+  String get accCancel => 'Annuler';
+
+  @override
+  String accSentBody(String email) {
+    return 'Nous avons envoyé un lien de connexion à $email. Ouvrez-le sur ce téléphone pour vous connecter. Cela peut prendre une minute.';
+  }
+
+  @override
+  String accSignedInAs(String name) {
+    return 'Connectée en tant que $name';
+  }
+
+  @override
+  String accLast(String time) {
+    return 'Dernière sauvegarde : $time';
+  }
+
+  @override
+  String accChoiceBody(String date) {
+    return 'Votre compte a une sauvegarde du $date, et ce téléphone contient aussi des données. Lesquelles voulez-vous garder ?';
+  }
+
+  @override
   String get advTitle => 'Conseils du jour';
 
   @override

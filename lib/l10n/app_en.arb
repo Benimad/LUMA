@@ -1,5 +1,79 @@
 {
   "@@locale": "en",
+  "accTitle": "Account & backup",
+  "accRowSignedOut": "Back up your data",
+  "accHeroTitle": "Keep your data safe",
+  "accHeroBody": "LUMA works without an account, and your data stays on this phone. Sign in to keep a private backup and get everything back on a new phone.",
+  "accPrivacy": "Only your account can read your backup, and you can delete it anytime.",
+  "accApple": "Continue with Apple",
+  "accGoogle": "Continue with Google",
+  "accOr": "or",
+  "accEmailHint": "Your email",
+  "accSendLink": "Email me a sign-in link",
+  "accEmailInvalid": "Enter a valid email address.",
+  "accSentTitle": "Check your email",
+  "accResend": "Send again",
+  "accUseOther": "Use another email",
+  "accBackupTitle": "Backup",
+  "accNever": "Not backed up yet",
+  "accSaving": "Backing up…",
+  "accFailed": "Backup failed. Check your connection and try again.",
+  "accAuto": "Automatic backup",
+  "accAutoHint": "A few seconds after each change.",
+  "accBackUpNow": "Back up now",
+  "accRestore": "Restore from backup",
+  "accRestoreTitle": "Restore your backup?",
+  "accRestoreBody": "The data on this phone will be replaced by your account’s backup.",
+  "accRestoreConfirm": "Restore",
+  "accSignOut": "Sign out",
+  "accSignOutHint": "Your data stays on this phone.",
+  "accDelete": "Delete account",
+  "accDeleteTitle": "Delete your account?",
+  "accDeleteBody": "This deletes your account and its backup for good. The data on this phone stays.",
+  "accDeleted": "Your account was deleted.",
+  "accSignedOutToast": "Signed out. Your data is still on this phone.",
+  "accRestored": "Your backup is restored.",
+  "accBackedUp": "Backed up.",
+  "accChoiceTitle": "A backup was found",
+  "accUseBackup": "Use the backup",
+  "accKeepPhone": "Keep this phone’s data",
+  "accKeepPhoneHint": "The backup will be replaced by this phone’s data.",
+  "accErrUnavailable": "Accounts aren’t available in this version.",
+  "accErrOffline": "Can’t connect. Check your internet and try again.",
+  "accErrFailed": "Something went wrong. Please try again.",
+  "accCancel": "Cancel",
+  "accSentBody": "We sent a sign-in link to {email}. Open it on this phone to sign in. It may take a minute.",
+  "@accSentBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "accSignedInAs": "Signed in as {name}",
+  "@accSignedInAs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accLast": "Last backup: {time}",
+  "@accLast": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "accChoiceBody": "Your account has a backup from {date}, and this phone has data too. Which one do you want to keep?",
+  "@accChoiceBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "advTitle": "Daily advice",
   "advSubtitle": "Short, plain reads about your cycle and your body.",
   "advSearchHint": "Search articles",

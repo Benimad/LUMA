@@ -10,6 +10,161 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get accTitle => 'Cuenta y copia de seguridad';
+
+  @override
+  String get accRowSignedOut => 'Haz una copia de tus datos';
+
+  @override
+  String get accHeroTitle => 'Mantén tus datos a salvo';
+
+  @override
+  String get accHeroBody =>
+      'LUMA funciona sin cuenta y tus datos se quedan en este teléfono. Inicia sesión para guardar una copia privada y recuperarlo todo en un teléfono nuevo.';
+
+  @override
+  String get accPrivacy =>
+      'Solo tu cuenta puede leer tu copia, y puedes borrarla cuando quieras.';
+
+  @override
+  String get accApple => 'Continuar con Apple';
+
+  @override
+  String get accGoogle => 'Continuar con Google';
+
+  @override
+  String get accOr => 'o';
+
+  @override
+  String get accEmailHint => 'Tu correo';
+
+  @override
+  String get accSendLink => 'Enviarme un enlace de acceso';
+
+  @override
+  String get accEmailInvalid => 'Escribe un correo válido.';
+
+  @override
+  String get accSentTitle => 'Revisa tu correo';
+
+  @override
+  String get accResend => 'Volver a enviar';
+
+  @override
+  String get accUseOther => 'Usar otro correo';
+
+  @override
+  String get accBackupTitle => 'Copia de seguridad';
+
+  @override
+  String get accNever => 'Aún sin copia';
+
+  @override
+  String get accSaving => 'Guardando copia…';
+
+  @override
+  String get accFailed =>
+      'No se pudo guardar la copia. Revisa tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get accAuto => 'Copia automática';
+
+  @override
+  String get accAutoHint => 'Unos segundos después de cada cambio.';
+
+  @override
+  String get accBackUpNow => 'Guardar copia ahora';
+
+  @override
+  String get accRestore => 'Restaurar copia';
+
+  @override
+  String get accRestoreTitle => '¿Restaurar tu copia?';
+
+  @override
+  String get accRestoreBody =>
+      'Los datos de este teléfono se reemplazarán por la copia de tu cuenta.';
+
+  @override
+  String get accRestoreConfirm => 'Restaurar';
+
+  @override
+  String get accSignOut => 'Cerrar sesión';
+
+  @override
+  String get accSignOutHint => 'Tus datos se quedan en este teléfono.';
+
+  @override
+  String get accDelete => 'Eliminar cuenta';
+
+  @override
+  String get accDeleteTitle => '¿Eliminar tu cuenta?';
+
+  @override
+  String get accDeleteBody =>
+      'Esto elimina para siempre tu cuenta y su copia. Los datos de este teléfono se quedan.';
+
+  @override
+  String get accDeleted => 'Tu cuenta se eliminó.';
+
+  @override
+  String get accSignedOutToast =>
+      'Sesión cerrada. Tus datos siguen en este teléfono.';
+
+  @override
+  String get accRestored => 'Tu copia se ha restaurado.';
+
+  @override
+  String get accBackedUp => 'Copia guardada.';
+
+  @override
+  String get accChoiceTitle => 'Se encontró una copia';
+
+  @override
+  String get accUseBackup => 'Usar la copia';
+
+  @override
+  String get accKeepPhone => 'Conservar los datos de este teléfono';
+
+  @override
+  String get accKeepPhoneHint =>
+      'La copia se reemplazará por los datos de este teléfono.';
+
+  @override
+  String get accErrUnavailable =>
+      'Las cuentas no están disponibles en esta versión.';
+
+  @override
+  String get accErrOffline =>
+      'No se puede conectar. Revisa tu internet e inténtalo de nuevo.';
+
+  @override
+  String get accErrFailed => 'Algo salió mal. Inténtalo de nuevo.';
+
+  @override
+  String get accCancel => 'Cancelar';
+
+  @override
+  String accSentBody(String email) {
+    return 'Enviamos un enlace de acceso a $email. Ábrelo en este teléfono para iniciar sesión. Puede tardar un minuto.';
+  }
+
+  @override
+  String accSignedInAs(String name) {
+    return 'Sesión iniciada como $name';
+  }
+
+  @override
+  String accLast(String time) {
+    return 'Última copia: $time';
+  }
+
+  @override
+  String accChoiceBody(String date) {
+    return 'Tu cuenta tiene una copia del $date y este teléfono también tiene datos. ¿Cuáles quieres conservar?';
+  }
+
+  @override
   String get advTitle => 'Consejos del día';
 
   @override

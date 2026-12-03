@@ -243,6 +243,17 @@ class AppState extends ChangeNotifier {
     return s;
   }
 
+  /// Reads everything again from storage (after a backup restore).
+  Future<void> reload() async {
+    await _pendingSave;
+    _read(await _repository.load());
+    notifyListeners();
+  }
+
+  /// Something the user logged or set up (decides restore vs. keep).
+  bool get hasUserData =>
+      onboarded || logs.isNotEmpty || periodStarts.isNotEmpty;
+
   CycleEngine get engine => CycleEngine(
     starts: periodStarts,
     estimatesEnabled: !energyMode && goal != 'Follow my pregnancy',

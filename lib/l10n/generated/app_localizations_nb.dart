@@ -10,6 +10,161 @@ class AppLocalizationsNb extends AppLocalizations {
   AppLocalizationsNb([String locale = 'nb']) : super(locale);
 
   @override
+  String get accTitle => 'Konto og sikkerhetskopi';
+
+  @override
+  String get accRowSignedOut => 'Ta sikkerhetskopi av dataene';
+
+  @override
+  String get accHeroTitle => 'Hold dataene dine trygge';
+
+  @override
+  String get accHeroBody =>
+      'LUMA fungerer uten konto, og dataene blir på denne telefonen. Logg inn for å ha en privat sikkerhetskopi og få alt tilbake på en ny telefon.';
+
+  @override
+  String get accPrivacy =>
+      'Bare kontoen din kan lese sikkerhetskopien, og du kan slette den når som helst.';
+
+  @override
+  String get accApple => 'Fortsett med Apple';
+
+  @override
+  String get accGoogle => 'Fortsett med Google';
+
+  @override
+  String get accOr => 'eller';
+
+  @override
+  String get accEmailHint => 'E-posten din';
+
+  @override
+  String get accSendLink => 'Send meg en påloggingslenke';
+
+  @override
+  String get accEmailInvalid => 'Skriv inn en gyldig e-postadresse.';
+
+  @override
+  String get accSentTitle => 'Sjekk e-posten din';
+
+  @override
+  String get accResend => 'Send på nytt';
+
+  @override
+  String get accUseOther => 'Bruk en annen e-post';
+
+  @override
+  String get accBackupTitle => 'Sikkerhetskopi';
+
+  @override
+  String get accNever => 'Ikke sikkerhetskopiert ennå';
+
+  @override
+  String get accSaving => 'Tar sikkerhetskopi…';
+
+  @override
+  String get accFailed =>
+      'Sikkerhetskopien mislyktes. Sjekk tilkoblingen og prøv igjen.';
+
+  @override
+  String get accAuto => 'Automatisk sikkerhetskopi';
+
+  @override
+  String get accAutoHint => 'Noen sekunder etter hver endring.';
+
+  @override
+  String get accBackUpNow => 'Ta sikkerhetskopi nå';
+
+  @override
+  String get accRestore => 'Gjenopprett fra sikkerhetskopi';
+
+  @override
+  String get accRestoreTitle => 'Gjenopprette sikkerhetskopien?';
+
+  @override
+  String get accRestoreBody =>
+      'Dataene på denne telefonen erstattes av sikkerhetskopien i kontoen.';
+
+  @override
+  String get accRestoreConfirm => 'Gjenopprett';
+
+  @override
+  String get accSignOut => 'Logg ut';
+
+  @override
+  String get accSignOutHint => 'Dataene blir på denne telefonen.';
+
+  @override
+  String get accDelete => 'Slett konto';
+
+  @override
+  String get accDeleteTitle => 'Slette kontoen?';
+
+  @override
+  String get accDeleteBody =>
+      'Dette sletter kontoen og sikkerhetskopien for godt. Dataene på denne telefonen blir.';
+
+  @override
+  String get accDeleted => 'Kontoen din ble slettet.';
+
+  @override
+  String get accSignedOutToast =>
+      'Logget ut. Dataene er fortsatt på denne telefonen.';
+
+  @override
+  String get accRestored => 'Sikkerhetskopien er gjenopprettet.';
+
+  @override
+  String get accBackedUp => 'Sikkerhetskopiert.';
+
+  @override
+  String get accChoiceTitle => 'Fant en sikkerhetskopi';
+
+  @override
+  String get accUseBackup => 'Bruk sikkerhetskopien';
+
+  @override
+  String get accKeepPhone => 'Behold dataene på denne telefonen';
+
+  @override
+  String get accKeepPhoneHint =>
+      'Sikkerhetskopien erstattes av dataene på denne telefonen.';
+
+  @override
+  String get accErrUnavailable =>
+      'Kontoer er ikke tilgjengelige i denne versjonen.';
+
+  @override
+  String get accErrOffline =>
+      'Får ikke kontakt. Sjekk internett og prøv igjen.';
+
+  @override
+  String get accErrFailed => 'Noe gikk galt. Prøv igjen.';
+
+  @override
+  String get accCancel => 'Avbryt';
+
+  @override
+  String accSentBody(String email) {
+    return 'Vi sendte en påloggingslenke til $email. Åpne den på denne telefonen for å logge inn. Det kan ta et minutt.';
+  }
+
+  @override
+  String accSignedInAs(String name) {
+    return 'Logget inn som $name';
+  }
+
+  @override
+  String accLast(String time) {
+    return 'Siste sikkerhetskopi: $time';
+  }
+
+  @override
+  String accChoiceBody(String date) {
+    return 'Kontoen har en sikkerhetskopi fra $date, og denne telefonen har også data. Hvilke vil du beholde?';
+  }
+
+  @override
   String get advTitle => 'Dagens råd';
 
   @override
