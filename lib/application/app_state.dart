@@ -98,7 +98,8 @@ class AppState extends ChangeNotifier {
           e.message,
         );
       }
-    } catch (_) {
+    } catch (e) {
+      debugPrint('Billing action failed: $e');
       if (!_disposed) _fail(BillingIssue.unreachable);
     } finally {
       billingBusy = false;

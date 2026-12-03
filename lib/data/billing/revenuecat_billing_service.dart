@@ -25,6 +25,8 @@ class RevenueCatBillingService implements BillingService {
       _ => '',
     };
     if (key.isEmpty) return const UnavailableBillingService();
+    // Debug builds print the store's own error text (not shown to users).
+    await Purchases.setLogLevel(kDebugMode ? LogLevel.debug : LogLevel.warn);
     await Purchases.configure(PurchasesConfiguration(key));
     return RevenueCatBillingService._();
   }
