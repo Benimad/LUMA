@@ -1054,6 +1054,114 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
+  String get msgFromLuma => 'Fra LUMA';
+
+  @override
+  String get msgEmpty =>
+      'LUMA skriver til deg her gjennom syklusen og når du registrerer symptomer.';
+
+  @override
+  String get msgToday => 'I dag';
+
+  @override
+  String get msgYesterday => 'I går';
+
+  @override
+  String get msgUnread => 'Ulest';
+
+  @override
+  String get msgThPeriod => 'Mensen er her';
+
+  @override
+  String get msgThFollicular => 'Energien kommer tilbake';
+
+  @override
+  String get msgThFertile => 'Det fruktbare vinduet ditt';
+
+  @override
+  String get msgThOvulation => 'Det er tid for eggløsning';
+
+  @override
+  String get msgThLuteal => 'Lutealfasen din';
+
+  @override
+  String get msgSymAsk => 'Hvor sterkt er det i dag?';
+
+  @override
+  String get msgMild => 'Mildt';
+
+  @override
+  String get msgStrong => 'Sterkt';
+
+  @override
+  String get msgSevere => 'Veldig sterkt';
+
+  @override
+  String get msgRespMild => 'Fint at det er mildt. Dette hjelper ofte:';
+
+  @override
+  String get msgRespStrong =>
+      'Leit at det er sterkt i dag. Hvil hvis du kan. Apoteket kan gi råd om smertelindring som passer deg. Dette hjelper ofte også:';
+
+  @override
+  String get msgRespSevere =>
+      'Hvis det er veldig sterkt, plutselig eller ulikt det vanlige, kontakt lege. Få akutt hjelp ved sterke smerter med feber, besvimelse eller svært kraftig blødning.';
+
+  @override
+  String get msgSymPreview => 'En rask sjekk, og noen ting som kan hjelpe.';
+
+  @override
+  String get msgAskMore => 'Spør LUMA mer';
+
+  @override
+  String get msgThanks => 'Takk';
+
+  @override
+  String get msgTyping => 'LUMA skriver…';
+
+  @override
+  String get msgTipCramps =>
+      'Varme på nedre del av magen, rolig tøying eller en kort tur kan lindre kramper.';
+
+  @override
+  String get msgTipHeadache =>
+      'Drikk vann, hvil i et stille, mørkt rom, og hold jevne måltider og søvn.';
+
+  @override
+  String get msgTipBloating =>
+      'Mindre salt, små måltider, mye vann og en rolig tur hjelper ofte mot oppblåsthet.';
+
+  @override
+  String get msgTipFatigue =>
+      'Legg deg litt tidligere, spis jernrik mat som linser eller spinat, og få litt dagslys.';
+
+  @override
+  String get msgTipAcne =>
+      'Vask huden forsiktig to ganger om dagen, unngå å klemme, og velg produkter som ikke tetter porene.';
+
+  @override
+  String get msgTipBackPain =>
+      'Varme, rolig tøying og hyppig bytte av stilling kan lindre ryggsmerter.';
+
+  @override
+  String get msgTipNausea =>
+      'Små, hyppige måltider, ingefær og frisk luft kan hjelpe. Søk hjelp hvis du ikke får beholdt væske.';
+
+  @override
+  String get msgTipCravings =>
+      'Jevne måltider med protein og fiber holder energien jevnere; en liten godbit er også greit.';
+
+  @override
+  String msgSymTitle(String symptom) {
+    return '$symptom: en rask sjekk';
+  }
+
+  @override
+  String msgSymIntro(String symptom) {
+    return 'Hei! Du registrerte $symptom. La oss se på det sammen.';
+  }
+
+  @override
   String get onbGetStarted => 'Kom i gang';
 
   @override

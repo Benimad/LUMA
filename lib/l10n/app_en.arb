@@ -541,6 +541,51 @@
       }
     }
   },
+  "msgFromLuma": "From LUMA",
+  "msgEmpty": "LUMA will write to you here as your cycle moves on and when you log symptoms.",
+  "msgToday": "Today",
+  "msgYesterday": "Yesterday",
+  "msgUnread": "Unread",
+  "msgThPeriod": "Your period is here",
+  "msgThFollicular": "Energy coming back",
+  "msgThFertile": "It’s your fertile window",
+  "msgThOvulation": "It’s ovulation time",
+  "msgThLuteal": "Your luteal phase",
+  "msgSymAsk": "How strong is it today?",
+  "msgMild": "Mild",
+  "msgStrong": "Strong",
+  "msgSevere": "Very strong",
+  "msgRespMild": "Good to hear it’s mild. Here’s something that often helps:",
+  "msgRespStrong": "Sorry it’s strong today. Rest if you can. A pharmacist can advise on pain relief that suits you. This often helps too:",
+  "msgRespSevere": "If it’s very strong, sudden, or not like your usual, please contact a doctor. Get urgent help for severe pain with fever, fainting, or very heavy bleeding.",
+  "msgSymPreview": "A quick check-in, and a few things that can help.",
+  "msgAskMore": "Ask LUMA more",
+  "msgThanks": "Thanks",
+  "msgTyping": "LUMA is typing…",
+  "msgTipCramps": "Warmth on your lower belly, gentle stretching or a short walk can ease cramps.",
+  "msgTipHeadache": "Drink water, rest in a quiet, dim room, and try to keep regular meals and sleep.",
+  "msgTipBloating": "Less salt, small meals, plenty of water and a gentle walk often help with bloating.",
+  "msgTipFatigue": "Go to bed a little earlier, eat iron-rich foods like lentils or spinach, and get some daylight.",
+  "msgTipAcne": "Wash gently twice a day, avoid picking, and choose non-comedogenic products.",
+  "msgTipBackPain": "Warmth, gentle stretches and changing position often can ease back pain.",
+  "msgTipNausea": "Small, frequent meals, ginger and fresh air can help. Get medical help if you can’t keep fluids down.",
+  "msgTipCravings": "Regular meals with protein and fibre keep your energy steadier; a small treat is fine too.",
+  "msgSymTitle": "{symptom}: a quick check-in",
+  "@msgSymTitle": {
+    "placeholders": {
+      "symptom": {
+        "type": "String"
+      }
+    }
+  },
+  "msgSymIntro": "Hi! You logged {symptom}. Let’s look at it together.",
+  "@msgSymIntro": {
+    "placeholders": {
+      "symptom": {
+        "type": "String"
+      }
+    }
+  },
   "onbGetStarted": "Get Started",
   "onbIAgree": "I agree",
   "onbGoToDashboard": "Go to My Dashboard",

@@ -1830,6 +1830,192 @@ abstract class AppLocalizations {
   /// **'{index} of {total}'**
   String patPage(int index, int total);
 
+  /// No description provided for @msgFromLuma.
+  ///
+  /// In en, this message translates to:
+  /// **'From LUMA'**
+  String get msgFromLuma;
+
+  /// No description provided for @msgEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'LUMA will write to you here as your cycle moves on and when you log symptoms.'**
+  String get msgEmpty;
+
+  /// No description provided for @msgToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get msgToday;
+
+  /// No description provided for @msgYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get msgYesterday;
+
+  /// No description provided for @msgUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get msgUnread;
+
+  /// No description provided for @msgThPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Your period is here'**
+  String get msgThPeriod;
+
+  /// No description provided for @msgThFollicular.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy coming back'**
+  String get msgThFollicular;
+
+  /// No description provided for @msgThFertile.
+  ///
+  /// In en, this message translates to:
+  /// **'It’s your fertile window'**
+  String get msgThFertile;
+
+  /// No description provided for @msgThOvulation.
+  ///
+  /// In en, this message translates to:
+  /// **'It’s ovulation time'**
+  String get msgThOvulation;
+
+  /// No description provided for @msgThLuteal.
+  ///
+  /// In en, this message translates to:
+  /// **'Your luteal phase'**
+  String get msgThLuteal;
+
+  /// No description provided for @msgSymAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'How strong is it today?'**
+  String get msgSymAsk;
+
+  /// No description provided for @msgMild.
+  ///
+  /// In en, this message translates to:
+  /// **'Mild'**
+  String get msgMild;
+
+  /// No description provided for @msgStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong'**
+  String get msgStrong;
+
+  /// No description provided for @msgSevere.
+  ///
+  /// In en, this message translates to:
+  /// **'Very strong'**
+  String get msgSevere;
+
+  /// No description provided for @msgRespMild.
+  ///
+  /// In en, this message translates to:
+  /// **'Good to hear it’s mild. Here’s something that often helps:'**
+  String get msgRespMild;
+
+  /// No description provided for @msgRespStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorry it’s strong today. Rest if you can. A pharmacist can advise on pain relief that suits you. This often helps too:'**
+  String get msgRespStrong;
+
+  /// No description provided for @msgRespSevere.
+  ///
+  /// In en, this message translates to:
+  /// **'If it’s very strong, sudden, or not like your usual, please contact a doctor. Get urgent help for severe pain with fever, fainting, or very heavy bleeding.'**
+  String get msgRespSevere;
+
+  /// No description provided for @msgSymPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'A quick check-in, and a few things that can help.'**
+  String get msgSymPreview;
+
+  /// No description provided for @msgAskMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask LUMA more'**
+  String get msgAskMore;
+
+  /// No description provided for @msgThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks'**
+  String get msgThanks;
+
+  /// No description provided for @msgTyping.
+  ///
+  /// In en, this message translates to:
+  /// **'LUMA is typing…'**
+  String get msgTyping;
+
+  /// No description provided for @msgTipCramps.
+  ///
+  /// In en, this message translates to:
+  /// **'Warmth on your lower belly, gentle stretching or a short walk can ease cramps.'**
+  String get msgTipCramps;
+
+  /// No description provided for @msgTipHeadache.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink water, rest in a quiet, dim room, and try to keep regular meals and sleep.'**
+  String get msgTipHeadache;
+
+  /// No description provided for @msgTipBloating.
+  ///
+  /// In en, this message translates to:
+  /// **'Less salt, small meals, plenty of water and a gentle walk often help with bloating.'**
+  String get msgTipBloating;
+
+  /// No description provided for @msgTipFatigue.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to bed a little earlier, eat iron-rich foods like lentils or spinach, and get some daylight.'**
+  String get msgTipFatigue;
+
+  /// No description provided for @msgTipAcne.
+  ///
+  /// In en, this message translates to:
+  /// **'Wash gently twice a day, avoid picking, and choose non-comedogenic products.'**
+  String get msgTipAcne;
+
+  /// No description provided for @msgTipBackPain.
+  ///
+  /// In en, this message translates to:
+  /// **'Warmth, gentle stretches and changing position often can ease back pain.'**
+  String get msgTipBackPain;
+
+  /// No description provided for @msgTipNausea.
+  ///
+  /// In en, this message translates to:
+  /// **'Small, frequent meals, ginger and fresh air can help. Get medical help if you can’t keep fluids down.'**
+  String get msgTipNausea;
+
+  /// No description provided for @msgTipCravings.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular meals with protein and fibre keep your energy steadier; a small treat is fine too.'**
+  String get msgTipCravings;
+
+  /// No description provided for @msgSymTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{symptom}: a quick check-in'**
+  String msgSymTitle(String symptom);
+
+  /// No description provided for @msgSymIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi! You logged {symptom}. Let’s look at it together.'**
+  String msgSymIntro(String symptom);
+
   /// No description provided for @onbGetStarted.
   ///
   /// In en, this message translates to:

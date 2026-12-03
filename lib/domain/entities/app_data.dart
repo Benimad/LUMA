@@ -19,6 +19,7 @@ class AppData {
     this.imperialUnits = false,
     this.logOrder = const [],
     this.logHidden = const [],
+    this.readThreads = const [],
     this.customPills = const [],
     this.reminders = const ReminderSettings(),
     this.localeCode,
@@ -59,6 +60,9 @@ class AppData {
 
   /// Daily log categories the user hid.
   final List<String> logHidden;
+
+  /// Messages threads already opened (unread dot).
+  final List<String> readThreads;
 
   /// Pills the user added to the log ("Other pills").
   final List<String> customPills;

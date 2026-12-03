@@ -1059,6 +1059,115 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get msgFromLuma => 'De LUMA';
+
+  @override
+  String get msgEmpty =>
+      'LUMA te escribirá aquí a lo largo de tu ciclo y cuando registres síntomas.';
+
+  @override
+  String get msgToday => 'Hoy';
+
+  @override
+  String get msgYesterday => 'Ayer';
+
+  @override
+  String get msgUnread => 'No leído';
+
+  @override
+  String get msgThPeriod => 'Ha llegado tu regla';
+
+  @override
+  String get msgThFollicular => 'Vuelve la energía';
+
+  @override
+  String get msgThFertile => 'Es tu ventana fértil';
+
+  @override
+  String get msgThOvulation => 'Es el momento de la ovulación';
+
+  @override
+  String get msgThLuteal => 'Tu fase lútea';
+
+  @override
+  String get msgSymAsk => '¿Qué tan fuerte es hoy?';
+
+  @override
+  String get msgMild => 'Leve';
+
+  @override
+  String get msgStrong => 'Fuerte';
+
+  @override
+  String get msgSevere => 'Muy fuerte';
+
+  @override
+  String get msgRespMild => 'Qué bien que sea leve. Esto suele ayudar:';
+
+  @override
+  String get msgRespStrong =>
+      'Siento que hoy sea fuerte. Descansa si puedes. En la farmacia pueden aconsejarte un analgésico adecuado. Esto también suele ayudar:';
+
+  @override
+  String get msgRespSevere =>
+      'Si es muy fuerte, repentino o distinto de lo habitual, contacta con un médico. Busca ayuda urgente si hay dolor intenso con fiebre, desmayo o sangrado muy abundante.';
+
+  @override
+  String get msgSymPreview =>
+      'Una pregunta rápida y algunas ideas que pueden ayudar.';
+
+  @override
+  String get msgAskMore => 'Preguntar más a LUMA';
+
+  @override
+  String get msgThanks => 'Gracias';
+
+  @override
+  String get msgTyping => 'LUMA está escribiendo…';
+
+  @override
+  String get msgTipCramps =>
+      'Calor en el bajo vientre, estiramientos suaves o un paseo corto pueden aliviar los cólicos.';
+
+  @override
+  String get msgTipHeadache =>
+      'Bebe agua, descansa en un lugar tranquilo y con poca luz, y mantén comidas y sueño regulares.';
+
+  @override
+  String get msgTipBloating =>
+      'Menos sal, comidas pequeñas, mucha agua y un paseo suave suelen ayudar con la hinchazón.';
+
+  @override
+  String get msgTipFatigue =>
+      'Acuéstate un poco antes, come alimentos ricos en hierro como lentejas o espinacas, y toma luz natural.';
+
+  @override
+  String get msgTipAcne =>
+      'Lava tu piel con suavidad dos veces al día, evita tocar los granos y elige productos no comedogénicos.';
+
+  @override
+  String get msgTipBackPain =>
+      'El calor, los estiramientos suaves y cambiar a menudo de postura pueden aliviar el dolor de espalda.';
+
+  @override
+  String get msgTipNausea =>
+      'Comer poco y a menudo, el jengibre y el aire fresco pueden ayudar. Busca ayuda médica si no toleras los líquidos.';
+
+  @override
+  String get msgTipCravings =>
+      'Las comidas regulares con proteína y fibra mantienen la energía estable; un pequeño capricho también está bien.';
+
+  @override
+  String msgSymTitle(String symptom) {
+    return '$symptom: un breve repaso';
+  }
+
+  @override
+  String msgSymIntro(String symptom) {
+    return '¡Hola! Registraste: $symptom. Veámoslo juntas.';
+  }
+
+  @override
   String get onbGetStarted => 'Empezar';
 
   @override

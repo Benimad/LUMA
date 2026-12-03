@@ -8,6 +8,7 @@ import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/data/repositories/preferences_app_repository.dart';
 import 'package:cycle_app/domain/entities/day_log.dart';
 import 'package:cycle_app/domain/services/cycle_engine.dart';
+import 'package:cycle_app/features/messages/presentation/thread_screen.dart';
 import 'package:cycle_app/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -149,6 +150,14 @@ void main() {
     await tab(PhosphorIconsRegular.bookOpenText, 'advice');
     await tab(PhosphorIconsRegular.chatCircleText, 'messages');
     await tapIt(find.text('Ask LUMA'), 'open ask');
+    await back();
+
+    // A LUMA conversation: bubbles arrive on a timer, every frame checked.
+    await tapIt(find.byType(ThreadRow), 'open thread');
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(tester.takeException(), isNull, reason: 'thread beat $i');
+    }
     await back();
   });
 }

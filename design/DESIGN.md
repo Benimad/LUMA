@@ -842,3 +842,22 @@ typography and glass controls. Future dates cannot be logged.
 - One component for every confirmation or warning: `showLumaToast(context, text, kind:)` (or `LumaToaster.of(context)` captured before an `await`). There are no Material snackbars.
 - A frosted pill (white 90 %, blur 20, white rim, wine shadow, radius 22) drops in under the status bar, above sheets, at most 520 wide. On the leading side is a 30 px tinted disc with a Phosphor fill icon: success = check in the success green, info = ⓘ in wine, error = warning in the error red. The label is wine, at most 3 lines.
 - It enters by sliding down with a fade (340 ms easeOutCubic; fade only with reduced motion) and leaves after 2.6 s + 0.12 s per word (6 s max), on tap, or on an upward swipe. A new toast replaces the current one. Haptics: light for success, selection for info, medium for error. It is announced as a live region.
+
+## 28. Pregnancy mode (Flo's week by week, LUMA look, 2026-12-03)
+
+- The convention is completed weeks + days ("Week 12, day 3" = 12+3), counted from the due date (day 280). The trimesters are < 14, < 28 and 28+.
+- Today: a 248 px disc (white → blush radial, wine shadow) with an 8 px 40-week ring (rose-soft track, rose → wine sweep, animated 900 ms; instant with reduced motion). Inside it: the size fruit (system emoji), "Week N, day D" (Fraunces 22) and the trimester. Under it: "About the size of {fruit}" (with the article in each language), "about X cm · Y g/kg", frosted pills "N days to go" and "Due {date}", "See this week" (primary) and "Change week or due date" (text). With no due date, a card ("Follow your pregnancy week by week" + "Add week or due date"). After week 42, a gentle "due date has passed" card.
+- Week wheel (glass sheet): "Select your pregnancy week", a CupertinoPicker 1–42 with a rose-soft selection band, Save; "I know my due date" opens the date picker.
+- Week page (`SettingsPage`): a 4–42 strip of 48 px circles (selected = wine, the current week = wine ring); a size card; frosted sections Your baby / Your body / Tip for this week with 3D art; a red-tinted "When to call for help" card; "Ask LUMA" with the week's question. The texts are grouped in 11 stages (weeks 0–5, 6–8, 9–12, 13–16, 17–20, 21–24, 25–28, 29–32, 33–36, 37–40, 41+). Sizes are approximate, commonly cited figures.
+- The "This week" story (baby, body, tip, when to call) leads the daily insights in pregnancy. The AI context gets `pregnancyWeek`.
+
+## 29. Trying to conceive (2026-12-03)
+
+- Today (TTC goal, not in energy mode): one white → lilac card under the shortcuts, with 3D art, a title, a body and one button, following the cycle: "Fertile window in N days" → "Your fertile window is open" (with the ovulation tests count, or "Positive on {date}: ovulation within 1–2 days (estimate)") → "Time for a pregnancy test in N days" (reliable from the day the period is due) → "You can take a pregnancy test now". A positive or faint pregnancy test this cycle shows "A positive pregnancy test?" + "Switch to pregnancy mode" (sets the goal, opens the week wheel).
+- Strip reader (glass sheet from the Tests card, "Read my strip"): a drawn strip (rose handle, a test line whose opacity follows the slider, a fixed wine control line, always LTR), a slider, and a live sentence: < 0.4 negative, < 0.85 "almost as dark: surge may be starting" (stored as Unclear), ≥ 0.85 positive (24–36 h). Done fills the ovulation result.
+
+## 30. LUMA's own conversations in Messages (2026-12-03)
+
+- "FROM LUMA" (a `SettingsSection` between the Ask card and the shortcuts): threads built locally from the data, with no AI call. They are: the current phase (dated when it began), check-ins for symptoms logged today or yesterday (8 core symptoms, one each), the pregnancy week, and "test now" in TTC. A row has a 44 px rose disc with 3D art, the title (heavier when unread), the date (Today / Yesterday / date), a 2-line preview and a rose unread dot. Read state is saved per thread id (`readThreads`, the last 200).
+- Thread page: back disc, art disc and title (titleSmall); LUMA bubbles arrive one by one every 750 ms with a "LUMA is typing…" pill (all at once with reduced motion). Symptom check-ins ask "How strong is it today?" with Mild / Strong / Very strong outline pills; the answer echoes as her wine bubble, then LUMA replies (very strong = contact a doctor; otherwise a tip for that symptom). It ends with "Ask LUMA more" (opens Ask with the matching question) and "Thanks".
+- The g1455 glass tab bar has no badge, so the unread dot lives in the list only.

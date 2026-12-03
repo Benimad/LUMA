@@ -129,6 +129,21 @@ class AppState extends ChangeNotifier {
   bool imperialUnits = false;
   List<String> logOrder = [];
   List<String> logHidden = [];
+
+  /// Messages threads already opened (newest last, capped).
+  List<String> readThreads = [];
+
+  bool isThreadRead(String id) => readThreads.contains(id);
+
+  Future<void> markThreadRead(String id) {
+    if (readThreads.contains(id)) return Future.value();
+    readThreads = [...readThreads, id];
+    if (readThreads.length > 200) {
+      readThreads = readThreads.sublist(readThreads.length - 200);
+    }
+    return _commit();
+  }
+
   List<String> customPills = [];
   ReminderSettings reminders = const ReminderSettings();
 
@@ -249,6 +264,7 @@ class AppState extends ChangeNotifier {
     imperialUnits = data.imperialUnits;
     logOrder = List.of(data.logOrder);
     logHidden = List.of(data.logHidden);
+    readThreads = List.of(data.readThreads);
     customPills = List.of(data.customPills);
     reminders = data.reminders;
     localeCode = data.localeCode;
@@ -294,6 +310,7 @@ class AppState extends ChangeNotifier {
       imperialUnits: imperialUnits,
       logOrder: List.of(logOrder),
       logHidden: List.of(logHidden),
+      readThreads: List.of(readThreads),
       customPills: List.of(customPills),
       reminders: reminders,
       localeCode: localeCode,
@@ -538,6 +555,7 @@ class AppState extends ChangeNotifier {
     imperialUnits = false;
     logOrder = [];
     logHidden = [];
+    readThreads = [];
     customPills = [];
     reminders = const ReminderSettings();
     _plans = {};

@@ -1094,6 +1094,113 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get msgFromLuma => 'من LUMA';
+
+  @override
+  String get msgEmpty => 'سيكتب لك LUMA هنا مع تقدّم دورتك وعند تسجيل الأعراض.';
+
+  @override
+  String get msgToday => 'اليوم';
+
+  @override
+  String get msgYesterday => 'أمس';
+
+  @override
+  String get msgUnread => 'غير مقروءة';
+
+  @override
+  String get msgThPeriod => 'بدأت دورتك';
+
+  @override
+  String get msgThFollicular => 'الطاقة تعود';
+
+  @override
+  String get msgThFertile => 'إنها نافذة خصوبتك';
+
+  @override
+  String get msgThOvulation => 'حان وقت الإباضة';
+
+  @override
+  String get msgThLuteal => 'مرحلتك الأصفرية';
+
+  @override
+  String get msgSymAsk => 'ما مدى شدّته اليوم؟';
+
+  @override
+  String get msgMild => 'خفيف';
+
+  @override
+  String get msgStrong => 'قوي';
+
+  @override
+  String get msgSevere => 'قوي جداً';
+
+  @override
+  String get msgRespMild => 'جيد أنه خفيف. إليك ما يساعد غالباً:';
+
+  @override
+  String get msgRespStrong =>
+      'آسفة لأنه قوي اليوم. استريحي إن استطعت، ويمكن للصيدلي أن ينصحك بمسكّن مناسب لك. وهذا يساعد غالباً أيضاً:';
+
+  @override
+  String get msgRespSevere =>
+      'إذا كان قوياً جداً أو مفاجئاً أو مختلفاً عن المعتاد، فتواصلي مع طبيب. اطلبي مساعدة عاجلة عند ألم شديد مع حمّى أو إغماء أو نزيف غزير جداً.';
+
+  @override
+  String get msgSymPreview => 'سؤال سريع وبعض الأفكار التي قد تساعد.';
+
+  @override
+  String get msgAskMore => 'اسألي LUMA المزيد';
+
+  @override
+  String get msgThanks => 'شكراً';
+
+  @override
+  String get msgTyping => 'LUMA تكتب…';
+
+  @override
+  String get msgTipCramps =>
+      'الدفء على أسفل البطن، أو التمدد الخفيف، أو المشي القصير قد يخفف التقلصات.';
+
+  @override
+  String get msgTipHeadache =>
+      'اشربي الماء، واستريحي في غرفة هادئة خافتة الإضاءة، وحافظي على انتظام الوجبات والنوم.';
+
+  @override
+  String get msgTipBloating =>
+      'تقليل الملح، والوجبات الصغيرة، وشرب الكثير من الماء، والمشي الخفيف تساعد غالباً على تخفيف الانتفاخ.';
+
+  @override
+  String get msgTipFatigue =>
+      'نامي أبكر قليلاً، وتناولي أطعمة غنية بالحديد مثل العدس أو السبانخ، وتعرّضي لضوء النهار.';
+
+  @override
+  String get msgTipAcne =>
+      'اغسلي بشرتك بلطف مرتين يومياً، وتجنّبي العبث بالحبوب، واختاري منتجات لا تسدّ المسام.';
+
+  @override
+  String get msgTipBackPain =>
+      'الدفء والتمدد الخفيف وتغيير الوضعية كثيراً قد يخفف ألم الظهر.';
+
+  @override
+  String get msgTipNausea =>
+      'الوجبات الصغيرة المتكررة والزنجبيل والهواء النقي قد تساعد. اطلبي المساعدة إذا لم تستطيعي الاحتفاظ بالسوائل.';
+
+  @override
+  String get msgTipCravings =>
+      'الوجبات المنتظمة الغنية بالبروتين والألياف تحافظ على استقرار طاقتك، ولا بأس بقطعة حلوى صغيرة.';
+
+  @override
+  String msgSymTitle(String symptom) {
+    return '$symptom: سؤال سريع';
+  }
+
+  @override
+  String msgSymIntro(String symptom) {
+    return 'مرحباً! سجّلتِ: $symptom. لنلقِ نظرة معاً.';
+  }
+
+  @override
   String get onbGetStarted => 'لنبدأ';
 
   @override

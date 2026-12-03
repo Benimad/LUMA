@@ -1056,6 +1056,115 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get msgFromLuma => 'Da LUMA';
+
+  @override
+  String get msgEmpty =>
+      'LUMA ti scriverà qui durante il ciclo e quando registri dei sintomi.';
+
+  @override
+  String get msgToday => 'Oggi';
+
+  @override
+  String get msgYesterday => 'Ieri';
+
+  @override
+  String get msgUnread => 'Non letto';
+
+  @override
+  String get msgThPeriod => 'È arrivato il ciclo';
+
+  @override
+  String get msgThFollicular => 'Torna l’energia';
+
+  @override
+  String get msgThFertile => 'È la tua finestra fertile';
+
+  @override
+  String get msgThOvulation => 'È il momento dell’ovulazione';
+
+  @override
+  String get msgThLuteal => 'La tua fase luteale';
+
+  @override
+  String get msgSymAsk => 'Quanto è forte oggi?';
+
+  @override
+  String get msgMild => 'Lieve';
+
+  @override
+  String get msgStrong => 'Forte';
+
+  @override
+  String get msgSevere => 'Molto forte';
+
+  @override
+  String get msgRespMild => 'Bene che sia lieve. Ecco cosa aiuta spesso:';
+
+  @override
+  String get msgRespStrong =>
+      'Mi dispiace che oggi sia forte. Riposa se puoi. Il farmacista può consigliarti un antidolorifico adatto. Anche questo aiuta spesso:';
+
+  @override
+  String get msgRespSevere =>
+      'Se è molto forte, improvviso o diverso dal solito, contatta un medico. Chiedi aiuto urgente in caso di dolore forte con febbre, svenimento o sanguinamento molto abbondante.';
+
+  @override
+  String get msgSymPreview =>
+      'Un breve controllo e qualche idea che può aiutare.';
+
+  @override
+  String get msgAskMore => 'Chiedi altro a LUMA';
+
+  @override
+  String get msgThanks => 'Grazie';
+
+  @override
+  String get msgTyping => 'LUMA sta scrivendo…';
+
+  @override
+  String get msgTipCramps =>
+      'Calore sul basso ventre, stretching leggero o una breve passeggiata possono alleviare i crampi.';
+
+  @override
+  String get msgTipHeadache =>
+      'Bevi acqua, riposa in una stanza tranquilla e poco illuminata e mantieni pasti e sonno regolari.';
+
+  @override
+  String get msgTipBloating =>
+      'Meno sale, pasti piccoli, tanta acqua e una passeggiata leggera spesso aiutano contro il gonfiore.';
+
+  @override
+  String get msgTipFatigue =>
+      'Vai a letto un po’ prima, mangia cibi ricchi di ferro come lenticchie o spinaci e prendi luce naturale.';
+
+  @override
+  String get msgTipAcne =>
+      'Lava la pelle delicatamente due volte al giorno, non toccare i brufoli e scegli prodotti non comedogenici.';
+
+  @override
+  String get msgTipBackPain =>
+      'Calore, stretching leggero e cambiare spesso posizione possono alleviare il mal di schiena.';
+
+  @override
+  String get msgTipNausea =>
+      'Pasti piccoli e frequenti, zenzero e aria fresca possono aiutare. Chiedi aiuto medico se non trattieni i liquidi.';
+
+  @override
+  String get msgTipCravings =>
+      'Pasti regolari con proteine e fibre mantengono l’energia più stabile; anche un piccolo sfizio va bene.';
+
+  @override
+  String msgSymTitle(String symptom) {
+    return '$symptom: un breve controllo';
+  }
+
+  @override
+  String msgSymIntro(String symptom) {
+    return 'Ciao! Hai registrato: $symptom. Vediamolo insieme.';
+  }
+
+  @override
   String get onbGetStarted => 'Inizia';
 
   @override

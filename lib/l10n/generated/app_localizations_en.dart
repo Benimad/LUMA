@@ -1055,6 +1055,116 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get msgFromLuma => 'From LUMA';
+
+  @override
+  String get msgEmpty =>
+      'LUMA will write to you here as your cycle moves on and when you log symptoms.';
+
+  @override
+  String get msgToday => 'Today';
+
+  @override
+  String get msgYesterday => 'Yesterday';
+
+  @override
+  String get msgUnread => 'Unread';
+
+  @override
+  String get msgThPeriod => 'Your period is here';
+
+  @override
+  String get msgThFollicular => 'Energy coming back';
+
+  @override
+  String get msgThFertile => 'It’s your fertile window';
+
+  @override
+  String get msgThOvulation => 'It’s ovulation time';
+
+  @override
+  String get msgThLuteal => 'Your luteal phase';
+
+  @override
+  String get msgSymAsk => 'How strong is it today?';
+
+  @override
+  String get msgMild => 'Mild';
+
+  @override
+  String get msgStrong => 'Strong';
+
+  @override
+  String get msgSevere => 'Very strong';
+
+  @override
+  String get msgRespMild =>
+      'Good to hear it’s mild. Here’s something that often helps:';
+
+  @override
+  String get msgRespStrong =>
+      'Sorry it’s strong today. Rest if you can. A pharmacist can advise on pain relief that suits you. This often helps too:';
+
+  @override
+  String get msgRespSevere =>
+      'If it’s very strong, sudden, or not like your usual, please contact a doctor. Get urgent help for severe pain with fever, fainting, or very heavy bleeding.';
+
+  @override
+  String get msgSymPreview =>
+      'A quick check-in, and a few things that can help.';
+
+  @override
+  String get msgAskMore => 'Ask LUMA more';
+
+  @override
+  String get msgThanks => 'Thanks';
+
+  @override
+  String get msgTyping => 'LUMA is typing…';
+
+  @override
+  String get msgTipCramps =>
+      'Warmth on your lower belly, gentle stretching or a short walk can ease cramps.';
+
+  @override
+  String get msgTipHeadache =>
+      'Drink water, rest in a quiet, dim room, and try to keep regular meals and sleep.';
+
+  @override
+  String get msgTipBloating =>
+      'Less salt, small meals, plenty of water and a gentle walk often help with bloating.';
+
+  @override
+  String get msgTipFatigue =>
+      'Go to bed a little earlier, eat iron-rich foods like lentils or spinach, and get some daylight.';
+
+  @override
+  String get msgTipAcne =>
+      'Wash gently twice a day, avoid picking, and choose non-comedogenic products.';
+
+  @override
+  String get msgTipBackPain =>
+      'Warmth, gentle stretches and changing position often can ease back pain.';
+
+  @override
+  String get msgTipNausea =>
+      'Small, frequent meals, ginger and fresh air can help. Get medical help if you can’t keep fluids down.';
+
+  @override
+  String get msgTipCravings =>
+      'Regular meals with protein and fibre keep your energy steadier; a small treat is fine too.';
+
+  @override
+  String msgSymTitle(String symptom) {
+    return '$symptom: a quick check-in';
+  }
+
+  @override
+  String msgSymIntro(String symptom) {
+    return 'Hi! You logged $symptom. Let’s look at it together.';
+  }
+
+  @override
   String get onbGetStarted => 'Get Started';
 
   @override

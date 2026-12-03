@@ -5,7 +5,10 @@ import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
+import 'package:cycle_app/domain/services/cycle_engine.dart';
+import 'package:cycle_app/domain/services/luma_threads.dart';
 import 'package:cycle_app/features/messages/presentation/ask_screen.dart';
+import 'package:cycle_app/features/messages/presentation/thread_screen.dart';
 import 'package:cycle_app/features/settings/presentation/settings_kit.dart';
 import 'package:cycle_app/l10n/l10n.dart';
 
@@ -58,6 +61,7 @@ class MessagesScreen extends StatelessWidget {
           onSuggestion: (q) => _ask(context, q),
         ),
         const SizedBox(height: 20),
+        _FromLuma(state: state, today: dateOnly(today)),
         SettingsSection(
           children: [
             SettingsRow(
@@ -171,6 +175,57 @@ class _AskCard extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// LUMA's own conversations, newest first, with unread dots.
+class _FromLuma extends StatelessWidget {
+  const _FromLuma({required this.state, required this.today});
+
+  final AppState state;
+  final DateTime today;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final threads = lumaThreads(
+      engine: state.engine,
+      logs: state.logs,
+      goal: state.goal,
+      energyMode: state.energyMode,
+      today: today,
+      dueDate: state.dueDate,
+    );
+    String when(DateTime d) => switch (diffDays(today, d)) {
+      0 => l.msgToday,
+      1 => l.msgYesterday,
+      _ => DateFormat.MMMd().format(d),
+    };
+    return SettingsSection(
+      title: l.msgFromLuma,
+      children: [
+        if (threads.isEmpty)
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Text(
+              l.msgEmpty,
+              style: AppText.bodySmall.copyWith(color: settingsBodyColor),
+            ),
+          )
+        else
+          for (final t in threads)
+            ThreadRow(
+              script: scriptFor(l, t),
+              date: when(t.date),
+              unread: !state.isThreadRead(t.id),
+              onTap: () => Navigator.of(context).push(
+                CupertinoPageRoute<void>(
+                  builder: (_) => ThreadScreen(state: state, thread: t),
+                ),
+              ),
+            ),
+      ],
     );
   }
 }

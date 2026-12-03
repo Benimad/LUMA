@@ -1062,6 +1062,116 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get msgFromLuma => 'De la part de LUMA';
+
+  @override
+  String get msgEmpty =>
+      'LUMA vous écrira ici au fil de votre cycle et quand vous noterez des symptômes.';
+
+  @override
+  String get msgToday => 'Aujourd’hui';
+
+  @override
+  String get msgYesterday => 'Hier';
+
+  @override
+  String get msgUnread => 'Non lu';
+
+  @override
+  String get msgThPeriod => 'Vos règles sont là';
+
+  @override
+  String get msgThFollicular => 'L’énergie revient';
+
+  @override
+  String get msgThFertile => 'C’est votre fenêtre fertile';
+
+  @override
+  String get msgThOvulation => 'C’est le moment de l’ovulation';
+
+  @override
+  String get msgThLuteal => 'Votre phase lutéale';
+
+  @override
+  String get msgSymAsk => 'Quelle est son intensité aujourd’hui ?';
+
+  @override
+  String get msgMild => 'Léger';
+
+  @override
+  String get msgStrong => 'Fort';
+
+  @override
+  String get msgSevere => 'Très fort';
+
+  @override
+  String get msgRespMild =>
+      'Contente que ce soit léger. Voici ce qui aide souvent :';
+
+  @override
+  String get msgRespStrong =>
+      'Désolée que ce soit fort aujourd’hui. Reposez-vous si possible. Un pharmacien peut vous conseiller un antidouleur adapté. Ceci aide souvent aussi :';
+
+  @override
+  String get msgRespSevere =>
+      'Si c’est très fort, soudain ou inhabituel pour vous, contactez un médecin. Demandez une aide urgente en cas de forte douleur avec fièvre, malaise ou saignement très abondant.';
+
+  @override
+  String get msgSymPreview =>
+      'Un petit point, et quelques idées qui peuvent aider.';
+
+  @override
+  String get msgAskMore => 'Poser une question à LUMA';
+
+  @override
+  String get msgThanks => 'Merci';
+
+  @override
+  String get msgTyping => 'LUMA écrit…';
+
+  @override
+  String get msgTipCramps =>
+      'De la chaleur sur le bas du ventre, des étirements doux ou une courte marche peuvent soulager les crampes.';
+
+  @override
+  String get msgTipHeadache =>
+      'Buvez de l’eau, reposez-vous dans une pièce calme et sombre, et gardez des repas et un sommeil réguliers.';
+
+  @override
+  String get msgTipBloating =>
+      'Moins de sel, des petits repas, beaucoup d’eau et une marche douce aident souvent contre les ballonnements.';
+
+  @override
+  String get msgTipFatigue =>
+      'Couchez-vous un peu plus tôt, mangez des aliments riches en fer comme les lentilles ou les épinards, et prenez la lumière du jour.';
+
+  @override
+  String get msgTipAcne =>
+      'Lavez votre peau doucement deux fois par jour, évitez de toucher les boutons et choisissez des produits non comédogènes.';
+
+  @override
+  String get msgTipBackPain =>
+      'La chaleur, des étirements doux et changer souvent de position peuvent soulager le mal de dos.';
+
+  @override
+  String get msgTipNausea =>
+      'Des petits repas fréquents, du gingembre et de l’air frais peuvent aider. Consultez si vous ne gardez pas les liquides.';
+
+  @override
+  String get msgTipCravings =>
+      'Des repas réguliers avec des protéines et des fibres stabilisent l’énergie ; une petite douceur, c’est bien aussi.';
+
+  @override
+  String msgSymTitle(String symptom) {
+    return '$symptom : petit point';
+  }
+
+  @override
+  String msgSymIntro(String symptom) {
+    return 'Bonjour ! Vous avez noté : $symptom. Regardons cela ensemble.';
+  }
+
+  @override
   String get onbGetStarted => 'Commencer';
 
   @override

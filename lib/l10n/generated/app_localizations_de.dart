@@ -1064,6 +1064,115 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get msgFromLuma => 'Von LUMA';
+
+  @override
+  String get msgEmpty =>
+      'LUMA schreibt dir hier im Laufe deines Zyklus und wenn du Symptome einträgst.';
+
+  @override
+  String get msgToday => 'Heute';
+
+  @override
+  String get msgYesterday => 'Gestern';
+
+  @override
+  String get msgUnread => 'Ungelesen';
+
+  @override
+  String get msgThPeriod => 'Deine Periode ist da';
+
+  @override
+  String get msgThFollicular => 'Die Energie kommt zurück';
+
+  @override
+  String get msgThFertile => 'Dein fruchtbares Fenster';
+
+  @override
+  String get msgThOvulation => 'Zeit für den Eisprung';
+
+  @override
+  String get msgThLuteal => 'Deine Lutealphase';
+
+  @override
+  String get msgSymAsk => 'Wie stark ist es heute?';
+
+  @override
+  String get msgMild => 'Leicht';
+
+  @override
+  String get msgStrong => 'Stark';
+
+  @override
+  String get msgSevere => 'Sehr stark';
+
+  @override
+  String get msgRespMild => 'Gut, dass es leicht ist. Das hilft oft:';
+
+  @override
+  String get msgRespStrong =>
+      'Tut mir leid, dass es heute stark ist. Ruh dich aus, wenn du kannst. In der Apotheke berät man dich zu passenden Schmerzmitteln. Das hilft oft auch:';
+
+  @override
+  String get msgRespSevere =>
+      'Wenn es sehr stark, plötzlich oder anders als sonst ist, wende dich an eine Ärztin oder einen Arzt. Hol dir sofort Hilfe bei starken Schmerzen mit Fieber, Ohnmacht oder sehr starker Blutung.';
+
+  @override
+  String get msgSymPreview =>
+      'Eine kurze Nachfrage und ein paar Dinge, die helfen können.';
+
+  @override
+  String get msgAskMore => 'LUMA mehr fragen';
+
+  @override
+  String get msgThanks => 'Danke';
+
+  @override
+  String get msgTyping => 'LUMA schreibt…';
+
+  @override
+  String get msgTipCramps =>
+      'Wärme auf dem Unterbauch, sanftes Dehnen oder ein kurzer Spaziergang können Krämpfe lindern.';
+
+  @override
+  String get msgTipHeadache =>
+      'Trink Wasser, ruh dich in einem ruhigen, abgedunkelten Raum aus und halte Mahlzeiten und Schlaf regelmäßig.';
+
+  @override
+  String get msgTipBloating =>
+      'Weniger Salz, kleine Mahlzeiten, viel Wasser und ein ruhiger Spaziergang helfen oft gegen Blähungen.';
+
+  @override
+  String get msgTipFatigue =>
+      'Geh etwas früher schlafen, iss eisenreiche Lebensmittel wie Linsen oder Spinat und tank Tageslicht.';
+
+  @override
+  String get msgTipAcne =>
+      'Wasch dich sanft zweimal täglich, drück nichts aus und nimm nicht komedogene Produkte.';
+
+  @override
+  String get msgTipBackPain =>
+      'Wärme, sanftes Dehnen und häufige Positionswechsel können Rückenschmerzen lindern.';
+
+  @override
+  String get msgTipNausea =>
+      'Kleine, häufige Mahlzeiten, Ingwer und frische Luft können helfen. Hol dir Hilfe, wenn du keine Flüssigkeit bei dir behältst.';
+
+  @override
+  String get msgTipCravings =>
+      'Regelmäßige Mahlzeiten mit Eiweiß und Ballaststoffen halten die Energie stabiler; eine kleine Leckerei ist auch okay.';
+
+  @override
+  String msgSymTitle(String symptom) {
+    return '$symptom: kurze Nachfrage';
+  }
+
+  @override
+  String msgSymIntro(String symptom) {
+    return 'Hallo! Du hast $symptom eingetragen. Schauen wir es uns gemeinsam an.';
+  }
+
+  @override
   String get onbGetStarted => 'Los geht’s';
 
   @override

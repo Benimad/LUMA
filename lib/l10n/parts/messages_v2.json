@@ -1,0 +1,295 @@
+{
+ "msgFromLuma": {
+  "en": "From LUMA",
+  "fr": "De la part de LUMA",
+  "es": "De LUMA",
+  "de": "Von LUMA",
+  "it": "Da LUMA",
+  "nb": "Fra LUMA",
+  "ar": "من LUMA"
+ },
+ "msgEmpty": {
+  "en": "LUMA will write to you here as your cycle moves on and when you log symptoms.",
+  "fr": "LUMA vous écrira ici au fil de votre cycle et quand vous noterez des symptômes.",
+  "es": "LUMA te escribirá aquí a lo largo de tu ciclo y cuando registres síntomas.",
+  "de": "LUMA schreibt dir hier im Laufe deines Zyklus und wenn du Symptome einträgst.",
+  "it": "LUMA ti scriverà qui durante il ciclo e quando registri dei sintomi.",
+  "nb": "LUMA skriver til deg her gjennom syklusen og når du registrerer symptomer.",
+  "ar": "سيكتب لك LUMA هنا مع تقدّم دورتك وعند تسجيل الأعراض."
+ },
+ "msgToday": {
+  "en": "Today",
+  "fr": "Aujourd’hui",
+  "es": "Hoy",
+  "de": "Heute",
+  "it": "Oggi",
+  "nb": "I dag",
+  "ar": "اليوم"
+ },
+ "msgYesterday": {
+  "en": "Yesterday",
+  "fr": "Hier",
+  "es": "Ayer",
+  "de": "Gestern",
+  "it": "Ieri",
+  "nb": "I går",
+  "ar": "أمس"
+ },
+ "msgUnread": {
+  "en": "Unread",
+  "fr": "Non lu",
+  "es": "No leído",
+  "de": "Ungelesen",
+  "it": "Non letto",
+  "nb": "Ulest",
+  "ar": "غير مقروءة"
+ },
+ "msgThPeriod": {
+  "en": "Your period is here",
+  "fr": "Vos règles sont là",
+  "es": "Ha llegado tu regla",
+  "de": "Deine Periode ist da",
+  "it": "È arrivato il ciclo",
+  "nb": "Mensen er her",
+  "ar": "بدأت دورتك"
+ },
+ "msgThFollicular": {
+  "en": "Energy coming back",
+  "fr": "L’énergie revient",
+  "es": "Vuelve la energía",
+  "de": "Die Energie kommt zurück",
+  "it": "Torna l’energia",
+  "nb": "Energien kommer tilbake",
+  "ar": "الطاقة تعود"
+ },
+ "msgThFertile": {
+  "en": "It’s your fertile window",
+  "fr": "C’est votre fenêtre fertile",
+  "es": "Es tu ventana fértil",
+  "de": "Dein fruchtbares Fenster",
+  "it": "È la tua finestra fertile",
+  "nb": "Det fruktbare vinduet ditt",
+  "ar": "إنها نافذة خصوبتك"
+ },
+ "msgThOvulation": {
+  "en": "It’s ovulation time",
+  "fr": "C’est le moment de l’ovulation",
+  "es": "Es el momento de la ovulación",
+  "de": "Zeit für den Eisprung",
+  "it": "È il momento dell’ovulazione",
+  "nb": "Det er tid for eggløsning",
+  "ar": "حان وقت الإباضة"
+ },
+ "msgThLuteal": {
+  "en": "Your luteal phase",
+  "fr": "Votre phase lutéale",
+  "es": "Tu fase lútea",
+  "de": "Deine Lutealphase",
+  "it": "La tua fase luteale",
+  "nb": "Lutealfasen din",
+  "ar": "مرحلتك الأصفرية"
+ },
+ "msgSymAsk": {
+  "en": "How strong is it today?",
+  "fr": "Quelle est son intensité aujourd’hui ?",
+  "es": "¿Qué tan fuerte es hoy?",
+  "de": "Wie stark ist es heute?",
+  "it": "Quanto è forte oggi?",
+  "nb": "Hvor sterkt er det i dag?",
+  "ar": "ما مدى شدّته اليوم؟"
+ },
+ "msgMild": {
+  "en": "Mild",
+  "fr": "Léger",
+  "es": "Leve",
+  "de": "Leicht",
+  "it": "Lieve",
+  "nb": "Mildt",
+  "ar": "خفيف"
+ },
+ "msgStrong": {
+  "en": "Strong",
+  "fr": "Fort",
+  "es": "Fuerte",
+  "de": "Stark",
+  "it": "Forte",
+  "nb": "Sterkt",
+  "ar": "قوي"
+ },
+ "msgSevere": {
+  "en": "Very strong",
+  "fr": "Très fort",
+  "es": "Muy fuerte",
+  "de": "Sehr stark",
+  "it": "Molto forte",
+  "nb": "Veldig sterkt",
+  "ar": "قوي جداً"
+ },
+ "msgRespMild": {
+  "en": "Good to hear it’s mild. Here’s something that often helps:",
+  "fr": "Contente que ce soit léger. Voici ce qui aide souvent :",
+  "es": "Qué bien que sea leve. Esto suele ayudar:",
+  "de": "Gut, dass es leicht ist. Das hilft oft:",
+  "it": "Bene che sia lieve. Ecco cosa aiuta spesso:",
+  "nb": "Fint at det er mildt. Dette hjelper ofte:",
+  "ar": "جيد أنه خفيف. إليك ما يساعد غالباً:"
+ },
+ "msgRespStrong": {
+  "en": "Sorry it’s strong today. Rest if you can. A pharmacist can advise on pain relief that suits you. This often helps too:",
+  "fr": "Désolée que ce soit fort aujourd’hui. Reposez-vous si possible. Un pharmacien peut vous conseiller un antidouleur adapté. Ceci aide souvent aussi :",
+  "es": "Siento que hoy sea fuerte. Descansa si puedes. En la farmacia pueden aconsejarte un analgésico adecuado. Esto también suele ayudar:",
+  "de": "Tut mir leid, dass es heute stark ist. Ruh dich aus, wenn du kannst. In der Apotheke berät man dich zu passenden Schmerzmitteln. Das hilft oft auch:",
+  "it": "Mi dispiace che oggi sia forte. Riposa se puoi. Il farmacista può consigliarti un antidolorifico adatto. Anche questo aiuta spesso:",
+  "nb": "Leit at det er sterkt i dag. Hvil hvis du kan. Apoteket kan gi råd om smertelindring som passer deg. Dette hjelper ofte også:",
+  "ar": "آسفة لأنه قوي اليوم. استريحي إن استطعت، ويمكن للصيدلي أن ينصحك بمسكّن مناسب لك. وهذا يساعد غالباً أيضاً:"
+ },
+ "msgRespSevere": {
+  "en": "If it’s very strong, sudden, or not like your usual, please contact a doctor. Get urgent help for severe pain with fever, fainting, or very heavy bleeding.",
+  "fr": "Si c’est très fort, soudain ou inhabituel pour vous, contactez un médecin. Demandez une aide urgente en cas de forte douleur avec fièvre, malaise ou saignement très abondant.",
+  "es": "Si es muy fuerte, repentino o distinto de lo habitual, contacta con un médico. Busca ayuda urgente si hay dolor intenso con fiebre, desmayo o sangrado muy abundante.",
+  "de": "Wenn es sehr stark, plötzlich oder anders als sonst ist, wende dich an eine Ärztin oder einen Arzt. Hol dir sofort Hilfe bei starken Schmerzen mit Fieber, Ohnmacht oder sehr starker Blutung.",
+  "it": "Se è molto forte, improvviso o diverso dal solito, contatta un medico. Chiedi aiuto urgente in caso di dolore forte con febbre, svenimento o sanguinamento molto abbondante.",
+  "nb": "Hvis det er veldig sterkt, plutselig eller ulikt det vanlige, kontakt lege. Få akutt hjelp ved sterke smerter med feber, besvimelse eller svært kraftig blødning.",
+  "ar": "إذا كان قوياً جداً أو مفاجئاً أو مختلفاً عن المعتاد، فتواصلي مع طبيب. اطلبي مساعدة عاجلة عند ألم شديد مع حمّى أو إغماء أو نزيف غزير جداً."
+ },
+ "msgSymPreview": {
+  "en": "A quick check-in, and a few things that can help.",
+  "fr": "Un petit point, et quelques idées qui peuvent aider.",
+  "es": "Una pregunta rápida y algunas ideas que pueden ayudar.",
+  "de": "Eine kurze Nachfrage und ein paar Dinge, die helfen können.",
+  "it": "Un breve controllo e qualche idea che può aiutare.",
+  "nb": "En rask sjekk, og noen ting som kan hjelpe.",
+  "ar": "سؤال سريع وبعض الأفكار التي قد تساعد."
+ },
+ "msgAskMore": {
+  "en": "Ask LUMA more",
+  "fr": "Poser une question à LUMA",
+  "es": "Preguntar más a LUMA",
+  "de": "LUMA mehr fragen",
+  "it": "Chiedi altro a LUMA",
+  "nb": "Spør LUMA mer",
+  "ar": "اسألي LUMA المزيد"
+ },
+ "msgThanks": {
+  "en": "Thanks",
+  "fr": "Merci",
+  "es": "Gracias",
+  "de": "Danke",
+  "it": "Grazie",
+  "nb": "Takk",
+  "ar": "شكراً"
+ },
+ "msgTyping": {
+  "en": "LUMA is typing…",
+  "fr": "LUMA écrit…",
+  "es": "LUMA está escribiendo…",
+  "de": "LUMA schreibt…",
+  "it": "LUMA sta scrivendo…",
+  "nb": "LUMA skriver…",
+  "ar": "LUMA تكتب…"
+ },
+ "msgTipCramps": {
+  "en": "Warmth on your lower belly, gentle stretching or a short walk can ease cramps.",
+  "fr": "De la chaleur sur le bas du ventre, des étirements doux ou une courte marche peuvent soulager les crampes.",
+  "es": "Calor en el bajo vientre, estiramientos suaves o un paseo corto pueden aliviar los cólicos.",
+  "de": "Wärme auf dem Unterbauch, sanftes Dehnen oder ein kurzer Spaziergang können Krämpfe lindern.",
+  "it": "Calore sul basso ventre, stretching leggero o una breve passeggiata possono alleviare i crampi.",
+  "nb": "Varme på nedre del av magen, rolig tøying eller en kort tur kan lindre kramper.",
+  "ar": "الدفء على أسفل البطن، أو التمدد الخفيف، أو المشي القصير قد يخفف التقلصات."
+ },
+ "msgTipHeadache": {
+  "en": "Drink water, rest in a quiet, dim room, and try to keep regular meals and sleep.",
+  "fr": "Buvez de l’eau, reposez-vous dans une pièce calme et sombre, et gardez des repas et un sommeil réguliers.",
+  "es": "Bebe agua, descansa en un lugar tranquilo y con poca luz, y mantén comidas y sueño regulares.",
+  "de": "Trink Wasser, ruh dich in einem ruhigen, abgedunkelten Raum aus und halte Mahlzeiten und Schlaf regelmäßig.",
+  "it": "Bevi acqua, riposa in una stanza tranquilla e poco illuminata e mantieni pasti e sonno regolari.",
+  "nb": "Drikk vann, hvil i et stille, mørkt rom, og hold jevne måltider og søvn.",
+  "ar": "اشربي الماء، واستريحي في غرفة هادئة خافتة الإضاءة، وحافظي على انتظام الوجبات والنوم."
+ },
+ "msgTipBloating": {
+  "en": "Less salt, small meals, plenty of water and a gentle walk often help with bloating.",
+  "fr": "Moins de sel, des petits repas, beaucoup d’eau et une marche douce aident souvent contre les ballonnements.",
+  "es": "Menos sal, comidas pequeñas, mucha agua y un paseo suave suelen ayudar con la hinchazón.",
+  "de": "Weniger Salz, kleine Mahlzeiten, viel Wasser und ein ruhiger Spaziergang helfen oft gegen Blähungen.",
+  "it": "Meno sale, pasti piccoli, tanta acqua e una passeggiata leggera spesso aiutano contro il gonfiore.",
+  "nb": "Mindre salt, små måltider, mye vann og en rolig tur hjelper ofte mot oppblåsthet.",
+  "ar": "تقليل الملح، والوجبات الصغيرة، وشرب الكثير من الماء، والمشي الخفيف تساعد غالباً على تخفيف الانتفاخ."
+ },
+ "msgTipFatigue": {
+  "en": "Go to bed a little earlier, eat iron-rich foods like lentils or spinach, and get some daylight.",
+  "fr": "Couchez-vous un peu plus tôt, mangez des aliments riches en fer comme les lentilles ou les épinards, et prenez la lumière du jour.",
+  "es": "Acuéstate un poco antes, come alimentos ricos en hierro como lentejas o espinacas, y toma luz natural.",
+  "de": "Geh etwas früher schlafen, iss eisenreiche Lebensmittel wie Linsen oder Spinat und tank Tageslicht.",
+  "it": "Vai a letto un po’ prima, mangia cibi ricchi di ferro come lenticchie o spinaci e prendi luce naturale.",
+  "nb": "Legg deg litt tidligere, spis jernrik mat som linser eller spinat, og få litt dagslys.",
+  "ar": "نامي أبكر قليلاً، وتناولي أطعمة غنية بالحديد مثل العدس أو السبانخ، وتعرّضي لضوء النهار."
+ },
+ "msgTipAcne": {
+  "en": "Wash gently twice a day, avoid picking, and choose non-comedogenic products.",
+  "fr": "Lavez votre peau doucement deux fois par jour, évitez de toucher les boutons et choisissez des produits non comédogènes.",
+  "es": "Lava tu piel con suavidad dos veces al día, evita tocar los granos y elige productos no comedogénicos.",
+  "de": "Wasch dich sanft zweimal täglich, drück nichts aus und nimm nicht komedogene Produkte.",
+  "it": "Lava la pelle delicatamente due volte al giorno, non toccare i brufoli e scegli prodotti non comedogenici.",
+  "nb": "Vask huden forsiktig to ganger om dagen, unngå å klemme, og velg produkter som ikke tetter porene.",
+  "ar": "اغسلي بشرتك بلطف مرتين يومياً، وتجنّبي العبث بالحبوب، واختاري منتجات لا تسدّ المسام."
+ },
+ "msgTipBackPain": {
+  "en": "Warmth, gentle stretches and changing position often can ease back pain.",
+  "fr": "La chaleur, des étirements doux et changer souvent de position peuvent soulager le mal de dos.",
+  "es": "El calor, los estiramientos suaves y cambiar a menudo de postura pueden aliviar el dolor de espalda.",
+  "de": "Wärme, sanftes Dehnen und häufige Positionswechsel können Rückenschmerzen lindern.",
+  "it": "Calore, stretching leggero e cambiare spesso posizione possono alleviare il mal di schiena.",
+  "nb": "Varme, rolig tøying og hyppig bytte av stilling kan lindre ryggsmerter.",
+  "ar": "الدفء والتمدد الخفيف وتغيير الوضعية كثيراً قد يخفف ألم الظهر."
+ },
+ "msgTipNausea": {
+  "en": "Small, frequent meals, ginger and fresh air can help. Get medical help if you can’t keep fluids down.",
+  "fr": "Des petits repas fréquents, du gingembre et de l’air frais peuvent aider. Consultez si vous ne gardez pas les liquides.",
+  "es": "Comer poco y a menudo, el jengibre y el aire fresco pueden ayudar. Busca ayuda médica si no toleras los líquidos.",
+  "de": "Kleine, häufige Mahlzeiten, Ingwer und frische Luft können helfen. Hol dir Hilfe, wenn du keine Flüssigkeit bei dir behältst.",
+  "it": "Pasti piccoli e frequenti, zenzero e aria fresca possono aiutare. Chiedi aiuto medico se non trattieni i liquidi.",
+  "nb": "Små, hyppige måltider, ingefær og frisk luft kan hjelpe. Søk hjelp hvis du ikke får beholdt væske.",
+  "ar": "الوجبات الصغيرة المتكررة والزنجبيل والهواء النقي قد تساعد. اطلبي المساعدة إذا لم تستطيعي الاحتفاظ بالسوائل."
+ },
+ "msgTipCravings": {
+  "en": "Regular meals with protein and fibre keep your energy steadier; a small treat is fine too.",
+  "fr": "Des repas réguliers avec des protéines et des fibres stabilisent l’énergie ; une petite douceur, c’est bien aussi.",
+  "es": "Las comidas regulares con proteína y fibra mantienen la energía estable; un pequeño capricho también está bien.",
+  "de": "Regelmäßige Mahlzeiten mit Eiweiß und Ballaststoffen halten die Energie stabiler; eine kleine Leckerei ist auch okay.",
+  "it": "Pasti regolari con proteine e fibre mantengono l’energia più stabile; anche un piccolo sfizio va bene.",
+  "nb": "Jevne måltider med protein og fiber holder energien jevnere; en liten godbit er også greit.",
+  "ar": "الوجبات المنتظمة الغنية بالبروتين والألياف تحافظ على استقرار طاقتك، ولا بأس بقطعة حلوى صغيرة."
+ },
+ "msgSymTitle": {
+  "en": "{symptom}: a quick check-in",
+  "fr": "{symptom} : petit point",
+  "es": "{symptom}: un breve repaso",
+  "de": "{symptom}: kurze Nachfrage",
+  "it": "{symptom}: un breve controllo",
+  "nb": "{symptom}: en rask sjekk",
+  "ar": "{symptom}: سؤال سريع",
+  "@": {
+   "placeholders": {
+    "symptom": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "msgSymIntro": {
+  "en": "Hi! You logged {symptom}. Let’s look at it together.",
+  "fr": "Bonjour ! Vous avez noté : {symptom}. Regardons cela ensemble.",
+  "es": "¡Hola! Registraste: {symptom}. Veámoslo juntas.",
+  "de": "Hallo! Du hast {symptom} eingetragen. Schauen wir es uns gemeinsam an.",
+  "it": "Ciao! Hai registrato: {symptom}. Vediamolo insieme.",
+  "nb": "Hei! Du registrerte {symptom}. La oss se på det sammen.",
+  "ar": "مرحباً! سجّلتِ: {symptom}. لنلقِ نظرة معاً.",
+  "@": {
+   "placeholders": {
+    "symptom": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}
