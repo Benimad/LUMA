@@ -35,6 +35,12 @@ abstract class AskService {
     List<AskMessage> history = const [],
   });
 
+  /// The Premium weekly report from [context] (with a `week` summary).
+  Future<String> weeklyReport({
+    required String language,
+    required Map<String, Object> context,
+  });
+
   /// Set in main once Supabase is ready; unavailable otherwise.
   static AskService instance = const UnavailableAskService();
 }
@@ -50,10 +56,22 @@ class UnavailableAskService implements AskService {
     required Map<String, Object> context,
     List<AskMessage> history = const [],
   }) async => throw const AskException(AskError.notConfigured);
+
+  @override
+  Future<String> weeklyReport({
+    required String language,
+    required Map<String, Object> context,
+  }) async => throw const AskException(AskError.notConfigured);
 }
 
 class SupabaseAskService implements AskService {
   const SupabaseAskService();
+
+  @override
+  Future<String> weeklyReport({
+    required String language,
+    required Map<String, Object> context,
+  }) => _call({'mode': 'weekly', 'language': language, 'context': context});
 
   @override
   Future<String> ask({
@@ -61,21 +79,19 @@ class SupabaseAskService implements AskService {
     required String language,
     required Map<String, Object> context,
     List<AskMessage> history = const [],
-  }) async {
+  }) => _call({
+    'question': question,
+    'language': language,
+    'context': context,
+    'history': [
+      for (final m in history.reversed.take(6).toList().reversed) m.toJson(),
+    ],
+  });
+
+  Future<String> _call(Map<String, Object> body) async {
     try {
       final res = await Supabase.instance.client.functions
-          .invoke(
-            'ask',
-            body: {
-              'question': question,
-              'language': language,
-              'context': context,
-              'history': [
-                for (final m in history.reversed.take(6).toList().reversed)
-                  m.toJson(),
-              ],
-            },
-          )
+          .invoke('ask', body: body)
           .timeout(const Duration(seconds: 35));
       final data = res.data;
       final answer = data is Map ? data['answer'] : null;

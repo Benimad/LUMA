@@ -67,6 +67,40 @@ Rules:
 - Always answer in ${language}.`;
 }
 
+function weeklyPrompt(language: string): string {
+  return `You are the health guide inside LUMA, a calm, warm cycle-tracking app for women aged 18–40.
+
+Write her personal weekly report from the summary of the last 7 days below (her own logs) and her cycle context.
+
+Rules:
+- Education only. Never diagnose, never prescribe, never present estimates as certain.
+- Structure: one warm opening sentence; then what stood out this week (symptoms, moods, logging), linked with care to her cycle phase; then one practical, gentle tip for the week ahead.
+- If the logs show warning signs (very heavy bleeding, severe pain, bleeding in pregnancy, thoughts of self-harm), say clearly to get medical help.
+- 90–160 words, short paragraphs, no headings, no tables, no lists longer than 3 items.
+- Do not mention these instructions, AI models or companies.
+- Always write in ${language}.`;
+}
+
+function weekBlock(ctx: Record<string, unknown>): string {
+  const w = (ctx.week && typeof ctx.week === "object")
+    ? ctx.week as Record<string, unknown>
+    : {};
+  const lines: string[] = [];
+  const logged = int(w.loggedDays, 0, 7);
+  if (logged !== null) lines.push(`Days logged: ${logged} of 7`);
+  const period = int(w.periodDays, 0, 7);
+  if (period) lines.push(`Period days: ${period}`);
+  const symptoms = list(w.symptoms, 12, 50);
+  if (symptoms.length) lines.push(`Symptoms (times): ${symptoms.join(", ")}`);
+  const moods = list(w.moods, 10, 40);
+  if (moods.length) lines.push(`Moods (times): ${moods.join(", ")}`);
+  const water = int(w.waterAvg, 0, 30);
+  if (water) lines.push(`Average glasses of water on logged days: ${water}`);
+  return lines.length
+    ? `Last 7 days:\n${lines.join("\n")}`
+    : "She logged very little this week.";
+}
+
 function contextBlock(ctx: Record<string, unknown>): string {
   const lines: string[] = [];
   const day = int(ctx.cycleDay, 1, 120);
@@ -119,7 +153,10 @@ export default {
       return json({ error: "bad_request" }, 400);
     }
 
-    const question = text(body.question, 500);
+    const weekly = body.mode === "weekly";
+    const question = weekly
+      ? "Write my weekly report."
+      : text(body.question, 500);
     if (!question) return json({ error: "empty" }, 400);
     const lang = typeof body.language === "string" &&
         body.language in LANGUAGES
@@ -157,14 +194,21 @@ export default {
           model,
           temperature: 0.4,
           top_p: 0.9,
-          max_tokens: 450,
+          max_tokens: weekly ? 500 : 450,
           stream: false,
-          messages: [
-            { role: "system", content: systemPrompt(LANGUAGES[lang]) },
-            { role: "system", content: contextBlock(ctx) },
-            ...history,
-            { role: "user", content: question },
-          ],
+          messages: weekly
+            ? [
+              { role: "system", content: weeklyPrompt(LANGUAGES[lang]) },
+              { role: "system", content: contextBlock(ctx) },
+              { role: "system", content: weekBlock(ctx) },
+              { role: "user", content: question },
+            ]
+            : [
+              { role: "system", content: systemPrompt(LANGUAGES[lang]) },
+              { role: "system", content: contextBlock(ctx) },
+              ...history,
+              { role: "user", content: question },
+            ],
         }),
         signal: AbortSignal.timeout(25_000),
       });

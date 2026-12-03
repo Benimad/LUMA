@@ -17,6 +17,7 @@ import 'package:cycle_app/domain/entities/day_log.dart' hide moodLabel;
 import 'package:cycle_app/domain/services/cycle_engine.dart';
 import 'package:cycle_app/domain/services/insights_stats.dart';
 import 'package:cycle_app/features/insights/presentation/report_screen.dart';
+import 'package:cycle_app/features/insights/presentation/weekly_report_card.dart';
 import 'package:cycle_app/features/insights/presentation/widgets/range_mark.dart';
 import 'package:cycle_app/features/settings/presentation/settings_kit.dart';
 import 'package:cycle_app/features/today/presentation/widgets/ask_bubble.dart';
@@ -153,6 +154,8 @@ class InsightsScreen extends StatelessWidget {
           label: (m) => moodLabel(l, m),
           empty: l.insMoodsEmpty,
         ),
+        const SizedBox(height: AppSpacing.lg),
+        WeeklyReportCard(state: state),
         const SizedBox(height: AppSpacing.lg),
         _ActionCard(
           art: 'book',

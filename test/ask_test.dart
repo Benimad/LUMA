@@ -43,6 +43,12 @@ class FakeAsk implements AskService {
     if (throwThis != null) throw throwThis!;
     return 'Answer to: $question';
   }
+
+  @override
+  Future<String> weeklyReport({
+    required String language,
+    required Map<String, Object> context,
+  }) async => 'Weekly report';
 }
 
 final today = dateOnly(DateTime.now());

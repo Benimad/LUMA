@@ -365,10 +365,19 @@ void main() {
       expect(find.text('Open calendar'), findsOneWidget);
       expect(find.text('Period length (setting)'), findsOneWidget);
       expect(find.text('Your cycles'), findsNothing);
-      await scrollToEnd(tester);
+      await tester.scrollUntilVisible(
+        find.text('Log your symptoms for a few days to see patterns.'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(
         find.text('Log your symptoms for a few days to see patterns.'),
         findsOneWidget,
+      );
+      await tester.scrollUntilVisible(
+        find.text('Log your mood for a few days to see patterns.'),
+        120,
+        scrollable: find.byType(Scrollable).first,
       );
       expect(
         find.text('Log your mood for a few days to see patterns.'),
@@ -454,10 +463,19 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('30 days'), findsAtLeastNWidgets(3));
       expect(find.text('Day 6 so far'), findsOneWidget); // the current cycle
-      await scrollToEnd(tester);
+      await tester.scrollUntilVisible(
+        find.text('Most logged moods'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('Cramps'), findsWidgets);
       expect(find.text('Calm'), findsOneWidget);
       expect(find.text('Low'), findsOneWidget); // stored as 'sad'
+      await tester.scrollUntilVisible(
+        find.text('Create report'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('Create report'), findsOneWidget);
     });
   });
