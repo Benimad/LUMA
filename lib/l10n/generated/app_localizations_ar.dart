@@ -1201,6 +1201,62 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get ncTitle => 'الإشعارات';
+
+  @override
+  String get ncNew => 'جديد';
+
+  @override
+  String get ncEarlier => 'سابقاً';
+
+  @override
+  String get ncUpcoming => 'قادم';
+
+  @override
+  String get ncEmpty => 'لا جديد حالياً.';
+
+  @override
+  String get ncReminderSettings => 'إعدادات التذكيرات';
+
+  @override
+  String get ncNoUpcoming =>
+      'فعّلي التذكيرات لتخطيط التسجيل اليومي وتنبيهات الدورة.';
+
+  @override
+  String ncNextPeriod(String date) {
+    return 'الدورة القادمة (تقدير): $date';
+  }
+
+  @override
+  String ncNextFertile(String date) {
+    return 'نافذة الخصوبة ابتداءً من $date (تقدير)';
+  }
+
+  @override
+  String ncDailyAt(String time) {
+    return 'تذكير التسجيل اليومي في $time';
+  }
+
+  @override
+  String ncPillAt(String time) {
+    return 'تذكير حبة منع الحمل في $time';
+  }
+
+  @override
+  String ncBellNew(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'الإشعارات، $count جديداً',
+      few: 'الإشعارات، $count جديدة',
+      two: 'الإشعارات، اثنان جديدان',
+      one: 'الإشعارات، واحد جديد',
+      zero: 'الإشعارات',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get onbGetStarted => 'لنبدأ';
 
   @override

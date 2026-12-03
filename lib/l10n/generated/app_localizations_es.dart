@@ -1168,6 +1168,60 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get ncTitle => 'Notificaciones';
+
+  @override
+  String get ncNew => 'Nuevo';
+
+  @override
+  String get ncEarlier => 'Anteriores';
+
+  @override
+  String get ncUpcoming => 'Próximamente';
+
+  @override
+  String get ncEmpty => 'Estás al día.';
+
+  @override
+  String get ncReminderSettings => 'Ajustes de recordatorios';
+
+  @override
+  String get ncNoUpcoming =>
+      'Activa los recordatorios para planificar tus registros y avisos del ciclo.';
+
+  @override
+  String ncNextPeriod(String date) {
+    return 'Próxima regla (estimación): $date';
+  }
+
+  @override
+  String ncNextFertile(String date) {
+    return 'Ventana fértil desde el $date (estimación)';
+  }
+
+  @override
+  String ncDailyAt(String time) {
+    return 'Recordatorio diario a las $time';
+  }
+
+  @override
+  String ncPillAt(String time) {
+    return 'Recordatorio de la píldora a las $time';
+  }
+
+  @override
+  String ncBellNew(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Notificaciones, $count nuevas',
+      one: 'Notificaciones, 1 nueva',
+      zero: 'Notificaciones',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get onbGetStarted => 'Empezar';
 
   @override

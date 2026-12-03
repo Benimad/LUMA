@@ -3,6 +3,7 @@ import 'package:phosphor_icons/phosphor_icons.dart';
 import 'dart:math' as math;
 import 'dart:ui' show PathMetric;
 
+import 'package:flutter/cupertino.dart' show CupertinoPageRoute;
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
@@ -18,6 +19,7 @@ import 'package:cycle_app/features/today/presentation/widgets/daily_plan.dart';
 import 'package:cycle_app/features/today/presentation/widgets/my_cycles_card.dart';
 import 'package:cycle_app/features/today/presentation/widgets/symptom_patterns_card.dart';
 import 'package:cycle_app/features/today/presentation/widgets/ttc_card.dart';
+import 'package:cycle_app/features/notifications/presentation/notifications_screen.dart';
 import 'package:cycle_app/features/pregnancy/presentation/pregnancy_screens.dart';
 import 'package:cycle_app/features/day_log/presentation/day_sheet.dart';
 import 'package:cycle_app/features/settings/presentation/settings_screen.dart';
@@ -117,9 +119,21 @@ class HomeScreen extends StatelessWidget {
               name: state.displayName,
               avatar: state.avatar,
               onCalendar: onOpenCalendar,
-              date: DateFormat.MMMMEEEEd().format(today),
+              date: DateFormat.MMMMd().format(today),
               onSettings: () => Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => SettingsScreen(state: state)),
+              ),
+              unread: unreadNotifications(state, now),
+              onBell: () => Navigator.of(context).push(
+                CupertinoPageRoute<void>(
+                  builder: (c) => NotificationsScreen(
+                    state: state,
+                    onOpenCalendar: () {
+                      Navigator.of(c).pop();
+                      onOpenCalendar();
+                    },
+                  ),
+                ),
               ),
             ),
             const SizedBox(height: AppSpacing.lg),
@@ -396,8 +410,14 @@ class _Header extends StatelessWidget {
     required this.date,
     required this.onSettings,
     required this.onCalendar,
+    required this.onBell,
+    this.unread = 0,
   });
   final String name;
+  final VoidCallback onBell;
+
+  /// New notifications: a rose dot on the bell.
+  final int unread;
 
   /// Profile picture chosen in Settings → Profile (a LumaEmoji key).
   final String? avatar;
@@ -438,6 +458,45 @@ class _Header extends StatelessWidget {
           textAlign: TextAlign.center,
           style: AppText.titleSmall,
         ),
+      ),
+      Stack(
+        clipBehavior: Clip.none,
+        children: [
+          IconButton(
+            tooltip: l10nOf(context).ncBellNew(unread),
+            onPressed: onBell,
+            icon: SizedBox.square(
+              dimension: 42,
+              child: LumaGlass(
+                tier: LumaGlassTier.clear,
+                borderRadius: AppRadii.pillBorder,
+                child: const Center(
+                  child: Icon(
+                    PhosphorIconsRegular.bell,
+                    size: 20,
+                    color: AppColors.plum,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          if (unread > 0)
+            PositionedDirectional(
+              top: 8,
+              end: 8,
+              child: IgnorePointer(
+                child: Container(
+                  width: 11,
+                  height: 11,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: const Color(0xFFE07A98),
+                    border: Border.all(color: Colors.white, width: 2),
+                  ),
+                ),
+              ),
+            ),
+        ],
       ),
       IconButton(
         tooltip: l10nOf(context).todayOpenCalendar,

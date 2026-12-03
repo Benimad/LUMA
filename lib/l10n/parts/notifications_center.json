@@ -1,0 +1,145 @@
+{
+ "ncTitle": {
+  "en": "Notifications",
+  "fr": "Notifications",
+  "es": "Notificaciones",
+  "de": "Mitteilungen",
+  "it": "Notifiche",
+  "nb": "Varsler",
+  "ar": "الإشعارات"
+ },
+ "ncNew": {
+  "en": "New",
+  "fr": "Nouveau",
+  "es": "Nuevo",
+  "de": "Neu",
+  "it": "Nuove",
+  "nb": "Nye",
+  "ar": "جديد"
+ },
+ "ncEarlier": {
+  "en": "Earlier",
+  "fr": "Plus tôt",
+  "es": "Anteriores",
+  "de": "Früher",
+  "it": "Precedenti",
+  "nb": "Tidligere",
+  "ar": "سابقاً"
+ },
+ "ncUpcoming": {
+  "en": "Coming up",
+  "fr": "À venir",
+  "es": "Próximamente",
+  "de": "Demnächst",
+  "it": "In arrivo",
+  "nb": "Kommer",
+  "ar": "قادم"
+ },
+ "ncEmpty": {
+  "en": "You’re all caught up.",
+  "fr": "Vous êtes à jour.",
+  "es": "Estás al día.",
+  "de": "Du bist auf dem neuesten Stand.",
+  "it": "Sei aggiornata.",
+  "nb": "Du er helt oppdatert.",
+  "ar": "لا جديد حالياً."
+ },
+ "ncReminderSettings": {
+  "en": "Reminder settings",
+  "fr": "Réglages des rappels",
+  "es": "Ajustes de recordatorios",
+  "de": "Erinnerungseinstellungen",
+  "it": "Impostazioni promemoria",
+  "nb": "Innstillinger for påminnelser",
+  "ar": "إعدادات التذكيرات"
+ },
+ "ncNoUpcoming": {
+  "en": "Turn on reminders to plan check-ins and cycle alerts.",
+  "fr": "Activez les rappels pour prévoir vos bilans et alertes de cycle.",
+  "es": "Activa los recordatorios para planificar tus registros y avisos del ciclo.",
+  "de": "Schalte Erinnerungen ein, um Check-ins und Zyklushinweise zu planen.",
+  "it": "Attiva i promemoria per pianificare check-in e avvisi del ciclo.",
+  "nb": "Slå på påminnelser for å planlegge sjekk-inn og syklusvarsler.",
+  "ar": "فعّلي التذكيرات لتخطيط التسجيل اليومي وتنبيهات الدورة."
+ },
+ "ncNextPeriod": {
+  "en": "Next period (estimate): {date}",
+  "fr": "Prochaines règles (estimation) : {date}",
+  "es": "Próxima regla (estimación): {date}",
+  "de": "Nächste Periode (Schätzung): {date}",
+  "it": "Prossimo ciclo (stima): {date}",
+  "nb": "Neste mens (anslag): {date}",
+  "ar": "الدورة القادمة (تقدير): {date}",
+  "@": {
+   "placeholders": {
+    "date": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "ncNextFertile": {
+  "en": "Fertile window from {date} (estimate)",
+  "fr": "Fenêtre fertile à partir du {date} (estimation)",
+  "es": "Ventana fértil desde el {date} (estimación)",
+  "de": "Fruchtbares Fenster ab {date} (Schätzung)",
+  "it": "Finestra fertile dal {date} (stima)",
+  "nb": "Fruktbart vindu fra {date} (anslag)",
+  "ar": "نافذة الخصوبة ابتداءً من {date} (تقدير)",
+  "@": {
+   "placeholders": {
+    "date": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "ncDailyAt": {
+  "en": "Daily check-in reminder at {time}",
+  "fr": "Rappel du bilan quotidien à {time}",
+  "es": "Recordatorio diario a las {time}",
+  "de": "Tägliche Check-in-Erinnerung um {time}",
+  "it": "Promemoria giornaliero alle {time}",
+  "nb": "Daglig påminnelse kl. {time}",
+  "ar": "تذكير التسجيل اليومي في {time}",
+  "@": {
+   "placeholders": {
+    "time": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "ncPillAt": {
+  "en": "Pill reminder at {time}",
+  "fr": "Rappel de pilule à {time}",
+  "es": "Recordatorio de la píldora a las {time}",
+  "de": "Pillenerinnerung um {time}",
+  "it": "Promemoria pillola alle {time}",
+  "nb": "P-pillepåminnelse kl. {time}",
+  "ar": "تذكير حبة منع الحمل في {time}",
+  "@": {
+   "placeholders": {
+    "time": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "ncBellNew": {
+  "en": "{count, plural, =0{Notifications} =1{Notifications, 1 new} other{Notifications, {count} new}}",
+  "fr": "{count, plural, =0{Notifications} =1{Notifications, 1 nouvelle} other{Notifications, {count} nouvelles}}",
+  "es": "{count, plural, =0{Notificaciones} =1{Notificaciones, 1 nueva} other{Notificaciones, {count} nuevas}}",
+  "de": "{count, plural, =0{Mitteilungen} =1{Mitteilungen, 1 neu} other{Mitteilungen, {count} neu}}",
+  "it": "{count, plural, =0{Notifiche} =1{Notifiche, 1 nuova} other{Notifiche, {count} nuove}}",
+  "nb": "{count, plural, =0{Varsler} =1{Varsler, 1 ny} other{Varsler, {count} nye}}",
+  "ar": "{count, plural, zero{الإشعارات} one{الإشعارات، واحد جديد} two{الإشعارات، اثنان جديدان} few{الإشعارات، {count} جديدة} other{الإشعارات، {count} جديداً}}",
+  "@": {
+   "placeholders": {
+    "count": {
+     "type": "int"
+    }
+   }
+  }
+ }
+}

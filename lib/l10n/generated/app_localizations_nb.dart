@@ -1162,6 +1162,60 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
+  String get ncTitle => 'Varsler';
+
+  @override
+  String get ncNew => 'Nye';
+
+  @override
+  String get ncEarlier => 'Tidligere';
+
+  @override
+  String get ncUpcoming => 'Kommer';
+
+  @override
+  String get ncEmpty => 'Du er helt oppdatert.';
+
+  @override
+  String get ncReminderSettings => 'Innstillinger for påminnelser';
+
+  @override
+  String get ncNoUpcoming =>
+      'Slå på påminnelser for å planlegge sjekk-inn og syklusvarsler.';
+
+  @override
+  String ncNextPeriod(String date) {
+    return 'Neste mens (anslag): $date';
+  }
+
+  @override
+  String ncNextFertile(String date) {
+    return 'Fruktbart vindu fra $date (anslag)';
+  }
+
+  @override
+  String ncDailyAt(String time) {
+    return 'Daglig påminnelse kl. $time';
+  }
+
+  @override
+  String ncPillAt(String time) {
+    return 'P-pillepåminnelse kl. $time';
+  }
+
+  @override
+  String ncBellNew(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Varsler, $count nye',
+      one: 'Varsler, 1 ny',
+      zero: 'Varsler',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get onbGetStarted => 'Kom i gang';
 
   @override

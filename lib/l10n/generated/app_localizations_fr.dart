@@ -1172,6 +1172,60 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get ncTitle => 'Notifications';
+
+  @override
+  String get ncNew => 'Nouveau';
+
+  @override
+  String get ncEarlier => 'Plus tôt';
+
+  @override
+  String get ncUpcoming => 'À venir';
+
+  @override
+  String get ncEmpty => 'Vous êtes à jour.';
+
+  @override
+  String get ncReminderSettings => 'Réglages des rappels';
+
+  @override
+  String get ncNoUpcoming =>
+      'Activez les rappels pour prévoir vos bilans et alertes de cycle.';
+
+  @override
+  String ncNextPeriod(String date) {
+    return 'Prochaines règles (estimation) : $date';
+  }
+
+  @override
+  String ncNextFertile(String date) {
+    return 'Fenêtre fertile à partir du $date (estimation)';
+  }
+
+  @override
+  String ncDailyAt(String time) {
+    return 'Rappel du bilan quotidien à $time';
+  }
+
+  @override
+  String ncPillAt(String time) {
+    return 'Rappel de pilule à $time';
+  }
+
+  @override
+  String ncBellNew(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Notifications, $count nouvelles',
+      one: 'Notifications, 1 nouvelle',
+      zero: 'Notifications',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get onbGetStarted => 'Commencer';
 
   @override

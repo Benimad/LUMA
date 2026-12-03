@@ -135,6 +135,17 @@ class AppState extends ChangeNotifier {
 
   bool isThreadRead(String id) => readThreads.contains(id);
 
+  /// Marks several ids read at once (the notifications centre).
+  Future<void> markAllRead(Iterable<String> ids) {
+    final fresh = ids.where((id) => !readThreads.contains(id)).toList();
+    if (fresh.isEmpty) return Future.value();
+    readThreads = [...readThreads, ...fresh];
+    if (readThreads.length > 200) {
+      readThreads = readThreads.sublist(readThreads.length - 200);
+    }
+    return _commit();
+  }
+
   Future<void> markThreadRead(String id) {
     if (readThreads.contains(id)) return Future.value();
     readThreads = [...readThreads, id];

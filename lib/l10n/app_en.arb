@@ -586,6 +586,53 @@
       }
     }
   },
+  "ncTitle": "Notifications",
+  "ncNew": "New",
+  "ncEarlier": "Earlier",
+  "ncUpcoming": "Coming up",
+  "ncEmpty": "You’re all caught up.",
+  "ncReminderSettings": "Reminder settings",
+  "ncNoUpcoming": "Turn on reminders to plan check-ins and cycle alerts.",
+  "ncNextPeriod": "Next period (estimate): {date}",
+  "@ncNextPeriod": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ncNextFertile": "Fertile window from {date} (estimate)",
+  "@ncNextFertile": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ncDailyAt": "Daily check-in reminder at {time}",
+  "@ncDailyAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ncPillAt": "Pill reminder at {time}",
+  "@ncPillAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ncBellNew": "{count, plural, =0{Notifications} =1{Notifications, 1 new} other{Notifications, {count} new}}",
+  "@ncBellNew": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "onbGetStarted": "Get Started",
   "onbIAgree": "I agree",
   "onbGoToDashboard": "Go to My Dashboard",

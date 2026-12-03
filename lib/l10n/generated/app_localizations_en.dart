@@ -1165,6 +1165,60 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get ncTitle => 'Notifications';
+
+  @override
+  String get ncNew => 'New';
+
+  @override
+  String get ncEarlier => 'Earlier';
+
+  @override
+  String get ncUpcoming => 'Coming up';
+
+  @override
+  String get ncEmpty => 'You’re all caught up.';
+
+  @override
+  String get ncReminderSettings => 'Reminder settings';
+
+  @override
+  String get ncNoUpcoming =>
+      'Turn on reminders to plan check-ins and cycle alerts.';
+
+  @override
+  String ncNextPeriod(String date) {
+    return 'Next period (estimate): $date';
+  }
+
+  @override
+  String ncNextFertile(String date) {
+    return 'Fertile window from $date (estimate)';
+  }
+
+  @override
+  String ncDailyAt(String time) {
+    return 'Daily check-in reminder at $time';
+  }
+
+  @override
+  String ncPillAt(String time) {
+    return 'Pill reminder at $time';
+  }
+
+  @override
+  String ncBellNew(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Notifications, $count new',
+      one: 'Notifications, 1 new',
+      zero: 'Notifications',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get onbGetStarted => 'Get Started';
 
   @override

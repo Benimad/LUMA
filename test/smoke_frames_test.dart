@@ -83,6 +83,10 @@ void main() {
 
     await frames('launch');
 
+    // The bell: notifications centre and back.
+    await tapIt(find.byIcon(PhosphorIconsRegular.bell), 'bell');
+    await back();
+
     // Today: week days one after another, a story, the Ask bubble.
     for (final n in ['${addDays(today, -1).day}', '${today.day}']) {
       final day = find.text(n);

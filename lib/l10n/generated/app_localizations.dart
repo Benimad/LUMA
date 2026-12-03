@@ -2016,6 +2016,78 @@ abstract class AppLocalizations {
   /// **'Hi! You logged {symptom}. Let’s look at it together.'**
   String msgSymIntro(String symptom);
 
+  /// No description provided for @ncTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get ncTitle;
+
+  /// No description provided for @ncNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get ncNew;
+
+  /// No description provided for @ncEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get ncEarlier;
+
+  /// No description provided for @ncUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get ncUpcoming;
+
+  /// No description provided for @ncEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re all caught up.'**
+  String get ncEmpty;
+
+  /// No description provided for @ncReminderSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder settings'**
+  String get ncReminderSettings;
+
+  /// No description provided for @ncNoUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on reminders to plan check-ins and cycle alerts.'**
+  String get ncNoUpcoming;
+
+  /// No description provided for @ncNextPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Next period (estimate): {date}'**
+  String ncNextPeriod(String date);
+
+  /// No description provided for @ncNextFertile.
+  ///
+  /// In en, this message translates to:
+  /// **'Fertile window from {date} (estimate)'**
+  String ncNextFertile(String date);
+
+  /// No description provided for @ncDailyAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily check-in reminder at {time}'**
+  String ncDailyAt(String time);
+
+  /// No description provided for @ncPillAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Pill reminder at {time}'**
+  String ncPillAt(String time);
+
+  /// No description provided for @ncBellNew.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Notifications} =1{Notifications, 1 new} other{Notifications, {count} new}}'**
+  String ncBellNew(int count);
+
   /// No description provided for @onbGetStarted.
   ///
   /// In en, this message translates to:

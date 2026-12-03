@@ -861,3 +861,12 @@ typography and glass controls. Future dates cannot be logged.
 - "FROM LUMA" (a `SettingsSection` between the Ask card and the shortcuts): threads built locally from the data, with no AI call. They are: the current phase (dated when it began), check-ins for symptoms logged today or yesterday (8 core symptoms, one each), the pregnancy week, and "test now" in TTC. A row has a 44 px rose disc with 3D art, the title (heavier when unread), the date (Today / Yesterday / date), a 2-line preview and a rose unread dot. Read state is saved per thread id (`readThreads`, the last 200).
 - Thread page: back disc, art disc and title (titleSmall); LUMA bubbles arrive one by one every 750 ms with a "LUMA is typing…" pill (all at once with reduced motion). Symptom check-ins ask "How strong is it today?" with Mild / Strong / Very strong outline pills; the answer echoes as her wine bubble, then LUMA replies (very strong = contact a doctor; otherwise a tip for that symptom). It ends with "Ask LUMA more" (opens Ask with the matching question) and "Thanks".
 - The g1455 glass tab bar has no badge, so the unread dot lives in the list only.
+
+## 31. Notifications centre (2026-12-03)
+
+- Today's header: avatar · "December 3" (MMMMd, so four controls fit) · bell · calendar. The bell is a 42 px clear-glass disc. When something is new, an 11 px rose dot with a white rim sits at its top-end corner, and the tooltip / VoiceOver label reads "Notifications, N new".
+- The page (`SettingsPage` "Notifications") lists:
+  - NEW and EARLIER: LUMA's conversations (same art and titles as Messages) plus today's notices, in full words because the in-app list is private. The notices are: period may start soon (1–3 days), has your period started? (due or late, not on a period), fertile window starts today, how do you feel today? (check-in reminder on, its time passed, nothing logged), pill reminder (on, time passed, no pill logged). Each row has a 44 px rose art disc, the title (heavier when new), the date, a 3-line body and a rose dot.
+  - COMING UP: next period (estimate), fertile window start, reminder times, and "Reminder settings".
+- Taps: conversation → thread; period soon / fertile → Calendar tab; has it started → period start picker; check-in → day sheet (mood first); pill → day sheet.
+- Notices are saved as read once the page has been seen (they still show as NEW during that visit); conversations are read when opened. Empty: pink bell art + "You're all caught up."
