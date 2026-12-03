@@ -20,6 +20,8 @@ class AppData {
     this.logOrder = const [],
     this.logHidden = const [],
     this.readThreads = const [],
+    this.programId = '',
+    this.programDone = const [],
     this.customPills = const [],
     this.reminders = const ReminderSettings(),
     this.localeCode,
@@ -63,6 +65,10 @@ class AppData {
 
   /// Messages threads already opened (unread dot).
   final List<String> readThreads;
+
+  /// The 7-day program in progress ('' = none) and the days it was done.
+  final String programId;
+  final List<String> programDone;
 
   /// Pills the user added to the log ("Other pills").
   final List<String> customPills;

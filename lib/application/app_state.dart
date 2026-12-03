@@ -135,6 +135,36 @@ class AppState extends ChangeNotifier {
 
   bool isThreadRead(String id) => readThreads.contains(id);
 
+  /// 7-day program (DESIGN.md 36): the one in progress and the days done
+  /// (one step per calendar day; a missed day never resets it).
+  String programId = '';
+  List<String> programDone = [];
+
+  bool get programActive => programId.isNotEmpty;
+  int get programDayNumber => (programDone.length + 1).clamp(1, 7);
+  bool get programComplete => programDone.length >= 7;
+  bool programDoneOn(DateTime day) => programDone.contains(dateKey(day));
+
+  Future<void> startProgram(String id) {
+    programId = id;
+    programDone = [];
+    return _commit();
+  }
+
+  Future<void> markProgramDone(DateTime day) {
+    if (!programActive || programComplete || programDoneOn(day)) {
+      return Future.value();
+    }
+    programDone = [...programDone, dateKey(day)];
+    return _commit();
+  }
+
+  Future<void> stopProgram() {
+    programId = '';
+    programDone = [];
+    return _commit();
+  }
+
   /// Marks several ids read at once (the notifications centre).
   Future<void> markAllRead(Iterable<String> ids) {
     final fresh = ids.where((id) => !readThreads.contains(id)).toList();
@@ -287,6 +317,8 @@ class AppState extends ChangeNotifier {
     logOrder = List.of(data.logOrder);
     logHidden = List.of(data.logHidden);
     readThreads = List.of(data.readThreads);
+    programId = data.programId;
+    programDone = List.of(data.programDone);
     customPills = List.of(data.customPills);
     reminders = data.reminders;
     localeCode = data.localeCode;
@@ -333,6 +365,8 @@ class AppState extends ChangeNotifier {
       logOrder: List.of(logOrder),
       logHidden: List.of(logHidden),
       readThreads: List.of(readThreads),
+      programId: programId,
+      programDone: List.of(programDone),
       customPills: List.of(customPills),
       reminders: reminders,
       localeCode: localeCode,
@@ -578,6 +612,8 @@ class AppState extends ChangeNotifier {
     logOrder = [];
     logHidden = [];
     readThreads = [];
+    programId = '';
+    programDone = [];
     customPills = [];
     reminders = const ReminderSettings();
     _plans = {};

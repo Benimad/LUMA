@@ -21,6 +21,7 @@ import 'package:cycle_app/features/today/presentation/widgets/symptom_patterns_c
 import 'package:cycle_app/features/today/presentation/widgets/ttc_card.dart';
 import 'package:cycle_app/features/notifications/presentation/notifications_screen.dart';
 import 'package:cycle_app/features/pregnancy/presentation/pregnancy_screens.dart';
+import 'package:cycle_app/features/programs/presentation/programs.dart';
 import 'package:cycle_app/features/day_log/presentation/day_sheet.dart';
 import 'package:cycle_app/features/settings/presentation/settings_screen.dart';
 import 'package:cycle_app/l10n/l10n.dart' show AppLocalizations, goalLabel;
@@ -224,6 +225,10 @@ class HomeScreen extends StatelessWidget {
             if (state.goal == 'Trying to conceive' && !state.energyMode) ...[
               const SizedBox(height: AppSpacing.xl),
               TtcCard(state: state, today: today),
+            ],
+            if (state.programActive) ...[
+              const SizedBox(height: AppSpacing.xl),
+              ProgramTodayCard(state: state),
             ],
             const SizedBox(height: AppSpacing.xl),
             Text(l.todayDailyInsights, style: AppText.titleSmall),

@@ -56,6 +56,8 @@ class PreferencesAppRepository implements AppRepository {
       logOrder: _preferences.getStringList('logOrder') ?? const [],
       logHidden: _preferences.getStringList('logHidden') ?? const [],
       readThreads: _preferences.getStringList('readThreads') ?? const [],
+      programId: _preferences.getString('programId') ?? '',
+      programDone: _preferences.getStringList('programDone') ?? const [],
       customPills: _preferences.getStringList('customPills') ?? const [],
       localeCode: _preferences.getString('locale'),
       avatar: _preferences.getString('avatar'),
@@ -97,6 +99,8 @@ class PreferencesAppRepository implements AppRepository {
     await _preferences.setStringList('logOrder', data.logOrder);
     await _preferences.setStringList('logHidden', data.logHidden);
     await _preferences.setStringList('readThreads', data.readThreads);
+    await _preferences.setString('programId', data.programId);
+    await _preferences.setStringList('programDone', data.programDone);
     await _preferences.setStringList('customPills', data.customPills);
     await _preferences.setBool('aiConsent', data.aiConsent);
     await _preferences.setString('askDay', data.askDay);

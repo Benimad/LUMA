@@ -62,12 +62,22 @@ void main() {
       await pumpApp(tester, startedDaysAgo(5));
       await tester.tap(find.text('Advice'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Read your cycle calendar'));
+      // The 7-day programs sit above the library: scroll to the guide.
+      final guide = find.text('Read your cycle calendar');
+      await tester.scrollUntilVisible(
+        guide,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await Scrollable.ensureVisible(tester.element(guide), alignment: 0.5);
+      await tester.pumpAndSettle();
+      await tester.tap(guide);
       await tester.pumpAndSettle();
       expect(find.textContaining('The date you record'), findsOneWidget);
       await tester.pageBack();
       await tester.pumpAndSettle();
-      expect(find.text('Daily advice'), findsOneWidget);
+      // Back in the library, where it was left.
+      expect(find.text('Read your cycle calendar'), findsOneWidget);
     });
 
     testWidgets('the last card on Today clears the bottom navigation', (

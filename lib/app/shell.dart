@@ -47,7 +47,7 @@ class _ShellState extends State<Shell> {
           ),
           CalendarScreen(state: widget.state),
           InsightsScreen(state: widget.state, onOpenCalendar: () => _select(1)),
-          const AdviceScreen(),
+          AdviceScreen(state: widget.state),
           MessagesScreen(
             state: widget.state,
             onLog: () => showDaySheet(

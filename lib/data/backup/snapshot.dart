@@ -30,6 +30,8 @@ const backupKeys = [
   'logHidden',
   'customPills',
   'readThreads',
+  'programId',
+  'programDone',
   'locale',
   'aiConsent',
   'plans',

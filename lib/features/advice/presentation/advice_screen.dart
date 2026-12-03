@@ -2,6 +2,8 @@ import 'package:flutter/cupertino.dart' show CupertinoPageRoute;
 import 'package:flutter/material.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
 
+import 'package:cycle_app/application/app_state.dart';
+import 'package:cycle_app/features/programs/presentation/programs.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/features/advice/data/article.dart';
 import 'package:cycle_app/features/advice/data/articles.dart'
@@ -48,10 +50,13 @@ void openArticle(BuildContext context, Article article, SavedArticles saved) {
 
 /// The Advice tab: an offline library of short articles (DESIGN.md 16).
 class AdviceScreen extends StatefulWidget {
-  const AdviceScreen({super.key, this.saved});
+  const AdviceScreen({super.key, this.saved, this.state});
 
   /// Bookmark store. Defaults to the app-wide one; tests pass their own.
   final SavedArticles? saved;
+
+  /// For the 7-day programs (hidden without it).
+  final AppState? state;
 
   @override
   State<AdviceScreen> createState() => _AdviceScreenState();
@@ -120,6 +125,16 @@ class _AdviceScreenState extends State<AdviceScreen> {
             const SizedBox(height: AppSpacing.md),
             StaggerIn(index: 2, child: _chips()),
             const SizedBox(height: AppSpacing.xl - 4),
+            if (browsing && widget.state != null) ...[
+              _pad(
+                ListenableBuilder(
+                  listenable: widget.state!,
+                  builder: (context, _) =>
+                      ProgramsSection(state: widget.state!),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+            ],
             if (browsing) ..._browse() else ..._list().map(_pad),
             const SizedBox(height: AppSpacing.lg),
             _pad(const EducationNote()),
