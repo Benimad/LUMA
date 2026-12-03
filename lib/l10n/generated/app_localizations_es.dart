@@ -3847,4 +3847,69 @@ class AppLocalizationsEs extends AppLocalizations {
   String ttcLhPositive(String date) {
     return 'Positivo el $date. La ovulación suele llegar en 1 a 2 días (estimación).';
   }
+
+  @override
+  String get wgEmpty => 'Abre LUMA para registrar tu regla';
+
+  @override
+  String get wgUpdate => 'Abre LUMA para actualizar';
+
+  @override
+  String get wgPeriodToday => 'La regla puede empezar hoy';
+
+  @override
+  String get wgDiscreetToday => 'Próximo: hoy';
+
+  @override
+  String get wgEnergy => 'Organiza tu día según tu energía';
+
+  @override
+  String get wgName => 'Tu ciclo hoy';
+
+  @override
+  String get wgDescription =>
+      'Día del ciclo, fase y próxima regla de un vistazo.';
+
+  @override
+  String wgDay(int day) {
+    return 'Día $day';
+  }
+
+  @override
+  String wgPeriodIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Regla en $days días',
+      one: 'Regla en 1 día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wgDiscreetIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Próximo en $days días',
+      one: 'Próximo en 1 día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wgPeriodDay(int day) {
+    return 'Regla · día $day';
+  }
+
+  @override
+  String wgLate(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Regla con $days días de retraso',
+      one: 'Regla con 1 día de retraso',
+    );
+    return '$_temp0';
+  }
 }

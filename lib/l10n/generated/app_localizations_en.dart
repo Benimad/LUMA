@@ -3804,4 +3804,68 @@ class AppLocalizationsEn extends AppLocalizations {
   String ttcLhPositive(String date) {
     return 'Positive on $date. Ovulation usually follows within 1 to 2 days (estimate).';
   }
+
+  @override
+  String get wgEmpty => 'Open LUMA to log your period';
+
+  @override
+  String get wgUpdate => 'Open LUMA to update';
+
+  @override
+  String get wgPeriodToday => 'Period may start today';
+
+  @override
+  String get wgDiscreetToday => 'Next: today';
+
+  @override
+  String get wgEnergy => 'Plan your day with your energy';
+
+  @override
+  String get wgName => 'Your cycle today';
+
+  @override
+  String get wgDescription => 'Cycle day, phase and next period at a glance.';
+
+  @override
+  String wgDay(int day) {
+    return 'Day $day';
+  }
+
+  @override
+  String wgPeriodIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Period in $days days',
+      one: 'Period in 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wgDiscreetIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Next in $days days',
+      one: 'Next in 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wgPeriodDay(int day) {
+    return 'Period · day $day';
+  }
+
+  @override
+  String wgLate(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Period $days days late',
+      one: 'Period 1 day late',
+    );
+    return '$_temp0';
+  }
 }

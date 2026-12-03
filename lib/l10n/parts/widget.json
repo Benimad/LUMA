@@ -1,0 +1,145 @@
+{
+ "wgEmpty": {
+  "en": "Open LUMA to log your period",
+  "fr": "Ouvrez LUMA pour noter vos règles",
+  "es": "Abre LUMA para registrar tu regla",
+  "de": "Öffne LUMA, um deine Periode einzutragen",
+  "it": "Apri LUMA per registrare il ciclo",
+  "nb": "Åpne LUMA for å registrere mensen",
+  "ar": "افتحي LUMA لتسجيل دورتك"
+ },
+ "wgUpdate": {
+  "en": "Open LUMA to update",
+  "fr": "Ouvrez LUMA pour mettre à jour",
+  "es": "Abre LUMA para actualizar",
+  "de": "Öffne LUMA zum Aktualisieren",
+  "it": "Apri LUMA per aggiornare",
+  "nb": "Åpne LUMA for å oppdatere",
+  "ar": "افتحي LUMA للتحديث"
+ },
+ "wgPeriodToday": {
+  "en": "Period may start today",
+  "fr": "Règles possibles aujourd’hui",
+  "es": "La regla puede empezar hoy",
+  "de": "Periode kann heute beginnen",
+  "it": "Il ciclo può iniziare oggi",
+  "nb": "Mensen kan starte i dag",
+  "ar": "قد تبدأ الدورة اليوم"
+ },
+ "wgDiscreetToday": {
+  "en": "Next: today",
+  "fr": "Prochaine étape : aujourd’hui",
+  "es": "Próximo: hoy",
+  "de": "Nächstes: heute",
+  "it": "Prossimo: oggi",
+  "nb": "Neste: i dag",
+  "ar": "التالي: اليوم"
+ },
+ "wgEnergy": {
+  "en": "Plan your day with your energy",
+  "fr": "Organisez-vous selon votre énergie",
+  "es": "Organiza tu día según tu energía",
+  "de": "Plane deinen Tag nach deiner Energie",
+  "it": "Organizza la giornata con la tua energia",
+  "nb": "Planlegg dagen etter energien din",
+  "ar": "نظّمي يومك حسب طاقتك"
+ },
+ "wgName": {
+  "en": "Your cycle today",
+  "fr": "Votre cycle aujourd’hui",
+  "es": "Tu ciclo hoy",
+  "de": "Dein Zyklus heute",
+  "it": "Il tuo ciclo oggi",
+  "nb": "Syklusen din i dag",
+  "ar": "دورتك اليوم"
+ },
+ "wgDescription": {
+  "en": "Cycle day, phase and next period at a glance.",
+  "fr": "Jour du cycle, phase et prochaines règles en un coup d’œil.",
+  "es": "Día del ciclo, fase y próxima regla de un vistazo.",
+  "de": "Zyklustag, Phase und nächste Periode auf einen Blick.",
+  "it": "Giorno del ciclo, fase e prossimo ciclo a colpo d’occhio.",
+  "nb": "Syklusdag, fase og neste mens med ett blikk.",
+  "ar": "يوم الدورة والمرحلة والدورة القادمة بنظرة واحدة."
+ },
+ "wgDay": {
+  "en": "Day {day}",
+  "fr": "Jour {day}",
+  "es": "Día {day}",
+  "de": "Tag {day}",
+  "it": "Giorno {day}",
+  "nb": "Dag {day}",
+  "ar": "اليوم {day}",
+  "@": {
+   "placeholders": {
+    "day": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "wgPeriodIn": {
+  "en": "{days, plural, =1{Period in 1 day} other{Period in {days} days}}",
+  "fr": "{days, plural, =1{Règles dans 1 jour} other{Règles dans {days} jours}}",
+  "es": "{days, plural, =1{Regla en 1 día} other{Regla en {days} días}}",
+  "de": "{days, plural, =1{Periode in 1 Tag} other{Periode in {days} Tagen}}",
+  "it": "{days, plural, =1{Ciclo tra 1 giorno} other{Ciclo tra {days} giorni}}",
+  "nb": "{days, plural, =1{Mens om 1 dag} other{Mens om {days} dager}}",
+  "ar": "{days, plural, one{الدورة بعد يوم} two{الدورة بعد يومين} few{الدورة بعد {days} أيام} other{الدورة بعد {days} يوماً}}",
+  "@": {
+   "placeholders": {
+    "days": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "wgDiscreetIn": {
+  "en": "{days, plural, =1{Next in 1 day} other{Next in {days} days}}",
+  "fr": "{days, plural, =1{Prochaine étape dans 1 jour} other{Prochaine étape dans {days} jours}}",
+  "es": "{days, plural, =1{Próximo en 1 día} other{Próximo en {days} días}}",
+  "de": "{days, plural, =1{Nächstes in 1 Tag} other{Nächstes in {days} Tagen}}",
+  "it": "{days, plural, =1{Prossimo tra 1 giorno} other{Prossimo tra {days} giorni}}",
+  "nb": "{days, plural, =1{Neste om 1 dag} other{Neste om {days} dager}}",
+  "ar": "{days, plural, one{التالي بعد يوم} two{التالي بعد يومين} few{التالي بعد {days} أيام} other{التالي بعد {days} يوماً}}",
+  "@": {
+   "placeholders": {
+    "days": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "wgPeriodDay": {
+  "en": "Period · day {day}",
+  "fr": "Règles · jour {day}",
+  "es": "Regla · día {day}",
+  "de": "Periode · Tag {day}",
+  "it": "Ciclo · giorno {day}",
+  "nb": "Mens · dag {day}",
+  "ar": "الدورة · اليوم {day}",
+  "@": {
+   "placeholders": {
+    "day": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "wgLate": {
+  "en": "{days, plural, =1{Period 1 day late} other{Period {days} days late}}",
+  "fr": "{days, plural, =1{Règles en retard d’1 jour} other{Règles en retard de {days} jours}}",
+  "es": "{days, plural, =1{Regla con 1 día de retraso} other{Regla con {days} días de retraso}}",
+  "de": "{days, plural, =1{Periode 1 Tag zu spät} other{Periode {days} Tage zu spät}}",
+  "it": "{days, plural, =1{Ciclo in ritardo di 1 giorno} other{Ciclo in ritardo di {days} giorni}}",
+  "nb": "{days, plural, =1{Mensen 1 dag forsinket} other{Mensen {days} dager forsinket}}",
+  "ar": "{days, plural, one{الدورة متأخرة يوماً} two{الدورة متأخرة يومين} few{الدورة متأخرة {days} أيام} other{الدورة متأخرة {days} يوماً}}",
+  "@": {
+   "placeholders": {
+    "days": {
+     "type": "int"
+    }
+   }
+  }
+ }
+}

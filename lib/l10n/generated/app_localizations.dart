@@ -6257,6 +6257,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Positive on {date}. Ovulation usually follows within 1 to 2 days (estimate).'**
   String ttcLhPositive(String date);
+
+  /// No description provided for @wgEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Open LUMA to log your period'**
+  String get wgEmpty;
+
+  /// No description provided for @wgUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Open LUMA to update'**
+  String get wgUpdate;
+
+  /// No description provided for @wgPeriodToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Period may start today'**
+  String get wgPeriodToday;
+
+  /// No description provided for @wgDiscreetToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: today'**
+  String get wgDiscreetToday;
+
+  /// No description provided for @wgEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your day with your energy'**
+  String get wgEnergy;
+
+  /// No description provided for @wgName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cycle today'**
+  String get wgName;
+
+  /// No description provided for @wgDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle day, phase and next period at a glance.'**
+  String get wgDescription;
+
+  /// No description provided for @wgDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}'**
+  String wgDay(int day);
+
+  /// No description provided for @wgPeriodIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Period in 1 day} other{Period in {days} days}}'**
+  String wgPeriodIn(int days);
+
+  /// No description provided for @wgDiscreetIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Next in 1 day} other{Next in {days} days}}'**
+  String wgDiscreetIn(int days);
+
+  /// No description provided for @wgPeriodDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Period · day {day}'**
+  String wgPeriodDay(int day);
+
+  /// No description provided for @wgLate.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Period 1 day late} other{Period {days} days late}}'**
+  String wgLate(int days);
 }
 
 class _AppLocalizationsDelegate

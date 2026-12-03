@@ -11,6 +11,7 @@ import 'package:cycle_app/app/app.dart';
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/application/backup_controller.dart';
 import 'package:cycle_app/application/reminder_sync.dart';
+import 'package:cycle_app/application/widget_sync.dart';
 import 'package:cycle_app/data/account/account_service.dart';
 import 'package:cycle_app/data/ai/ask_service.dart';
 import 'package:cycle_app/data/notifications/reminder_scheduler.dart';
@@ -51,6 +52,8 @@ void main() {
           // No notifications on this device: the app works without them.
         }
         ReminderSync(state, ReminderScheduler.instance);
+        // Home-screen widget: today's cycle day, phase and next period.
+        WidgetSync(state);
         // Optional account backup: only does something once signed in.
         BackupController.instance = BackupController(
           state,

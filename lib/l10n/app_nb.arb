@@ -1024,5 +1024,17 @@
   "ttcSoonTitle": "{days, plural, =1{Fruktbart vindu i morgen} other{Fruktbart vindu om {days} dager}}",
   "ttcTestIn": "{days, plural, =1{Graviditetstest i morgen} other{Graviditetstest om {days} dager}}",
   "ttcTests": "{count, plural, =0{Ingen eggløsningstest denne syklusen ennå} =1{1 eggløsningstest denne syklusen} other{{count} eggløsningstester denne syklusen}}",
-  "ttcLhPositive": "Positiv {date}. Eggløsning følger vanligvis innen 1 til 2 dager (anslag)."
+  "ttcLhPositive": "Positiv {date}. Eggløsning følger vanligvis innen 1 til 2 dager (anslag).",
+  "wgEmpty": "Åpne LUMA for å registrere mensen",
+  "wgUpdate": "Åpne LUMA for å oppdatere",
+  "wgPeriodToday": "Mensen kan starte i dag",
+  "wgDiscreetToday": "Neste: i dag",
+  "wgEnergy": "Planlegg dagen etter energien din",
+  "wgName": "Syklusen din i dag",
+  "wgDescription": "Syklusdag, fase og neste mens med ett blikk.",
+  "wgDay": "Dag {day}",
+  "wgPeriodIn": "{days, plural, =1{Mens om 1 dag} other{Mens om {days} dager}}",
+  "wgDiscreetIn": "{days, plural, =1{Neste om 1 dag} other{Neste om {days} dager}}",
+  "wgPeriodDay": "Mens · dag {day}",
+  "wgLate": "{days, plural, =1{Mensen 1 dag forsinket} other{Mensen {days} dager forsinket}}"
 }

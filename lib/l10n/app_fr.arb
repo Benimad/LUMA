@@ -1024,5 +1024,17 @@
   "ttcSoonTitle": "{days, plural, =1{Fenêtre fertile demain} other{Fenêtre fertile dans {days} jours}}",
   "ttcTestIn": "{days, plural, =1{Test de grossesse possible demain} other{Test de grossesse possible dans {days} jours}}",
   "ttcTests": "{count, plural, =0{Aucun test d’ovulation ce cycle} =1{1 test d’ovulation ce cycle} other{{count} tests d’ovulation ce cycle}}",
-  "ttcLhPositive": "Positif le {date}. L’ovulation suit en général dans les 1 à 2 jours (estimation)."
+  "ttcLhPositive": "Positif le {date}. L’ovulation suit en général dans les 1 à 2 jours (estimation).",
+  "wgEmpty": "Ouvrez LUMA pour noter vos règles",
+  "wgUpdate": "Ouvrez LUMA pour mettre à jour",
+  "wgPeriodToday": "Règles possibles aujourd’hui",
+  "wgDiscreetToday": "Prochaine étape : aujourd’hui",
+  "wgEnergy": "Organisez-vous selon votre énergie",
+  "wgName": "Votre cycle aujourd’hui",
+  "wgDescription": "Jour du cycle, phase et prochaines règles en un coup d’œil.",
+  "wgDay": "Jour {day}",
+  "wgPeriodIn": "{days, plural, =1{Règles dans 1 jour} other{Règles dans {days} jours}}",
+  "wgDiscreetIn": "{days, plural, =1{Prochaine étape dans 1 jour} other{Prochaine étape dans {days} jours}}",
+  "wgPeriodDay": "Règles · jour {day}",
+  "wgLate": "{days, plural, =1{Règles en retard d’1 jour} other{Règles en retard de {days} jours}}"
 }

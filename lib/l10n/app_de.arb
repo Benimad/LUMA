@@ -1024,5 +1024,17 @@
   "ttcSoonTitle": "{days, plural, =1{Fruchtbares Fenster ab morgen} other{Fruchtbares Fenster in {days} Tagen}}",
   "ttcTestIn": "{days, plural, =1{Schwangerschaftstest ab morgen} other{Schwangerschaftstest in {days} Tagen}}",
   "ttcTests": "{count, plural, =0{Noch kein Ovulationstest in diesem Zyklus} =1{1 Ovulationstest in diesem Zyklus} other{{count} Ovulationstests in diesem Zyklus}}",
-  "ttcLhPositive": "Positiv am {date}. Der Eisprung folgt meist innerhalb von 1 bis 2 Tagen (Schätzung)."
+  "ttcLhPositive": "Positiv am {date}. Der Eisprung folgt meist innerhalb von 1 bis 2 Tagen (Schätzung).",
+  "wgEmpty": "Öffne LUMA, um deine Periode einzutragen",
+  "wgUpdate": "Öffne LUMA zum Aktualisieren",
+  "wgPeriodToday": "Periode kann heute beginnen",
+  "wgDiscreetToday": "Nächstes: heute",
+  "wgEnergy": "Plane deinen Tag nach deiner Energie",
+  "wgName": "Dein Zyklus heute",
+  "wgDescription": "Zyklustag, Phase und nächste Periode auf einen Blick.",
+  "wgDay": "Tag {day}",
+  "wgPeriodIn": "{days, plural, =1{Periode in 1 Tag} other{Periode in {days} Tagen}}",
+  "wgDiscreetIn": "{days, plural, =1{Nächstes in 1 Tag} other{Nächstes in {days} Tagen}}",
+  "wgPeriodDay": "Periode · Tag {day}",
+  "wgLate": "{days, plural, =1{Periode 1 Tag zu spät} other{Periode {days} Tage zu spät}}"
 }

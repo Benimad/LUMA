@@ -1941,5 +1941,52 @@
         "type": "String"
       }
     }
+  },
+  "wgEmpty": "Open LUMA to log your period",
+  "wgUpdate": "Open LUMA to update",
+  "wgPeriodToday": "Period may start today",
+  "wgDiscreetToday": "Next: today",
+  "wgEnergy": "Plan your day with your energy",
+  "wgName": "Your cycle today",
+  "wgDescription": "Cycle day, phase and next period at a glance.",
+  "wgDay": "Day {day}",
+  "@wgDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "wgPeriodIn": "{days, plural, =1{Period in 1 day} other{Period in {days} days}}",
+  "@wgPeriodIn": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "wgDiscreetIn": "{days, plural, =1{Next in 1 day} other{Next in {days} days}}",
+  "@wgDiscreetIn": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "wgPeriodDay": "Period · day {day}",
+  "@wgPeriodDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "wgLate": "{days, plural, =1{Period 1 day late} other{Period {days} days late}}",
+  "@wgLate": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -3826,4 +3826,68 @@ class AppLocalizationsNb extends AppLocalizations {
   String ttcLhPositive(String date) {
     return 'Positiv $date. Eggløsning følger vanligvis innen 1 til 2 dager (anslag).';
   }
+
+  @override
+  String get wgEmpty => 'Åpne LUMA for å registrere mensen';
+
+  @override
+  String get wgUpdate => 'Åpne LUMA for å oppdatere';
+
+  @override
+  String get wgPeriodToday => 'Mensen kan starte i dag';
+
+  @override
+  String get wgDiscreetToday => 'Neste: i dag';
+
+  @override
+  String get wgEnergy => 'Planlegg dagen etter energien din';
+
+  @override
+  String get wgName => 'Syklusen din i dag';
+
+  @override
+  String get wgDescription => 'Syklusdag, fase og neste mens med ett blikk.';
+
+  @override
+  String wgDay(int day) {
+    return 'Dag $day';
+  }
+
+  @override
+  String wgPeriodIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Mens om $days dager',
+      one: 'Mens om 1 dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wgDiscreetIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Neste om $days dager',
+      one: 'Neste om 1 dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wgPeriodDay(int day) {
+    return 'Mens · dag $day';
+  }
+
+  @override
+  String wgLate(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Mensen $days dager forsinket',
+      one: 'Mensen 1 dag forsinket',
+    );
+    return '$_temp0';
+  }
 }

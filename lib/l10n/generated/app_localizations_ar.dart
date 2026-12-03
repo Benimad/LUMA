@@ -3952,4 +3952,75 @@ class AppLocalizationsAr extends AppLocalizations {
   String ttcLhPositive(String date) {
     return 'إيجابي في $date. تحدث الإباضة عادة خلال يوم إلى يومين (تقدير).';
   }
+
+  @override
+  String get wgEmpty => 'افتحي LUMA لتسجيل دورتك';
+
+  @override
+  String get wgUpdate => 'افتحي LUMA للتحديث';
+
+  @override
+  String get wgPeriodToday => 'قد تبدأ الدورة اليوم';
+
+  @override
+  String get wgDiscreetToday => 'التالي: اليوم';
+
+  @override
+  String get wgEnergy => 'نظّمي يومك حسب طاقتك';
+
+  @override
+  String get wgName => 'دورتك اليوم';
+
+  @override
+  String get wgDescription =>
+      'يوم الدورة والمرحلة والدورة القادمة بنظرة واحدة.';
+
+  @override
+  String wgDay(int day) {
+    return 'اليوم $day';
+  }
+
+  @override
+  String wgPeriodIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'الدورة بعد $days يوماً',
+      few: 'الدورة بعد $days أيام',
+      two: 'الدورة بعد يومين',
+      one: 'الدورة بعد يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wgDiscreetIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'التالي بعد $days يوماً',
+      few: 'التالي بعد $days أيام',
+      two: 'التالي بعد يومين',
+      one: 'التالي بعد يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wgPeriodDay(int day) {
+    return 'الدورة · اليوم $day';
+  }
+
+  @override
+  String wgLate(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'الدورة متأخرة $days يوماً',
+      few: 'الدورة متأخرة $days أيام',
+      two: 'الدورة متأخرة يومين',
+      one: 'الدورة متأخرة يوماً',
+    );
+    return '$_temp0';
+  }
 }

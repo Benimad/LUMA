@@ -35,6 +35,17 @@
                 <data android:scheme="lumaapp" android:host="auth-callback"/>
             </intent-filter>
         </activity>
+        <!-- Home-screen widget (DESIGN.md 33) -->
+        <receiver
+            android:name=".LumaWidgetProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/luma_widget_info" />
+        </receiver>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

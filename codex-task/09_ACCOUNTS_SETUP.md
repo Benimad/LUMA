@@ -29,3 +29,14 @@
 A custom email with a code, in the user's language, needs custom SMTP
 (e.g. Resend or Brevo, free tiers exist) → then email templates can be
 edited. This is a paid/third-party service decision: ask before adding.
+
+## Home-screen widget (iOS) — before TestFlight
+The widget is an app extension (`LumaWidget`, bundle id
+`<app bundle id>.LumaWidget`) that reads the app's data through an
+**App Group**. In Apple Developer:
+1. Identifiers → **App Groups** → create `group.<app bundle id>`
+   (today the code uses `group.com.example.cycleApp`: change it in
+   `lib/application/widget_sync.dart`, `ios/LumaWidget/LumaWidget.swift`
+   and both `.entitlements` files when the bundle id changes).
+2. Enable App Groups on **both** App IDs (app + widget) and tick the group.
+3. Codemagic: signing must include profiles for **both** bundle ids.
