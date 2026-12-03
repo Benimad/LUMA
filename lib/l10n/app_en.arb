@@ -345,6 +345,43 @@
       }
     }
   },
+  "hlRowHint": "Sleep, steps and weight",
+  "hlIntro": "Connect to see your sleep and steps next to your cycle, and to add your weight to your log automatically. LUMA only reads this data, and it stays on your phone.",
+  "hlConnect": "Connect",
+  "hlConnected": "Connected",
+  "hlDisconnect": "Disconnect",
+  "hlRevokeNote": "To remove access completely, open your phone’s Health settings.",
+  "hlDenied": "Access was not given. You can allow it in your phone’s Health settings.",
+  "hlUnavailable": "Health data isn’t available on this phone. On Android, install Health Connect.",
+  "hlCardTitle": "From your health data",
+  "hlNoData": "No sleep or steps recorded yet today.",
+  "hlSleep": "{hours} h {minutes} min sleep",
+  "@hlSleep": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "hlSteps": "{count, plural, =1{1 step} other{{count} steps}}",
+  "@hlSteps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hlWeightsAdded": "{count, plural, =1{1 weight added to your log} other{{count} weights added to your log}}",
+  "@hlWeightsAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "ins2AvgCycle": "Average cycle length",
   "ins2AvgPeriod": "Average period length",
   "ins2Variation": "Cycle length variation",

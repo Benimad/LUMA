@@ -676,6 +676,67 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
+  String get hlRowHint => 'Søvn, skritt og vekt';
+
+  @override
+  String get hlIntro =>
+      'Koble til for å se søvn og skritt ved siden av syklusen, og legge vekten inn automatisk. LUMA bare leser disse dataene, og de blir på telefonen.';
+
+  @override
+  String get hlConnect => 'Koble til';
+
+  @override
+  String get hlConnected => 'Tilkoblet';
+
+  @override
+  String get hlDisconnect => 'Koble fra';
+
+  @override
+  String get hlRevokeNote =>
+      'For å fjerne tilgangen helt, åpne helseinnstillingene på telefonen.';
+
+  @override
+  String get hlDenied =>
+      'Tilgang ble ikke gitt. Du kan tillate det i helseinnstillingene.';
+
+  @override
+  String get hlUnavailable =>
+      'Helsedata er ikke tilgjengelig på denne telefonen. På Android: installer Health Connect.';
+
+  @override
+  String get hlCardTitle => 'Fra helsedataene dine';
+
+  @override
+  String get hlNoData => 'Ingen søvn eller skritt registrert i dag ennå.';
+
+  @override
+  String hlSleep(int hours, int minutes) {
+    return '$hours t $minutes min søvn';
+  }
+
+  @override
+  String hlSteps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count skritt',
+      one: '1 skritt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hlWeightsAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vekter lagt til',
+      one: '1 vekt lagt til',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get ins2AvgCycle => 'Gjennomsnittlig sykluslengde';
 
   @override

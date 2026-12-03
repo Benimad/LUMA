@@ -19,6 +19,8 @@ import 'package:cycle_app/features/today/presentation/widgets/daily_plan.dart';
 import 'package:cycle_app/features/today/presentation/widgets/my_cycles_card.dart';
 import 'package:cycle_app/features/today/presentation/widgets/symptom_patterns_card.dart';
 import 'package:cycle_app/features/today/presentation/widgets/ttc_card.dart';
+import 'package:cycle_app/application/health_controller.dart';
+import 'package:cycle_app/features/health/presentation/health_screen.dart';
 import 'package:cycle_app/features/notifications/presentation/notifications_screen.dart';
 import 'package:cycle_app/features/pregnancy/presentation/pregnancy_screens.dart';
 import 'package:cycle_app/features/programs/presentation/programs.dart';
@@ -222,6 +224,10 @@ class HomeScreen extends StatelessWidget {
                   ),
               ],
             ),
+            if (HealthController.instance case final h? when h.connected) ...[
+              const SizedBox(height: AppSpacing.lg),
+              HealthTodayCard(controller: h),
+            ],
             if (state.goal == 'Trying to conceive' && !state.energyMode) ...[
               const SizedBox(height: AppSpacing.xl),
               TtcCard(state: state, today: today),

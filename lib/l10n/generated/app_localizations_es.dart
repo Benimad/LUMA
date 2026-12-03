@@ -678,6 +678,67 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get hlRowHint => 'Sueño, pasos y peso';
+
+  @override
+  String get hlIntro =>
+      'Conéctate para ver tu sueño y tus pasos junto a tu ciclo, y añadir tu peso a tus registros automáticamente. LUMA solo lee estos datos, que se quedan en tu teléfono.';
+
+  @override
+  String get hlConnect => 'Conectar';
+
+  @override
+  String get hlConnected => 'Conectado';
+
+  @override
+  String get hlDisconnect => 'Desconectar';
+
+  @override
+  String get hlRevokeNote =>
+      'Para quitar el acceso por completo, abre los ajustes de Salud del teléfono.';
+
+  @override
+  String get hlDenied =>
+      'No se dio acceso. Puedes permitirlo en los ajustes de Salud del teléfono.';
+
+  @override
+  String get hlUnavailable =>
+      'Los datos de salud no están disponibles en este teléfono. En Android, instala Health Connect.';
+
+  @override
+  String get hlCardTitle => 'Desde tus datos de salud';
+
+  @override
+  String get hlNoData => 'Aún no hay sueño ni pasos registrados hoy.';
+
+  @override
+  String hlSleep(int hours, int minutes) {
+    return '$hours h $minutes min de sueño';
+  }
+
+  @override
+  String hlSteps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pasos',
+      one: '1 paso',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hlWeightsAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pesos añadidos a tus registros',
+      one: '1 peso añadido a tus registros',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get ins2AvgCycle => 'Duración media del ciclo';
 
   @override

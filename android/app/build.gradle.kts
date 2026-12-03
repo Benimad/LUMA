@@ -26,7 +26,7 @@ android {
         applicationId = "com.example.cycle_app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = maxOf(24, flutter.minSdkVersion)
+        minSdk = maxOf(26, flutter.minSdkVersion) // health (Health Connect)
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName

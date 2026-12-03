@@ -676,6 +676,67 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get hlRowHint => 'Sonno, passi e peso';
+
+  @override
+  String get hlIntro =>
+      'Collegati per vedere sonno e passi accanto al tuo ciclo e aggiungere il peso ai tuoi dati in automatico. LUMA legge soltanto questi dati, che restano sul telefono.';
+
+  @override
+  String get hlConnect => 'Collega';
+
+  @override
+  String get hlConnected => 'Collegato';
+
+  @override
+  String get hlDisconnect => 'Scollega';
+
+  @override
+  String get hlRevokeNote =>
+      'Per togliere del tutto l’accesso, apri le impostazioni Salute del telefono.';
+
+  @override
+  String get hlDenied =>
+      'L’accesso non è stato concesso. Puoi consentirlo nelle impostazioni Salute del telefono.';
+
+  @override
+  String get hlUnavailable =>
+      'I dati di salute non sono disponibili su questo telefono. Su Android, installa Health Connect.';
+
+  @override
+  String get hlCardTitle => 'Dai tuoi dati di salute';
+
+  @override
+  String get hlNoData => 'Ancora nessun dato di sonno o passi oggi.';
+
+  @override
+  String hlSleep(int hours, int minutes) {
+    return '$hours h $minutes min di sonno';
+  }
+
+  @override
+  String hlSteps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count passi',
+      one: '1 passo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hlWeightsAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pesi aggiunti ai tuoi dati',
+      one: '1 peso aggiunto ai tuoi dati',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get ins2AvgCycle => 'Durata media del ciclo';
 
   @override
@@ -2148,7 +2209,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get progSleepD4B =>
-      'Dieci minuti di camminata leggera nel primo pomeriggio serale possono aiutarti a dormire più profondamente.';
+      'Dieci minuti di camminata leggera in prima serata possono aiutarti a dormire più profondamente.';
 
   @override
   String get progSleepD5T => 'Una cena ricca di magnesio';

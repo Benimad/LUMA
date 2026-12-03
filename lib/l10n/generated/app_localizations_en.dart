@@ -674,6 +674,67 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get hlRowHint => 'Sleep, steps and weight';
+
+  @override
+  String get hlIntro =>
+      'Connect to see your sleep and steps next to your cycle, and to add your weight to your log automatically. LUMA only reads this data, and it stays on your phone.';
+
+  @override
+  String get hlConnect => 'Connect';
+
+  @override
+  String get hlConnected => 'Connected';
+
+  @override
+  String get hlDisconnect => 'Disconnect';
+
+  @override
+  String get hlRevokeNote =>
+      'To remove access completely, open your phone’s Health settings.';
+
+  @override
+  String get hlDenied =>
+      'Access was not given. You can allow it in your phone’s Health settings.';
+
+  @override
+  String get hlUnavailable =>
+      'Health data isn’t available on this phone. On Android, install Health Connect.';
+
+  @override
+  String get hlCardTitle => 'From your health data';
+
+  @override
+  String get hlNoData => 'No sleep or steps recorded yet today.';
+
+  @override
+  String hlSleep(int hours, int minutes) {
+    return '$hours h $minutes min sleep';
+  }
+
+  @override
+  String hlSteps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count steps',
+      one: '1 step',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hlWeightsAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weights added to your log',
+      one: '1 weight added to your log',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get ins2AvgCycle => 'Average cycle length';
 
   @override

@@ -1236,6 +1236,84 @@ abstract class AppLocalizations {
   /// **'{symptom} may come back today'**
   String notifPatternTitle(String symptom);
 
+  /// No description provided for @hlRowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep, steps and weight'**
+  String get hlRowHint;
+
+  /// No description provided for @hlIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to see your sleep and steps next to your cycle, and to add your weight to your log automatically. LUMA only reads this data, and it stays on your phone.'**
+  String get hlIntro;
+
+  /// No description provided for @hlConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get hlConnect;
+
+  /// No description provided for @hlConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get hlConnected;
+
+  /// No description provided for @hlDisconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get hlDisconnect;
+
+  /// No description provided for @hlRevokeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'To remove access completely, open your phone’s Health settings.'**
+  String get hlRevokeNote;
+
+  /// No description provided for @hlDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Access was not given. You can allow it in your phone’s Health settings.'**
+  String get hlDenied;
+
+  /// No description provided for @hlUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Health data isn’t available on this phone. On Android, install Health Connect.'**
+  String get hlUnavailable;
+
+  /// No description provided for @hlCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'From your health data'**
+  String get hlCardTitle;
+
+  /// No description provided for @hlNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'No sleep or steps recorded yet today.'**
+  String get hlNoData;
+
+  /// No description provided for @hlSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min sleep'**
+  String hlSleep(int hours, int minutes);
+
+  /// No description provided for @hlSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 step} other{{count} steps}}'**
+  String hlSteps(int count);
+
+  /// No description provided for @hlWeightsAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 weight added to your log} other{{count} weights added to your log}}'**
+  String hlWeightsAdded(int count);
+
   /// No description provided for @ins2AvgCycle.
   ///
   /// In en, this message translates to:

@@ -7,6 +7,8 @@ import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/application/backup_controller.dart';
+import 'package:cycle_app/application/health_controller.dart';
+import 'package:cycle_app/features/health/presentation/health_screen.dart';
 import 'package:cycle_app/features/account/presentation/account_screen.dart';
 import 'package:cycle_app/core/config/env.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
@@ -316,6 +318,21 @@ class SettingsScreen extends StatelessWidget {
                     );
                   },
                 ),
+                if (HealthController.instance?.supported ?? false)
+                  ListenableBuilder(
+                    listenable: HealthController.instance!,
+                    builder: (context, _) => SettingsRow(
+                      icon: PhosphorIconsRegular.heartbeat,
+                      title: healthName(),
+                      subtitle: HealthController.instance!.connected
+                          ? l.hlConnected
+                          : l.hlRowHint,
+                      onTap: () => _push(
+                        context,
+                        HealthScreen(controller: HealthController.instance!),
+                      ),
+                    ),
+                  ),
                 SettingsRow(
                   icon: PhosphorIconsRegular.lockKey,
                   title: l.svPrivacyTitle,

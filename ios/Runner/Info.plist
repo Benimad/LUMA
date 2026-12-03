@@ -68,6 +68,10 @@
 		</array>
 		<key>UIStatusBarHidden</key>
 		<false/>
+		<key>NSHealthShareUsageDescription</key>
+		<string>LUMA reads your sleep, steps and weight to show them next to your cycle. Your health data stays on your phone.</string>
+		<key>NSHealthUpdateUsageDescription</key>
+		<string>LUMA only reads your health data; it does not change it.</string>
 		<key>CFBundleURLTypes</key>
 		<array>
 			<dict>

@@ -694,6 +694,71 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get hlRowHint => 'النوم والخطوات والوزن';
+
+  @override
+  String get hlIntro =>
+      'اربطي حسابك لرؤية نومك وخطواتك بجانب دورتك، وإضافة وزنك إلى تسجيلاتك تلقائياً. يقرأ LUMA هذه البيانات فقط، وتبقى على هاتفك.';
+
+  @override
+  String get hlConnect => 'ربط';
+
+  @override
+  String get hlConnected => 'مرتبط';
+
+  @override
+  String get hlDisconnect => 'إلغاء الربط';
+
+  @override
+  String get hlRevokeNote =>
+      'لإزالة الوصول نهائياً، افتحي إعدادات الصحة في هاتفك.';
+
+  @override
+  String get hlDenied =>
+      'لم يُمنح الوصول. يمكنك السماح به من إعدادات الصحة في هاتفك.';
+
+  @override
+  String get hlUnavailable =>
+      'بيانات الصحة غير متاحة على هذا الهاتف. على أندرويد، ثبّتي Health Connect.';
+
+  @override
+  String get hlCardTitle => 'من بياناتك الصحية';
+
+  @override
+  String get hlNoData => 'لا نوم ولا خطوات مسجّلة اليوم بعد.';
+
+  @override
+  String hlSleep(int hours, int minutes) {
+    return '$hours س $minutes د من النوم';
+  }
+
+  @override
+  String hlSteps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count خطوة',
+      few: '$count خطوات',
+      two: 'خطوتان',
+      one: 'خطوة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hlWeightsAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'أُضيف $count وزناً إلى تسجيلاتك',
+      few: 'أُضيفت $count أوزان إلى تسجيلاتك',
+      two: 'أُضيف وزنان إلى تسجيلاتك',
+      one: 'أُضيف وزن واحد إلى تسجيلاتك',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get ins2AvgCycle => 'متوسط طول الدورة';
 
   @override

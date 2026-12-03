@@ -890,3 +890,24 @@ typography and glass controls. Future dates cannot be logged.
 
 - Heads-up: a symptom with a pattern (it came back at the same moment in at least 2 cycles; see section 25) gets a gentle notice the morning that moment starts again: period → the estimated start, before period → 4 days before it, fertile → the window start, after period → the end of the period. The push is a new reminder, "Symptom heads-up" (Reminders → cycle section, off by default like every reminder, at the cycle time, one at a time, id 13): "{symptom} may come back today" + "You often log it at this point in your cycle. Plan something gentle for yourself today." In discreet mode the title is "LUMA" and the body the gentle line. The notifications centre always shows it on the day (sparkles art), and a tap opens the day sheet.
 - Check-in from the notification: the daily check-in reminder carries three buttons, "😊 Good · 😐 Okay · 😔 Low" (translated; iOS category `checkin`, Android actions). A tap adds happy / calm / sad to today's moods without opening LUMA (background isolate, `checkInInBackground`), keeping the period and everything else. When LUMA is open it logs live with a light haptic. The app reloads saved data when it comes back to the foreground.
+
+## 35. Cycle in review (2026-12-03)
+
+- For the first 10 days of a new cycle, the first card in "My daily insights" is "Your last cycle in review" (party art, apricot tint). It opens a Wrapped-style story with these slides: the cycle lasted N days (within the usual 21–35, or outside with "if it repeats, talk to a doctor"); the period lasted N days (only with flow logged); you logged N days; most logged symptom (with a count and an Ask LUMA nudge); most common mood; "Ready for a new cycle". The last slide offers Ask LUMA.
+
+## 36. 7-day programs (2026-12-03)
+
+- Two programs, "Sleep better before your period" (moon) and "Ease PMS naturally" (herb), each with 7 small steps. Advice shows "7-day programs" at the top while browsing: frosted tiles with a rose art disc, the name, and the description or "Day N of 7".
+- Program page (`SettingsPage`): big art, 7-step progress bars, then step rows: done = wine disc with a check, today = white card with a rose border and the body text, later = locked. Buttons: Start the program / Mark today as done / Done for today / Program complete 🎉 + Start again, and Stop the program.
+- On Today, while a program runs, a frosted card sits before the daily insights: the program name, "Day N of 7", progress bars, today's step and "Mark today as done" (a toast confirms). It's one step per calendar day; a missed day never resets the program. Saved and backed up (`programId`, `programDone`).
+
+## 37. Weekly AI report (Premium, 2026-12-03)
+
+- An Insights card before "Report for a doctor": sparkles art, "Your weekly report" and a wine → rose "Premium" pill. Free users see what it does and "See Premium". Premium users get "Write my report" (AI consent first, a spinner while writing), then the report (selectable, "Week of {Monday}", "Written by AI from your logs… not medical advice", "Update the report"). It is kept for the current week only. With fewer than 2 logged days: "Log at least 2 days this week…". Errors are shown in plain words.
+- The `ask` Edge Function has a `weekly` mode with its own prompt (90–160 words: an opening, what stood out linked to the phase, one tip, red flags) and a week block. Only counts and stored names are sent (logged days, period days, symptom and mood counts, average water), never notes.
+
+## 38. Apple Health / Health Connect (2026-12-03)
+
+- Read only: sleep (last night, from 6 pm), today's steps, and weight. Settings → Privacy & data → "Apple Health" / "Health Connect" (subtitle "Sleep, steps and weight" or "Connected"). The page shows a heart art with why, then "Connect"; once connected: Connected, sleep, steps, Disconnect (red) and "To remove access completely, open your phone's Health settings". Unavailable or denied are explained in plain words.
+- When connected, Today shows a frosted "From your health data" card ("7 h 12 min sleep · 5,230 steps"). Weights from the last 14 days are added to the daily log on days that have none (the user's own values are never overwritten; values outside 20–250 kg are ignored). It refreshes at launch and on resume. Device-only (not backed up).
+- Native: iOS HealthKit entitlement + NSHealthShare/UpdateUsageDescription; Android Health Connect read permissions, rationale intent, permission-usage alias, `FlutterFragmentActivity`, minSdk 26. `health` is pinned to 13.2.1 and `share_plus` to 12 (see LESSONS.md).

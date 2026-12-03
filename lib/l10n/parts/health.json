@@ -1,0 +1,143 @@
+{
+ "hlRowHint": {
+  "en": "Sleep, steps and weight",
+  "fr": "Sommeil, pas et poids",
+  "es": "Sueño, pasos y peso",
+  "de": "Schlaf, Schritte und Gewicht",
+  "it": "Sonno, passi e peso",
+  "nb": "Søvn, skritt og vekt",
+  "ar": "النوم والخطوات والوزن"
+ },
+ "hlIntro": {
+  "en": "Connect to see your sleep and steps next to your cycle, and to add your weight to your log automatically. LUMA only reads this data, and it stays on your phone.",
+  "fr": "Connectez-vous pour voir votre sommeil et vos pas à côté de votre cycle, et ajouter votre poids à vos notes automatiquement. LUMA lit seulement ces données, qui restent sur votre téléphone.",
+  "es": "Conéctate para ver tu sueño y tus pasos junto a tu ciclo, y añadir tu peso a tus registros automáticamente. LUMA solo lee estos datos, que se quedan en tu teléfono.",
+  "de": "Verbinde dich, um Schlaf und Schritte neben deinem Zyklus zu sehen und dein Gewicht automatisch einzutragen. LUMA liest diese Daten nur, und sie bleiben auf deinem Handy.",
+  "it": "Collegati per vedere sonno e passi accanto al tuo ciclo e aggiungere il peso ai tuoi dati in automatico. LUMA legge soltanto questi dati, che restano sul telefono.",
+  "nb": "Koble til for å se søvn og skritt ved siden av syklusen, og legge vekten inn automatisk. LUMA bare leser disse dataene, og de blir på telefonen.",
+  "ar": "اربطي حسابك لرؤية نومك وخطواتك بجانب دورتك، وإضافة وزنك إلى تسجيلاتك تلقائياً. يقرأ LUMA هذه البيانات فقط، وتبقى على هاتفك."
+ },
+ "hlConnect": {
+  "en": "Connect",
+  "fr": "Connecter",
+  "es": "Conectar",
+  "de": "Verbinden",
+  "it": "Collega",
+  "nb": "Koble til",
+  "ar": "ربط"
+ },
+ "hlConnected": {
+  "en": "Connected",
+  "fr": "Connecté",
+  "es": "Conectado",
+  "de": "Verbunden",
+  "it": "Collegato",
+  "nb": "Tilkoblet",
+  "ar": "مرتبط"
+ },
+ "hlDisconnect": {
+  "en": "Disconnect",
+  "fr": "Déconnecter",
+  "es": "Desconectar",
+  "de": "Trennen",
+  "it": "Scollega",
+  "nb": "Koble fra",
+  "ar": "إلغاء الربط"
+ },
+ "hlRevokeNote": {
+  "en": "To remove access completely, open your phone’s Health settings.",
+  "fr": "Pour retirer complètement l’accès, ouvrez les réglages Santé du téléphone.",
+  "es": "Para quitar el acceso por completo, abre los ajustes de Salud del teléfono.",
+  "de": "Um den Zugriff ganz zu entziehen, öffne die Health-Einstellungen deines Handys.",
+  "it": "Per togliere del tutto l’accesso, apri le impostazioni Salute del telefono.",
+  "nb": "For å fjerne tilgangen helt, åpne helseinnstillingene på telefonen.",
+  "ar": "لإزالة الوصول نهائياً، افتحي إعدادات الصحة في هاتفك."
+ },
+ "hlDenied": {
+  "en": "Access was not given. You can allow it in your phone’s Health settings.",
+  "fr": "L’accès n’a pas été accordé. Vous pouvez l’autoriser dans les réglages Santé du téléphone.",
+  "es": "No se dio acceso. Puedes permitirlo en los ajustes de Salud del teléfono.",
+  "de": "Der Zugriff wurde nicht erlaubt. Du kannst ihn in den Health-Einstellungen erlauben.",
+  "it": "L’accesso non è stato concesso. Puoi consentirlo nelle impostazioni Salute del telefono.",
+  "nb": "Tilgang ble ikke gitt. Du kan tillate det i helseinnstillingene.",
+  "ar": "لم يُمنح الوصول. يمكنك السماح به من إعدادات الصحة في هاتفك."
+ },
+ "hlUnavailable": {
+  "en": "Health data isn’t available on this phone. On Android, install Health Connect.",
+  "fr": "Les données de santé ne sont pas disponibles sur ce téléphone. Sur Android, installez Health Connect.",
+  "es": "Los datos de salud no están disponibles en este teléfono. En Android, instala Health Connect.",
+  "de": "Gesundheitsdaten sind auf diesem Handy nicht verfügbar. Installiere unter Android Health Connect.",
+  "it": "I dati di salute non sono disponibili su questo telefono. Su Android, installa Health Connect.",
+  "nb": "Helsedata er ikke tilgjengelig på denne telefonen. På Android: installer Health Connect.",
+  "ar": "بيانات الصحة غير متاحة على هذا الهاتف. على أندرويد، ثبّتي Health Connect."
+ },
+ "hlCardTitle": {
+  "en": "From your health data",
+  "fr": "Depuis vos données santé",
+  "es": "Desde tus datos de salud",
+  "de": "Aus deinen Gesundheitsdaten",
+  "it": "Dai tuoi dati di salute",
+  "nb": "Fra helsedataene dine",
+  "ar": "من بياناتك الصحية"
+ },
+ "hlNoData": {
+  "en": "No sleep or steps recorded yet today.",
+  "fr": "Pas encore de sommeil ni de pas enregistrés aujourd’hui.",
+  "es": "Aún no hay sueño ni pasos registrados hoy.",
+  "de": "Heute noch kein Schlaf und keine Schritte erfasst.",
+  "it": "Ancora nessun dato di sonno o passi oggi.",
+  "nb": "Ingen søvn eller skritt registrert i dag ennå.",
+  "ar": "لا نوم ولا خطوات مسجّلة اليوم بعد."
+ },
+ "hlSleep": {
+  "en": "{hours} h {minutes} min sleep",
+  "fr": "{hours} h {minutes} min de sommeil",
+  "es": "{hours} h {minutes} min de sueño",
+  "de": "{hours} Std. {minutes} Min. Schlaf",
+  "it": "{hours} h {minutes} min di sonno",
+  "nb": "{hours} t {minutes} min søvn",
+  "ar": "{hours} س {minutes} د من النوم",
+  "@": {
+   "placeholders": {
+    "hours": {
+     "type": "int"
+    },
+    "minutes": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "hlSteps": {
+  "en": "{count, plural, =1{1 step} other{{count} steps}}",
+  "fr": "{count, plural, =1{1 pas} other{{count} pas}}",
+  "es": "{count, plural, =1{1 paso} other{{count} pasos}}",
+  "de": "{count, plural, =1{1 Schritt} other{{count} Schritte}}",
+  "it": "{count, plural, =1{1 passo} other{{count} passi}}",
+  "nb": "{count, plural, =1{1 skritt} other{{count} skritt}}",
+  "ar": "{count, plural, one{خطوة واحدة} two{خطوتان} few{{count} خطوات} other{{count} خطوة}}",
+  "@": {
+   "placeholders": {
+    "count": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "hlWeightsAdded": {
+  "en": "{count, plural, =1{1 weight added to your log} other{{count} weights added to your log}}",
+  "fr": "{count, plural, =1{1 poids ajouté à vos notes} other{{count} poids ajoutés à vos notes}}",
+  "es": "{count, plural, =1{1 peso añadido a tus registros} other{{count} pesos añadidos a tus registros}}",
+  "de": "{count, plural, =1{1 Gewicht eingetragen} other{{count} Gewichte eingetragen}}",
+  "it": "{count, plural, =1{1 peso aggiunto ai tuoi dati} other{{count} pesi aggiunti ai tuoi dati}}",
+  "nb": "{count, plural, =1{1 vekt lagt til} other{{count} vekter lagt til}}",
+  "ar": "{count, plural, one{أُضيف وزن واحد إلى تسجيلاتك} two{أُضيف وزنان إلى تسجيلاتك} few{أُضيفت {count} أوزان إلى تسجيلاتك} other{أُضيف {count} وزناً إلى تسجيلاتك}}",
+  "@": {
+   "placeholders": {
+    "count": {
+     "type": "int"
+    }
+   }
+  }
+ }
+}

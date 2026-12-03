@@ -1,5 +1,7 @@
 package com.example.cycle_app
 
-import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 
-class MainActivity : FlutterActivity()
+// FlutterFragmentActivity: Health Connect asks for permissions with
+// registerForActivityResult (health plugin, Android 14+).
+class MainActivity : FlutterFragmentActivity()

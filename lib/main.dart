@@ -12,6 +12,8 @@ import 'package:cycle_app/app/app.dart';
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/application/backup_controller.dart';
 import 'package:cycle_app/application/check_in.dart';
+import 'package:cycle_app/application/health_controller.dart';
+import 'package:cycle_app/data/health/health_service.dart';
 import 'package:cycle_app/application/reminder_sync.dart';
 import 'package:cycle_app/application/widget_sync.dart';
 import 'package:cycle_app/data/account/account_service.dart';
@@ -66,12 +68,21 @@ void main() {
         ReminderSync(state, ReminderScheduler.instance);
         // Home-screen widget: today's cycle day, phase and next period.
         WidgetSync(state);
+        // Apple Health / Health Connect (read only, when connected).
+        HealthService.instance = PluginHealthService();
+        final health = HealthController.instance = HealthController(
+          state,
+          HealthService.instance,
+          await SharedPreferences.getInstance(),
+        );
+        unawaited(health.refresh());
         // A check-in logged from a notification while LUMA was in the
         // background wrote to disk directly: read it back on return.
         AppLifecycleListener(
           onResume: () async {
             await (await SharedPreferences.getInstance()).reload();
             await state.reload();
+            unawaited(health.refresh());
           },
         );
         // Optional account backup: only does something once signed in.

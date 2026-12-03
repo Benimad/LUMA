@@ -43,7 +43,7 @@ dependencies:
   phosphor_icons: ^3.0.1
   g1455: ^0.1.4
   supabase_flutter: ^2.18.3
-  share_plus: ^13.3.1
+  share_plus: ^12.0.2 # 13 needs win32 6, which blocks health 13.2 (LESSONS.md)
   purchases_flutter: ^12.0.0
   purchases_ui_flutter: ^12.0.0
   url_launcher: ^6.3.2
@@ -55,6 +55,7 @@ dependencies:
   google_sign_in: ^7.2.0
   crypto: ^3.0.8
   home_widget: ^0.10.0
+  health: 13.2.1 # 13.3.2+ needs AGP 9.1 + SDK 37 (see LESSONS.md)
 dev_dependencies:
   flutter_test:
     sdk: flutter
