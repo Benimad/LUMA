@@ -10,7 +10,9 @@ import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/domain/entities/day_log.dart' hide moodLabel;
 import 'package:cycle_app/domain/services/cycle_engine.dart';
 import 'package:cycle_app/features/day_log/presentation/log_widgets.dart';
+import 'package:cycle_app/domain/services/ttc.dart';
 import 'package:cycle_app/features/day_log/presentation/measure_chart_screen.dart';
+import 'package:cycle_app/features/day_log/presentation/ovulation_strip_sheet.dart';
 import 'package:cycle_app/l10n/l10n.dart';
 
 /// Opens the daily log (DESIGN.md 17). [moodFirst] puts the mood card on top
@@ -403,6 +405,33 @@ class _DaySheetState extends State<DaySheet> {
             ovulationTestOptions,
             _log.ovulationTest,
             (v) => _log.ovulationTest = v,
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  l.ttcTests(
+                    ttcStatus(
+                      engine: _s.engine,
+                      logs: _s.logs,
+                      today: _day,
+                    ).ovulationTests,
+                  ),
+                  style: AppText.caption.copyWith(
+                    color: const Color(0xFF654A5A),
+                  ),
+                ),
+              ),
+              LumaButton.text(
+                label: l.ttcReadStrip,
+                icon: PhosphorIconsRegular.eyedropper,
+                onPressed: () async {
+                  final r = await showOvulationStrip(context);
+                  if (r != null) _edit(() => _log.ovulationTest = r);
+                },
+              ),
+            ],
           ),
           const SizedBox(height: 12),
           row(

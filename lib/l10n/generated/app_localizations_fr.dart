@@ -3440,4 +3440,111 @@ class AppLocalizationsFr extends AppLocalizations {
   String tdStoryOf(int index, int total) {
     return 'Histoire $index sur $total';
   }
+
+  @override
+  String get ttcFertileTitle => 'Votre fenêtre fertile est ouverte';
+
+  @override
+  String get ttcFertileBody =>
+      'Ce sont vos meilleurs jours pour essayer. Les tests d’ovulation peuvent détecter le pic hormonal 24 à 36 heures avant l’ovulation.';
+
+  @override
+  String get ttcSoonBody =>
+      'Commencez les tests d’ovulation quelques jours avant, à la même heure chaque jour.';
+
+  @override
+  String get ttcTestInBody =>
+      'Les tests sont les plus fiables à partir du jour où vos règles sont attendues, sauf si elles arrivent avant.';
+
+  @override
+  String get ttcTestNow => 'Vous pouvez faire un test de grossesse';
+
+  @override
+  String get ttcTestNowBody =>
+      'Vos règles sont attendues. La plupart des tests sont fiables dès aujourd’hui, et l’urine du matin donne le résultat le plus net.';
+
+  @override
+  String get ttcPositiveTitle => 'Un test de grossesse positif ?';
+
+  @override
+  String get ttcPositiveBody =>
+      'Félicitations ! Même une ligne pâle signifie en général une grossesse. Prenez rendez-vous pour confirmer et laissez LUMA suivre votre grossesse.';
+
+  @override
+  String get ttcSwitch => 'Passer en mode grossesse';
+
+  @override
+  String get ttcLogOvu => 'Noter un test d’ovulation';
+
+  @override
+  String get ttcLogPreg => 'Noter un test de grossesse';
+
+  @override
+  String get ttcStripTitle => 'Lire votre test d’ovulation';
+
+  @override
+  String get ttcStripHint =>
+      'Faites glisser jusqu’à ce que la ligne de test ressemble à celle de votre bandelette.';
+
+  @override
+  String get ttcControl => 'Ligne de contrôle';
+
+  @override
+  String get ttcTestLine => 'Ligne de test';
+
+  @override
+  String get ttcStripNeg => 'Plus claire que la ligne de contrôle : négatif.';
+
+  @override
+  String get ttcStripClose =>
+      'Presque aussi foncée : votre pic commence peut-être. Refaites un test plus tard aujourd’hui.';
+
+  @override
+  String get ttcStripPos =>
+      'Aussi foncée ou plus : positif. L’ovulation est probable dans les 24 à 36 heures.';
+
+  @override
+  String get ttcStripDone => 'Terminé';
+
+  @override
+  String get ttcReadStrip => 'Lire ma bandelette';
+
+  @override
+  String ttcSoonTitle(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Fenêtre fertile dans $days jours',
+      one: 'Fenêtre fertile demain',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ttcTestIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Test de grossesse possible dans $days jours',
+      one: 'Test de grossesse possible demain',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ttcTests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tests d’ovulation ce cycle',
+      one: '1 test d’ovulation ce cycle',
+      zero: 'Aucun test d’ovulation ce cycle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ttcLhPositive(String date) {
+    return 'Positif le $date. L’ovulation suit en général dans les 1 à 2 jours (estimation).';
+  }
 }

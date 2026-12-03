@@ -1723,5 +1723,57 @@
         "type": "int"
       }
     }
+  },
+  "ttcFertileTitle": "Your fertile window is open",
+  "ttcFertileBody": "These are your best days to try. Ovulation tests can show the hormone surge 24 to 36 hours before ovulation.",
+  "ttcSoonBody": "Start ovulation tests a few days before, at the same time each day.",
+  "ttcTestInBody": "Tests are most reliable from the day your period is due, unless your period starts first.",
+  "ttcTestNow": "You can take a pregnancy test now",
+  "ttcTestNowBody": "Your period is due. Most tests are reliable from today, and morning urine gives the clearest result.",
+  "ttcPositiveTitle": "A positive pregnancy test?",
+  "ttcPositiveBody": "Congratulations! Even a faint line usually means pregnant. Book an appointment to confirm, and let LUMA follow your pregnancy.",
+  "ttcSwitch": "Switch to pregnancy mode",
+  "ttcLogOvu": "Log ovulation test",
+  "ttcLogPreg": "Log pregnancy test",
+  "ttcStripTitle": "Read your ovulation test",
+  "ttcStripHint": "Slide until the test line looks like the one on your strip.",
+  "ttcControl": "Control line",
+  "ttcTestLine": "Test line",
+  "ttcStripNeg": "Lighter than the control line: negative.",
+  "ttcStripClose": "Almost as dark: your surge may be starting. Test again later today.",
+  "ttcStripPos": "As dark or darker: positive. Ovulation is likely in the next 24 to 36 hours.",
+  "ttcStripDone": "Done",
+  "ttcReadStrip": "Read my strip",
+  "ttcSoonTitle": "{days, plural, =1{Fertile window tomorrow} other{Fertile window in {days} days}}",
+  "@ttcSoonTitle": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "ttcTestIn": "{days, plural, =1{Time for a pregnancy test tomorrow} other{Time for a pregnancy test in {days} days}}",
+  "@ttcTestIn": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "ttcTests": "{count, plural, =0{No ovulation test this cycle yet} =1{1 ovulation test this cycle} other{{count} ovulation tests this cycle}}",
+  "@ttcTests": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ttcLhPositive": "Positive on {date}. Ovulation usually follows within 1 to 2 days (estimate).",
+  "@ttcLhPositive": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }

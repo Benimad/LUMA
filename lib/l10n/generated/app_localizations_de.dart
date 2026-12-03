@@ -3426,4 +3426,111 @@ class AppLocalizationsDe extends AppLocalizations {
   String tdStoryOf(int index, int total) {
     return 'Story $index von $total';
   }
+
+  @override
+  String get ttcFertileTitle => 'Dein fruchtbares Fenster ist offen';
+
+  @override
+  String get ttcFertileBody =>
+      'Das sind deine besten Tage. Ovulationstests zeigen den Hormonanstieg 24 bis 36 Stunden vor dem Eisprung.';
+
+  @override
+  String get ttcSoonBody =>
+      'Beginne ein paar Tage vorher mit Ovulationstests, jeden Tag zur gleichen Zeit.';
+
+  @override
+  String get ttcTestInBody =>
+      'Tests sind ab dem Tag, an dem deine Periode fällig ist, am zuverlässigsten, es sei denn, sie kommt vorher.';
+
+  @override
+  String get ttcTestNow => 'Du kannst jetzt einen Schwangerschaftstest machen';
+
+  @override
+  String get ttcTestNowBody =>
+      'Deine Periode ist fällig. Die meisten Tests sind ab heute zuverlässig, Morgenurin gibt das klarste Ergebnis.';
+
+  @override
+  String get ttcPositiveTitle => 'Ein positiver Schwangerschaftstest?';
+
+  @override
+  String get ttcPositiveBody =>
+      'Herzlichen Glückwunsch! Auch eine schwache Linie bedeutet meist schwanger. Vereinbare einen Termin zur Bestätigung und lass LUMA deine Schwangerschaft begleiten.';
+
+  @override
+  String get ttcSwitch => 'Zum Schwangerschaftsmodus wechseln';
+
+  @override
+  String get ttcLogOvu => 'Ovulationstest eintragen';
+
+  @override
+  String get ttcLogPreg => 'Schwangerschaftstest eintragen';
+
+  @override
+  String get ttcStripTitle => 'Ovulationstest ablesen';
+
+  @override
+  String get ttcStripHint =>
+      'Schieb den Regler, bis die Testlinie wie auf deinem Streifen aussieht.';
+
+  @override
+  String get ttcControl => 'Kontrolllinie';
+
+  @override
+  String get ttcTestLine => 'Testlinie';
+
+  @override
+  String get ttcStripNeg => 'Heller als die Kontrolllinie: negativ.';
+
+  @override
+  String get ttcStripClose =>
+      'Fast so dunkel: Dein Anstieg beginnt vielleicht. Teste heute später noch einmal.';
+
+  @override
+  String get ttcStripPos =>
+      'Genauso dunkel oder dunkler: positiv. Der Eisprung ist in den nächsten 24 bis 36 Stunden wahrscheinlich.';
+
+  @override
+  String get ttcStripDone => 'Fertig';
+
+  @override
+  String get ttcReadStrip => 'Streifen ablesen';
+
+  @override
+  String ttcSoonTitle(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Fruchtbares Fenster in $days Tagen',
+      one: 'Fruchtbares Fenster ab morgen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ttcTestIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Schwangerschaftstest in $days Tagen',
+      one: 'Schwangerschaftstest ab morgen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ttcTests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Ovulationstests in diesem Zyklus',
+      one: '1 Ovulationstest in diesem Zyklus',
+      zero: 'Noch kein Ovulationstest in diesem Zyklus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ttcLhPositive(String date) {
+    return 'Positiv am $date. Der Eisprung folgt meist innerhalb von 1 bis 2 Tagen (Schätzung).';
+  }
 }

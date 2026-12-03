@@ -17,6 +17,7 @@ import 'package:cycle_app/features/today/presentation/widgets/daily_insights.dar
 import 'package:cycle_app/features/today/presentation/widgets/daily_plan.dart';
 import 'package:cycle_app/features/today/presentation/widgets/my_cycles_card.dart';
 import 'package:cycle_app/features/today/presentation/widgets/symptom_patterns_card.dart';
+import 'package:cycle_app/features/today/presentation/widgets/ttc_card.dart';
 import 'package:cycle_app/features/pregnancy/presentation/pregnancy_screens.dart';
 import 'package:cycle_app/features/day_log/presentation/day_sheet.dart';
 import 'package:cycle_app/features/settings/presentation/settings_screen.dart';
@@ -206,6 +207,10 @@ class HomeScreen extends StatelessWidget {
                   ),
               ],
             ),
+            if (state.goal == 'Trying to conceive' && !state.energyMode) ...[
+              const SizedBox(height: AppSpacing.xl),
+              TtcCard(state: state, today: today),
+            ],
             const SizedBox(height: AppSpacing.xl),
             Text(l.todayDailyInsights, style: AppText.titleSmall),
             const SizedBox(height: 10),

@@ -3380,4 +3380,111 @@ class AppLocalizationsEn extends AppLocalizations {
   String tdStoryOf(int index, int total) {
     return 'Story $index of $total';
   }
+
+  @override
+  String get ttcFertileTitle => 'Your fertile window is open';
+
+  @override
+  String get ttcFertileBody =>
+      'These are your best days to try. Ovulation tests can show the hormone surge 24 to 36 hours before ovulation.';
+
+  @override
+  String get ttcSoonBody =>
+      'Start ovulation tests a few days before, at the same time each day.';
+
+  @override
+  String get ttcTestInBody =>
+      'Tests are most reliable from the day your period is due, unless your period starts first.';
+
+  @override
+  String get ttcTestNow => 'You can take a pregnancy test now';
+
+  @override
+  String get ttcTestNowBody =>
+      'Your period is due. Most tests are reliable from today, and morning urine gives the clearest result.';
+
+  @override
+  String get ttcPositiveTitle => 'A positive pregnancy test?';
+
+  @override
+  String get ttcPositiveBody =>
+      'Congratulations! Even a faint line usually means pregnant. Book an appointment to confirm, and let LUMA follow your pregnancy.';
+
+  @override
+  String get ttcSwitch => 'Switch to pregnancy mode';
+
+  @override
+  String get ttcLogOvu => 'Log ovulation test';
+
+  @override
+  String get ttcLogPreg => 'Log pregnancy test';
+
+  @override
+  String get ttcStripTitle => 'Read your ovulation test';
+
+  @override
+  String get ttcStripHint =>
+      'Slide until the test line looks like the one on your strip.';
+
+  @override
+  String get ttcControl => 'Control line';
+
+  @override
+  String get ttcTestLine => 'Test line';
+
+  @override
+  String get ttcStripNeg => 'Lighter than the control line: negative.';
+
+  @override
+  String get ttcStripClose =>
+      'Almost as dark: your surge may be starting. Test again later today.';
+
+  @override
+  String get ttcStripPos =>
+      'As dark or darker: positive. Ovulation is likely in the next 24 to 36 hours.';
+
+  @override
+  String get ttcStripDone => 'Done';
+
+  @override
+  String get ttcReadStrip => 'Read my strip';
+
+  @override
+  String ttcSoonTitle(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Fertile window in $days days',
+      one: 'Fertile window tomorrow',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ttcTestIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Time for a pregnancy test in $days days',
+      one: 'Time for a pregnancy test tomorrow',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ttcTests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ovulation tests this cycle',
+      one: '1 ovulation test this cycle',
+      zero: 'No ovulation test this cycle yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ttcLhPositive(String date) {
+    return 'Positive on $date. Ovulation usually follows within 1 to 2 days (estimate).';
+  }
 }

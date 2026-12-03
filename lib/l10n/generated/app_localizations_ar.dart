@@ -3523,4 +3523,117 @@ class AppLocalizationsAr extends AppLocalizations {
   String tdStoryOf(int index, int total) {
     return 'القصة $index من $total';
   }
+
+  @override
+  String get ttcFertileTitle => 'نافذة خصوبتك مفتوحة';
+
+  @override
+  String get ttcFertileBody =>
+      'هذه أفضل أيامك للمحاولة. يمكن لاختبارات الإباضة كشف ارتفاع الهرمون قبل الإباضة بـ24 إلى 36 ساعة.';
+
+  @override
+  String get ttcSoonBody =>
+      'ابدئي اختبارات الإباضة قبل ذلك بأيام، في الوقت نفسه كل يوم.';
+
+  @override
+  String get ttcTestInBody =>
+      'تكون الاختبارات أدق ابتداءً من موعد الدورة المتوقع، إلا إذا بدأت الدورة قبله.';
+
+  @override
+  String get ttcTestNow => 'يمكنك إجراء اختبار الحمل الآن';
+
+  @override
+  String get ttcTestNowBody =>
+      'حان موعد دورتك. معظم الاختبارات دقيقة من اليوم، وبول الصباح يعطي أوضح نتيجة.';
+
+  @override
+  String get ttcPositiveTitle => 'اختبار حمل إيجابي؟';
+
+  @override
+  String get ttcPositiveBody =>
+      'مبروك! حتى الخط الباهت يعني الحمل عادة. احجزي موعداً للتأكيد، ودعي LUMA يتابع حملك.';
+
+  @override
+  String get ttcSwitch => 'الانتقال إلى وضع الحمل';
+
+  @override
+  String get ttcLogOvu => 'سجّلي اختبار إباضة';
+
+  @override
+  String get ttcLogPreg => 'سجّلي اختبار حمل';
+
+  @override
+  String get ttcStripTitle => 'اقرئي اختبار الإباضة';
+
+  @override
+  String get ttcStripHint =>
+      'حرّكي المؤشر حتى يشبه خط الاختبار الخط الظاهر على شريطك.';
+
+  @override
+  String get ttcControl => 'خط التحكم';
+
+  @override
+  String get ttcTestLine => 'خط الاختبار';
+
+  @override
+  String get ttcStripNeg => 'أفتح من خط التحكم: سلبي.';
+
+  @override
+  String get ttcStripClose =>
+      'داكن تقريباً بالقدر نفسه: قد يكون الارتفاع قد بدأ. أعيدي الاختبار لاحقاً اليوم.';
+
+  @override
+  String get ttcStripPos =>
+      'بالقدر نفسه أو أغمق: إيجابي. الإباضة مرجّحة خلال 24 إلى 36 ساعة.';
+
+  @override
+  String get ttcStripDone => 'تم';
+
+  @override
+  String get ttcReadStrip => 'اقرئي شريطي';
+
+  @override
+  String ttcSoonTitle(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'نافذة الخصوبة بعد $days يوماً',
+      few: 'نافذة الخصوبة بعد $days أيام',
+      two: 'نافذة الخصوبة بعد يومين',
+      one: 'نافذة الخصوبة غداً',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ttcTestIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'اختبار الحمل بعد $days يوماً',
+      few: 'اختبار الحمل بعد $days أيام',
+      two: 'اختبار الحمل بعد يومين',
+      one: 'اختبار الحمل غداً',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ttcTests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count اختبار إباضة في هذه الدورة',
+      few: '$count اختبارات إباضة في هذه الدورة',
+      two: 'اختبارا إباضة في هذه الدورة',
+      one: 'اختبار إباضة واحد في هذه الدورة',
+      zero: 'لا اختبار إباضة في هذه الدورة بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ttcLhPositive(String date) {
+    return 'إيجابي في $date. تحدث الإباضة عادة خلال يوم إلى يومين (تقدير).';
+  }
 }

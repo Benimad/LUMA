@@ -5579,6 +5579,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Story {index} of {total}'**
   String tdStoryOf(int index, int total);
+
+  /// No description provided for @ttcFertileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your fertile window is open'**
+  String get ttcFertileTitle;
+
+  /// No description provided for @ttcFertileBody.
+  ///
+  /// In en, this message translates to:
+  /// **'These are your best days to try. Ovulation tests can show the hormone surge 24 to 36 hours before ovulation.'**
+  String get ttcFertileBody;
+
+  /// No description provided for @ttcSoonBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Start ovulation tests a few days before, at the same time each day.'**
+  String get ttcSoonBody;
+
+  /// No description provided for @ttcTestInBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tests are most reliable from the day your period is due, unless your period starts first.'**
+  String get ttcTestInBody;
+
+  /// No description provided for @ttcTestNow.
+  ///
+  /// In en, this message translates to:
+  /// **'You can take a pregnancy test now'**
+  String get ttcTestNow;
+
+  /// No description provided for @ttcTestNowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your period is due. Most tests are reliable from today, and morning urine gives the clearest result.'**
+  String get ttcTestNowBody;
+
+  /// No description provided for @ttcPositiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A positive pregnancy test?'**
+  String get ttcPositiveTitle;
+
+  /// No description provided for @ttcPositiveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Congratulations! Even a faint line usually means pregnant. Book an appointment to confirm, and let LUMA follow your pregnancy.'**
+  String get ttcPositiveBody;
+
+  /// No description provided for @ttcSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to pregnancy mode'**
+  String get ttcSwitch;
+
+  /// No description provided for @ttcLogOvu.
+  ///
+  /// In en, this message translates to:
+  /// **'Log ovulation test'**
+  String get ttcLogOvu;
+
+  /// No description provided for @ttcLogPreg.
+  ///
+  /// In en, this message translates to:
+  /// **'Log pregnancy test'**
+  String get ttcLogPreg;
+
+  /// No description provided for @ttcStripTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Read your ovulation test'**
+  String get ttcStripTitle;
+
+  /// No description provided for @ttcStripHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Slide until the test line looks like the one on your strip.'**
+  String get ttcStripHint;
+
+  /// No description provided for @ttcControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Control line'**
+  String get ttcControl;
+
+  /// No description provided for @ttcTestLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Test line'**
+  String get ttcTestLine;
+
+  /// No description provided for @ttcStripNeg.
+  ///
+  /// In en, this message translates to:
+  /// **'Lighter than the control line: negative.'**
+  String get ttcStripNeg;
+
+  /// No description provided for @ttcStripClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost as dark: your surge may be starting. Test again later today.'**
+  String get ttcStripClose;
+
+  /// No description provided for @ttcStripPos.
+  ///
+  /// In en, this message translates to:
+  /// **'As dark or darker: positive. Ovulation is likely in the next 24 to 36 hours.'**
+  String get ttcStripPos;
+
+  /// No description provided for @ttcStripDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get ttcStripDone;
+
+  /// No description provided for @ttcReadStrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Read my strip'**
+  String get ttcReadStrip;
+
+  /// No description provided for @ttcSoonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Fertile window tomorrow} other{Fertile window in {days} days}}'**
+  String ttcSoonTitle(int days);
+
+  /// No description provided for @ttcTestIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Time for a pregnancy test tomorrow} other{Time for a pregnancy test in {days} days}}'**
+  String ttcTestIn(int days);
+
+  /// No description provided for @ttcTests.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No ovulation test this cycle yet} =1{1 ovulation test this cycle} other{{count} ovulation tests this cycle}}'**
+  String ttcTests(int count);
+
+  /// No description provided for @ttcLhPositive.
+  ///
+  /// In en, this message translates to:
+  /// **'Positive on {date}. Ovulation usually follows within 1 to 2 days (estimate).'**
+  String ttcLhPositive(String date);
 }
 
 class _AppLocalizationsDelegate

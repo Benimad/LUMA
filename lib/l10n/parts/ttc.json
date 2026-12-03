@@ -1,0 +1,246 @@
+{
+ "ttcFertileTitle": {
+  "en": "Your fertile window is open",
+  "fr": "Votre fenêtre fertile est ouverte",
+  "es": "Tu ventana fértil está abierta",
+  "de": "Dein fruchtbares Fenster ist offen",
+  "it": "La tua finestra fertile è aperta",
+  "nb": "Det fruktbare vinduet er åpent",
+  "ar": "نافذة خصوبتك مفتوحة"
+ },
+ "ttcFertileBody": {
+  "en": "These are your best days to try. Ovulation tests can show the hormone surge 24 to 36 hours before ovulation.",
+  "fr": "Ce sont vos meilleurs jours pour essayer. Les tests d’ovulation peuvent détecter le pic hormonal 24 à 36 heures avant l’ovulation.",
+  "es": "Son tus mejores días para intentarlo. Los test de ovulación pueden mostrar el pico hormonal 24 a 36 horas antes de ovular.",
+  "de": "Das sind deine besten Tage. Ovulationstests zeigen den Hormonanstieg 24 bis 36 Stunden vor dem Eisprung.",
+  "it": "Sono i giorni migliori per provarci. I test di ovulazione possono rilevare il picco ormonale 24–36 ore prima dell’ovulazione.",
+  "nb": "Dette er de beste dagene å prøve. Eggløsningstester kan vise hormontoppen 24 til 36 timer før eggløsning.",
+  "ar": "هذه أفضل أيامك للمحاولة. يمكن لاختبارات الإباضة كشف ارتفاع الهرمون قبل الإباضة بـ24 إلى 36 ساعة."
+ },
+ "ttcSoonBody": {
+  "en": "Start ovulation tests a few days before, at the same time each day.",
+  "fr": "Commencez les tests d’ovulation quelques jours avant, à la même heure chaque jour.",
+  "es": "Empieza los test de ovulación unos días antes, a la misma hora cada día.",
+  "de": "Beginne ein paar Tage vorher mit Ovulationstests, jeden Tag zur gleichen Zeit.",
+  "it": "Inizia i test di ovulazione qualche giorno prima, ogni giorno alla stessa ora.",
+  "nb": "Begynn med eggløsningstester noen dager før, til samme tid hver dag.",
+  "ar": "ابدئي اختبارات الإباضة قبل ذلك بأيام، في الوقت نفسه كل يوم."
+ },
+ "ttcTestInBody": {
+  "en": "Tests are most reliable from the day your period is due, unless your period starts first.",
+  "fr": "Les tests sont les plus fiables à partir du jour où vos règles sont attendues, sauf si elles arrivent avant.",
+  "es": "Los test son más fiables desde el día en que te toca la regla, salvo que llegue antes.",
+  "de": "Tests sind ab dem Tag, an dem deine Periode fällig ist, am zuverlässigsten, es sei denn, sie kommt vorher.",
+  "it": "I test sono più affidabili dal giorno in cui è atteso il ciclo, a meno che arrivi prima.",
+  "nb": "Testene er mest pålitelige fra dagen mensen skulle komme, med mindre den kommer før.",
+  "ar": "تكون الاختبارات أدق ابتداءً من موعد الدورة المتوقع، إلا إذا بدأت الدورة قبله."
+ },
+ "ttcTestNow": {
+  "en": "You can take a pregnancy test now",
+  "fr": "Vous pouvez faire un test de grossesse",
+  "es": "Ya puedes hacerte un test de embarazo",
+  "de": "Du kannst jetzt einen Schwangerschaftstest machen",
+  "it": "Puoi fare un test di gravidanza ora",
+  "nb": "Du kan ta en graviditetstest nå",
+  "ar": "يمكنك إجراء اختبار الحمل الآن"
+ },
+ "ttcTestNowBody": {
+  "en": "Your period is due. Most tests are reliable from today, and morning urine gives the clearest result.",
+  "fr": "Vos règles sont attendues. La plupart des tests sont fiables dès aujourd’hui, et l’urine du matin donne le résultat le plus net.",
+  "es": "Te toca la regla. La mayoría de los test son fiables desde hoy, y la orina de la mañana da el resultado más claro.",
+  "de": "Deine Periode ist fällig. Die meisten Tests sind ab heute zuverlässig, Morgenurin gibt das klarste Ergebnis.",
+  "it": "Il ciclo è atteso. La maggior parte dei test è affidabile da oggi e l’urina del mattino dà il risultato più chiaro.",
+  "nb": "Mensen skulle kommet nå. De fleste tester er pålitelige fra i dag, og morgenurin gir tydeligst svar.",
+  "ar": "حان موعد دورتك. معظم الاختبارات دقيقة من اليوم، وبول الصباح يعطي أوضح نتيجة."
+ },
+ "ttcPositiveTitle": {
+  "en": "A positive pregnancy test?",
+  "fr": "Un test de grossesse positif ?",
+  "es": "¿Un test de embarazo positivo?",
+  "de": "Ein positiver Schwangerschaftstest?",
+  "it": "Un test di gravidanza positivo?",
+  "nb": "En positiv graviditetstest?",
+  "ar": "اختبار حمل إيجابي؟"
+ },
+ "ttcPositiveBody": {
+  "en": "Congratulations! Even a faint line usually means pregnant. Book an appointment to confirm, and let LUMA follow your pregnancy.",
+  "fr": "Félicitations ! Même une ligne pâle signifie en général une grossesse. Prenez rendez-vous pour confirmer et laissez LUMA suivre votre grossesse.",
+  "es": "¡Enhorabuena! Incluso una línea tenue suele indicar embarazo. Pide cita para confirmarlo y deja que LUMA siga tu embarazo.",
+  "de": "Herzlichen Glückwunsch! Auch eine schwache Linie bedeutet meist schwanger. Vereinbare einen Termin zur Bestätigung und lass LUMA deine Schwangerschaft begleiten.",
+  "it": "Congratulazioni! Anche una linea debole di solito indica gravidanza. Prenota una visita per confermarla e lascia che LUMA segua la tua gravidanza.",
+  "nb": "Gratulerer! Selv en svak strek betyr vanligvis graviditet. Bestill time for å bekrefte, og la LUMA følge svangerskapet.",
+  "ar": "مبروك! حتى الخط الباهت يعني الحمل عادة. احجزي موعداً للتأكيد، ودعي LUMA يتابع حملك."
+ },
+ "ttcSwitch": {
+  "en": "Switch to pregnancy mode",
+  "fr": "Passer en mode grossesse",
+  "es": "Cambiar a modo embarazo",
+  "de": "Zum Schwangerschaftsmodus wechseln",
+  "it": "Passa alla modalità gravidanza",
+  "nb": "Bytt til graviditetsmodus",
+  "ar": "الانتقال إلى وضع الحمل"
+ },
+ "ttcLogOvu": {
+  "en": "Log ovulation test",
+  "fr": "Noter un test d’ovulation",
+  "es": "Registrar test de ovulación",
+  "de": "Ovulationstest eintragen",
+  "it": "Registra test di ovulazione",
+  "nb": "Registrer eggløsningstest",
+  "ar": "سجّلي اختبار إباضة"
+ },
+ "ttcLogPreg": {
+  "en": "Log pregnancy test",
+  "fr": "Noter un test de grossesse",
+  "es": "Registrar test de embarazo",
+  "de": "Schwangerschaftstest eintragen",
+  "it": "Registra test di gravidanza",
+  "nb": "Registrer graviditetstest",
+  "ar": "سجّلي اختبار حمل"
+ },
+ "ttcStripTitle": {
+  "en": "Read your ovulation test",
+  "fr": "Lire votre test d’ovulation",
+  "es": "Lee tu test de ovulación",
+  "de": "Ovulationstest ablesen",
+  "it": "Leggi il test di ovulazione",
+  "nb": "Les av eggløsningstesten",
+  "ar": "اقرئي اختبار الإباضة"
+ },
+ "ttcStripHint": {
+  "en": "Slide until the test line looks like the one on your strip.",
+  "fr": "Faites glisser jusqu’à ce que la ligne de test ressemble à celle de votre bandelette.",
+  "es": "Desliza hasta que la línea de test se parezca a la de tu tira.",
+  "de": "Schieb den Regler, bis die Testlinie wie auf deinem Streifen aussieht.",
+  "it": "Scorri finché la linea del test non somiglia a quella della tua striscia.",
+  "nb": "Skyv til testlinjen ligner den på strimmelen din.",
+  "ar": "حرّكي المؤشر حتى يشبه خط الاختبار الخط الظاهر على شريطك."
+ },
+ "ttcControl": {
+  "en": "Control line",
+  "fr": "Ligne de contrôle",
+  "es": "Línea de control",
+  "de": "Kontrolllinie",
+  "it": "Linea di controllo",
+  "nb": "Kontrollinje",
+  "ar": "خط التحكم"
+ },
+ "ttcTestLine": {
+  "en": "Test line",
+  "fr": "Ligne de test",
+  "es": "Línea de test",
+  "de": "Testlinie",
+  "it": "Linea del test",
+  "nb": "Testlinje",
+  "ar": "خط الاختبار"
+ },
+ "ttcStripNeg": {
+  "en": "Lighter than the control line: negative.",
+  "fr": "Plus claire que la ligne de contrôle : négatif.",
+  "es": "Más clara que la línea de control: negativo.",
+  "de": "Heller als die Kontrolllinie: negativ.",
+  "it": "Più chiara della linea di controllo: negativo.",
+  "nb": "Lysere enn kontrollinjen: negativ.",
+  "ar": "أفتح من خط التحكم: سلبي."
+ },
+ "ttcStripClose": {
+  "en": "Almost as dark: your surge may be starting. Test again later today.",
+  "fr": "Presque aussi foncée : votre pic commence peut-être. Refaites un test plus tard aujourd’hui.",
+  "es": "Casi igual de oscura: puede que empiece tu pico. Repite el test más tarde hoy.",
+  "de": "Fast so dunkel: Dein Anstieg beginnt vielleicht. Teste heute später noch einmal.",
+  "it": "Quasi altrettanto scura: il picco potrebbe iniziare. Ripeti il test più tardi oggi.",
+  "nb": "Nesten like mørk: toppen kan være på vei. Test igjen senere i dag.",
+  "ar": "داكن تقريباً بالقدر نفسه: قد يكون الارتفاع قد بدأ. أعيدي الاختبار لاحقاً اليوم."
+ },
+ "ttcStripPos": {
+  "en": "As dark or darker: positive. Ovulation is likely in the next 24 to 36 hours.",
+  "fr": "Aussi foncée ou plus : positif. L’ovulation est probable dans les 24 à 36 heures.",
+  "es": "Igual de oscura o más: positivo. La ovulación es probable en las próximas 24 a 36 horas.",
+  "de": "Genauso dunkel oder dunkler: positiv. Der Eisprung ist in den nächsten 24 bis 36 Stunden wahrscheinlich.",
+  "it": "Altrettanto scura o di più: positivo. L’ovulazione è probabile nelle prossime 24–36 ore.",
+  "nb": "Like mørk eller mørkere: positiv. Eggløsning er sannsynlig de neste 24 til 36 timene.",
+  "ar": "بالقدر نفسه أو أغمق: إيجابي. الإباضة مرجّحة خلال 24 إلى 36 ساعة."
+ },
+ "ttcStripDone": {
+  "en": "Done",
+  "fr": "Terminé",
+  "es": "Listo",
+  "de": "Fertig",
+  "it": "Fatto",
+  "nb": "Ferdig",
+  "ar": "تم"
+ },
+ "ttcReadStrip": {
+  "en": "Read my strip",
+  "fr": "Lire ma bandelette",
+  "es": "Leer mi tira",
+  "de": "Streifen ablesen",
+  "it": "Leggi la mia striscia",
+  "nb": "Les av strimmelen",
+  "ar": "اقرئي شريطي"
+ },
+ "ttcSoonTitle": {
+  "en": "{days, plural, =1{Fertile window tomorrow} other{Fertile window in {days} days}}",
+  "fr": "{days, plural, =1{Fenêtre fertile demain} other{Fenêtre fertile dans {days} jours}}",
+  "es": "{days, plural, =1{Ventana fértil mañana} other{Ventana fértil en {days} días}}",
+  "de": "{days, plural, =1{Fruchtbares Fenster ab morgen} other{Fruchtbares Fenster in {days} Tagen}}",
+  "it": "{days, plural, =1{Finestra fertile da domani} other{Finestra fertile tra {days} giorni}}",
+  "nb": "{days, plural, =1{Fruktbart vindu i morgen} other{Fruktbart vindu om {days} dager}}",
+  "ar": "{days, plural, one{نافذة الخصوبة غداً} two{نافذة الخصوبة بعد يومين} few{نافذة الخصوبة بعد {days} أيام} other{نافذة الخصوبة بعد {days} يوماً}}",
+  "@": {
+   "placeholders": {
+    "days": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "ttcTestIn": {
+  "en": "{days, plural, =1{Time for a pregnancy test tomorrow} other{Time for a pregnancy test in {days} days}}",
+  "fr": "{days, plural, =1{Test de grossesse possible demain} other{Test de grossesse possible dans {days} jours}}",
+  "es": "{days, plural, =1{Test de embarazo mañana} other{Test de embarazo en {days} días}}",
+  "de": "{days, plural, =1{Schwangerschaftstest ab morgen} other{Schwangerschaftstest in {days} Tagen}}",
+  "it": "{days, plural, =1{Test di gravidanza da domani} other{Test di gravidanza tra {days} giorni}}",
+  "nb": "{days, plural, =1{Graviditetstest i morgen} other{Graviditetstest om {days} dager}}",
+  "ar": "{days, plural, one{اختبار الحمل غداً} two{اختبار الحمل بعد يومين} few{اختبار الحمل بعد {days} أيام} other{اختبار الحمل بعد {days} يوماً}}",
+  "@": {
+   "placeholders": {
+    "days": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "ttcTests": {
+  "en": "{count, plural, =0{No ovulation test this cycle yet} =1{1 ovulation test this cycle} other{{count} ovulation tests this cycle}}",
+  "fr": "{count, plural, =0{Aucun test d’ovulation ce cycle} =1{1 test d’ovulation ce cycle} other{{count} tests d’ovulation ce cycle}}",
+  "es": "{count, plural, =0{Ningún test de ovulación este ciclo} =1{1 test de ovulación este ciclo} other{{count} test de ovulación este ciclo}}",
+  "de": "{count, plural, =0{Noch kein Ovulationstest in diesem Zyklus} =1{1 Ovulationstest in diesem Zyklus} other{{count} Ovulationstests in diesem Zyklus}}",
+  "it": "{count, plural, =0{Nessun test di ovulazione in questo ciclo} =1{1 test di ovulazione in questo ciclo} other{{count} test di ovulazione in questo ciclo}}",
+  "nb": "{count, plural, =0{Ingen eggløsningstest denne syklusen ennå} =1{1 eggløsningstest denne syklusen} other{{count} eggløsningstester denne syklusen}}",
+  "ar": "{count, plural, zero{لا اختبار إباضة في هذه الدورة بعد} one{اختبار إباضة واحد في هذه الدورة} two{اختبارا إباضة في هذه الدورة} few{{count} اختبارات إباضة في هذه الدورة} other{{count} اختبار إباضة في هذه الدورة}}",
+  "@": {
+   "placeholders": {
+    "count": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "ttcLhPositive": {
+  "en": "Positive on {date}. Ovulation usually follows within 1 to 2 days (estimate).",
+  "fr": "Positif le {date}. L’ovulation suit en général dans les 1 à 2 jours (estimation).",
+  "es": "Positivo el {date}. La ovulación suele llegar en 1 a 2 días (estimación).",
+  "de": "Positiv am {date}. Der Eisprung folgt meist innerhalb von 1 bis 2 Tagen (Schätzung).",
+  "it": "Positivo il {date}. L’ovulazione di solito segue entro 1–2 giorni (stima).",
+  "nb": "Positiv {date}. Eggløsning følger vanligvis innen 1 til 2 dager (anslag).",
+  "ar": "إيجابي في {date}. تحدث الإباضة عادة خلال يوم إلى يومين (تقدير).",
+  "@": {
+   "placeholders": {
+    "date": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

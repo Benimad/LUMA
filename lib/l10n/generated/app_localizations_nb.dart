@@ -3402,4 +3402,111 @@ class AppLocalizationsNb extends AppLocalizations {
   String tdStoryOf(int index, int total) {
     return 'Historie $index av $total';
   }
+
+  @override
+  String get ttcFertileTitle => 'Det fruktbare vinduet er åpent';
+
+  @override
+  String get ttcFertileBody =>
+      'Dette er de beste dagene å prøve. Eggløsningstester kan vise hormontoppen 24 til 36 timer før eggløsning.';
+
+  @override
+  String get ttcSoonBody =>
+      'Begynn med eggløsningstester noen dager før, til samme tid hver dag.';
+
+  @override
+  String get ttcTestInBody =>
+      'Testene er mest pålitelige fra dagen mensen skulle komme, med mindre den kommer før.';
+
+  @override
+  String get ttcTestNow => 'Du kan ta en graviditetstest nå';
+
+  @override
+  String get ttcTestNowBody =>
+      'Mensen skulle kommet nå. De fleste tester er pålitelige fra i dag, og morgenurin gir tydeligst svar.';
+
+  @override
+  String get ttcPositiveTitle => 'En positiv graviditetstest?';
+
+  @override
+  String get ttcPositiveBody =>
+      'Gratulerer! Selv en svak strek betyr vanligvis graviditet. Bestill time for å bekrefte, og la LUMA følge svangerskapet.';
+
+  @override
+  String get ttcSwitch => 'Bytt til graviditetsmodus';
+
+  @override
+  String get ttcLogOvu => 'Registrer eggløsningstest';
+
+  @override
+  String get ttcLogPreg => 'Registrer graviditetstest';
+
+  @override
+  String get ttcStripTitle => 'Les av eggløsningstesten';
+
+  @override
+  String get ttcStripHint =>
+      'Skyv til testlinjen ligner den på strimmelen din.';
+
+  @override
+  String get ttcControl => 'Kontrollinje';
+
+  @override
+  String get ttcTestLine => 'Testlinje';
+
+  @override
+  String get ttcStripNeg => 'Lysere enn kontrollinjen: negativ.';
+
+  @override
+  String get ttcStripClose =>
+      'Nesten like mørk: toppen kan være på vei. Test igjen senere i dag.';
+
+  @override
+  String get ttcStripPos =>
+      'Like mørk eller mørkere: positiv. Eggløsning er sannsynlig de neste 24 til 36 timene.';
+
+  @override
+  String get ttcStripDone => 'Ferdig';
+
+  @override
+  String get ttcReadStrip => 'Les av strimmelen';
+
+  @override
+  String ttcSoonTitle(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Fruktbart vindu om $days dager',
+      one: 'Fruktbart vindu i morgen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ttcTestIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Graviditetstest om $days dager',
+      one: 'Graviditetstest i morgen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ttcTests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count eggløsningstester denne syklusen',
+      one: '1 eggløsningstest denne syklusen',
+      zero: 'Ingen eggløsningstest denne syklusen ennå',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ttcLhPositive(String date) {
+    return 'Positiv $date. Eggløsning følger vanligvis innen 1 til 2 dager (anslag).';
+  }
 }
