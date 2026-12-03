@@ -1807,6 +1807,49 @@ class AppLocalizationsFr extends AppLocalizations {
   String get onbSplashTryAgain => 'Réessayer';
 
   @override
+  String pwHeadlineTrial(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days jours',
+      one: '$days jour',
+    );
+    return 'Essayez Petaly Premium gratuitement pendant $_temp0';
+  }
+
+  @override
+  String get pwNoPaymentToday => 'Aucun paiement aujourd’hui';
+
+  @override
+  String get pwTodayTitle => 'Aujourd’hui';
+
+  @override
+  String get pwTodayBody => 'L’accès complet à Premium commence, gratuitement.';
+
+  @override
+  String get pwAnytimeTitle => 'À tout moment';
+
+  @override
+  String get pwAnytimeBody =>
+      'Résiliez dans les réglages de l’App Store. Rien n’est débité avant la fin de l’essai.';
+
+  @override
+  String pwChargeTitle(int day) {
+    return 'Jour $day';
+  }
+
+  @override
+  String pwChargeBody(String rate) {
+    return 'Votre abonnement démarre à $rate, sauf si vous résiliez avant.';
+  }
+
+  @override
+  String get pwIncluded => 'Ce qui est inclus';
+
+  @override
+  String get pwBestValue => 'Meilleur prix';
+
+  @override
   String get pgTri1 => 'Premier trimestre';
 
   @override

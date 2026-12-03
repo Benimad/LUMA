@@ -1,0 +1,95 @@
+{
+ "pwHeadlineTrial": {
+  "en": "Try Petaly Premium free for {days, plural, =1{1 day} other{{days} days}}",
+  "fr": "Essayez Petaly Premium gratuitement pendant {days, plural, one{{days} jour} other{{days} jours}}",
+  "es": "Prueba Petaly Premium gratis durante {days, plural, =1{1 día} other{{days} días}}",
+  "de": "Teste Petaly Premium {days, plural, =1{1 Tag} other{{days} Tage}} kostenlos",
+  "it": "Prova Petaly Premium gratis per {days, plural, =1{1 giorno} other{{days} giorni}}",
+  "nb": "Prøv Petaly Premium gratis i {days, plural, =1{1 dag} other{{days} dager}}",
+  "ar": "جرّبي Petaly Premium مجانًا لمدة {days, plural, =1{يوم واحد} other{{days} أيام}}",
+  "@": {"placeholders": {"days": {"type": "int"}}}
+ },
+ "pwNoPaymentToday": {
+  "en": "No payment due today",
+  "fr": "Aucun paiement aujourd’hui",
+  "es": "Hoy no pagas nada",
+  "de": "Heute fällt keine Zahlung an",
+  "it": "Nessun pagamento oggi",
+  "nb": "Ingen betaling i dag",
+  "ar": "لا دفعات اليوم"
+ },
+ "pwTodayTitle": {
+  "en": "Today",
+  "fr": "Aujourd’hui",
+  "es": "Hoy",
+  "de": "Heute",
+  "it": "Oggi",
+  "nb": "I dag",
+  "ar": "اليوم"
+ },
+ "pwTodayBody": {
+  "en": "Full access to Premium starts, free.",
+  "fr": "L’accès complet à Premium commence, gratuitement.",
+  "es": "Empieza tu acceso completo a Premium, gratis.",
+  "de": "Der volle Premium-Zugang beginnt, kostenlos.",
+  "it": "Inizia l’accesso completo a Premium, gratis.",
+  "nb": "Full tilgang til Premium starter, gratis.",
+  "ar": "يبدأ وصولك الكامل إلى Premium مجانًا."
+ },
+ "pwAnytimeTitle": {
+  "en": "Any time",
+  "fr": "À tout moment",
+  "es": "Cuando quieras",
+  "de": "Jederzeit",
+  "it": "In qualsiasi momento",
+  "nb": "Når som helst",
+  "ar": "في أي وقت"
+ },
+ "pwAnytimeBody": {
+  "en": "Cancel in your App Store settings. Nothing is charged before the trial ends.",
+  "fr": "Résiliez dans les réglages de l’App Store. Rien n’est débité avant la fin de l’essai.",
+  "es": "Cancela en los ajustes de la App Store. No se cobra nada antes de que termine la prueba.",
+  "de": "Kündige in den App-Store-Einstellungen. Vor Ende der Testphase wird nichts abgebucht.",
+  "it": "Annulla dalle impostazioni dell’App Store. Non viene addebitato nulla prima della fine della prova.",
+  "nb": "Avslutt i App Store-innstillingene. Ingenting belastes før prøveperioden er over.",
+  "ar": "ألغي من إعدادات App Store. لا يُخصم أي مبلغ قبل انتهاء التجربة."
+ },
+ "pwChargeTitle": {
+  "en": "Day {day}",
+  "fr": "Jour {day}",
+  "es": "Día {day}",
+  "de": "Tag {day}",
+  "it": "Giorno {day}",
+  "nb": "Dag {day}",
+  "ar": "اليوم {day}",
+  "@": {"placeholders": {"day": {"type": "int"}}}
+ },
+ "pwChargeBody": {
+  "en": "Your subscription starts at {rate}, unless you cancel before.",
+  "fr": "Votre abonnement démarre à {rate}, sauf si vous résiliez avant.",
+  "es": "Tu suscripción empieza a {rate}, salvo que canceles antes.",
+  "de": "Dein Abo startet zu {rate}, außer du kündigst vorher.",
+  "it": "L’abbonamento parte a {rate}, a meno che tu non annulli prima.",
+  "nb": "Abonnementet starter til {rate}, med mindre du avslutter før.",
+  "ar": "يبدأ اشتراكك بسعر {rate} ما لم تلغي قبل ذلك.",
+  "@": {"placeholders": {"rate": {"type": "String"}}}
+ },
+ "pwIncluded": {
+  "en": "What’s included",
+  "fr": "Ce qui est inclus",
+  "es": "Qué incluye",
+  "de": "Das ist enthalten",
+  "it": "Cosa include",
+  "nb": "Dette får du",
+  "ar": "ما يتضمنه"
+ },
+ "pwBestValue": {
+  "en": "Best value",
+  "fr": "Meilleur prix",
+  "es": "Mejor precio",
+  "de": "Beste Wahl",
+  "it": "Più conveniente",
+  "nb": "Beste pris",
+  "ar": "الأفضل قيمة"
+ }
+}

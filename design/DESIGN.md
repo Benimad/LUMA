@@ -913,3 +913,10 @@ typography and glass controls. Future dates cannot be logged.
 - Read only: sleep (last night, from 6 pm), today's steps, and weight. Settings → Privacy & data → "Apple Health" / "Health Connect" (subtitle "Sleep, steps and weight" or "Connected"). The page shows a heart art with why, then "Connect"; once connected: Connected, sleep, steps, Disconnect (red) and "To remove access completely, open your phone's Health settings". Unavailable or denied are explained in plain words.
 - When connected, Today shows a frosted "From your health data" card ("7 h 12 min sleep · 5,230 steps"). Weights from the last 14 days are added to the daily log on days that have none (the user's own values are never overwritten; values outside 20–250 kg are ignored). It refreshes at launch and on resume. Device-only (not backed up).
 - Native: iOS HealthKit entitlement + NSHealthShare/UpdateUsageDescription; Android Health Connect read permissions, rationale intent, permission-usage alias, `FlutterFragmentActivity`, minSdk 26. `health` is pinned to 13.2.1 and `share_plus` to 12 (see LESSONS.md).
+
+## 39. Paywall v2 (2026-12-03)
+Reference: Mobbin "How your free trial works" screens (Headspace, Blinkist, Structured, Strava). Petaly look, not copied.
+- Top: only a close button (end side). Emblem, headline, "tracking stays free" line.
+- When the store confirms a free trial: headline "Try Petaly Premium free for N days" and a 3-step timeline in a frost card: Today (full access, free) → Any time (cancel in the App Store settings) → Day N (subscription starts at the real price). Petaly sends no trial reminder, so none is promised. No confirmed trial = no timeline, no "free" wording.
+- Then "What's included" (3 benefits) and two plan cards; yearly carries a "Best value" pill.
+- Bottom bar pinned (CTA, "No payment due today" only with a trial, one-line terms, Restore · Terms · Privacy). On screens shorter than 700 pt or with large text (above 1.3x) the bar scrolls with the page instead of pinning, so content is never squeezed out.

@@ -891,6 +891,37 @@
   "onbSplashErrorTitle": "Couldn't open Petaly",
   "onbSplashErrorBody": "Your entries are still saved on this phone. Try again, and if it keeps happening, restart your phone.",
   "onbSplashTryAgain": "Try again",
+  "pwHeadlineTrial": "Try Petaly Premium free for {days, plural, =1{1 day} other{{days} days}}",
+  "@pwHeadlineTrial": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "pwNoPaymentToday": "No payment due today",
+  "pwTodayTitle": "Today",
+  "pwTodayBody": "Full access to Premium starts, free.",
+  "pwAnytimeTitle": "Any time",
+  "pwAnytimeBody": "Cancel in your App Store settings. Nothing is charged before the trial ends.",
+  "pwChargeTitle": "Day {day}",
+  "@pwChargeTitle": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "pwChargeBody": "Your subscription starts at {rate}, unless you cancel before.",
+  "@pwChargeBody": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "pwIncluded": "What’s included",
+  "pwBestValue": "Best value",
   "pgTri1": "First trimester",
   "pgTri2": "Second trimester",
   "pgTri3": "Third trimester",

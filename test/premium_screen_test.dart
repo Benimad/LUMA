@@ -1,5 +1,7 @@
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
+import 'package:cycle_app/data/billing/billing_service.dart';
+import 'package:cycle_app/data/billing/fake_billing_service.dart';
 import 'package:cycle_app/data/repositories/preferences_app_repository.dart';
 import 'package:cycle_app/features/premium/presentation/premium_screen.dart';
 import 'package:cycle_app/app/app.dart';
@@ -120,4 +122,57 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  Future<void> pumpPaywall(WidgetTester tester, List<BillingPlan> plans) async {
+    tester.view.physicalSize = const Size(430, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({});
+    final s = await AppState.load(
+      await PreferencesAppRepository.create(),
+      billing: FakeBillingService(availablePlans: plans),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildAppTheme(),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: PremiumScreen(state: s),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('a confirmed trial shows the timeline and "no payment today"', (
+    tester,
+  ) async {
+    await pumpPaywall(tester, const [
+      BillingPlan(
+        id: 'a',
+        annual: true,
+        price: '\$39.99',
+        monthlyEquivalent: '\$3.33',
+        trialDays: 7,
+      ),
+      BillingPlan(id: 'm', annual: false, price: '\$7.99', trialDays: 7),
+    ]);
+    expect(find.text('Try Petaly Premium free for 7 days'), findsOneWidget);
+    expect(find.text('Today'), findsOneWidget);
+    expect(find.text('Day 7'), findsOneWidget);
+    expect(find.textContaining('Your subscription starts at'), findsOneWidget);
+    expect(find.text('No payment due today'), findsOneWidget);
+    expect(find.text('Start free trial'), findsOneWidget);
+    expect(find.text('BEST VALUE'), findsOneWidget);
+  });
+
+  testWidgets('without a confirmed trial no trial is promised', (tester) async {
+    await pumpPaywall(tester, const [
+      BillingPlan(id: 'a', annual: true, price: '\$39.99'),
+      BillingPlan(id: 'm', annual: false, price: '\$7.99'),
+    ]);
+    expect(find.textContaining('free for'), findsNothing);
+    expect(find.text('Day 7'), findsNothing);
+    expect(find.text('No payment due today'), findsNothing);
+    expect(find.text('Continue with Premium'), findsOneWidget);
+  });
 }

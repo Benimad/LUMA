@@ -1804,6 +1804,49 @@ class AppLocalizationsDe extends AppLocalizations {
   String get onbSplashTryAgain => 'Erneut versuchen';
 
   @override
+  String pwHeadlineTrial(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days Tage',
+      one: '1 Tag',
+    );
+    return 'Teste Petaly Premium $_temp0 kostenlos';
+  }
+
+  @override
+  String get pwNoPaymentToday => 'Heute fällt keine Zahlung an';
+
+  @override
+  String get pwTodayTitle => 'Heute';
+
+  @override
+  String get pwTodayBody => 'Der volle Premium-Zugang beginnt, kostenlos.';
+
+  @override
+  String get pwAnytimeTitle => 'Jederzeit';
+
+  @override
+  String get pwAnytimeBody =>
+      'Kündige in den App-Store-Einstellungen. Vor Ende der Testphase wird nichts abgebucht.';
+
+  @override
+  String pwChargeTitle(int day) {
+    return 'Tag $day';
+  }
+
+  @override
+  String pwChargeBody(String rate) {
+    return 'Dein Abo startet zu $rate, außer du kündigst vorher.';
+  }
+
+  @override
+  String get pwIncluded => 'Das ist enthalten';
+
+  @override
+  String get pwBestValue => 'Beste Wahl';
+
+  @override
   String get pgTri1 => 'Erstes Trimester';
 
   @override

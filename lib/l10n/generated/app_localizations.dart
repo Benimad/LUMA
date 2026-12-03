@@ -3054,6 +3054,66 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get onbSplashTryAgain;
 
+  /// No description provided for @pwHeadlineTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Petaly Premium free for {days, plural, =1{1 day} other{{days} days}}'**
+  String pwHeadlineTrial(int days);
+
+  /// No description provided for @pwNoPaymentToday.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment due today'**
+  String get pwNoPaymentToday;
+
+  /// No description provided for @pwTodayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get pwTodayTitle;
+
+  /// No description provided for @pwTodayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Full access to Premium starts, free.'**
+  String get pwTodayBody;
+
+  /// No description provided for @pwAnytimeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Any time'**
+  String get pwAnytimeTitle;
+
+  /// No description provided for @pwAnytimeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel in your App Store settings. Nothing is charged before the trial ends.'**
+  String get pwAnytimeBody;
+
+  /// No description provided for @pwChargeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}'**
+  String pwChargeTitle(int day);
+
+  /// No description provided for @pwChargeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your subscription starts at {rate}, unless you cancel before.'**
+  String pwChargeBody(String rate);
+
+  /// No description provided for @pwIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'What’s included'**
+  String get pwIncluded;
+
+  /// No description provided for @pwBestValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Best value'**
+  String get pwBestValue;
+
   /// No description provided for @pgTri1.
   ///
   /// In en, this message translates to:
