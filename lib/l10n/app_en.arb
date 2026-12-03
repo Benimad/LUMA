@@ -674,6 +674,155 @@
   "onbSplashErrorTitle": "Couldn't open LUMA",
   "onbSplashErrorBody": "Your entries are still saved on this phone. Try again, and if it keeps happening, restart your phone.",
   "onbSplashTryAgain": "Try again",
+  "pgTri1": "First trimester",
+  "pgTri2": "Second trimester",
+  "pgTri3": "Third trimester",
+  "pgThisWeek": "This week",
+  "pgYourBaby": "Your baby",
+  "pgYourBody": "Your body",
+  "pgTip": "Tip for this week",
+  "pgWarnTitle": "When to call for help",
+  "pgWarn": "Call your doctor or maternity unit right away for bleeding, severe belly pain, fluid leaking, a strong headache or blurred vision, fever, or if your baby moves less than usual.",
+  "pgPickWeek": "Select your pregnancy week",
+  "pgPickWeekHint": "We’ll work out your due date. You can change it anytime.",
+  "pgUseDueDate": "I know my due date",
+  "pgSave": "Save",
+  "pgEmptyTitle": "Follow your pregnancy week by week",
+  "pgEmptyBody": "Add your current week or your due date to see how your baby grows.",
+  "pgAdd": "Add week or due date",
+  "pgChange": "Change week or due date",
+  "pgDetails": "See this week",
+  "pgPast": "Your due date has passed. If your baby is here, congratulations! You can change your goal in Settings.",
+  "pgUnitCm": "cm",
+  "pgUnitG": "g",
+  "pgUnitKg": "kg",
+  "pgAbout": "about",
+  "pgFruitPoppySeed": "a poppy seed",
+  "pgFruitSesameSeed": "a sesame seed",
+  "pgFruitLentil": "a lentil",
+  "pgFruitBlueberry": "a blueberry",
+  "pgFruitOlive": "an olive",
+  "pgFruitCherry": "a cherry",
+  "pgFruitStrawberry": "a strawberry",
+  "pgFruitChestnut": "a chestnut",
+  "pgFruitKiwi": "a kiwi",
+  "pgFruitLemon": "a lemon",
+  "pgFruitPeach": "a peach",
+  "pgFruitApple": "an apple",
+  "pgFruitAvocado": "an avocado",
+  "pgFruitPear": "a pear",
+  "pgFruitBellPepper": "a bell pepper",
+  "pgFruitMango": "a mango",
+  "pgFruitBanana": "a banana",
+  "pgFruitCarrot": "a carrot",
+  "pgFruitSweetPotato": "a sweet potato",
+  "pgFruitGrapefruit": "a grapefruit",
+  "pgFruitCorn": "an ear of corn",
+  "pgFruitBroccoli": "a head of broccoli",
+  "pgFruitLettuce": "a lettuce",
+  "pgFruitCucumber": "a cucumber",
+  "pgFruitEggplant": "an eggplant",
+  "pgFruitSquash": "a butternut squash",
+  "pgFruitCoconut": "a coconut",
+  "pgFruitPineapple": "a pineapple",
+  "pgFruitCantaloupe": "a cantaloupe melon",
+  "pgFruitCabbage": "a cabbage",
+  "pgFruitPumpkin": "a small pumpkin",
+  "pgFruitHoneydew": "a honeydew melon",
+  "pgFruitRomaine": "a head of romaine lettuce",
+  "pgFruitWatermelon": "a small watermelon",
+  "pgS0Baby": "The tiny embryo settles into the lining of the uterus. The neural tube, which becomes the brain and spinal cord, starts to form.",
+  "pgS0Body": "You may notice a missed period, tender breasts, tiredness or mild cramps. A home pregnancy test can usually detect the pregnancy hormone by now.",
+  "pgS0Tip": "If you haven’t yet, start a daily folic acid supplement and book a first appointment with a doctor or midwife.",
+  "pgS1Baby": "The heart begins to beat, and tiny buds that become arms and legs appear. The face starts to take shape.",
+  "pgS1Body": "Nausea, often called morning sickness, can come at any time of day. Tiredness and needing to pee more are common too.",
+  "pgS1Tip": "Small, frequent meals and dry snacks can ease nausea. Get medical help if you can’t keep fluids down.",
+  "pgS2Baby": "All the major organs are forming. Fingers and toes separate, and the baby makes small movements you can’t feel yet.",
+  "pgS2Body": "Your waist may start to thicken. Nausea often eases toward the end of the first trimester.",
+  "pgS2Tip": "Ask about first-trimester screening and the dating scan.",
+  "pgS3Baby": "The bones are hardening, and the baby can make facial expressions.",
+  "pgS3Body": "Many people feel more energetic in the second trimester, and the bump may start to show.",
+  "pgS3Tip": "Gentle regular exercise, like walking or swimming, is usually good for you and your baby.",
+  "pgS4Baby": "The baby can now hear sounds. Fine hair and a protective coating cover the skin.",
+  "pgS4Body": "You may feel the first flutters of movement, often between weeks 16 and 22.",
+  "pgS4Tip": "The mid-pregnancy anatomy scan usually happens around weeks 18 to 22.",
+  "pgS5Baby": "The baby is gaining weight, sleeps and wakes in cycles, and the movements get stronger.",
+  "pgS5Body": "Backache, leg cramps and heartburn can appear as your bump grows.",
+  "pgS5Tip": "Sleeping on your side, with a pillow between your knees, can be more comfortable.",
+  "pgS6Baby": "The lungs keep developing, and the eyes can open and close. The baby reacts to light and sound.",
+  "pgS6Body": "You may feel short of breath or notice swollen feet. A glucose test is often offered around now.",
+  "pgS6Tip": "From week 28, get to know your baby’s usual pattern of movements.",
+  "pgS7Baby": "The baby is putting on fat, which will help control body temperature after birth.",
+  "pgS7Body": "Practice contractions can tighten your belly now and then, and sleep may get harder.",
+  "pgS7Tip": "Start thinking about your birth preferences and who will support you.",
+  "pgS8Baby": "Most organs are mature; the lungs are among the last to finish. Many babies turn head down.",
+  "pgS8Body": "Pressure low in your belly and needing to pee often are common as the baby moves lower.",
+  "pgS8Tip": "Pack a hospital bag and keep important phone numbers close at hand.",
+  "pgS9Baby": "From week 37 the baby is considered full term and ready for life outside the womb.",
+  "pgS9Body": "Watch for signs of labour: regular contractions that get stronger, or your waters breaking.",
+  "pgS9Tip": "Rest when you can, and call your maternity unit if you think labour has started.",
+  "pgS10Baby": "Going past the due date is common. The baby keeps growing and is checked more closely.",
+  "pgS10Body": "Your care team may talk with you about extra checks and when to consider starting labour.",
+  "pgS10Tip": "Keep paying attention to movements, and call your maternity unit right away if they slow down.",
+  "pgWeek": "Week {week}",
+  "@pgWeek": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      }
+    }
+  },
+  "pgWeekDay": "{day, plural, =0{Week {week}} other{Week {week}, day {day}}}",
+  "@pgWeekDay": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "pgSizeOf": "About the size of {fruit}",
+  "@pgSizeOf": {
+    "placeholders": {
+      "fruit": {
+        "type": "String"
+      }
+    }
+  },
+  "pgDaysToGo": "{days, plural, =0{Due today} =1{1 day to go} other{{days} days to go}}",
+  "@pgDaysToGo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "pgDue": "Due {date}",
+  "@pgDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pgProgress": "{week} of 40 weeks",
+  "@pgProgress": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      }
+    }
+  },
+  "pgAskQ": "I’m in week {week} of my pregnancy. What’s normal to feel this week, and what can help?",
+  "@pgAskQ": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      }
+    }
+  },
   "setTitle": "Settings",
   "setPremiumActive": "Active",
   "setPremiumSoon": "Coming soon · Tracking stays free",

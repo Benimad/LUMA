@@ -1401,6 +1401,361 @@ class AppLocalizationsFr extends AppLocalizations {
   String get onbSplashTryAgain => 'Réessayer';
 
   @override
+  String get pgTri1 => 'Premier trimestre';
+
+  @override
+  String get pgTri2 => 'Deuxième trimestre';
+
+  @override
+  String get pgTri3 => 'Troisième trimestre';
+
+  @override
+  String get pgThisWeek => 'Cette semaine';
+
+  @override
+  String get pgYourBaby => 'Votre bébé';
+
+  @override
+  String get pgYourBody => 'Votre corps';
+
+  @override
+  String get pgTip => 'Conseil de la semaine';
+
+  @override
+  String get pgWarnTitle => 'Quand demander de l’aide';
+
+  @override
+  String get pgWarn =>
+      'Appelez tout de suite votre médecin ou la maternité en cas de saignement, de forte douleur au ventre, de perte de liquide, de mal de tête intense ou de vision floue, de fièvre, ou si votre bébé bouge moins que d’habitude.';
+
+  @override
+  String get pgPickWeek => 'Choisissez votre semaine de grossesse';
+
+  @override
+  String get pgPickWeekHint =>
+      'Nous calculerons votre date d’accouchement. Vous pourrez la modifier à tout moment.';
+
+  @override
+  String get pgUseDueDate => 'Je connais ma date d’accouchement';
+
+  @override
+  String get pgSave => 'Enregistrer';
+
+  @override
+  String get pgEmptyTitle => 'Suivez votre grossesse semaine après semaine';
+
+  @override
+  String get pgEmptyBody =>
+      'Ajoutez votre semaine actuelle ou votre date d’accouchement pour voir comment grandit votre bébé.';
+
+  @override
+  String get pgAdd => 'Ajouter la semaine ou la date';
+
+  @override
+  String get pgChange => 'Modifier la semaine ou la date';
+
+  @override
+  String get pgDetails => 'Voir cette semaine';
+
+  @override
+  String get pgPast =>
+      'Votre date d’accouchement est passée. Si votre bébé est né, félicitations ! Vous pouvez changer d’objectif dans les Réglages.';
+
+  @override
+  String get pgUnitCm => 'cm';
+
+  @override
+  String get pgUnitG => 'g';
+
+  @override
+  String get pgUnitKg => 'kg';
+
+  @override
+  String get pgAbout => 'environ';
+
+  @override
+  String get pgFruitPoppySeed => 'une graine de pavot';
+
+  @override
+  String get pgFruitSesameSeed => 'une graine de sésame';
+
+  @override
+  String get pgFruitLentil => 'une lentille';
+
+  @override
+  String get pgFruitBlueberry => 'une myrtille';
+
+  @override
+  String get pgFruitOlive => 'une olive';
+
+  @override
+  String get pgFruitCherry => 'une cerise';
+
+  @override
+  String get pgFruitStrawberry => 'une fraise';
+
+  @override
+  String get pgFruitChestnut => 'une châtaigne';
+
+  @override
+  String get pgFruitKiwi => 'un kiwi';
+
+  @override
+  String get pgFruitLemon => 'un citron';
+
+  @override
+  String get pgFruitPeach => 'une pêche';
+
+  @override
+  String get pgFruitApple => 'une pomme';
+
+  @override
+  String get pgFruitAvocado => 'un avocat';
+
+  @override
+  String get pgFruitPear => 'une poire';
+
+  @override
+  String get pgFruitBellPepper => 'un poivron';
+
+  @override
+  String get pgFruitMango => 'une mangue';
+
+  @override
+  String get pgFruitBanana => 'une banane';
+
+  @override
+  String get pgFruitCarrot => 'une carotte';
+
+  @override
+  String get pgFruitSweetPotato => 'une patate douce';
+
+  @override
+  String get pgFruitGrapefruit => 'un pamplemousse';
+
+  @override
+  String get pgFruitCorn => 'un épi de maïs';
+
+  @override
+  String get pgFruitBroccoli => 'une tête de brocoli';
+
+  @override
+  String get pgFruitLettuce => 'une laitue';
+
+  @override
+  String get pgFruitCucumber => 'un concombre';
+
+  @override
+  String get pgFruitEggplant => 'une aubergine';
+
+  @override
+  String get pgFruitSquash => 'une courge butternut';
+
+  @override
+  String get pgFruitCoconut => 'une noix de coco';
+
+  @override
+  String get pgFruitPineapple => 'un ananas';
+
+  @override
+  String get pgFruitCantaloupe => 'un melon charentais';
+
+  @override
+  String get pgFruitCabbage => 'un chou';
+
+  @override
+  String get pgFruitPumpkin => 'une petite citrouille';
+
+  @override
+  String get pgFruitHoneydew => 'un melon vert';
+
+  @override
+  String get pgFruitRomaine => 'une romaine';
+
+  @override
+  String get pgFruitWatermelon => 'une petite pastèque';
+
+  @override
+  String get pgS0Baby =>
+      'Le minuscule embryon s’installe dans la muqueuse de l’utérus. Le tube neural, futur cerveau et moelle épinière, commence à se former.';
+
+  @override
+  String get pgS0Body =>
+      'Vous remarquez peut-être un retard de règles, des seins sensibles, de la fatigue ou de légères crampes. Un test de grossesse peut en général détecter l’hormone maintenant.';
+
+  @override
+  String get pgS0Tip =>
+      'Si ce n’est pas encore fait, commencez un supplément quotidien d’acide folique et prenez un premier rendez-vous avec un médecin ou une sage-femme.';
+
+  @override
+  String get pgS1Baby =>
+      'Le cœur commence à battre et de petits bourgeons, futurs bras et jambes, apparaissent. Le visage commence à se dessiner.';
+
+  @override
+  String get pgS1Body =>
+      'Les nausées, souvent appelées nausées matinales, peuvent survenir à tout moment de la journée. La fatigue et l’envie fréquente d’uriner sont courantes aussi.';
+
+  @override
+  String get pgS1Tip =>
+      'Des petits repas fréquents et des en-cas secs peuvent soulager les nausées. Consultez si vous ne gardez pas les liquides.';
+
+  @override
+  String get pgS2Baby =>
+      'Tous les organes principaux se forment. Les doigts et les orteils se séparent, et le bébé fait de petits mouvements que vous ne sentez pas encore.';
+
+  @override
+  String get pgS2Body =>
+      'Votre taille peut commencer à s’épaissir. Les nausées s’atténuent souvent vers la fin du premier trimestre.';
+
+  @override
+  String get pgS2Tip =>
+      'Renseignez-vous sur le dépistage du premier trimestre et l’échographie de datation.';
+
+  @override
+  String get pgS3Baby =>
+      'Les os se solidifient et le bébé peut faire des expressions du visage.';
+
+  @override
+  String get pgS3Body =>
+      'Beaucoup se sentent plus en forme au deuxième trimestre, et le ventre peut commencer à se voir.';
+
+  @override
+  String get pgS3Tip =>
+      'Une activité douce et régulière, comme la marche ou la natation, est en général bonne pour vous et votre bébé.';
+
+  @override
+  String get pgS4Baby =>
+      'Le bébé entend maintenant les sons. Un fin duvet et un enduit protecteur recouvrent sa peau.';
+
+  @override
+  String get pgS4Body =>
+      'Vous sentirez peut-être les premiers mouvements, souvent entre la 16e et la 22e semaine.';
+
+  @override
+  String get pgS4Tip =>
+      'L’échographie morphologique du milieu de grossesse a généralement lieu vers la 18e à la 22e semaine.';
+
+  @override
+  String get pgS5Baby =>
+      'Le bébé prend du poids, alterne sommeil et éveil, et ses mouvements deviennent plus forts.';
+
+  @override
+  String get pgS5Body =>
+      'Mal de dos, crampes dans les jambes et brûlures d’estomac peuvent apparaître à mesure que le ventre grossit.';
+
+  @override
+  String get pgS5Tip =>
+      'Dormir sur le côté, avec un coussin entre les genoux, peut être plus confortable.';
+
+  @override
+  String get pgS6Baby =>
+      'Les poumons continuent de se développer et les yeux peuvent s’ouvrir et se fermer. Le bébé réagit à la lumière et aux sons.';
+
+  @override
+  String get pgS6Body =>
+      'Vous pouvez être essoufflée ou avoir les pieds gonflés. Un test de glycémie est souvent proposé vers ce moment.';
+
+  @override
+  String get pgS6Tip =>
+      'À partir de la 28e semaine, apprenez à connaître le rythme habituel des mouvements de votre bébé.';
+
+  @override
+  String get pgS7Baby =>
+      'Le bébé prend de la graisse, ce qui l’aidera à réguler sa température après la naissance.';
+
+  @override
+  String get pgS7Body =>
+      'Des contractions d’entraînement peuvent durcir votre ventre de temps en temps, et le sommeil peut devenir plus difficile.';
+
+  @override
+  String get pgS7Tip =>
+      'Commencez à réfléchir à vos souhaits pour l’accouchement et à qui vous accompagnera.';
+
+  @override
+  String get pgS8Baby =>
+      'La plupart des organes sont matures ; les poumons sont parmi les derniers à finir. Beaucoup de bébés se mettent tête en bas.';
+
+  @override
+  String get pgS8Body =>
+      'Une pression dans le bas du ventre et des envies fréquentes d’uriner sont courantes quand le bébé descend.';
+
+  @override
+  String get pgS8Tip =>
+      'Préparez votre valise de maternité et gardez les numéros importants à portée de main.';
+
+  @override
+  String get pgS9Baby =>
+      'À partir de la 37e semaine, le bébé est considéré à terme et prêt pour la vie hors du ventre.';
+
+  @override
+  String get pgS9Body =>
+      'Guettez les signes du travail : des contractions régulières de plus en plus fortes, ou la perte des eaux.';
+
+  @override
+  String get pgS9Tip =>
+      'Reposez-vous quand vous le pouvez et appelez la maternité si vous pensez que le travail a commencé.';
+
+  @override
+  String get pgS10Baby =>
+      'Dépasser le terme est fréquent. Le bébé continue de grandir et il est surveillé de plus près.';
+
+  @override
+  String get pgS10Body =>
+      'L’équipe qui vous suit peut vous parler de contrôles supplémentaires et du moment d’envisager un déclenchement.';
+
+  @override
+  String get pgS10Tip =>
+      'Restez attentive aux mouvements et appelez la maternité tout de suite s’ils diminuent.';
+
+  @override
+  String pgWeek(int week) {
+    return 'Semaine $week';
+  }
+
+  @override
+  String pgWeekDay(int week, int day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      day,
+      locale: localeName,
+      other: 'Semaine $week, jour $day',
+      zero: 'Semaine $week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pgSizeOf(String fruit) {
+    return 'À peu près grand comme $fruit';
+  }
+
+  @override
+  String pgDaysToGo(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Plus que $days jours',
+      one: 'Plus qu’1 jour',
+      zero: 'C’est le jour J',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pgDue(String date) {
+    return 'Terme prévu le $date';
+  }
+
+  @override
+  String pgProgress(int week) {
+    return '$week semaines sur 40';
+  }
+
+  @override
+  String pgAskQ(int week) {
+    return 'Je suis à la semaine $week de ma grossesse. Qu’est-ce qui est normal de ressentir cette semaine, et qu’est-ce qui peut aider ?';
+  }
+
+  @override
   String get setTitle => 'Réglages';
 
   @override

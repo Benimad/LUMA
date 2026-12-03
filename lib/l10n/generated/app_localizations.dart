@@ -2400,6 +2400,588 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get onbSplashTryAgain;
 
+  /// No description provided for @pgTri1.
+  ///
+  /// In en, this message translates to:
+  /// **'First trimester'**
+  String get pgTri1;
+
+  /// No description provided for @pgTri2.
+  ///
+  /// In en, this message translates to:
+  /// **'Second trimester'**
+  String get pgTri2;
+
+  /// No description provided for @pgTri3.
+  ///
+  /// In en, this message translates to:
+  /// **'Third trimester'**
+  String get pgTri3;
+
+  /// No description provided for @pgThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get pgThisWeek;
+
+  /// No description provided for @pgYourBaby.
+  ///
+  /// In en, this message translates to:
+  /// **'Your baby'**
+  String get pgYourBaby;
+
+  /// No description provided for @pgYourBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your body'**
+  String get pgYourBody;
+
+  /// No description provided for @pgTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip for this week'**
+  String get pgTip;
+
+  /// No description provided for @pgWarnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When to call for help'**
+  String get pgWarnTitle;
+
+  /// No description provided for @pgWarn.
+  ///
+  /// In en, this message translates to:
+  /// **'Call your doctor or maternity unit right away for bleeding, severe belly pain, fluid leaking, a strong headache or blurred vision, fever, or if your baby moves less than usual.'**
+  String get pgWarn;
+
+  /// No description provided for @pgPickWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your pregnancy week'**
+  String get pgPickWeek;
+
+  /// No description provided for @pgPickWeekHint.
+  ///
+  /// In en, this message translates to:
+  /// **'We’ll work out your due date. You can change it anytime.'**
+  String get pgPickWeekHint;
+
+  /// No description provided for @pgUseDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'I know my due date'**
+  String get pgUseDueDate;
+
+  /// No description provided for @pgSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get pgSave;
+
+  /// No description provided for @pgEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow your pregnancy week by week'**
+  String get pgEmptyTitle;
+
+  /// No description provided for @pgEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your current week or your due date to see how your baby grows.'**
+  String get pgEmptyBody;
+
+  /// No description provided for @pgAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add week or due date'**
+  String get pgAdd;
+
+  /// No description provided for @pgChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change week or due date'**
+  String get pgChange;
+
+  /// No description provided for @pgDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'See this week'**
+  String get pgDetails;
+
+  /// No description provided for @pgPast.
+  ///
+  /// In en, this message translates to:
+  /// **'Your due date has passed. If your baby is here, congratulations! You can change your goal in Settings.'**
+  String get pgPast;
+
+  /// No description provided for @pgUnitCm.
+  ///
+  /// In en, this message translates to:
+  /// **'cm'**
+  String get pgUnitCm;
+
+  /// No description provided for @pgUnitG.
+  ///
+  /// In en, this message translates to:
+  /// **'g'**
+  String get pgUnitG;
+
+  /// No description provided for @pgUnitKg.
+  ///
+  /// In en, this message translates to:
+  /// **'kg'**
+  String get pgUnitKg;
+
+  /// No description provided for @pgAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'about'**
+  String get pgAbout;
+
+  /// No description provided for @pgFruitPoppySeed.
+  ///
+  /// In en, this message translates to:
+  /// **'a poppy seed'**
+  String get pgFruitPoppySeed;
+
+  /// No description provided for @pgFruitSesameSeed.
+  ///
+  /// In en, this message translates to:
+  /// **'a sesame seed'**
+  String get pgFruitSesameSeed;
+
+  /// No description provided for @pgFruitLentil.
+  ///
+  /// In en, this message translates to:
+  /// **'a lentil'**
+  String get pgFruitLentil;
+
+  /// No description provided for @pgFruitBlueberry.
+  ///
+  /// In en, this message translates to:
+  /// **'a blueberry'**
+  String get pgFruitBlueberry;
+
+  /// No description provided for @pgFruitOlive.
+  ///
+  /// In en, this message translates to:
+  /// **'an olive'**
+  String get pgFruitOlive;
+
+  /// No description provided for @pgFruitCherry.
+  ///
+  /// In en, this message translates to:
+  /// **'a cherry'**
+  String get pgFruitCherry;
+
+  /// No description provided for @pgFruitStrawberry.
+  ///
+  /// In en, this message translates to:
+  /// **'a strawberry'**
+  String get pgFruitStrawberry;
+
+  /// No description provided for @pgFruitChestnut.
+  ///
+  /// In en, this message translates to:
+  /// **'a chestnut'**
+  String get pgFruitChestnut;
+
+  /// No description provided for @pgFruitKiwi.
+  ///
+  /// In en, this message translates to:
+  /// **'a kiwi'**
+  String get pgFruitKiwi;
+
+  /// No description provided for @pgFruitLemon.
+  ///
+  /// In en, this message translates to:
+  /// **'a lemon'**
+  String get pgFruitLemon;
+
+  /// No description provided for @pgFruitPeach.
+  ///
+  /// In en, this message translates to:
+  /// **'a peach'**
+  String get pgFruitPeach;
+
+  /// No description provided for @pgFruitApple.
+  ///
+  /// In en, this message translates to:
+  /// **'an apple'**
+  String get pgFruitApple;
+
+  /// No description provided for @pgFruitAvocado.
+  ///
+  /// In en, this message translates to:
+  /// **'an avocado'**
+  String get pgFruitAvocado;
+
+  /// No description provided for @pgFruitPear.
+  ///
+  /// In en, this message translates to:
+  /// **'a pear'**
+  String get pgFruitPear;
+
+  /// No description provided for @pgFruitBellPepper.
+  ///
+  /// In en, this message translates to:
+  /// **'a bell pepper'**
+  String get pgFruitBellPepper;
+
+  /// No description provided for @pgFruitMango.
+  ///
+  /// In en, this message translates to:
+  /// **'a mango'**
+  String get pgFruitMango;
+
+  /// No description provided for @pgFruitBanana.
+  ///
+  /// In en, this message translates to:
+  /// **'a banana'**
+  String get pgFruitBanana;
+
+  /// No description provided for @pgFruitCarrot.
+  ///
+  /// In en, this message translates to:
+  /// **'a carrot'**
+  String get pgFruitCarrot;
+
+  /// No description provided for @pgFruitSweetPotato.
+  ///
+  /// In en, this message translates to:
+  /// **'a sweet potato'**
+  String get pgFruitSweetPotato;
+
+  /// No description provided for @pgFruitGrapefruit.
+  ///
+  /// In en, this message translates to:
+  /// **'a grapefruit'**
+  String get pgFruitGrapefruit;
+
+  /// No description provided for @pgFruitCorn.
+  ///
+  /// In en, this message translates to:
+  /// **'an ear of corn'**
+  String get pgFruitCorn;
+
+  /// No description provided for @pgFruitBroccoli.
+  ///
+  /// In en, this message translates to:
+  /// **'a head of broccoli'**
+  String get pgFruitBroccoli;
+
+  /// No description provided for @pgFruitLettuce.
+  ///
+  /// In en, this message translates to:
+  /// **'a lettuce'**
+  String get pgFruitLettuce;
+
+  /// No description provided for @pgFruitCucumber.
+  ///
+  /// In en, this message translates to:
+  /// **'a cucumber'**
+  String get pgFruitCucumber;
+
+  /// No description provided for @pgFruitEggplant.
+  ///
+  /// In en, this message translates to:
+  /// **'an eggplant'**
+  String get pgFruitEggplant;
+
+  /// No description provided for @pgFruitSquash.
+  ///
+  /// In en, this message translates to:
+  /// **'a butternut squash'**
+  String get pgFruitSquash;
+
+  /// No description provided for @pgFruitCoconut.
+  ///
+  /// In en, this message translates to:
+  /// **'a coconut'**
+  String get pgFruitCoconut;
+
+  /// No description provided for @pgFruitPineapple.
+  ///
+  /// In en, this message translates to:
+  /// **'a pineapple'**
+  String get pgFruitPineapple;
+
+  /// No description provided for @pgFruitCantaloupe.
+  ///
+  /// In en, this message translates to:
+  /// **'a cantaloupe melon'**
+  String get pgFruitCantaloupe;
+
+  /// No description provided for @pgFruitCabbage.
+  ///
+  /// In en, this message translates to:
+  /// **'a cabbage'**
+  String get pgFruitCabbage;
+
+  /// No description provided for @pgFruitPumpkin.
+  ///
+  /// In en, this message translates to:
+  /// **'a small pumpkin'**
+  String get pgFruitPumpkin;
+
+  /// No description provided for @pgFruitHoneydew.
+  ///
+  /// In en, this message translates to:
+  /// **'a honeydew melon'**
+  String get pgFruitHoneydew;
+
+  /// No description provided for @pgFruitRomaine.
+  ///
+  /// In en, this message translates to:
+  /// **'a head of romaine lettuce'**
+  String get pgFruitRomaine;
+
+  /// No description provided for @pgFruitWatermelon.
+  ///
+  /// In en, this message translates to:
+  /// **'a small watermelon'**
+  String get pgFruitWatermelon;
+
+  /// No description provided for @pgS0Baby.
+  ///
+  /// In en, this message translates to:
+  /// **'The tiny embryo settles into the lining of the uterus. The neural tube, which becomes the brain and spinal cord, starts to form.'**
+  String get pgS0Baby;
+
+  /// No description provided for @pgS0Body.
+  ///
+  /// In en, this message translates to:
+  /// **'You may notice a missed period, tender breasts, tiredness or mild cramps. A home pregnancy test can usually detect the pregnancy hormone by now.'**
+  String get pgS0Body;
+
+  /// No description provided for @pgS0Tip.
+  ///
+  /// In en, this message translates to:
+  /// **'If you haven’t yet, start a daily folic acid supplement and book a first appointment with a doctor or midwife.'**
+  String get pgS0Tip;
+
+  /// No description provided for @pgS1Baby.
+  ///
+  /// In en, this message translates to:
+  /// **'The heart begins to beat, and tiny buds that become arms and legs appear. The face starts to take shape.'**
+  String get pgS1Baby;
+
+  /// No description provided for @pgS1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Nausea, often called morning sickness, can come at any time of day. Tiredness and needing to pee more are common too.'**
+  String get pgS1Body;
+
+  /// No description provided for @pgS1Tip.
+  ///
+  /// In en, this message translates to:
+  /// **'Small, frequent meals and dry snacks can ease nausea. Get medical help if you can’t keep fluids down.'**
+  String get pgS1Tip;
+
+  /// No description provided for @pgS2Baby.
+  ///
+  /// In en, this message translates to:
+  /// **'All the major organs are forming. Fingers and toes separate, and the baby makes small movements you can’t feel yet.'**
+  String get pgS2Baby;
+
+  /// No description provided for @pgS2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Your waist may start to thicken. Nausea often eases toward the end of the first trimester.'**
+  String get pgS2Body;
+
+  /// No description provided for @pgS2Tip.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about first-trimester screening and the dating scan.'**
+  String get pgS2Tip;
+
+  /// No description provided for @pgS3Baby.
+  ///
+  /// In en, this message translates to:
+  /// **'The bones are hardening, and the baby can make facial expressions.'**
+  String get pgS3Baby;
+
+  /// No description provided for @pgS3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Many people feel more energetic in the second trimester, and the bump may start to show.'**
+  String get pgS3Body;
+
+  /// No description provided for @pgS3Tip.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle regular exercise, like walking or swimming, is usually good for you and your baby.'**
+  String get pgS3Tip;
+
+  /// No description provided for @pgS4Baby.
+  ///
+  /// In en, this message translates to:
+  /// **'The baby can now hear sounds. Fine hair and a protective coating cover the skin.'**
+  String get pgS4Baby;
+
+  /// No description provided for @pgS4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'You may feel the first flutters of movement, often between weeks 16 and 22.'**
+  String get pgS4Body;
+
+  /// No description provided for @pgS4Tip.
+  ///
+  /// In en, this message translates to:
+  /// **'The mid-pregnancy anatomy scan usually happens around weeks 18 to 22.'**
+  String get pgS4Tip;
+
+  /// No description provided for @pgS5Baby.
+  ///
+  /// In en, this message translates to:
+  /// **'The baby is gaining weight, sleeps and wakes in cycles, and the movements get stronger.'**
+  String get pgS5Baby;
+
+  /// No description provided for @pgS5Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Backache, leg cramps and heartburn can appear as your bump grows.'**
+  String get pgS5Body;
+
+  /// No description provided for @pgS5Tip.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleeping on your side, with a pillow between your knees, can be more comfortable.'**
+  String get pgS5Tip;
+
+  /// No description provided for @pgS6Baby.
+  ///
+  /// In en, this message translates to:
+  /// **'The lungs keep developing, and the eyes can open and close. The baby reacts to light and sound.'**
+  String get pgS6Baby;
+
+  /// No description provided for @pgS6Body.
+  ///
+  /// In en, this message translates to:
+  /// **'You may feel short of breath or notice swollen feet. A glucose test is often offered around now.'**
+  String get pgS6Body;
+
+  /// No description provided for @pgS6Tip.
+  ///
+  /// In en, this message translates to:
+  /// **'From week 28, get to know your baby’s usual pattern of movements.'**
+  String get pgS6Tip;
+
+  /// No description provided for @pgS7Baby.
+  ///
+  /// In en, this message translates to:
+  /// **'The baby is putting on fat, which will help control body temperature after birth.'**
+  String get pgS7Baby;
+
+  /// No description provided for @pgS7Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice contractions can tighten your belly now and then, and sleep may get harder.'**
+  String get pgS7Body;
+
+  /// No description provided for @pgS7Tip.
+  ///
+  /// In en, this message translates to:
+  /// **'Start thinking about your birth preferences and who will support you.'**
+  String get pgS7Tip;
+
+  /// No description provided for @pgS8Baby.
+  ///
+  /// In en, this message translates to:
+  /// **'Most organs are mature; the lungs are among the last to finish. Many babies turn head down.'**
+  String get pgS8Baby;
+
+  /// No description provided for @pgS8Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Pressure low in your belly and needing to pee often are common as the baby moves lower.'**
+  String get pgS8Body;
+
+  /// No description provided for @pgS8Tip.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack a hospital bag and keep important phone numbers close at hand.'**
+  String get pgS8Tip;
+
+  /// No description provided for @pgS9Baby.
+  ///
+  /// In en, this message translates to:
+  /// **'From week 37 the baby is considered full term and ready for life outside the womb.'**
+  String get pgS9Baby;
+
+  /// No description provided for @pgS9Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch for signs of labour: regular contractions that get stronger, or your waters breaking.'**
+  String get pgS9Body;
+
+  /// No description provided for @pgS9Tip.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest when you can, and call your maternity unit if you think labour has started.'**
+  String get pgS9Tip;
+
+  /// No description provided for @pgS10Baby.
+  ///
+  /// In en, this message translates to:
+  /// **'Going past the due date is common. The baby keeps growing and is checked more closely.'**
+  String get pgS10Baby;
+
+  /// No description provided for @pgS10Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Your care team may talk with you about extra checks and when to consider starting labour.'**
+  String get pgS10Body;
+
+  /// No description provided for @pgS10Tip.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep paying attention to movements, and call your maternity unit right away if they slow down.'**
+  String get pgS10Tip;
+
+  /// No description provided for @pgWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {week}'**
+  String pgWeek(int week);
+
+  /// No description provided for @pgWeekDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{day, plural, =0{Week {week}} other{Week {week}, day {day}}}'**
+  String pgWeekDay(int week, int day);
+
+  /// No description provided for @pgSizeOf.
+  ///
+  /// In en, this message translates to:
+  /// **'About the size of {fruit}'**
+  String pgSizeOf(String fruit);
+
+  /// No description provided for @pgDaysToGo.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Due today} =1{1 day to go} other{{days} days to go}}'**
+  String pgDaysToGo(int days);
+
+  /// No description provided for @pgDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String pgDue(String date);
+
+  /// No description provided for @pgProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{week} of 40 weeks'**
+  String pgProgress(int week);
+
+  /// No description provided for @pgAskQ.
+  ///
+  /// In en, this message translates to:
+  /// **'I’m in week {week} of my pregnancy. What’s normal to feel this week, and what can help?'**
+  String pgAskQ(int week);
+
   /// No description provided for @setTitle.
   ///
   /// In en, this message translates to:

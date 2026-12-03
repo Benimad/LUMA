@@ -15,6 +15,8 @@ import 'package:cycle_app/domain/services/cycle_engine.dart';
 import 'package:cycle_app/features/day_log/presentation/day_sheet.dart';
 import 'package:cycle_app/features/settings/presentation/settings_kit.dart';
 import 'package:cycle_app/features/messages/presentation/ask_screen.dart';
+import 'package:cycle_app/domain/services/pregnancy.dart';
+import 'package:cycle_app/features/pregnancy/presentation/pregnancy_copy.dart';
 import 'package:cycle_app/l10n/l10n.dart';
 
 typedef StorySlide = ({String title, String body});
@@ -28,6 +30,7 @@ class InsightStory {
     required this.tint,
     required this.slides,
     this.badge,
+    this.question,
   });
 
   final String id;
@@ -38,6 +41,28 @@ class InsightStory {
 
   /// A short value on the card (the chance level).
   final String? badge;
+
+  /// What "Ask LUMA about it" asks (default: why do I feel like this).
+  final String? question;
+}
+
+/// "This week" of the pregnancy: baby, body, tip, when to call for help.
+InsightStory pregnancyStory(AppLocalizations l, int week) {
+  final copy = weekCopy(l, week);
+  return InsightStory(
+    id: 'pregnancy-$week',
+    label: l.pgThisWeek,
+    emoji: 'baby',
+    tint: AppColors.phaseFertile,
+    badge: l.pgWeek(week),
+    question: l.pgAskQ(week),
+    slides: [
+      (title: l.pgYourBaby, body: copy.baby),
+      (title: l.pgYourBody, body: copy.body),
+      (title: l.pgTip, body: copy.tip),
+      (title: l.pgWarnTitle, body: l.pgWarn),
+    ],
+  );
 }
 
 enum PregnancyChance { low, medium, high }
@@ -205,8 +230,15 @@ class _DailyInsightsState extends State<DailyInsights> {
     final l = context.l10n;
     final s = widget.state;
     final pregnant = s.goal == 'Follow my pregnancy';
+    final due = s.dueDate;
     final stories = pregnant
-        ? const <InsightStory>[]
+        ? [
+            if (due != null)
+              pregnancyStory(
+                l,
+                PregnancyProgress.fromDue(due, widget.today).week.clamp(4, 42),
+              ),
+          ]
         : storiesFor(
             l,
             phase: widget.phase,
@@ -671,7 +703,8 @@ class _StoryViewerState extends State<StoryViewer> {
                         CupertinoPageRoute<void>(
                           builder: (_) => AskScreen(
                             state: widget.state,
-                            initialQuestion: l.askSuggestToday,
+                            initialQuestion:
+                                widget.story.question ?? l.askSuggestToday,
                           ),
                         ),
                       ),

@@ -1,5 +1,6 @@
 import 'package:cycle_app/domain/entities/day_log.dart';
 import 'package:cycle_app/domain/services/cycle_engine.dart';
+import 'package:cycle_app/domain/services/pregnancy.dart';
 
 /// Free questions per day without Premium (Premium has no daily limit).
 const freeAsksPerDay = 3;
@@ -13,11 +14,15 @@ Map<String, Object> buildAskContext({
   required String goal,
   required bool energyMode,
   required DateTime today,
+  DateTime? dueDate,
 }) {
   final day = dateOnly(today);
   final pregnant = goal == 'Follow my pregnancy';
   final out = <String, Object>{};
   if (goal.isNotEmpty) out['goal'] = goal;
+  if (pregnant && dueDate != null) {
+    out['pregnancyWeek'] = PregnancyProgress.fromDue(dueDate, day).week;
+  }
   if (!pregnant) {
     final cd = engine.cycleDay(day);
     if (cd != null) out['cycleDay'] = cd;

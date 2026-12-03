@@ -119,6 +119,7 @@ class _AskScreenState extends State<AskScreen> {
           goal: _s.goal,
           energyMode: _s.energyMode,
           today: DateTime.now(),
+          dueDate: _s.dueDate,
         ),
         history: history,
       );

@@ -1386,6 +1386,361 @@ class AppLocalizationsNb extends AppLocalizations {
   String get onbSplashTryAgain => 'Prøv igjen';
 
   @override
+  String get pgTri1 => 'Første trimester';
+
+  @override
+  String get pgTri2 => 'Andre trimester';
+
+  @override
+  String get pgTri3 => 'Tredje trimester';
+
+  @override
+  String get pgThisWeek => 'Denne uken';
+
+  @override
+  String get pgYourBaby => 'Babyen din';
+
+  @override
+  String get pgYourBody => 'Kroppen din';
+
+  @override
+  String get pgTip => 'Ukens tips';
+
+  @override
+  String get pgWarnTitle => 'Når du bør ringe etter hjelp';
+
+  @override
+  String get pgWarn =>
+      'Ring lege eller fødeavdelingen med en gang ved blødning, sterke magesmerter, væske som lekker, kraftig hodepine eller tåkesyn, feber, eller hvis babyen beveger seg mindre enn vanlig.';
+
+  @override
+  String get pgPickWeek => 'Velg svangerskapsuken din';
+
+  @override
+  String get pgPickWeekHint =>
+      'Vi regner ut termindatoen. Du kan endre den når som helst.';
+
+  @override
+  String get pgUseDueDate => 'Jeg vet termindatoen';
+
+  @override
+  String get pgSave => 'Lagre';
+
+  @override
+  String get pgEmptyTitle => 'Følg svangerskapet uke for uke';
+
+  @override
+  String get pgEmptyBody =>
+      'Legg inn uken du er i eller termindatoen for å se hvordan babyen vokser.';
+
+  @override
+  String get pgAdd => 'Legg til uke eller termin';
+
+  @override
+  String get pgChange => 'Endre uke eller termin';
+
+  @override
+  String get pgDetails => 'Se denne uken';
+
+  @override
+  String get pgPast =>
+      'Termindatoen er passert. Hvis babyen er kommet: gratulerer! Du kan endre målet ditt i Innstillinger.';
+
+  @override
+  String get pgUnitCm => 'cm';
+
+  @override
+  String get pgUnitG => 'g';
+
+  @override
+  String get pgUnitKg => 'kg';
+
+  @override
+  String get pgAbout => 'omtrent';
+
+  @override
+  String get pgFruitPoppySeed => 'et valmuefrø';
+
+  @override
+  String get pgFruitSesameSeed => 'et sesamfrø';
+
+  @override
+  String get pgFruitLentil => 'en linse';
+
+  @override
+  String get pgFruitBlueberry => 'et blåbær';
+
+  @override
+  String get pgFruitOlive => 'en oliven';
+
+  @override
+  String get pgFruitCherry => 'et kirsebær';
+
+  @override
+  String get pgFruitStrawberry => 'et jordbær';
+
+  @override
+  String get pgFruitChestnut => 'en kastanje';
+
+  @override
+  String get pgFruitKiwi => 'en kiwi';
+
+  @override
+  String get pgFruitLemon => 'en sitron';
+
+  @override
+  String get pgFruitPeach => 'en fersken';
+
+  @override
+  String get pgFruitApple => 'et eple';
+
+  @override
+  String get pgFruitAvocado => 'en avokado';
+
+  @override
+  String get pgFruitPear => 'en pære';
+
+  @override
+  String get pgFruitBellPepper => 'en paprika';
+
+  @override
+  String get pgFruitMango => 'en mango';
+
+  @override
+  String get pgFruitBanana => 'en banan';
+
+  @override
+  String get pgFruitCarrot => 'en gulrot';
+
+  @override
+  String get pgFruitSweetPotato => 'en søtpotet';
+
+  @override
+  String get pgFruitGrapefruit => 'en grapefrukt';
+
+  @override
+  String get pgFruitCorn => 'en maiskolbe';
+
+  @override
+  String get pgFruitBroccoli => 'en brokkoli';
+
+  @override
+  String get pgFruitLettuce => 'et salathode';
+
+  @override
+  String get pgFruitCucumber => 'en agurk';
+
+  @override
+  String get pgFruitEggplant => 'en aubergine';
+
+  @override
+  String get pgFruitSquash => 'en butternutsquash';
+
+  @override
+  String get pgFruitCoconut => 'en kokosnøtt';
+
+  @override
+  String get pgFruitPineapple => 'en ananas';
+
+  @override
+  String get pgFruitCantaloupe => 'en cantaloupmelon';
+
+  @override
+  String get pgFruitCabbage => 'et kålhode';
+
+  @override
+  String get pgFruitPumpkin => 'et lite gresskar';
+
+  @override
+  String get pgFruitHoneydew => 'en honningmelon';
+
+  @override
+  String get pgFruitRomaine => 'et hode romanosalat';
+
+  @override
+  String get pgFruitWatermelon => 'en liten vannmelon';
+
+  @override
+  String get pgS0Baby =>
+      'Det lille embryoet fester seg i livmorslimhinnen. Nevralrøret, som blir hjernen og ryggmargen, begynner å dannes.';
+
+  @override
+  String get pgS0Body =>
+      'Du merker kanskje at mensen uteblir, ømme bryster, tretthet eller lette kramper. En graviditetstest kan vanligvis påvise hormonet nå.';
+
+  @override
+  String get pgS0Tip =>
+      'Hvis du ikke allerede har gjort det: begynn med daglig folsyretilskudd og bestill en første time hos lege eller jordmor.';
+
+  @override
+  String get pgS1Baby =>
+      'Hjertet begynner å slå, og små knopper som blir armer og bein dukker opp. Ansiktet begynner å ta form.';
+
+  @override
+  String get pgS1Body =>
+      'Kvalme, ofte kalt morgenkvalme, kan komme når som helst på dagen. Tretthet og hyppig vannlating er også vanlig.';
+
+  @override
+  String get pgS1Tip =>
+      'Små, hyppige måltider og tørre snacks kan lindre kvalmen. Søk medisinsk hjelp hvis du ikke får beholdt væske.';
+
+  @override
+  String get pgS2Baby =>
+      'Alle de viktigste organene dannes. Fingre og tær skilles, og babyen gjør små bevegelser du ikke kjenner ennå.';
+
+  @override
+  String get pgS2Body =>
+      'Midjen kan begynne å bli bredere. Kvalmen avtar ofte mot slutten av første trimester.';
+
+  @override
+  String get pgS2Tip =>
+      'Spør om undersøkelser i første trimester og ultralyd for termin.';
+
+  @override
+  String get pgS3Baby =>
+      'Skjelettet blir hardere, og babyen kan lage ansiktsuttrykk.';
+
+  @override
+  String get pgS3Body =>
+      'Mange får mer energi i andre trimester, og magen kan begynne å synes.';
+
+  @override
+  String get pgS3Tip =>
+      'Rolig, jevn trening som gåturer eller svømming er vanligvis bra for deg og babyen.';
+
+  @override
+  String get pgS4Baby =>
+      'Babyen kan nå høre lyder. Fint hår og et beskyttende lag dekker huden.';
+
+  @override
+  String get pgS4Body =>
+      'Du kjenner kanskje de første bevegelsene, ofte mellom uke 16 og 22.';
+
+  @override
+  String get pgS4Tip =>
+      'Den store ultralyden midt i svangerskapet skjer vanligvis rundt uke 18 til 22.';
+
+  @override
+  String get pgS5Baby =>
+      'Babyen legger på seg, sover og våkner i perioder, og bevegelsene blir sterkere.';
+
+  @override
+  String get pgS5Body =>
+      'Ryggsmerter, leggkramper og halsbrann kan dukke opp når magen vokser.';
+
+  @override
+  String get pgS5Tip =>
+      'Å sove på siden med en pute mellom knærne kan være mer behagelig.';
+
+  @override
+  String get pgS6Baby =>
+      'Lungene fortsetter å utvikle seg, og øynene kan åpnes og lukkes. Babyen reagerer på lys og lyd.';
+
+  @override
+  String get pgS6Body =>
+      'Du kan bli andpusten eller få hovne føtter. En sukkerbelastningstest tilbys ofte rundt nå.';
+
+  @override
+  String get pgS6Tip =>
+      'Fra uke 28: bli kjent med babyens vanlige bevegelsesmønster.';
+
+  @override
+  String get pgS7Baby =>
+      'Babyen legger på seg fett, som hjelper med å holde temperaturen etter fødselen.';
+
+  @override
+  String get pgS7Body =>
+      'Kynnere kan få magen til å stramme seg av og til, og det kan bli vanskeligere å sove.';
+
+  @override
+  String get pgS7Tip =>
+      'Begynn å tenke på ønskene dine for fødselen og hvem som skal støtte deg.';
+
+  @override
+  String get pgS8Baby =>
+      'De fleste organene er modne; lungene er blant de siste. Mange babyer snur seg med hodet ned.';
+
+  @override
+  String get pgS8Body =>
+      'Trykk nederst i magen og hyppig vannlating er vanlig når babyen synker ned.';
+
+  @override
+  String get pgS8Tip =>
+      'Pakk fødebagen og ha viktige telefonnumre lett tilgjengelig.';
+
+  @override
+  String get pgS9Baby =>
+      'Fra uke 37 regnes babyen som fullbåren og klar for livet utenfor livmoren.';
+
+  @override
+  String get pgS9Body =>
+      'Følg med på tegn på fødsel: regelmessige rier som blir sterkere, eller at vannet går.';
+
+  @override
+  String get pgS9Tip =>
+      'Hvil når du kan, og ring fødeavdelingen hvis du tror fødselen har startet.';
+
+  @override
+  String get pgS10Baby =>
+      'Det er vanlig å gå over termin. Babyen fortsetter å vokse og følges tettere opp.';
+
+  @override
+  String get pgS10Body =>
+      'Teamet som følger deg kan snakke med deg om ekstra kontroller og når det kan være aktuelt å sette i gang fødselen.';
+
+  @override
+  String get pgS10Tip =>
+      'Følg med på bevegelsene, og ring fødeavdelingen med en gang hvis de blir færre.';
+
+  @override
+  String pgWeek(int week) {
+    return 'Uke $week';
+  }
+
+  @override
+  String pgWeekDay(int week, int day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      day,
+      locale: localeName,
+      other: 'Uke $week, dag $day',
+      zero: 'Uke $week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pgSizeOf(String fruit) {
+    return 'Omtrent så stor som $fruit';
+  }
+
+  @override
+  String pgDaysToGo(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dager igjen',
+      one: '1 dag igjen',
+      zero: 'Termin i dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pgDue(String date) {
+    return 'Termin $date';
+  }
+
+  @override
+  String pgProgress(int week) {
+    return '$week av 40 uker';
+  }
+
+  @override
+  String pgAskQ(int week) {
+    return 'Jeg er i uke $week av svangerskapet. Hva er normalt å kjenne denne uken, og hva kan hjelpe?';
+  }
+
+  @override
   String get setTitle => 'Innstillinger';
 
   @override

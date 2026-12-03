@@ -1424,6 +1424,361 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onbSplashTryAgain => 'إعادة المحاولة';
 
   @override
+  String get pgTri1 => 'الثلث الأول';
+
+  @override
+  String get pgTri2 => 'الثلث الثاني';
+
+  @override
+  String get pgTri3 => 'الثلث الثالث';
+
+  @override
+  String get pgThisWeek => 'هذا الأسبوع';
+
+  @override
+  String get pgYourBaby => 'جنينك';
+
+  @override
+  String get pgYourBody => 'جسمك';
+
+  @override
+  String get pgTip => 'نصيحة الأسبوع';
+
+  @override
+  String get pgWarnTitle => 'متى تطلبين المساعدة';
+
+  @override
+  String get pgWarn =>
+      'اتصلي فوراً بالطبيب أو بقسم الولادة في حال النزيف، أو ألم شديد في البطن، أو تسرّب سائل، أو صداع قوي أو تشوّش في الرؤية، أو حمّى، أو إذا قلّت حركة الجنين عن المعتاد.';
+
+  @override
+  String get pgPickWeek => 'اختاري أسبوع حملك';
+
+  @override
+  String get pgPickWeekHint =>
+      'سنحسب موعد ولادتك المتوقع، ويمكنك تغييره في أي وقت.';
+
+  @override
+  String get pgUseDueDate => 'أعرف موعد ولادتي';
+
+  @override
+  String get pgSave => 'حفظ';
+
+  @override
+  String get pgEmptyTitle => 'تابعي حملك أسبوعاً بعد أسبوع';
+
+  @override
+  String get pgEmptyBody =>
+      'أضيفي أسبوعك الحالي أو موعد ولادتك لتري كيف ينمو جنينك.';
+
+  @override
+  String get pgAdd => 'أضيفي الأسبوع أو الموعد';
+
+  @override
+  String get pgChange => 'تغيير الأسبوع أو الموعد';
+
+  @override
+  String get pgDetails => 'عرض هذا الأسبوع';
+
+  @override
+  String get pgPast =>
+      'مرّ موعد ولادتك المتوقع. إن وصل طفلك فمبروك! يمكنك تغيير هدفك من الإعدادات.';
+
+  @override
+  String get pgUnitCm => 'سم';
+
+  @override
+  String get pgUnitG => 'غ';
+
+  @override
+  String get pgUnitKg => 'كغ';
+
+  @override
+  String get pgAbout => 'نحو';
+
+  @override
+  String get pgFruitPoppySeed => 'بذرة خشخاش';
+
+  @override
+  String get pgFruitSesameSeed => 'بذرة سمسم';
+
+  @override
+  String get pgFruitLentil => 'حبة عدس';
+
+  @override
+  String get pgFruitBlueberry => 'حبة توت أزرق';
+
+  @override
+  String get pgFruitOlive => 'حبة زيتون';
+
+  @override
+  String get pgFruitCherry => 'حبة كرز';
+
+  @override
+  String get pgFruitStrawberry => 'حبة فراولة';
+
+  @override
+  String get pgFruitChestnut => 'حبة كستناء';
+
+  @override
+  String get pgFruitKiwi => 'حبة كيوي';
+
+  @override
+  String get pgFruitLemon => 'ليمونة';
+
+  @override
+  String get pgFruitPeach => 'خوخة';
+
+  @override
+  String get pgFruitApple => 'تفاحة';
+
+  @override
+  String get pgFruitAvocado => 'حبة أفوكادو';
+
+  @override
+  String get pgFruitPear => 'إجاصة';
+
+  @override
+  String get pgFruitBellPepper => 'حبة فلفل حلو';
+
+  @override
+  String get pgFruitMango => 'حبة مانجو';
+
+  @override
+  String get pgFruitBanana => 'موزة';
+
+  @override
+  String get pgFruitCarrot => 'جزرة';
+
+  @override
+  String get pgFruitSweetPotato => 'حبة بطاطا حلوة';
+
+  @override
+  String get pgFruitGrapefruit => 'حبة ليمون هندي';
+
+  @override
+  String get pgFruitCorn => 'كوز ذرة';
+
+  @override
+  String get pgFruitBroccoli => 'رأس بروكلي';
+
+  @override
+  String get pgFruitLettuce => 'رأس خس';
+
+  @override
+  String get pgFruitCucumber => 'خيارة';
+
+  @override
+  String get pgFruitEggplant => 'حبة باذنجان';
+
+  @override
+  String get pgFruitSquash => 'قرعة عسلية';
+
+  @override
+  String get pgFruitCoconut => 'جوزة هند';
+
+  @override
+  String get pgFruitPineapple => 'حبة أناناس';
+
+  @override
+  String get pgFruitCantaloupe => 'شمامة';
+
+  @override
+  String get pgFruitCabbage => 'رأس ملفوف';
+
+  @override
+  String get pgFruitPumpkin => 'يقطينة صغيرة';
+
+  @override
+  String get pgFruitHoneydew => 'بطيخة صفراء';
+
+  @override
+  String get pgFruitRomaine => 'رأس خس روماني';
+
+  @override
+  String get pgFruitWatermelon => 'بطيخة صغيرة';
+
+  @override
+  String get pgS0Baby =>
+      'يستقر الجنين الصغير جداً في بطانة الرحم، ويبدأ تكوّن الأنبوب العصبي الذي يصبح الدماغ والحبل الشوكي.';
+
+  @override
+  String get pgS0Body =>
+      'قد تلاحظين تأخر الدورة، وحساسية الثدي، والتعب، أو تقلصات خفيفة. يمكن لاختبار الحمل المنزلي عادة اكتشاف هرمون الحمل الآن.';
+
+  @override
+  String get pgS0Tip =>
+      'إن لم تفعلي بعد، ابدئي مكمّل حمض الفوليك يومياً واحجزي موعداً أول مع الطبيب أو القابلة.';
+
+  @override
+  String get pgS1Baby =>
+      'يبدأ القلب بالنبض، وتظهر براعم صغيرة تصبح الذراعين والساقين، ويبدأ الوجه بالتشكّل.';
+
+  @override
+  String get pgS1Body =>
+      'قد يأتي الغثيان، المعروف بغثيان الصباح، في أي وقت من اليوم. التعب وكثرة التبول شائعان أيضاً.';
+
+  @override
+  String get pgS1Tip =>
+      'الوجبات الصغيرة المتكررة والوجبات الخفيفة الجافة قد تخفف الغثيان. اطلبي المساعدة الطبية إذا لم تستطيعي الاحتفاظ بالسوائل.';
+
+  @override
+  String get pgS2Baby =>
+      'تتكوّن جميع الأعضاء الرئيسية، وتنفصل أصابع اليدين والقدمين، ويقوم الجنين بحركات صغيرة لا تشعرين بها بعد.';
+
+  @override
+  String get pgS2Body =>
+      'قد يبدأ خصرك بالاتساع، وغالباً ما يخف الغثيان قرب نهاية الثلث الأول.';
+
+  @override
+  String get pgS2Tip =>
+      'اسألي عن فحوص الثلث الأول وعن صورة الموجات فوق الصوتية لتحديد عمر الحمل.';
+
+  @override
+  String get pgS3Baby => 'تتصلّب العظام، ويستطيع الجنين القيام بتعابير بوجهه.';
+
+  @override
+  String get pgS3Body =>
+      'تشعر كثيرات بطاقة أكبر في الثلث الثاني، وقد يبدأ البطن بالظهور.';
+
+  @override
+  String get pgS3Tip =>
+      'الرياضة الخفيفة المنتظمة، مثل المشي أو السباحة، مفيدة عادة لكِ ولجنينك.';
+
+  @override
+  String get pgS4Baby =>
+      'أصبح الجنين يسمع الأصوات، ويغطي جلده زغب ناعم وطبقة واقية.';
+
+  @override
+  String get pgS4Body =>
+      'قد تشعرين بأولى حركات الجنين، غالباً بين الأسبوعين 16 و22.';
+
+  @override
+  String get pgS4Tip =>
+      'تُجرى صورة الموجات فوق الصوتية التفصيلية في منتصف الحمل عادة بين الأسبوعين 18 و22.';
+
+  @override
+  String get pgS5Baby =>
+      'يكتسب الجنين وزناً، وينام ويستيقظ بدورات، وتصبح حركاته أقوى.';
+
+  @override
+  String get pgS5Body =>
+      'قد يظهر ألم الظهر وتشنجات الساقين وحرقة المعدة مع نمو البطن.';
+
+  @override
+  String get pgS5Tip =>
+      'النوم على جانبك مع وسادة بين ركبتيك قد يكون أكثر راحة.';
+
+  @override
+  String get pgS6Baby =>
+      'تستمر الرئتان في النمو، ويستطيع الجنين فتح عينيه وإغلاقهما، ويتفاعل مع الضوء والصوت.';
+
+  @override
+  String get pgS6Body =>
+      'قد تشعرين بضيق في التنفس أو تورّم في القدمين، وغالباً ما يُقترح فحص السكر في هذه الفترة.';
+
+  @override
+  String get pgS6Tip => 'من الأسبوع 28، تعرّفي على النمط المعتاد لحركات جنينك.';
+
+  @override
+  String get pgS7Baby =>
+      'يكتسب الجنين دهوناً تساعده على تنظيم حرارة جسمه بعد الولادة.';
+
+  @override
+  String get pgS7Body =>
+      'قد تشدّ تقلصات التمرين بطنك من حين لآخر، وقد يصبح النوم أصعب.';
+
+  @override
+  String get pgS7Tip => 'ابدئي بالتفكير في تفضيلاتك للولادة ومن سيكون بجانبك.';
+
+  @override
+  String get pgS8Baby =>
+      'معظم الأعضاء مكتملة النضج، والرئتان من آخر ما يكتمل. ينقلب كثير من الأجنة ليصبح الرأس إلى الأسفل.';
+
+  @override
+  String get pgS8Body =>
+      'الشعور بضغط أسفل البطن وكثرة التبول أمر شائع مع نزول الجنين.';
+
+  @override
+  String get pgS8Tip =>
+      'جهّزي حقيبة المستشفى واحتفظي بأرقام الهواتف المهمة في متناول يدك.';
+
+  @override
+  String get pgS9Baby =>
+      'من الأسبوع 37 يُعدّ الجنين مكتمل النمو وجاهزاً للحياة خارج الرحم.';
+
+  @override
+  String get pgS9Body =>
+      'انتبهي لعلامات المخاض: تقلصات منتظمة تزداد قوة، أو نزول ماء الرأس.';
+
+  @override
+  String get pgS9Tip =>
+      'استريحي كلما استطعت، واتصلي بقسم الولادة إذا ظننتِ أن المخاض بدأ.';
+
+  @override
+  String get pgS10Baby =>
+      'تجاوز موعد الولادة المتوقع أمر شائع. يستمر الجنين في النمو وتتم متابعته عن قرب أكثر.';
+
+  @override
+  String get pgS10Body =>
+      'قد يتحدث معك فريق الرعاية عن فحوص إضافية وعن موعد التفكير في تحريض الولادة.';
+
+  @override
+  String get pgS10Tip =>
+      'تابعي حركات الجنين، واتصلي بقسم الولادة فوراً إذا قلّت.';
+
+  @override
+  String pgWeek(int week) {
+    return 'الأسبوع $week';
+  }
+
+  @override
+  String pgWeekDay(int week, int day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      day,
+      locale: localeName,
+      other: 'الأسبوع $week، اليوم $day',
+      zero: 'الأسبوع $week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pgSizeOf(String fruit) {
+    return 'بحجم $fruit تقريباً';
+  }
+
+  @override
+  String pgDaysToGo(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'بقي $days يوم',
+      many: 'بقي $days يوماً',
+      few: 'بقيت $days أيام',
+      two: 'بقي يومان',
+      one: 'بقي يوم واحد',
+      zero: 'الموعد اليوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pgDue(String date) {
+    return 'الموعد المتوقع: $date';
+  }
+
+  @override
+  String pgProgress(int week) {
+    return '$week من 40 أسبوعاً';
+  }
+
+  @override
+  String pgAskQ(int week) {
+    return 'أنا في الأسبوع $week من الحمل. ما الطبيعي أن أشعر به هذا الأسبوع، وما الذي قد يساعد؟';
+  }
+
+  @override
   String get setTitle => 'الإعدادات';
 
   @override

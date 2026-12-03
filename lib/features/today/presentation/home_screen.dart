@@ -17,7 +17,7 @@ import 'package:cycle_app/features/today/presentation/widgets/daily_insights.dar
 import 'package:cycle_app/features/today/presentation/widgets/daily_plan.dart';
 import 'package:cycle_app/features/today/presentation/widgets/my_cycles_card.dart';
 import 'package:cycle_app/features/today/presentation/widgets/symptom_patterns_card.dart';
-import 'package:cycle_app/features/today/presentation/widgets/pregnancy_overview.dart';
+import 'package:cycle_app/features/pregnancy/presentation/pregnancy_screens.dart';
 import 'package:cycle_app/features/day_log/presentation/day_sheet.dart';
 import 'package:cycle_app/features/settings/presentation/settings_screen.dart';
 import 'package:cycle_app/l10n/l10n.dart' show AppLocalizations, goalLabel;
@@ -125,7 +125,7 @@ class HomeScreen extends StatelessWidget {
             _WeekStrip(state: state, today: today),
             const SizedBox(height: AppSpacing.xl),
             if (state.goal == 'Follow my pregnancy')
-              PregnancyOverview(state: state)
+              PregnancyToday(state: state)
             else ...[
               if (petals.isNotEmpty) ...[
                 Center(

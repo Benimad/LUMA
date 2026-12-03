@@ -1393,6 +1393,361 @@ class AppLocalizationsIt extends AppLocalizations {
   String get onbSplashTryAgain => 'Riprova';
 
   @override
+  String get pgTri1 => 'Primo trimestre';
+
+  @override
+  String get pgTri2 => 'Secondo trimestre';
+
+  @override
+  String get pgTri3 => 'Terzo trimestre';
+
+  @override
+  String get pgThisWeek => 'Questa settimana';
+
+  @override
+  String get pgYourBaby => 'Il tuo bambino';
+
+  @override
+  String get pgYourBody => 'Il tuo corpo';
+
+  @override
+  String get pgTip => 'Consiglio della settimana';
+
+  @override
+  String get pgWarnTitle => 'Quando chiedere aiuto';
+
+  @override
+  String get pgWarn =>
+      'Chiama subito il medico o il reparto maternità in caso di sanguinamento, forte dolore alla pancia, perdita di liquido, forte mal di testa o vista offuscata, febbre, o se il bambino si muove meno del solito.';
+
+  @override
+  String get pgPickWeek => 'Scegli la settimana di gravidanza';
+
+  @override
+  String get pgPickWeekHint =>
+      'Calcoleremo la data presunta del parto. Puoi cambiarla quando vuoi.';
+
+  @override
+  String get pgUseDueDate => 'Conosco la data presunta del parto';
+
+  @override
+  String get pgSave => 'Salva';
+
+  @override
+  String get pgEmptyTitle => 'Segui la gravidanza settimana per settimana';
+
+  @override
+  String get pgEmptyBody =>
+      'Aggiungi la settimana attuale o la data presunta del parto per vedere come cresce il bambino.';
+
+  @override
+  String get pgAdd => 'Aggiungi settimana o data';
+
+  @override
+  String get pgChange => 'Modifica settimana o data';
+
+  @override
+  String get pgDetails => 'Vedi questa settimana';
+
+  @override
+  String get pgPast =>
+      'La data presunta è passata. Se il bambino è nato, congratulazioni! Puoi cambiare obiettivo nelle Impostazioni.';
+
+  @override
+  String get pgUnitCm => 'cm';
+
+  @override
+  String get pgUnitG => 'g';
+
+  @override
+  String get pgUnitKg => 'kg';
+
+  @override
+  String get pgAbout => 'circa';
+
+  @override
+  String get pgFruitPoppySeed => 'un seme di papavero';
+
+  @override
+  String get pgFruitSesameSeed => 'un seme di sesamo';
+
+  @override
+  String get pgFruitLentil => 'una lenticchia';
+
+  @override
+  String get pgFruitBlueberry => 'un mirtillo';
+
+  @override
+  String get pgFruitOlive => 'un’oliva';
+
+  @override
+  String get pgFruitCherry => 'una ciliegia';
+
+  @override
+  String get pgFruitStrawberry => 'una fragola';
+
+  @override
+  String get pgFruitChestnut => 'una castagna';
+
+  @override
+  String get pgFruitKiwi => 'un kiwi';
+
+  @override
+  String get pgFruitLemon => 'un limone';
+
+  @override
+  String get pgFruitPeach => 'una pesca';
+
+  @override
+  String get pgFruitApple => 'una mela';
+
+  @override
+  String get pgFruitAvocado => 'un avocado';
+
+  @override
+  String get pgFruitPear => 'una pera';
+
+  @override
+  String get pgFruitBellPepper => 'un peperone';
+
+  @override
+  String get pgFruitMango => 'un mango';
+
+  @override
+  String get pgFruitBanana => 'una banana';
+
+  @override
+  String get pgFruitCarrot => 'una carota';
+
+  @override
+  String get pgFruitSweetPotato => 'una patata dolce';
+
+  @override
+  String get pgFruitGrapefruit => 'un pompelmo';
+
+  @override
+  String get pgFruitCorn => 'una pannocchia';
+
+  @override
+  String get pgFruitBroccoli => 'un broccolo';
+
+  @override
+  String get pgFruitLettuce => 'un cespo di lattuga';
+
+  @override
+  String get pgFruitCucumber => 'un cetriolo';
+
+  @override
+  String get pgFruitEggplant => 'una melanzana';
+
+  @override
+  String get pgFruitSquash => 'una zucca butternut';
+
+  @override
+  String get pgFruitCoconut => 'una noce di cocco';
+
+  @override
+  String get pgFruitPineapple => 'un ananas';
+
+  @override
+  String get pgFruitCantaloupe => 'un melone cantalupo';
+
+  @override
+  String get pgFruitCabbage => 'un cavolo';
+
+  @override
+  String get pgFruitPumpkin => 'una piccola zucca';
+
+  @override
+  String get pgFruitHoneydew => 'un melone bianco';
+
+  @override
+  String get pgFruitRomaine => 'una lattuga romana';
+
+  @override
+  String get pgFruitWatermelon => 'una piccola anguria';
+
+  @override
+  String get pgS0Baby =>
+      'Il piccolissimo embrione si annida nel rivestimento dell’utero. Inizia a formarsi il tubo neurale, futuro cervello e midollo spinale.';
+
+  @override
+  String get pgS0Body =>
+      'Potresti notare un ritardo del ciclo, seno sensibile, stanchezza o lievi crampi. Un test di gravidanza di solito rileva già l’ormone.';
+
+  @override
+  String get pgS0Tip =>
+      'Se non l’hai ancora fatto, inizia un integratore quotidiano di acido folico e prenota una prima visita dal medico o dall’ostetrica.';
+
+  @override
+  String get pgS1Baby =>
+      'Il cuore inizia a battere e compaiono piccole gemme che diventeranno braccia e gambe. Il viso inizia a prendere forma.';
+
+  @override
+  String get pgS1Body =>
+      'La nausea, spesso chiamata nausea mattutina, può arrivare a qualsiasi ora del giorno. Anche stanchezza e bisogno frequente di urinare sono comuni.';
+
+  @override
+  String get pgS1Tip =>
+      'Pasti piccoli e frequenti e spuntini secchi possono alleviare la nausea. Rivolgiti a un medico se non riesci a trattenere i liquidi.';
+
+  @override
+  String get pgS2Baby =>
+      'Si formano tutti gli organi principali. Dita delle mani e dei piedi si separano e il bambino fa piccoli movimenti che non senti ancora.';
+
+  @override
+  String get pgS2Body =>
+      'Il girovita può iniziare ad allargarsi. La nausea spesso si attenua verso la fine del primo trimestre.';
+
+  @override
+  String get pgS2Tip =>
+      'Chiedi informazioni sugli screening del primo trimestre e sull’ecografia di datazione.';
+
+  @override
+  String get pgS3Baby =>
+      'Le ossa si induriscono e il bambino può fare espressioni con il viso.';
+
+  @override
+  String get pgS3Body =>
+      'Molte persone si sentono più energiche nel secondo trimestre e la pancia può iniziare a vedersi.';
+
+  @override
+  String get pgS3Tip =>
+      'Un’attività dolce e regolare, come camminare o nuotare, di solito fa bene a te e al bambino.';
+
+  @override
+  String get pgS4Baby =>
+      'Il bambino ora sente i suoni. Una peluria sottile e uno strato protettivo coprono la pelle.';
+
+  @override
+  String get pgS4Body =>
+      'Potresti sentire i primi movimenti, spesso tra la 16ª e la 22ª settimana.';
+
+  @override
+  String get pgS4Tip =>
+      'L’ecografia morfologica di metà gravidanza si fa di solito tra la 18ª e la 22ª settimana.';
+
+  @override
+  String get pgS5Baby =>
+      'Il bambino prende peso, alterna sonno e veglia e i suoi movimenti diventano più forti.';
+
+  @override
+  String get pgS5Body =>
+      'Mal di schiena, crampi alle gambe e bruciore di stomaco possono comparire mentre la pancia cresce.';
+
+  @override
+  String get pgS5Tip =>
+      'Dormire sul fianco, con un cuscino tra le ginocchia, può essere più comodo.';
+
+  @override
+  String get pgS6Baby =>
+      'I polmoni continuano a svilupparsi e gli occhi possono aprirsi e chiudersi. Il bambino reagisce a luce e suoni.';
+
+  @override
+  String get pgS6Body =>
+      'Potresti avere il fiato corto o i piedi gonfi. In questo periodo viene spesso proposto un test della glicemia.';
+
+  @override
+  String get pgS6Tip =>
+      'Dalla 28ª settimana, impara a conoscere il ritmo abituale dei movimenti del tuo bambino.';
+
+  @override
+  String get pgS7Baby =>
+      'Il bambino accumula grasso, che lo aiuterà a regolare la temperatura dopo la nascita.';
+
+  @override
+  String get pgS7Body =>
+      'Le contrazioni di allenamento possono indurire la pancia ogni tanto, e dormire può diventare più difficile.';
+
+  @override
+  String get pgS7Tip =>
+      'Inizia a pensare alle tue preferenze per il parto e a chi ti sosterrà.';
+
+  @override
+  String get pgS8Baby =>
+      'La maggior parte degli organi è matura; i polmoni sono tra gli ultimi a completarsi. Molti bambini si girano a testa in giù.';
+
+  @override
+  String get pgS8Body =>
+      'Pressione nel basso ventre e bisogno frequente di urinare sono comuni quando il bambino scende.';
+
+  @override
+  String get pgS8Tip =>
+      'Prepara la borsa per l’ospedale e tieni a portata di mano i numeri importanti.';
+
+  @override
+  String get pgS9Baby =>
+      'Dalla 37ª settimana il bambino è considerato a termine e pronto per la vita fuori dal grembo.';
+
+  @override
+  String get pgS9Body =>
+      'Fai attenzione ai segni del travaglio: contrazioni regolari sempre più forti o la rottura delle acque.';
+
+  @override
+  String get pgS9Tip =>
+      'Riposa quando puoi e chiama il reparto maternità se pensi che il travaglio sia iniziato.';
+
+  @override
+  String get pgS10Baby =>
+      'Superare la data presunta è comune. Il bambino continua a crescere e viene controllato più da vicino.';
+
+  @override
+  String get pgS10Body =>
+      'Il tuo team di cura potrebbe parlarti di controlli in più e di quando valutare l’induzione del parto.';
+
+  @override
+  String get pgS10Tip =>
+      'Continua a fare attenzione ai movimenti e chiama subito il reparto maternità se diminuiscono.';
+
+  @override
+  String pgWeek(int week) {
+    return 'Settimana $week';
+  }
+
+  @override
+  String pgWeekDay(int week, int day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      day,
+      locale: localeName,
+      other: 'Settimana $week, giorno $day',
+      zero: 'Settimana $week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pgSizeOf(String fruit) {
+    return 'Grande circa come $fruit';
+  }
+
+  @override
+  String pgDaysToGo(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Mancano $days giorni',
+      one: 'Manca 1 giorno',
+      zero: 'È oggi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pgDue(String date) {
+    return 'Data presunta: $date';
+  }
+
+  @override
+  String pgProgress(int week) {
+    return '$week settimane su 40';
+  }
+
+  @override
+  String pgAskQ(int week) {
+    return 'Sono alla settimana $week di gravidanza. Cosa è normale sentire questa settimana e cosa può aiutare?';
+  }
+
+  @override
   String get setTitle => 'Impostazioni';
 
   @override

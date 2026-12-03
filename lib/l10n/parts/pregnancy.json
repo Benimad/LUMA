@@ -1,0 +1,927 @@
+{
+ "pgTri1": {
+  "en": "First trimester",
+  "fr": "Premier trimestre",
+  "es": "Primer trimestre",
+  "de": "Erstes Trimester",
+  "it": "Primo trimestre",
+  "nb": "Første trimester",
+  "ar": "الثلث الأول"
+ },
+ "pgTri2": {
+  "en": "Second trimester",
+  "fr": "Deuxième trimestre",
+  "es": "Segundo trimestre",
+  "de": "Zweites Trimester",
+  "it": "Secondo trimestre",
+  "nb": "Andre trimester",
+  "ar": "الثلث الثاني"
+ },
+ "pgTri3": {
+  "en": "Third trimester",
+  "fr": "Troisième trimestre",
+  "es": "Tercer trimestre",
+  "de": "Drittes Trimester",
+  "it": "Terzo trimestre",
+  "nb": "Tredje trimester",
+  "ar": "الثلث الثالث"
+ },
+ "pgThisWeek": {
+  "en": "This week",
+  "fr": "Cette semaine",
+  "es": "Esta semana",
+  "de": "Diese Woche",
+  "it": "Questa settimana",
+  "nb": "Denne uken",
+  "ar": "هذا الأسبوع"
+ },
+ "pgYourBaby": {
+  "en": "Your baby",
+  "fr": "Votre bébé",
+  "es": "Tu bebé",
+  "de": "Dein Baby",
+  "it": "Il tuo bambino",
+  "nb": "Babyen din",
+  "ar": "جنينك"
+ },
+ "pgYourBody": {
+  "en": "Your body",
+  "fr": "Votre corps",
+  "es": "Tu cuerpo",
+  "de": "Dein Körper",
+  "it": "Il tuo corpo",
+  "nb": "Kroppen din",
+  "ar": "جسمك"
+ },
+ "pgTip": {
+  "en": "Tip for this week",
+  "fr": "Conseil de la semaine",
+  "es": "Consejo de la semana",
+  "de": "Tipp der Woche",
+  "it": "Consiglio della settimana",
+  "nb": "Ukens tips",
+  "ar": "نصيحة الأسبوع"
+ },
+ "pgWarnTitle": {
+  "en": "When to call for help",
+  "fr": "Quand demander de l’aide",
+  "es": "Cuándo pedir ayuda",
+  "de": "Wann du Hilfe holen solltest",
+  "it": "Quando chiedere aiuto",
+  "nb": "Når du bør ringe etter hjelp",
+  "ar": "متى تطلبين المساعدة"
+ },
+ "pgWarn": {
+  "en": "Call your doctor or maternity unit right away for bleeding, severe belly pain, fluid leaking, a strong headache or blurred vision, fever, or if your baby moves less than usual.",
+  "fr": "Appelez tout de suite votre médecin ou la maternité en cas de saignement, de forte douleur au ventre, de perte de liquide, de mal de tête intense ou de vision floue, de fièvre, ou si votre bébé bouge moins que d’habitude.",
+  "es": "Llama enseguida a tu médico o a tu maternidad si tienes sangrado, dolor fuerte de vientre, pérdida de líquido, dolor de cabeza intenso o visión borrosa, fiebre, o si tu bebé se mueve menos de lo normal.",
+  "de": "Ruf sofort deine Ärztin, deinen Arzt oder die Geburtsklinik an bei Blutungen, starken Bauchschmerzen, Flüssigkeitsabgang, starken Kopfschmerzen oder verschwommenem Sehen, Fieber oder wenn sich dein Baby weniger bewegt als sonst.",
+  "it": "Chiama subito il medico o il reparto maternità in caso di sanguinamento, forte dolore alla pancia, perdita di liquido, forte mal di testa o vista offuscata, febbre, o se il bambino si muove meno del solito.",
+  "nb": "Ring lege eller fødeavdelingen med en gang ved blødning, sterke magesmerter, væske som lekker, kraftig hodepine eller tåkesyn, feber, eller hvis babyen beveger seg mindre enn vanlig.",
+  "ar": "اتصلي فوراً بالطبيب أو بقسم الولادة في حال النزيف، أو ألم شديد في البطن، أو تسرّب سائل، أو صداع قوي أو تشوّش في الرؤية، أو حمّى، أو إذا قلّت حركة الجنين عن المعتاد."
+ },
+ "pgPickWeek": {
+  "en": "Select your pregnancy week",
+  "fr": "Choisissez votre semaine de grossesse",
+  "es": "Elige tu semana de embarazo",
+  "de": "Wähle deine Schwangerschaftswoche",
+  "it": "Scegli la settimana di gravidanza",
+  "nb": "Velg svangerskapsuken din",
+  "ar": "اختاري أسبوع حملك"
+ },
+ "pgPickWeekHint": {
+  "en": "We’ll work out your due date. You can change it anytime.",
+  "fr": "Nous calculerons votre date d’accouchement. Vous pourrez la modifier à tout moment.",
+  "es": "Calcularemos tu fecha prevista de parto. Puedes cambiarla cuando quieras.",
+  "de": "Wir berechnen deinen Geburtstermin. Du kannst ihn jederzeit ändern.",
+  "it": "Calcoleremo la data presunta del parto. Puoi cambiarla quando vuoi.",
+  "nb": "Vi regner ut termindatoen. Du kan endre den når som helst.",
+  "ar": "سنحسب موعد ولادتك المتوقع، ويمكنك تغييره في أي وقت."
+ },
+ "pgUseDueDate": {
+  "en": "I know my due date",
+  "fr": "Je connais ma date d’accouchement",
+  "es": "Sé mi fecha prevista de parto",
+  "de": "Ich kenne meinen Geburtstermin",
+  "it": "Conosco la data presunta del parto",
+  "nb": "Jeg vet termindatoen",
+  "ar": "أعرف موعد ولادتي"
+ },
+ "pgSave": {
+  "en": "Save",
+  "fr": "Enregistrer",
+  "es": "Guardar",
+  "de": "Speichern",
+  "it": "Salva",
+  "nb": "Lagre",
+  "ar": "حفظ"
+ },
+ "pgEmptyTitle": {
+  "en": "Follow your pregnancy week by week",
+  "fr": "Suivez votre grossesse semaine après semaine",
+  "es": "Sigue tu embarazo semana a semana",
+  "de": "Begleite deine Schwangerschaft Woche für Woche",
+  "it": "Segui la gravidanza settimana per settimana",
+  "nb": "Følg svangerskapet uke for uke",
+  "ar": "تابعي حملك أسبوعاً بعد أسبوع"
+ },
+ "pgEmptyBody": {
+  "en": "Add your current week or your due date to see how your baby grows.",
+  "fr": "Ajoutez votre semaine actuelle ou votre date d’accouchement pour voir comment grandit votre bébé.",
+  "es": "Añade tu semana actual o tu fecha prevista de parto para ver cómo crece tu bebé.",
+  "de": "Gib deine aktuelle Woche oder deinen Geburtstermin ein, um zu sehen, wie dein Baby wächst.",
+  "it": "Aggiungi la settimana attuale o la data presunta del parto per vedere come cresce il bambino.",
+  "nb": "Legg inn uken du er i eller termindatoen for å se hvordan babyen vokser.",
+  "ar": "أضيفي أسبوعك الحالي أو موعد ولادتك لتري كيف ينمو جنينك."
+ },
+ "pgAdd": {
+  "en": "Add week or due date",
+  "fr": "Ajouter la semaine ou la date",
+  "es": "Añadir semana o fecha",
+  "de": "Woche oder Termin eingeben",
+  "it": "Aggiungi settimana o data",
+  "nb": "Legg til uke eller termin",
+  "ar": "أضيفي الأسبوع أو الموعد"
+ },
+ "pgChange": {
+  "en": "Change week or due date",
+  "fr": "Modifier la semaine ou la date",
+  "es": "Cambiar semana o fecha",
+  "de": "Woche oder Termin ändern",
+  "it": "Modifica settimana o data",
+  "nb": "Endre uke eller termin",
+  "ar": "تغيير الأسبوع أو الموعد"
+ },
+ "pgDetails": {
+  "en": "See this week",
+  "fr": "Voir cette semaine",
+  "es": "Ver esta semana",
+  "de": "Diese Woche ansehen",
+  "it": "Vedi questa settimana",
+  "nb": "Se denne uken",
+  "ar": "عرض هذا الأسبوع"
+ },
+ "pgPast": {
+  "en": "Your due date has passed. If your baby is here, congratulations! You can change your goal in Settings.",
+  "fr": "Votre date d’accouchement est passée. Si votre bébé est né, félicitations ! Vous pouvez changer d’objectif dans les Réglages.",
+  "es": "Tu fecha prevista ya pasó. Si tu bebé ya llegó, ¡enhorabuena! Puedes cambiar tu objetivo en Ajustes.",
+  "de": "Dein Geburtstermin ist vorbei. Wenn dein Baby da ist: herzlichen Glückwunsch! Du kannst dein Ziel in den Einstellungen ändern.",
+  "it": "La data presunta è passata. Se il bambino è nato, congratulazioni! Puoi cambiare obiettivo nelle Impostazioni.",
+  "nb": "Termindatoen er passert. Hvis babyen er kommet: gratulerer! Du kan endre målet ditt i Innstillinger.",
+  "ar": "مرّ موعد ولادتك المتوقع. إن وصل طفلك فمبروك! يمكنك تغيير هدفك من الإعدادات."
+ },
+ "pgUnitCm": {
+  "en": "cm",
+  "fr": "cm",
+  "es": "cm",
+  "de": "cm",
+  "it": "cm",
+  "nb": "cm",
+  "ar": "سم"
+ },
+ "pgUnitG": {
+  "en": "g",
+  "fr": "g",
+  "es": "g",
+  "de": "g",
+  "it": "g",
+  "nb": "g",
+  "ar": "غ"
+ },
+ "pgUnitKg": {
+  "en": "kg",
+  "fr": "kg",
+  "es": "kg",
+  "de": "kg",
+  "it": "kg",
+  "nb": "kg",
+  "ar": "كغ"
+ },
+ "pgAbout": {
+  "en": "about",
+  "fr": "environ",
+  "es": "unos",
+  "de": "etwa",
+  "it": "circa",
+  "nb": "omtrent",
+  "ar": "نحو"
+ },
+ "pgFruitPoppySeed": {
+  "en": "a poppy seed",
+  "fr": "une graine de pavot",
+  "es": "una semilla de amapola",
+  "de": "ein Mohnsamen",
+  "it": "un seme di papavero",
+  "nb": "et valmuefrø",
+  "ar": "بذرة خشخاش"
+ },
+ "pgFruitSesameSeed": {
+  "en": "a sesame seed",
+  "fr": "une graine de sésame",
+  "es": "una semilla de sésamo",
+  "de": "ein Sesamkorn",
+  "it": "un seme di sesamo",
+  "nb": "et sesamfrø",
+  "ar": "بذرة سمسم"
+ },
+ "pgFruitLentil": {
+  "en": "a lentil",
+  "fr": "une lentille",
+  "es": "una lenteja",
+  "de": "eine Linse",
+  "it": "una lenticchia",
+  "nb": "en linse",
+  "ar": "حبة عدس"
+ },
+ "pgFruitBlueberry": {
+  "en": "a blueberry",
+  "fr": "une myrtille",
+  "es": "un arándano",
+  "de": "eine Heidelbeere",
+  "it": "un mirtillo",
+  "nb": "et blåbær",
+  "ar": "حبة توت أزرق"
+ },
+ "pgFruitOlive": {
+  "en": "an olive",
+  "fr": "une olive",
+  "es": "una aceituna",
+  "de": "eine Olive",
+  "it": "un’oliva",
+  "nb": "en oliven",
+  "ar": "حبة زيتون"
+ },
+ "pgFruitCherry": {
+  "en": "a cherry",
+  "fr": "une cerise",
+  "es": "una cereza",
+  "de": "eine Kirsche",
+  "it": "una ciliegia",
+  "nb": "et kirsebær",
+  "ar": "حبة كرز"
+ },
+ "pgFruitStrawberry": {
+  "en": "a strawberry",
+  "fr": "une fraise",
+  "es": "una fresa",
+  "de": "eine Erdbeere",
+  "it": "una fragola",
+  "nb": "et jordbær",
+  "ar": "حبة فراولة"
+ },
+ "pgFruitChestnut": {
+  "en": "a chestnut",
+  "fr": "une châtaigne",
+  "es": "una castaña",
+  "de": "eine Kastanie",
+  "it": "una castagna",
+  "nb": "en kastanje",
+  "ar": "حبة كستناء"
+ },
+ "pgFruitKiwi": {
+  "en": "a kiwi",
+  "fr": "un kiwi",
+  "es": "un kiwi",
+  "de": "eine Kiwi",
+  "it": "un kiwi",
+  "nb": "en kiwi",
+  "ar": "حبة كيوي"
+ },
+ "pgFruitLemon": {
+  "en": "a lemon",
+  "fr": "un citron",
+  "es": "un limón",
+  "de": "eine Zitrone",
+  "it": "un limone",
+  "nb": "en sitron",
+  "ar": "ليمونة"
+ },
+ "pgFruitPeach": {
+  "en": "a peach",
+  "fr": "une pêche",
+  "es": "un melocotón",
+  "de": "ein Pfirsich",
+  "it": "una pesca",
+  "nb": "en fersken",
+  "ar": "خوخة"
+ },
+ "pgFruitApple": {
+  "en": "an apple",
+  "fr": "une pomme",
+  "es": "una manzana",
+  "de": "ein Apfel",
+  "it": "una mela",
+  "nb": "et eple",
+  "ar": "تفاحة"
+ },
+ "pgFruitAvocado": {
+  "en": "an avocado",
+  "fr": "un avocat",
+  "es": "un aguacate",
+  "de": "eine Avocado",
+  "it": "un avocado",
+  "nb": "en avokado",
+  "ar": "حبة أفوكادو"
+ },
+ "pgFruitPear": {
+  "en": "a pear",
+  "fr": "une poire",
+  "es": "una pera",
+  "de": "eine Birne",
+  "it": "una pera",
+  "nb": "en pære",
+  "ar": "إجاصة"
+ },
+ "pgFruitBellPepper": {
+  "en": "a bell pepper",
+  "fr": "un poivron",
+  "es": "un pimiento",
+  "de": "eine Paprika",
+  "it": "un peperone",
+  "nb": "en paprika",
+  "ar": "حبة فلفل حلو"
+ },
+ "pgFruitMango": {
+  "en": "a mango",
+  "fr": "une mangue",
+  "es": "un mango",
+  "de": "eine Mango",
+  "it": "un mango",
+  "nb": "en mango",
+  "ar": "حبة مانجو"
+ },
+ "pgFruitBanana": {
+  "en": "a banana",
+  "fr": "une banane",
+  "es": "un plátano",
+  "de": "eine Banane",
+  "it": "una banana",
+  "nb": "en banan",
+  "ar": "موزة"
+ },
+ "pgFruitCarrot": {
+  "en": "a carrot",
+  "fr": "une carotte",
+  "es": "una zanahoria",
+  "de": "eine Karotte",
+  "it": "una carota",
+  "nb": "en gulrot",
+  "ar": "جزرة"
+ },
+ "pgFruitSweetPotato": {
+  "en": "a sweet potato",
+  "fr": "une patate douce",
+  "es": "un boniato",
+  "de": "eine Süßkartoffel",
+  "it": "una patata dolce",
+  "nb": "en søtpotet",
+  "ar": "حبة بطاطا حلوة"
+ },
+ "pgFruitGrapefruit": {
+  "en": "a grapefruit",
+  "fr": "un pamplemousse",
+  "es": "un pomelo",
+  "de": "eine Grapefruit",
+  "it": "un pompelmo",
+  "nb": "en grapefrukt",
+  "ar": "حبة ليمون هندي"
+ },
+ "pgFruitCorn": {
+  "en": "an ear of corn",
+  "fr": "un épi de maïs",
+  "es": "una mazorca de maíz",
+  "de": "ein Maiskolben",
+  "it": "una pannocchia",
+  "nb": "en maiskolbe",
+  "ar": "كوز ذرة"
+ },
+ "pgFruitBroccoli": {
+  "en": "a head of broccoli",
+  "fr": "une tête de brocoli",
+  "es": "un brócoli",
+  "de": "ein Brokkoli",
+  "it": "un broccolo",
+  "nb": "en brokkoli",
+  "ar": "رأس بروكلي"
+ },
+ "pgFruitLettuce": {
+  "en": "a lettuce",
+  "fr": "une laitue",
+  "es": "una lechuga",
+  "de": "ein Salatkopf",
+  "it": "un cespo di lattuga",
+  "nb": "et salathode",
+  "ar": "رأس خس"
+ },
+ "pgFruitCucumber": {
+  "en": "a cucumber",
+  "fr": "un concombre",
+  "es": "un pepino",
+  "de": "eine Gurke",
+  "it": "un cetriolo",
+  "nb": "en agurk",
+  "ar": "خيارة"
+ },
+ "pgFruitEggplant": {
+  "en": "an eggplant",
+  "fr": "une aubergine",
+  "es": "una berenjena",
+  "de": "eine Aubergine",
+  "it": "una melanzana",
+  "nb": "en aubergine",
+  "ar": "حبة باذنجان"
+ },
+ "pgFruitSquash": {
+  "en": "a butternut squash",
+  "fr": "une courge butternut",
+  "es": "una calabaza moscada",
+  "de": "ein Butternut-Kürbis",
+  "it": "una zucca butternut",
+  "nb": "en butternutsquash",
+  "ar": "قرعة عسلية"
+ },
+ "pgFruitCoconut": {
+  "en": "a coconut",
+  "fr": "une noix de coco",
+  "es": "un coco",
+  "de": "eine Kokosnuss",
+  "it": "una noce di cocco",
+  "nb": "en kokosnøtt",
+  "ar": "جوزة هند"
+ },
+ "pgFruitPineapple": {
+  "en": "a pineapple",
+  "fr": "un ananas",
+  "es": "una piña",
+  "de": "eine Ananas",
+  "it": "un ananas",
+  "nb": "en ananas",
+  "ar": "حبة أناناس"
+ },
+ "pgFruitCantaloupe": {
+  "en": "a cantaloupe melon",
+  "fr": "un melon charentais",
+  "es": "un melón cantalupo",
+  "de": "eine Cantaloupe-Melone",
+  "it": "un melone cantalupo",
+  "nb": "en cantaloupmelon",
+  "ar": "شمامة"
+ },
+ "pgFruitCabbage": {
+  "en": "a cabbage",
+  "fr": "un chou",
+  "es": "una col",
+  "de": "ein Kohlkopf",
+  "it": "un cavolo",
+  "nb": "et kålhode",
+  "ar": "رأس ملفوف"
+ },
+ "pgFruitPumpkin": {
+  "en": "a small pumpkin",
+  "fr": "une petite citrouille",
+  "es": "una calabaza pequeña",
+  "de": "ein kleiner Kürbis",
+  "it": "una piccola zucca",
+  "nb": "et lite gresskar",
+  "ar": "يقطينة صغيرة"
+ },
+ "pgFruitHoneydew": {
+  "en": "a honeydew melon",
+  "fr": "un melon vert",
+  "es": "un melón verde",
+  "de": "eine Honigmelone",
+  "it": "un melone bianco",
+  "nb": "en honningmelon",
+  "ar": "بطيخة صفراء"
+ },
+ "pgFruitRomaine": {
+  "en": "a head of romaine lettuce",
+  "fr": "une romaine",
+  "es": "una lechuga romana",
+  "de": "ein Römersalat",
+  "it": "una lattuga romana",
+  "nb": "et hode romanosalat",
+  "ar": "رأس خس روماني"
+ },
+ "pgFruitWatermelon": {
+  "en": "a small watermelon",
+  "fr": "une petite pastèque",
+  "es": "una sandía pequeña",
+  "de": "eine kleine Wassermelone",
+  "it": "una piccola anguria",
+  "nb": "en liten vannmelon",
+  "ar": "بطيخة صغيرة"
+ },
+ "pgS0Baby": {
+  "en": "The tiny embryo settles into the lining of the uterus. The neural tube, which becomes the brain and spinal cord, starts to form.",
+  "fr": "Le minuscule embryon s’installe dans la muqueuse de l’utérus. Le tube neural, futur cerveau et moelle épinière, commence à se former.",
+  "es": "El diminuto embrión se instala en el revestimiento del útero. Empieza a formarse el tubo neural, futuro cerebro y médula espinal.",
+  "de": "Der winzige Embryo nistet sich in der Gebärmutterschleimhaut ein. Das Neuralrohr, aus dem Gehirn und Rückenmark werden, beginnt sich zu bilden.",
+  "it": "Il piccolissimo embrione si annida nel rivestimento dell’utero. Inizia a formarsi il tubo neurale, futuro cervello e midollo spinale.",
+  "nb": "Det lille embryoet fester seg i livmorslimhinnen. Nevralrøret, som blir hjernen og ryggmargen, begynner å dannes.",
+  "ar": "يستقر الجنين الصغير جداً في بطانة الرحم، ويبدأ تكوّن الأنبوب العصبي الذي يصبح الدماغ والحبل الشوكي."
+ },
+ "pgS0Body": {
+  "en": "You may notice a missed period, tender breasts, tiredness or mild cramps. A home pregnancy test can usually detect the pregnancy hormone by now.",
+  "fr": "Vous remarquez peut-être un retard de règles, des seins sensibles, de la fatigue ou de légères crampes. Un test de grossesse peut en général détecter l’hormone maintenant.",
+  "es": "Quizá notes un retraso de la regla, pechos sensibles, cansancio o cólicos leves. Un test de embarazo casero suele detectar ya la hormona.",
+  "de": "Vielleicht bleibt deine Periode aus, die Brüste spannen, du bist müde oder hast leichte Krämpfe. Ein Schwangerschaftstest kann das Hormon jetzt meist nachweisen.",
+  "it": "Potresti notare un ritardo del ciclo, seno sensibile, stanchezza o lievi crampi. Un test di gravidanza di solito rileva già l’ormone.",
+  "nb": "Du merker kanskje at mensen uteblir, ømme bryster, tretthet eller lette kramper. En graviditetstest kan vanligvis påvise hormonet nå.",
+  "ar": "قد تلاحظين تأخر الدورة، وحساسية الثدي، والتعب، أو تقلصات خفيفة. يمكن لاختبار الحمل المنزلي عادة اكتشاف هرمون الحمل الآن."
+ },
+ "pgS0Tip": {
+  "en": "If you haven’t yet, start a daily folic acid supplement and book a first appointment with a doctor or midwife.",
+  "fr": "Si ce n’est pas encore fait, commencez un supplément quotidien d’acide folique et prenez un premier rendez-vous avec un médecin ou une sage-femme.",
+  "es": "Si aún no lo has hecho, empieza un suplemento diario de ácido fólico y pide una primera cita con tu médico o matrona.",
+  "de": "Falls noch nicht geschehen: Beginne mit einem täglichen Folsäure-Präparat und vereinbare einen ersten Termin bei Ärztin, Arzt oder Hebamme.",
+  "it": "Se non l’hai ancora fatto, inizia un integratore quotidiano di acido folico e prenota una prima visita dal medico o dall’ostetrica.",
+  "nb": "Hvis du ikke allerede har gjort det: begynn med daglig folsyretilskudd og bestill en første time hos lege eller jordmor.",
+  "ar": "إن لم تفعلي بعد، ابدئي مكمّل حمض الفوليك يومياً واحجزي موعداً أول مع الطبيب أو القابلة."
+ },
+ "pgS1Baby": {
+  "en": "The heart begins to beat, and tiny buds that become arms and legs appear. The face starts to take shape.",
+  "fr": "Le cœur commence à battre et de petits bourgeons, futurs bras et jambes, apparaissent. Le visage commence à se dessiner.",
+  "es": "El corazón empieza a latir y aparecen pequeños brotes que serán brazos y piernas. La cara empieza a tomar forma.",
+  "de": "Das Herz beginnt zu schlagen, und kleine Knospen, aus denen Arme und Beine werden, erscheinen. Das Gesicht nimmt Form an.",
+  "it": "Il cuore inizia a battere e compaiono piccole gemme che diventeranno braccia e gambe. Il viso inizia a prendere forma.",
+  "nb": "Hjertet begynner å slå, og små knopper som blir armer og bein dukker opp. Ansiktet begynner å ta form.",
+  "ar": "يبدأ القلب بالنبض، وتظهر براعم صغيرة تصبح الذراعين والساقين، ويبدأ الوجه بالتشكّل."
+ },
+ "pgS1Body": {
+  "en": "Nausea, often called morning sickness, can come at any time of day. Tiredness and needing to pee more are common too.",
+  "fr": "Les nausées, souvent appelées nausées matinales, peuvent survenir à tout moment de la journée. La fatigue et l’envie fréquente d’uriner sont courantes aussi.",
+  "es": "Las náuseas, llamadas a menudo náuseas matutinas, pueden aparecer a cualquier hora. El cansancio y las ganas de orinar más a menudo también son comunes.",
+  "de": "Übelkeit, oft Morgenübelkeit genannt, kann zu jeder Tageszeit kommen. Müdigkeit und häufiger Harndrang sind ebenfalls häufig.",
+  "it": "La nausea, spesso chiamata nausea mattutina, può arrivare a qualsiasi ora del giorno. Anche stanchezza e bisogno frequente di urinare sono comuni.",
+  "nb": "Kvalme, ofte kalt morgenkvalme, kan komme når som helst på dagen. Tretthet og hyppig vannlating er også vanlig.",
+  "ar": "قد يأتي الغثيان، المعروف بغثيان الصباح، في أي وقت من اليوم. التعب وكثرة التبول شائعان أيضاً."
+ },
+ "pgS1Tip": {
+  "en": "Small, frequent meals and dry snacks can ease nausea. Get medical help if you can’t keep fluids down.",
+  "fr": "Des petits repas fréquents et des en-cas secs peuvent soulager les nausées. Consultez si vous ne gardez pas les liquides.",
+  "es": "Comer poco y a menudo y tomar tentempiés secos puede aliviar las náuseas. Busca ayuda médica si no toleras los líquidos.",
+  "de": "Kleine, häufige Mahlzeiten und trockene Snacks können die Übelkeit lindern. Hol dir ärztliche Hilfe, wenn du keine Flüssigkeit bei dir behältst.",
+  "it": "Pasti piccoli e frequenti e spuntini secchi possono alleviare la nausea. Rivolgiti a un medico se non riesci a trattenere i liquidi.",
+  "nb": "Små, hyppige måltider og tørre snacks kan lindre kvalmen. Søk medisinsk hjelp hvis du ikke får beholdt væske.",
+  "ar": "الوجبات الصغيرة المتكررة والوجبات الخفيفة الجافة قد تخفف الغثيان. اطلبي المساعدة الطبية إذا لم تستطيعي الاحتفاظ بالسوائل."
+ },
+ "pgS2Baby": {
+  "en": "All the major organs are forming. Fingers and toes separate, and the baby makes small movements you can’t feel yet.",
+  "fr": "Tous les organes principaux se forment. Les doigts et les orteils se séparent, et le bébé fait de petits mouvements que vous ne sentez pas encore.",
+  "es": "Se forman todos los órganos principales. Los dedos de manos y pies se separan, y el bebé hace pequeños movimientos que aún no notas.",
+  "de": "Alle wichtigen Organe bilden sich. Finger und Zehen trennen sich, und das Baby macht kleine Bewegungen, die du noch nicht spürst.",
+  "it": "Si formano tutti gli organi principali. Dita delle mani e dei piedi si separano e il bambino fa piccoli movimenti che non senti ancora.",
+  "nb": "Alle de viktigste organene dannes. Fingre og tær skilles, og babyen gjør små bevegelser du ikke kjenner ennå.",
+  "ar": "تتكوّن جميع الأعضاء الرئيسية، وتنفصل أصابع اليدين والقدمين، ويقوم الجنين بحركات صغيرة لا تشعرين بها بعد."
+ },
+ "pgS2Body": {
+  "en": "Your waist may start to thicken. Nausea often eases toward the end of the first trimester.",
+  "fr": "Votre taille peut commencer à s’épaissir. Les nausées s’atténuent souvent vers la fin du premier trimestre.",
+  "es": "Tu cintura puede empezar a ensancharse. Las náuseas suelen aliviarse hacia el final del primer trimestre.",
+  "de": "Deine Taille kann breiter werden. Die Übelkeit lässt gegen Ende des ersten Trimesters oft nach.",
+  "it": "Il girovita può iniziare ad allargarsi. La nausea spesso si attenua verso la fine del primo trimestre.",
+  "nb": "Midjen kan begynne å bli bredere. Kvalmen avtar ofte mot slutten av første trimester.",
+  "ar": "قد يبدأ خصرك بالاتساع، وغالباً ما يخف الغثيان قرب نهاية الثلث الأول."
+ },
+ "pgS2Tip": {
+  "en": "Ask about first-trimester screening and the dating scan.",
+  "fr": "Renseignez-vous sur le dépistage du premier trimestre et l’échographie de datation.",
+  "es": "Pregunta por las pruebas de cribado del primer trimestre y la ecografía de datación.",
+  "de": "Frag nach dem Ersttrimester-Screening und dem Ultraschall zur Bestimmung des Termins.",
+  "it": "Chiedi informazioni sugli screening del primo trimestre e sull’ecografia di datazione.",
+  "nb": "Spør om undersøkelser i første trimester og ultralyd for termin.",
+  "ar": "اسألي عن فحوص الثلث الأول وعن صورة الموجات فوق الصوتية لتحديد عمر الحمل."
+ },
+ "pgS3Baby": {
+  "en": "The bones are hardening, and the baby can make facial expressions.",
+  "fr": "Les os se solidifient et le bébé peut faire des expressions du visage.",
+  "es": "Los huesos se endurecen y el bebé puede hacer gestos con la cara.",
+  "de": "Die Knochen werden fester, und das Baby kann Grimassen machen.",
+  "it": "Le ossa si induriscono e il bambino può fare espressioni con il viso.",
+  "nb": "Skjelettet blir hardere, og babyen kan lage ansiktsuttrykk.",
+  "ar": "تتصلّب العظام، ويستطيع الجنين القيام بتعابير بوجهه."
+ },
+ "pgS3Body": {
+  "en": "Many people feel more energetic in the second trimester, and the bump may start to show.",
+  "fr": "Beaucoup se sentent plus en forme au deuxième trimestre, et le ventre peut commencer à se voir.",
+  "es": "Muchas personas tienen más energía en el segundo trimestre, y la barriga puede empezar a notarse.",
+  "de": "Viele fühlen sich im zweiten Trimester energiegeladener, und der Bauch wird langsam sichtbar.",
+  "it": "Molte persone si sentono più energiche nel secondo trimestre e la pancia può iniziare a vedersi.",
+  "nb": "Mange får mer energi i andre trimester, og magen kan begynne å synes.",
+  "ar": "تشعر كثيرات بطاقة أكبر في الثلث الثاني، وقد يبدأ البطن بالظهور."
+ },
+ "pgS3Tip": {
+  "en": "Gentle regular exercise, like walking or swimming, is usually good for you and your baby.",
+  "fr": "Une activité douce et régulière, comme la marche ou la natation, est en général bonne pour vous et votre bébé.",
+  "es": "El ejercicio suave y regular, como caminar o nadar, suele ser bueno para ti y tu bebé.",
+  "de": "Sanfte, regelmäßige Bewegung wie Spazierengehen oder Schwimmen tut dir und deinem Baby meist gut.",
+  "it": "Un’attività dolce e regolare, come camminare o nuotare, di solito fa bene a te e al bambino.",
+  "nb": "Rolig, jevn trening som gåturer eller svømming er vanligvis bra for deg og babyen.",
+  "ar": "الرياضة الخفيفة المنتظمة، مثل المشي أو السباحة، مفيدة عادة لكِ ولجنينك."
+ },
+ "pgS4Baby": {
+  "en": "The baby can now hear sounds. Fine hair and a protective coating cover the skin.",
+  "fr": "Le bébé entend maintenant les sons. Un fin duvet et un enduit protecteur recouvrent sa peau.",
+  "es": "El bebé ya puede oír sonidos. Un vello fino y una capa protectora cubren su piel.",
+  "de": "Das Baby kann jetzt Geräusche hören. Feine Härchen und eine Schutzschicht bedecken die Haut.",
+  "it": "Il bambino ora sente i suoni. Una peluria sottile e uno strato protettivo coprono la pelle.",
+  "nb": "Babyen kan nå høre lyder. Fint hår og et beskyttende lag dekker huden.",
+  "ar": "أصبح الجنين يسمع الأصوات، ويغطي جلده زغب ناعم وطبقة واقية."
+ },
+ "pgS4Body": {
+  "en": "You may feel the first flutters of movement, often between weeks 16 and 22.",
+  "fr": "Vous sentirez peut-être les premiers mouvements, souvent entre la 16e et la 22e semaine.",
+  "es": "Quizá notes los primeros movimientos, a menudo entre las semanas 16 y 22.",
+  "de": "Vielleicht spürst du die ersten Kindsbewegungen, oft zwischen Woche 16 und 22.",
+  "it": "Potresti sentire i primi movimenti, spesso tra la 16ª e la 22ª settimana.",
+  "nb": "Du kjenner kanskje de første bevegelsene, ofte mellom uke 16 og 22.",
+  "ar": "قد تشعرين بأولى حركات الجنين، غالباً بين الأسبوعين 16 و22."
+ },
+ "pgS4Tip": {
+  "en": "The mid-pregnancy anatomy scan usually happens around weeks 18 to 22.",
+  "fr": "L’échographie morphologique du milieu de grossesse a généralement lieu vers la 18e à la 22e semaine.",
+  "es": "La ecografía morfológica de mitad del embarazo suele hacerse entre las semanas 18 y 22.",
+  "de": "Der große Ultraschall in der Mitte der Schwangerschaft findet meist zwischen Woche 18 und 22 statt.",
+  "it": "L’ecografia morfologica di metà gravidanza si fa di solito tra la 18ª e la 22ª settimana.",
+  "nb": "Den store ultralyden midt i svangerskapet skjer vanligvis rundt uke 18 til 22.",
+  "ar": "تُجرى صورة الموجات فوق الصوتية التفصيلية في منتصف الحمل عادة بين الأسبوعين 18 و22."
+ },
+ "pgS5Baby": {
+  "en": "The baby is gaining weight, sleeps and wakes in cycles, and the movements get stronger.",
+  "fr": "Le bébé prend du poids, alterne sommeil et éveil, et ses mouvements deviennent plus forts.",
+  "es": "El bebé gana peso, alterna sueño y vigilia, y sus movimientos se hacen más fuertes.",
+  "de": "Das Baby nimmt zu, schläft und wacht in Phasen, und seine Bewegungen werden kräftiger.",
+  "it": "Il bambino prende peso, alterna sonno e veglia e i suoi movimenti diventano più forti.",
+  "nb": "Babyen legger på seg, sover og våkner i perioder, og bevegelsene blir sterkere.",
+  "ar": "يكتسب الجنين وزناً، وينام ويستيقظ بدورات، وتصبح حركاته أقوى."
+ },
+ "pgS5Body": {
+  "en": "Backache, leg cramps and heartburn can appear as your bump grows.",
+  "fr": "Mal de dos, crampes dans les jambes et brûlures d’estomac peuvent apparaître à mesure que le ventre grossit.",
+  "es": "El dolor de espalda, los calambres en las piernas y el ardor de estómago pueden aparecer a medida que crece la barriga.",
+  "de": "Rückenschmerzen, Wadenkrämpfe und Sodbrennen können auftreten, wenn der Bauch wächst.",
+  "it": "Mal di schiena, crampi alle gambe e bruciore di stomaco possono comparire mentre la pancia cresce.",
+  "nb": "Ryggsmerter, leggkramper og halsbrann kan dukke opp når magen vokser.",
+  "ar": "قد يظهر ألم الظهر وتشنجات الساقين وحرقة المعدة مع نمو البطن."
+ },
+ "pgS5Tip": {
+  "en": "Sleeping on your side, with a pillow between your knees, can be more comfortable.",
+  "fr": "Dormir sur le côté, avec un coussin entre les genoux, peut être plus confortable.",
+  "es": "Dormir de lado, con una almohada entre las rodillas, puede ser más cómodo.",
+  "de": "Auf der Seite zu schlafen, mit einem Kissen zwischen den Knien, kann angenehmer sein.",
+  "it": "Dormire sul fianco, con un cuscino tra le ginocchia, può essere più comodo.",
+  "nb": "Å sove på siden med en pute mellom knærne kan være mer behagelig.",
+  "ar": "النوم على جانبك مع وسادة بين ركبتيك قد يكون أكثر راحة."
+ },
+ "pgS6Baby": {
+  "en": "The lungs keep developing, and the eyes can open and close. The baby reacts to light and sound.",
+  "fr": "Les poumons continuent de se développer et les yeux peuvent s’ouvrir et se fermer. Le bébé réagit à la lumière et aux sons.",
+  "es": "Los pulmones siguen desarrollándose y los ojos pueden abrirse y cerrarse. El bebé reacciona a la luz y al sonido.",
+  "de": "Die Lunge entwickelt sich weiter, und die Augen können sich öffnen und schließen. Das Baby reagiert auf Licht und Geräusche.",
+  "it": "I polmoni continuano a svilupparsi e gli occhi possono aprirsi e chiudersi. Il bambino reagisce a luce e suoni.",
+  "nb": "Lungene fortsetter å utvikle seg, og øynene kan åpnes og lukkes. Babyen reagerer på lys og lyd.",
+  "ar": "تستمر الرئتان في النمو، ويستطيع الجنين فتح عينيه وإغلاقهما، ويتفاعل مع الضوء والصوت."
+ },
+ "pgS6Body": {
+  "en": "You may feel short of breath or notice swollen feet. A glucose test is often offered around now.",
+  "fr": "Vous pouvez être essoufflée ou avoir les pieds gonflés. Un test de glycémie est souvent proposé vers ce moment.",
+  "es": "Puede que te falte el aire o notes los pies hinchados. Por estas semanas suele ofrecerse una prueba de glucosa.",
+  "de": "Vielleicht bist du kurzatmig oder hast geschwollene Füße. Ein Zuckertest wird oft um diese Zeit angeboten.",
+  "it": "Potresti avere il fiato corto o i piedi gonfi. In questo periodo viene spesso proposto un test della glicemia.",
+  "nb": "Du kan bli andpusten eller få hovne føtter. En sukkerbelastningstest tilbys ofte rundt nå.",
+  "ar": "قد تشعرين بضيق في التنفس أو تورّم في القدمين، وغالباً ما يُقترح فحص السكر في هذه الفترة."
+ },
+ "pgS6Tip": {
+  "en": "From week 28, get to know your baby’s usual pattern of movements.",
+  "fr": "À partir de la 28e semaine, apprenez à connaître le rythme habituel des mouvements de votre bébé.",
+  "es": "A partir de la semana 28, aprende a conocer el patrón habitual de movimientos de tu bebé.",
+  "de": "Lerne ab Woche 28 das gewohnte Bewegungsmuster deines Babys kennen.",
+  "it": "Dalla 28ª settimana, impara a conoscere il ritmo abituale dei movimenti del tuo bambino.",
+  "nb": "Fra uke 28: bli kjent med babyens vanlige bevegelsesmønster.",
+  "ar": "من الأسبوع 28، تعرّفي على النمط المعتاد لحركات جنينك."
+ },
+ "pgS7Baby": {
+  "en": "The baby is putting on fat, which will help control body temperature after birth.",
+  "fr": "Le bébé prend de la graisse, ce qui l’aidera à réguler sa température après la naissance.",
+  "es": "El bebé acumula grasa, que le ayudará a regular su temperatura después de nacer.",
+  "de": "Das Baby legt Fett zu, das ihm nach der Geburt hilft, seine Temperatur zu halten.",
+  "it": "Il bambino accumula grasso, che lo aiuterà a regolare la temperatura dopo la nascita.",
+  "nb": "Babyen legger på seg fett, som hjelper med å holde temperaturen etter fødselen.",
+  "ar": "يكتسب الجنين دهوناً تساعده على تنظيم حرارة جسمه بعد الولادة."
+ },
+ "pgS7Body": {
+  "en": "Practice contractions can tighten your belly now and then, and sleep may get harder.",
+  "fr": "Des contractions d’entraînement peuvent durcir votre ventre de temps en temps, et le sommeil peut devenir plus difficile.",
+  "es": "Las contracciones de práctica pueden endurecer tu barriga de vez en cuando, y dormir puede costar más.",
+  "de": "Übungswehen können den Bauch ab und zu hart werden lassen, und das Schlafen kann schwerer fallen.",
+  "it": "Le contrazioni di allenamento possono indurire la pancia ogni tanto, e dormire può diventare più difficile.",
+  "nb": "Kynnere kan få magen til å stramme seg av og til, og det kan bli vanskeligere å sove.",
+  "ar": "قد تشدّ تقلصات التمرين بطنك من حين لآخر، وقد يصبح النوم أصعب."
+ },
+ "pgS7Tip": {
+  "en": "Start thinking about your birth preferences and who will support you.",
+  "fr": "Commencez à réfléchir à vos souhaits pour l’accouchement et à qui vous accompagnera.",
+  "es": "Empieza a pensar en tus preferencias para el parto y en quién te acompañará.",
+  "de": "Denk langsam über deine Wünsche für die Geburt nach und darüber, wer dich begleitet.",
+  "it": "Inizia a pensare alle tue preferenze per il parto e a chi ti sosterrà.",
+  "nb": "Begynn å tenke på ønskene dine for fødselen og hvem som skal støtte deg.",
+  "ar": "ابدئي بالتفكير في تفضيلاتك للولادة ومن سيكون بجانبك."
+ },
+ "pgS8Baby": {
+  "en": "Most organs are mature; the lungs are among the last to finish. Many babies turn head down.",
+  "fr": "La plupart des organes sont matures ; les poumons sont parmi les derniers à finir. Beaucoup de bébés se mettent tête en bas.",
+  "es": "La mayoría de los órganos están maduros; los pulmones son de los últimos en terminar. Muchos bebés se colocan cabeza abajo.",
+  "de": "Die meisten Organe sind ausgereift; die Lunge gehört zu den letzten. Viele Babys drehen sich mit dem Kopf nach unten.",
+  "it": "La maggior parte degli organi è matura; i polmoni sono tra gli ultimi a completarsi. Molti bambini si girano a testa in giù.",
+  "nb": "De fleste organene er modne; lungene er blant de siste. Mange babyer snur seg med hodet ned.",
+  "ar": "معظم الأعضاء مكتملة النضج، والرئتان من آخر ما يكتمل. ينقلب كثير من الأجنة ليصبح الرأس إلى الأسفل."
+ },
+ "pgS8Body": {
+  "en": "Pressure low in your belly and needing to pee often are common as the baby moves lower.",
+  "fr": "Une pression dans le bas du ventre et des envies fréquentes d’uriner sont courantes quand le bébé descend.",
+  "es": "Es común notar presión en la parte baja del vientre y ganas frecuentes de orinar cuando el bebé baja.",
+  "de": "Druck im Unterbauch und häufiger Harndrang sind üblich, wenn das Baby tiefer rutscht.",
+  "it": "Pressione nel basso ventre e bisogno frequente di urinare sono comuni quando il bambino scende.",
+  "nb": "Trykk nederst i magen og hyppig vannlating er vanlig når babyen synker ned.",
+  "ar": "الشعور بضغط أسفل البطن وكثرة التبول أمر شائع مع نزول الجنين."
+ },
+ "pgS8Tip": {
+  "en": "Pack a hospital bag and keep important phone numbers close at hand.",
+  "fr": "Préparez votre valise de maternité et gardez les numéros importants à portée de main.",
+  "es": "Prepara la bolsa para el hospital y ten a mano los teléfonos importantes.",
+  "de": "Pack deine Kliniktasche und halte wichtige Telefonnummern bereit.",
+  "it": "Prepara la borsa per l’ospedale e tieni a portata di mano i numeri importanti.",
+  "nb": "Pakk fødebagen og ha viktige telefonnumre lett tilgjengelig.",
+  "ar": "جهّزي حقيبة المستشفى واحتفظي بأرقام الهواتف المهمة في متناول يدك."
+ },
+ "pgS9Baby": {
+  "en": "From week 37 the baby is considered full term and ready for life outside the womb.",
+  "fr": "À partir de la 37e semaine, le bébé est considéré à terme et prêt pour la vie hors du ventre.",
+  "es": "Desde la semana 37 se considera que el bebé está a término y listo para la vida fuera del útero.",
+  "de": "Ab Woche 37 gilt das Baby als reif und bereit für das Leben außerhalb des Bauches.",
+  "it": "Dalla 37ª settimana il bambino è considerato a termine e pronto per la vita fuori dal grembo.",
+  "nb": "Fra uke 37 regnes babyen som fullbåren og klar for livet utenfor livmoren.",
+  "ar": "من الأسبوع 37 يُعدّ الجنين مكتمل النمو وجاهزاً للحياة خارج الرحم."
+ },
+ "pgS9Body": {
+  "en": "Watch for signs of labour: regular contractions that get stronger, or your waters breaking.",
+  "fr": "Guettez les signes du travail : des contractions régulières de plus en plus fortes, ou la perte des eaux.",
+  "es": "Atenta a las señales de parto: contracciones regulares que se hacen más fuertes o la rotura de aguas.",
+  "de": "Achte auf Geburtszeichen: regelmäßige, stärker werdende Wehen oder einen Blasensprung.",
+  "it": "Fai attenzione ai segni del travaglio: contrazioni regolari sempre più forti o la rottura delle acque.",
+  "nb": "Følg med på tegn på fødsel: regelmessige rier som blir sterkere, eller at vannet går.",
+  "ar": "انتبهي لعلامات المخاض: تقلصات منتظمة تزداد قوة، أو نزول ماء الرأس."
+ },
+ "pgS9Tip": {
+  "en": "Rest when you can, and call your maternity unit if you think labour has started.",
+  "fr": "Reposez-vous quand vous le pouvez et appelez la maternité si vous pensez que le travail a commencé.",
+  "es": "Descansa cuando puedas y llama a tu maternidad si crees que ha empezado el parto.",
+  "de": "Ruh dich aus, wann immer du kannst, und ruf die Geburtsklinik an, wenn du glaubst, dass die Geburt begonnen hat.",
+  "it": "Riposa quando puoi e chiama il reparto maternità se pensi che il travaglio sia iniziato.",
+  "nb": "Hvil når du kan, og ring fødeavdelingen hvis du tror fødselen har startet.",
+  "ar": "استريحي كلما استطعت، واتصلي بقسم الولادة إذا ظننتِ أن المخاض بدأ."
+ },
+ "pgS10Baby": {
+  "en": "Going past the due date is common. The baby keeps growing and is checked more closely.",
+  "fr": "Dépasser le terme est fréquent. Le bébé continue de grandir et il est surveillé de plus près.",
+  "es": "Pasar de la fecha prevista es común. El bebé sigue creciendo y se controla más de cerca.",
+  "de": "Über den Termin zu gehen ist häufig. Das Baby wächst weiter und wird engmaschiger kontrolliert.",
+  "it": "Superare la data presunta è comune. Il bambino continua a crescere e viene controllato più da vicino.",
+  "nb": "Det er vanlig å gå over termin. Babyen fortsetter å vokse og følges tettere opp.",
+  "ar": "تجاوز موعد الولادة المتوقع أمر شائع. يستمر الجنين في النمو وتتم متابعته عن قرب أكثر."
+ },
+ "pgS10Body": {
+  "en": "Your care team may talk with you about extra checks and when to consider starting labour.",
+  "fr": "L’équipe qui vous suit peut vous parler de contrôles supplémentaires et du moment d’envisager un déclenchement.",
+  "es": "Tu equipo médico puede hablarte de controles adicionales y de cuándo plantear inducir el parto.",
+  "de": "Dein Betreuungsteam spricht vielleicht mit dir über zusätzliche Kontrollen und eine mögliche Einleitung.",
+  "it": "Il tuo team di cura potrebbe parlarti di controlli in più e di quando valutare l’induzione del parto.",
+  "nb": "Teamet som følger deg kan snakke med deg om ekstra kontroller og når det kan være aktuelt å sette i gang fødselen.",
+  "ar": "قد يتحدث معك فريق الرعاية عن فحوص إضافية وعن موعد التفكير في تحريض الولادة."
+ },
+ "pgS10Tip": {
+  "en": "Keep paying attention to movements, and call your maternity unit right away if they slow down.",
+  "fr": "Restez attentive aux mouvements et appelez la maternité tout de suite s’ils diminuent.",
+  "es": "Sigue atenta a los movimientos y llama a tu maternidad enseguida si disminuyen.",
+  "de": "Achte weiter auf die Bewegungen und ruf sofort die Geburtsklinik an, wenn sie weniger werden.",
+  "it": "Continua a fare attenzione ai movimenti e chiama subito il reparto maternità se diminuiscono.",
+  "nb": "Følg med på bevegelsene, og ring fødeavdelingen med en gang hvis de blir færre.",
+  "ar": "تابعي حركات الجنين، واتصلي بقسم الولادة فوراً إذا قلّت."
+ },
+ "pgWeek": {
+  "en": "Week {week}",
+  "fr": "Semaine {week}",
+  "es": "Semana {week}",
+  "de": "Woche {week}",
+  "it": "Settimana {week}",
+  "nb": "Uke {week}",
+  "ar": "الأسبوع {week}",
+  "@": {
+   "placeholders": {
+    "week": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "pgWeekDay": {
+  "en": "{day, plural, =0{Week {week}} other{Week {week}, day {day}}}",
+  "fr": "{day, plural, =0{Semaine {week}} other{Semaine {week}, jour {day}}}",
+  "es": "{day, plural, =0{Semana {week}} other{Semana {week}, día {day}}}",
+  "de": "{day, plural, =0{Woche {week}} other{Woche {week}, Tag {day}}}",
+  "it": "{day, plural, =0{Settimana {week}} other{Settimana {week}, giorno {day}}}",
+  "nb": "{day, plural, =0{Uke {week}} other{Uke {week}, dag {day}}}",
+  "ar": "{day, plural, zero{الأسبوع {week}} other{الأسبوع {week}، اليوم {day}}}",
+  "@": {
+   "placeholders": {
+    "week": {
+     "type": "int"
+    },
+    "day": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "pgSizeOf": {
+  "en": "About the size of {fruit}",
+  "fr": "À peu près grand comme {fruit}",
+  "es": "Del tamaño de {fruit}",
+  "de": "So groß wie {fruit}",
+  "it": "Grande circa come {fruit}",
+  "nb": "Omtrent så stor som {fruit}",
+  "ar": "بحجم {fruit} تقريباً",
+  "@": {
+   "placeholders": {
+    "fruit": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "pgDaysToGo": {
+  "en": "{days, plural, =0{Due today} =1{1 day to go} other{{days} days to go}}",
+  "fr": "{days, plural, =0{C’est le jour J} =1{Plus qu’1 jour} other{Plus que {days} jours}}",
+  "es": "{days, plural, =0{Es hoy} =1{Falta 1 día} other{Faltan {days} días}}",
+  "de": "{days, plural, =0{Heute ist der Termin} =1{Noch 1 Tag} other{Noch {days} Tage}}",
+  "it": "{days, plural, =0{È oggi} =1{Manca 1 giorno} other{Mancano {days} giorni}}",
+  "nb": "{days, plural, =0{Termin i dag} =1{1 dag igjen} other{{days} dager igjen}}",
+  "ar": "{days, plural, zero{الموعد اليوم} one{بقي يوم واحد} two{بقي يومان} few{بقيت {days} أيام} many{بقي {days} يوماً} other{بقي {days} يوم}}",
+  "@": {
+   "placeholders": {
+    "days": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "pgDue": {
+  "en": "Due {date}",
+  "fr": "Terme prévu le {date}",
+  "es": "Fecha prevista: {date}",
+  "de": "Termin: {date}",
+  "it": "Data presunta: {date}",
+  "nb": "Termin {date}",
+  "ar": "الموعد المتوقع: {date}",
+  "@": {
+   "placeholders": {
+    "date": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "pgProgress": {
+  "en": "{week} of 40 weeks",
+  "fr": "{week} semaines sur 40",
+  "es": "{week} de 40 semanas",
+  "de": "{week} von 40 Wochen",
+  "it": "{week} settimane su 40",
+  "nb": "{week} av 40 uker",
+  "ar": "{week} من 40 أسبوعاً",
+  "@": {
+   "placeholders": {
+    "week": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "pgAskQ": {
+  "en": "I’m in week {week} of my pregnancy. What’s normal to feel this week, and what can help?",
+  "fr": "Je suis à la semaine {week} de ma grossesse. Qu’est-ce qui est normal de ressentir cette semaine, et qu’est-ce qui peut aider ?",
+  "es": "Estoy en la semana {week} de embarazo. ¿Qué es normal sentir esta semana y qué puede ayudar?",
+  "de": "Ich bin in Woche {week} meiner Schwangerschaft. Was ist diese Woche normal und was hilft?",
+  "it": "Sono alla settimana {week} di gravidanza. Cosa è normale sentire questa settimana e cosa può aiutare?",
+  "nb": "Jeg er i uke {week} av svangerskapet. Hva er normalt å kjenne denne uken, og hva kan hjelpe?",
+  "ar": "أنا في الأسبوع {week} من الحمل. ما الطبيعي أن أشعر به هذا الأسبوع، وما الذي قد يساعد؟",
+  "@": {
+   "placeholders": {
+    "week": {
+     "type": "int"
+    }
+   }
+  }
+ }
+}

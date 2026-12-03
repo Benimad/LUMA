@@ -1383,6 +1383,361 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onbSplashTryAgain => 'Try again';
 
   @override
+  String get pgTri1 => 'First trimester';
+
+  @override
+  String get pgTri2 => 'Second trimester';
+
+  @override
+  String get pgTri3 => 'Third trimester';
+
+  @override
+  String get pgThisWeek => 'This week';
+
+  @override
+  String get pgYourBaby => 'Your baby';
+
+  @override
+  String get pgYourBody => 'Your body';
+
+  @override
+  String get pgTip => 'Tip for this week';
+
+  @override
+  String get pgWarnTitle => 'When to call for help';
+
+  @override
+  String get pgWarn =>
+      'Call your doctor or maternity unit right away for bleeding, severe belly pain, fluid leaking, a strong headache or blurred vision, fever, or if your baby moves less than usual.';
+
+  @override
+  String get pgPickWeek => 'Select your pregnancy week';
+
+  @override
+  String get pgPickWeekHint =>
+      'We’ll work out your due date. You can change it anytime.';
+
+  @override
+  String get pgUseDueDate => 'I know my due date';
+
+  @override
+  String get pgSave => 'Save';
+
+  @override
+  String get pgEmptyTitle => 'Follow your pregnancy week by week';
+
+  @override
+  String get pgEmptyBody =>
+      'Add your current week or your due date to see how your baby grows.';
+
+  @override
+  String get pgAdd => 'Add week or due date';
+
+  @override
+  String get pgChange => 'Change week or due date';
+
+  @override
+  String get pgDetails => 'See this week';
+
+  @override
+  String get pgPast =>
+      'Your due date has passed. If your baby is here, congratulations! You can change your goal in Settings.';
+
+  @override
+  String get pgUnitCm => 'cm';
+
+  @override
+  String get pgUnitG => 'g';
+
+  @override
+  String get pgUnitKg => 'kg';
+
+  @override
+  String get pgAbout => 'about';
+
+  @override
+  String get pgFruitPoppySeed => 'a poppy seed';
+
+  @override
+  String get pgFruitSesameSeed => 'a sesame seed';
+
+  @override
+  String get pgFruitLentil => 'a lentil';
+
+  @override
+  String get pgFruitBlueberry => 'a blueberry';
+
+  @override
+  String get pgFruitOlive => 'an olive';
+
+  @override
+  String get pgFruitCherry => 'a cherry';
+
+  @override
+  String get pgFruitStrawberry => 'a strawberry';
+
+  @override
+  String get pgFruitChestnut => 'a chestnut';
+
+  @override
+  String get pgFruitKiwi => 'a kiwi';
+
+  @override
+  String get pgFruitLemon => 'a lemon';
+
+  @override
+  String get pgFruitPeach => 'a peach';
+
+  @override
+  String get pgFruitApple => 'an apple';
+
+  @override
+  String get pgFruitAvocado => 'an avocado';
+
+  @override
+  String get pgFruitPear => 'a pear';
+
+  @override
+  String get pgFruitBellPepper => 'a bell pepper';
+
+  @override
+  String get pgFruitMango => 'a mango';
+
+  @override
+  String get pgFruitBanana => 'a banana';
+
+  @override
+  String get pgFruitCarrot => 'a carrot';
+
+  @override
+  String get pgFruitSweetPotato => 'a sweet potato';
+
+  @override
+  String get pgFruitGrapefruit => 'a grapefruit';
+
+  @override
+  String get pgFruitCorn => 'an ear of corn';
+
+  @override
+  String get pgFruitBroccoli => 'a head of broccoli';
+
+  @override
+  String get pgFruitLettuce => 'a lettuce';
+
+  @override
+  String get pgFruitCucumber => 'a cucumber';
+
+  @override
+  String get pgFruitEggplant => 'an eggplant';
+
+  @override
+  String get pgFruitSquash => 'a butternut squash';
+
+  @override
+  String get pgFruitCoconut => 'a coconut';
+
+  @override
+  String get pgFruitPineapple => 'a pineapple';
+
+  @override
+  String get pgFruitCantaloupe => 'a cantaloupe melon';
+
+  @override
+  String get pgFruitCabbage => 'a cabbage';
+
+  @override
+  String get pgFruitPumpkin => 'a small pumpkin';
+
+  @override
+  String get pgFruitHoneydew => 'a honeydew melon';
+
+  @override
+  String get pgFruitRomaine => 'a head of romaine lettuce';
+
+  @override
+  String get pgFruitWatermelon => 'a small watermelon';
+
+  @override
+  String get pgS0Baby =>
+      'The tiny embryo settles into the lining of the uterus. The neural tube, which becomes the brain and spinal cord, starts to form.';
+
+  @override
+  String get pgS0Body =>
+      'You may notice a missed period, tender breasts, tiredness or mild cramps. A home pregnancy test can usually detect the pregnancy hormone by now.';
+
+  @override
+  String get pgS0Tip =>
+      'If you haven’t yet, start a daily folic acid supplement and book a first appointment with a doctor or midwife.';
+
+  @override
+  String get pgS1Baby =>
+      'The heart begins to beat, and tiny buds that become arms and legs appear. The face starts to take shape.';
+
+  @override
+  String get pgS1Body =>
+      'Nausea, often called morning sickness, can come at any time of day. Tiredness and needing to pee more are common too.';
+
+  @override
+  String get pgS1Tip =>
+      'Small, frequent meals and dry snacks can ease nausea. Get medical help if you can’t keep fluids down.';
+
+  @override
+  String get pgS2Baby =>
+      'All the major organs are forming. Fingers and toes separate, and the baby makes small movements you can’t feel yet.';
+
+  @override
+  String get pgS2Body =>
+      'Your waist may start to thicken. Nausea often eases toward the end of the first trimester.';
+
+  @override
+  String get pgS2Tip =>
+      'Ask about first-trimester screening and the dating scan.';
+
+  @override
+  String get pgS3Baby =>
+      'The bones are hardening, and the baby can make facial expressions.';
+
+  @override
+  String get pgS3Body =>
+      'Many people feel more energetic in the second trimester, and the bump may start to show.';
+
+  @override
+  String get pgS3Tip =>
+      'Gentle regular exercise, like walking or swimming, is usually good for you and your baby.';
+
+  @override
+  String get pgS4Baby =>
+      'The baby can now hear sounds. Fine hair and a protective coating cover the skin.';
+
+  @override
+  String get pgS4Body =>
+      'You may feel the first flutters of movement, often between weeks 16 and 22.';
+
+  @override
+  String get pgS4Tip =>
+      'The mid-pregnancy anatomy scan usually happens around weeks 18 to 22.';
+
+  @override
+  String get pgS5Baby =>
+      'The baby is gaining weight, sleeps and wakes in cycles, and the movements get stronger.';
+
+  @override
+  String get pgS5Body =>
+      'Backache, leg cramps and heartburn can appear as your bump grows.';
+
+  @override
+  String get pgS5Tip =>
+      'Sleeping on your side, with a pillow between your knees, can be more comfortable.';
+
+  @override
+  String get pgS6Baby =>
+      'The lungs keep developing, and the eyes can open and close. The baby reacts to light and sound.';
+
+  @override
+  String get pgS6Body =>
+      'You may feel short of breath or notice swollen feet. A glucose test is often offered around now.';
+
+  @override
+  String get pgS6Tip =>
+      'From week 28, get to know your baby’s usual pattern of movements.';
+
+  @override
+  String get pgS7Baby =>
+      'The baby is putting on fat, which will help control body temperature after birth.';
+
+  @override
+  String get pgS7Body =>
+      'Practice contractions can tighten your belly now and then, and sleep may get harder.';
+
+  @override
+  String get pgS7Tip =>
+      'Start thinking about your birth preferences and who will support you.';
+
+  @override
+  String get pgS8Baby =>
+      'Most organs are mature; the lungs are among the last to finish. Many babies turn head down.';
+
+  @override
+  String get pgS8Body =>
+      'Pressure low in your belly and needing to pee often are common as the baby moves lower.';
+
+  @override
+  String get pgS8Tip =>
+      'Pack a hospital bag and keep important phone numbers close at hand.';
+
+  @override
+  String get pgS9Baby =>
+      'From week 37 the baby is considered full term and ready for life outside the womb.';
+
+  @override
+  String get pgS9Body =>
+      'Watch for signs of labour: regular contractions that get stronger, or your waters breaking.';
+
+  @override
+  String get pgS9Tip =>
+      'Rest when you can, and call your maternity unit if you think labour has started.';
+
+  @override
+  String get pgS10Baby =>
+      'Going past the due date is common. The baby keeps growing and is checked more closely.';
+
+  @override
+  String get pgS10Body =>
+      'Your care team may talk with you about extra checks and when to consider starting labour.';
+
+  @override
+  String get pgS10Tip =>
+      'Keep paying attention to movements, and call your maternity unit right away if they slow down.';
+
+  @override
+  String pgWeek(int week) {
+    return 'Week $week';
+  }
+
+  @override
+  String pgWeekDay(int week, int day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      day,
+      locale: localeName,
+      other: 'Week $week, day $day',
+      zero: 'Week $week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pgSizeOf(String fruit) {
+    return 'About the size of $fruit';
+  }
+
+  @override
+  String pgDaysToGo(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days to go',
+      one: '1 day to go',
+      zero: 'Due today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pgDue(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String pgProgress(int week) {
+    return '$week of 40 weeks';
+  }
+
+  @override
+  String pgAskQ(int week) {
+    return 'I’m in week $week of my pregnancy. What’s normal to feel this week, and what can help?';
+  }
+
+  @override
   String get setTitle => 'Settings';
 
   @override

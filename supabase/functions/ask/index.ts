@@ -88,6 +88,8 @@ function contextBlock(ctx: Record<string, unknown>): string {
     ? ctx.goal
     : null;
   if (goal) lines.push(`Her goal in the app: ${goal}`);
+  const week = int(ctx.pregnancyWeek, 0, 45);
+  if (week !== null) lines.push(`She is pregnant: ${week} completed weeks`);
   const symptoms = list(ctx.symptoms, 16, 40);
   if (symptoms.length) {
     lines.push(`Symptoms logged in the last 7 days: ${symptoms.join(", ")}`);
