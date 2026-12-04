@@ -1,11 +1,27 @@
-# Images still to make (status 2026-12-02)
+# Image generation complete (status 2026-12-04)
 
 Done (5/29, already in `assets/illustrations/`, full resolution):
 `ref_calendar`, `ref_cycle`, `ref_leaves`, `ref_bell`, `ref_flower`.
 
-**Left: 24 images.** Each prompt below is complete. Copy it as is, with no
-extra style line needed. **Attach `assets/illustrations/ref_calendar.png` as
-the style reference** for every object image, so the set stays one family.
+**Done: all 29/29 images.** The remaining 24 were generated with built-in
+image_gen and saved at the exact paths and dimensions below. All artwork
+has real alpha transparency except the opaque 1024x1024 app icon.
+The calendar was used as the style reference. Original prompts and output
+paths are recorded in `image-generation-manifest.json`.
+All 24 output sizes and alpha channels were checked, and the combined
+preview was visually reviewed: `design/generated-artwork-preview.jpg`.
+Flutter 3.47.5 analysis is clean and all 241 tests pass. No screen wiring
+was changed in this task.
+
+Generation is complete; integration still needed:
+- The 12 replacement `ref_*` assets already use their existing file names.
+- Wire the 6 avatar PNGs into `ProfileAvatar` and declare their subfolder
+  in Flutter assets if needed.
+- Replace the 5 matching onboarding emoji with the new `art_*` assets.
+- Configure and generate the native launcher icons from
+  `assets/icon/app_icon.png`.
+
+The prompts below are retained for reproducibility.
 
 How to save every image:
 - Use the **exact file name** and the **size** given (crop or resize after).

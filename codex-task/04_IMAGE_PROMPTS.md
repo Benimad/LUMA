@@ -1,7 +1,9 @@
 # Image prompts (illustrations, avatars, app icon)
 
-> **Status 2026-12-02:** 5 of 29 are done. The 24 still to make, with
-> complete copy-paste prompts, are in `08_IMAGES_TODO.md`. Start there.
+> **Status 2026-12-04:** all 29 assets are generated and saved. The final
+> 24 were generated with built-in image_gen using the calendar as the style
+> reference. See `08_IMAGES_TODO.md` for integration status and
+> `image-generation-manifest.json` for the prompts and exact output sizes.
 
 Use any image generator (OpenArt, Midjourney, ChatGPT images, Figma…).
 Generate the **calendar** first, then give it as the style reference for all

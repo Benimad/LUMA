@@ -129,6 +129,12 @@ Decided: Apple + Google + email; phone first, backup optional. Needs D4
 
 ## [ ] 10. Replace the placeholder illustrations
 
+Image generation completed 2026-12-04: all 29/29 assets are present; the
+12 remaining low-resolution `ref_*` assets were replaced at their existing
+paths. The 5 `art_*` assets, 6 avatars and app icon are saved. Still pending:
+wire the new assets into the screens/avatar picker, generate native launcher
+icons, and review the screens visually. See `08_IMAGES_TODO.md`.
+
 When the owner adds the images from `04_IMAGE_PROMPTS.md`:
 - Same file names drop in with no code change (`assets/illustrations/ref_*`).
 - New names (`art_*`): switch the matching `RefEmojiArt(...)` to `RefArt(...)`
@@ -151,5 +157,6 @@ When the owner adds the images from `04_IMAGE_PROMPTS.md`:
 
 - [ ] Reminders: verify on a real iPhone (TestFlight) that notifications fire
       at the chosen time and that discreet text shows on the lock screen.
-- [ ] Onboarding illustrations are low-resolution crops (task 10).
+- [x] Onboarding `ref_*` low-resolution crops replaced with generated art
+      (2026-12-04); new emoji replacements still need wiring (task 10).
 - [ ] Welcome screen has no "Sign in" link until accounts exist (task 8).

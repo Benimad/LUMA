@@ -1,5 +1,7 @@
 # Lessons
 
+2026-12-04 - Bicubic resizing introduced partial alpha at an opaque app icon's edges - Export launcher icons to an RGB canvas and check alpha after resizing.
+
 One line per rule, newest at the top. Format: date - what went wrong - the rule.
 
 2026-12-01 - Flutter on Windows rejects the iOS simulator build command - Validate iOS native plugins on macOS/Codemagic; Windows analysis and widget tests cannot replace that build.
