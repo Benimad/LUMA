@@ -223,7 +223,11 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
         ],
       ),
       OnboardingStep.tryingTiming => ChoiceScreen(
-        art: const RefEmojiArt('hourglass', size: 130),
+        art: const RefEmojiArt(
+          'hourglass',
+          size: 130,
+          illustration: 'art_trying',
+        ),
         title: l.onbTimingTitle,
         selected: d.tryingTiming,
         onSelect: (v) => _update(() => d.tryingTiming = v),

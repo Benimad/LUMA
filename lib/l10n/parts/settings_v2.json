@@ -355,5 +355,21 @@
   "it": "Quando è la data presunta del parto?",
   "nb": "Når har du termin?",
   "ar": "متى موعد الولادة المتوقع؟"
+ },
+ "svAvatarPortrait": {
+  "en": "Portrait {n}",
+  "fr": "Portrait {n}",
+  "es": "Retrato {n}",
+  "de": "Porträt {n}",
+  "it": "Ritratto {n}",
+  "nb": "Portrett {n}",
+  "ar": "صورة {n}",
+  "@": {
+   "placeholders": {
+    "n": {
+     "type": "int"
+    }
+   }
+  }
  }
 }

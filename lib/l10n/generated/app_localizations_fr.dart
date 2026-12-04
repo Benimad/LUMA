@@ -3122,6 +3122,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Quelle est la date prévue de l’accouchement ?';
 
   @override
+  String svAvatarPortrait(int n) {
+    return 'Portrait $n';
+  }
+
+  @override
   String get shellToday => 'Aujourd’hui';
 
   @override

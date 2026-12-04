@@ -127,7 +127,7 @@ Decided: Apple + Google + email; phone first, backup optional. Needs D4
   (capsules in the calendar must mirror correctly).
 - Articles: keep English first; translate later with a human check.
 
-## [ ] 10. Replace the placeholder illustrations
+## [x] 10. Replace the placeholder illustrations (done 2026-12-04)
 
 Image generation completed 2026-12-04: all 29/29 assets are present; the
 12 remaining low-resolution `ref_*` assets were replaced at their existing
@@ -158,5 +158,5 @@ When the owner adds the images from `04_IMAGE_PROMPTS.md`:
 - [ ] Reminders: verify on a real iPhone (TestFlight) that notifications fire
       at the chosen time and that discreet text shows on the lock screen.
 - [x] Onboarding `ref_*` low-resolution crops replaced with generated art
-      (2026-12-04); new emoji replacements still need wiring (task 10).
+      (2026-12-04); `art_*`, avatars and app icon wired in (task 10).
 - [ ] Welcome screen has no "Sign in" link until accounts exist (task 8).

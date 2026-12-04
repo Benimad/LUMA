@@ -67,6 +67,7 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
   flutter_native_splash: ^2.4.8
+  flutter_launcher_icons: ^0.14.4
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -90,6 +91,7 @@ flutter:
     - assets/emoji/
     # Original Petaly illustrations (design/ILLUSTRATION_BRIEF.md).
     - assets/illustrations/
+    - assets/illustrations/avatars/
 
   # Bundled fonts (SIL OFL 1.1, licences in assets/fonts/*-OFL.txt). Static
   # weight instances made from the variable fonts in github.com/google/fonts.
@@ -158,3 +160,12 @@ flutter_native_splash:
   android: true
   ios: true
   web: false
+
+# App icon (dart run flutter_launcher_icons). Source: assets/icon/app_icon.png
+# (opaque 1024x1024). Regenerate after changing the source.
+flutter_launcher_icons:
+  image_path: "assets/icon/app_icon.png"
+  ios: true
+  remove_alpha_ios: true
+  android: true
+  min_sdk_android: 26

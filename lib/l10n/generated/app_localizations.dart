@@ -5118,6 +5118,12 @@ abstract class AppLocalizations {
   /// **'When is your due date?'**
   String get svPregnancyDueTitle;
 
+  /// No description provided for @svAvatarPortrait.
+  ///
+  /// In en, this message translates to:
+  /// **'Portrait {n}'**
+  String svAvatarPortrait(int n);
+
   /// No description provided for @shellToday.
   ///
   /// In en, this message translates to:

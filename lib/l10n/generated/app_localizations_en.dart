@@ -3072,6 +3072,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get svPregnancyDueTitle => 'When is your due date?';
 
   @override
+  String svAvatarPortrait(int n) {
+    return 'Portrait $n';
+  }
+
+  @override
   String get shellToday => 'Today';
 
   @override

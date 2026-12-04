@@ -3086,6 +3086,11 @@ class AppLocalizationsNb extends AppLocalizations {
   String get svPregnancyDueTitle => 'Når har du termin?';
 
   @override
+  String svAvatarPortrait(int n) {
+    return 'Portrett $n';
+  }
+
+  @override
   String get shellToday => 'I dag';
 
   @override

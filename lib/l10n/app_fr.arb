@@ -835,6 +835,7 @@
   "svLicenses": "Licences open source",
   "svCredits": "Illustrations : Microsoft Fluent Emoji (MIT). Icônes : Phosphor (MIT).",
   "svPregnancyDueTitle": "Quelle est la date prévue de l’accouchement ?",
+  "svAvatarPortrait": "Portrait {n}",
   "shellToday": "Aujourd’hui",
   "shellCalendar": "Calendrier",
   "shellInsights": "Analyses",

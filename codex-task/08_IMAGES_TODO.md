@@ -13,13 +13,15 @@ preview was visually reviewed: `design/generated-artwork-preview.jpg`.
 Flutter 3.47.5 analysis is clean and all 241 tests pass. No screen wiring
 was changed in this task.
 
-Generation is complete; integration still needed:
-- The 12 replacement `ref_*` assets already use their existing file names.
-- Wire the 6 avatar PNGs into `ProfileAvatar` and declare their subfolder
-  in Flutter assets if needed.
-- Replace the 5 matching onboarding emoji with the new `art_*` assets.
-- Configure and generate the native launcher icons from
-  `assets/icon/app_icon.png`.
+Integration done (2026-12-04, Claude):
+- 6 portraits (`avatar_1`…`avatar_6`) are the first choices in Settings →
+  Profile and show on Today and Settings (`assets/illustrations/avatars/`).
+- The 5 onboarding emoji now show `art_privacy`, `art_name`, `art_due_date`,
+  `art_period_length`, `art_trying` (`RefEmojiArt(illustration: …)`).
+- Launcher icons generated from `assets/icon/app_icon.png` with
+  `flutter_launcher_icons` (iOS AppIcon set + Android mipmaps).
+- `art_*` downscaled to 600 px and `ref_woman` to 1200 px (display size):
+  illustrations went from 16 MB to 12 MB.
 
 The prompts below are retained for reproducibility.
 

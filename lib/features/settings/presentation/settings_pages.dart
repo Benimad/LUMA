@@ -343,7 +343,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 _AvatarChoice(
                   state: s,
                   avatar: key,
-                  label: key ?? l.svAvatarInitial,
+                  label: key == null
+                      ? l.svAvatarInitial
+                      : key.startsWith('avatar_')
+                      ? l.svAvatarPortrait(int.parse(key.substring(7)))
+                      : key,
                   selected: s.avatar == key,
                 ),
             ],

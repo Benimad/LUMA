@@ -1567,6 +1567,14 @@
   "svLicenses": "Open-source licenses",
   "svCredits": "Illustrations: Microsoft Fluent Emoji (MIT). Icons: Phosphor (MIT).",
   "svPregnancyDueTitle": "When is your due date?",
+  "svAvatarPortrait": "Portrait {n}",
+  "@svAvatarPortrait": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "shellToday": "Today",
   "shellCalendar": "Calendar",
   "shellInsights": "Insights",

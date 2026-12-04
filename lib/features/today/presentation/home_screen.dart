@@ -430,7 +430,8 @@ class _Header extends StatelessWidget {
   /// New notifications: a rose dot on the bell.
   final int unread;
 
-  /// Profile picture chosen in Settings → Profile (a LumaEmoji key).
+  /// Profile picture chosen in Settings → Profile: a portrait
+  /// (`avatar_N`) or a LumaEmoji key.
   final String? avatar;
   final String date;
   final VoidCallback onSettings;
@@ -447,7 +448,18 @@ class _Header extends StatelessWidget {
             tier: LumaGlassTier.clear,
             borderRadius: AppRadii.pillBorder,
             child: Center(
-              child: avatar != null
+              child: avatar != null && avatar!.startsWith('avatar_')
+                  ? ClipOval(
+                      child: Image.asset(
+                        'assets/illustrations/avatars/$avatar.png',
+                        width: 38,
+                        height: 38,
+                        fit: BoxFit.cover,
+                        filterQuality: FilterQuality.medium,
+                        excludeFromSemantics: true,
+                      ),
+                    )
+                  : avatar != null
                   ? LumaEmoji(avatar!, size: 26)
                   : name.trim().isEmpty
                   ? const Icon(

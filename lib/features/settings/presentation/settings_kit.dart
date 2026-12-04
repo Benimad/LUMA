@@ -16,7 +16,14 @@ const settingsRose = Color(0xFFE07A98);
 const settingsRoseSoft = Color(0xFFF9DCE5);
 
 /// Profile pictures (Fluent 3D art in assets/emoji). null = the initial.
+/// Illustrated portraits first, then the emoji keys (older choices).
 const profileAvatars = [
+  'avatar_1',
+  'avatar_2',
+  'avatar_3',
+  'avatar_4',
+  'avatar_5',
+  'avatar_6',
   'blossom',
   'hibiscus',
   'tulip',
@@ -278,7 +285,17 @@ class ProfileAvatar extends StatelessWidget {
             ),
           ],
         ),
-        child: key != null
+        clipBehavior: Clip.antiAlias,
+        child: key != null && key.startsWith('avatar_')
+            ? Image.asset(
+                'assets/illustrations/avatars/$key.png',
+                width: size,
+                height: size,
+                fit: BoxFit.cover,
+                filterQuality: FilterQuality.medium,
+                excludeFromSemantics: true,
+              )
+            : key != null
             ? LumaEmoji(key, size: size * 0.56)
             : name.isEmpty
             ? Icon(

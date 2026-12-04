@@ -708,12 +708,17 @@ class RefEmojiArt extends StatelessWidget {
     this.size = 150,
     this.motion = ArtMotion.float,
     this.pink = false,
+    this.illustration,
   });
 
   final String name;
   final double size;
   final ArtMotion motion;
   final bool pink;
+
+  /// An original illustration (`assets/illustrations/<name>.png`, real
+  /// alpha) shown instead of the emoji.
+  final String? illustration;
 
   @override
   Widget build(BuildContext context) {
@@ -731,7 +736,16 @@ class RefEmojiArt extends StatelessWidget {
               stops: [0, 0.6, 1],
             ),
           ),
-          child: LumaEmoji(name, size: size * 0.6, pink: pink),
+          child: illustration == null
+              ? LumaEmoji(name, size: size * 0.6, pink: pink)
+              : Image.asset(
+                  'assets/illustrations/$illustration.png',
+                  width: size * 0.9,
+                  height: size * 0.9,
+                  fit: BoxFit.contain,
+                  filterQuality: FilterQuality.medium,
+                  excludeFromSemantics: true,
+                ),
         ),
       ),
     );

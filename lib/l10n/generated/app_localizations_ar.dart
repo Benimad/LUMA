@@ -3154,6 +3154,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get svPregnancyDueTitle => 'متى موعد الولادة المتوقع؟';
 
   @override
+  String svAvatarPortrait(int n) {
+    return 'صورة $n';
+  }
+
+  @override
   String get shellToday => 'اليوم';
 
   @override

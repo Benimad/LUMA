@@ -3109,6 +3109,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get svPregnancyDueTitle => 'Quando è la data presunta del parto?';
 
   @override
+  String svAvatarPortrait(int n) {
+    return 'Ritratto $n';
+  }
+
+  @override
   String get shellToday => 'Oggi';
 
   @override

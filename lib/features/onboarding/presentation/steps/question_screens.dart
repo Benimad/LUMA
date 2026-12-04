@@ -61,7 +61,12 @@ class PrivacyScreen extends StatelessWidget {
     );
     return QuestionBody(
       children: [
-        const RefEmojiArt('shield', size: 140, pink: true),
+        const RefEmojiArt(
+          'shield',
+          size: 140,
+          pink: true,
+          illustration: 'art_privacy',
+        ),
         const SizedBox(height: 8),
         RefHeader(title: l.onbPrivacyTitle, subtitle: l.onbPrivacySubtitle),
         const SizedBox(height: 18),
@@ -139,7 +144,7 @@ class NameScreen extends StatelessWidget {
     final l = context.l10n;
     return QuestionBody(
       children: [
-        const RefEmojiArt('hibiscus', size: 150),
+        const RefEmojiArt('hibiscus', size: 150, illustration: 'art_name'),
         const SizedBox(height: 12),
         RefHeader(title: l.onbNameTitle, subtitle: l.onbNameSubtitle),
         const SizedBox(height: 24),
@@ -314,7 +319,7 @@ class DueDateScreen extends StatelessWidget {
     final l = context.l10n;
     return QuestionBody(
       children: [
-        const RefEmojiArt('baby', size: 160),
+        const RefEmojiArt('baby', size: 160, illustration: 'art_due_date'),
         const SizedBox(height: 12),
         RefHeader(title: l.onbDueTitle, subtitle: l.onbDueSubtitle),
         const SizedBox(height: 24),
@@ -350,7 +355,7 @@ class PeriodLengthScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return QuestionBody(
       children: [
-        const RefEmojiArt('drop', size: 160),
+        const RefEmojiArt('drop', size: 160, illustration: 'art_period_length'),
         const SizedBox(height: 12),
         RefHeader(
           title: context.l10n.onbPeriodLengthTitle,
