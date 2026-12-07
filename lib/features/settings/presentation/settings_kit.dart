@@ -15,8 +15,7 @@ const settingsBodyColor = Color(0xFF654A5A);
 const settingsRose = Color(0xFFE07A98);
 const settingsRoseSoft = Color(0xFFF9DCE5);
 
-/// Profile pictures (Fluent 3D art in assets/emoji). null = the initial.
-/// Illustrated portraits first, then the emoji keys (older choices).
+/// Portraits and botanical illustrations; stored legacy keys remain valid.
 const profileAvatars = [
   'avatar_1',
   'avatar_2',
@@ -33,6 +32,43 @@ const profileAvatars = [
   'sparkles',
   'heart',
 ];
+
+/// Illustration for a stored profile choice, including legacy flower keys.
+String? profileAvatarAsset(String key) {
+  if (key.startsWith('avatar_')) {
+    return 'assets/illustrations/avatars/$key.png';
+  }
+  final art = switch (key) {
+    'blossom' => 'settings_blossom',
+    'hibiscus' => 'settings_hibiscus',
+    'tulip' => 'ref_flower',
+    'lotus' => 'settings_energy',
+    'rose' => 'settings_rose',
+    'seedling' => 'settings_seedling',
+    'sparkles' => 'settings_premium',
+    'heart' => 'settings_conceive',
+    _ => null,
+  };
+  return art == null ? null : 'assets/illustrations/$art.png';
+}
+
+/// Decorative artwork used consistently across Settings and its subpages.
+class SettingsIllustration extends StatelessWidget {
+  const SettingsIllustration(this.art, {super.key, required this.size});
+
+  final String art;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Image.asset(
+    'assets/illustrations/$art.png',
+    width: size,
+    height: size,
+    fit: BoxFit.contain,
+    filterQuality: FilterQuality.high,
+    excludeFromSemantics: true,
+  );
+}
 
 /// A Settings page: blush background, glass back disc, large title, list.
 class SettingsPage extends StatelessWidget {
@@ -264,6 +300,7 @@ class ProfileAvatar extends StatelessWidget {
   Widget build(BuildContext context) {
     final key = useOverride ? avatarOverride : state.avatar;
     final name = state.displayName.trim();
+    final asset = key == null ? null : profileAvatarAsset(key);
     return ExcludeSemantics(
       child: Container(
         width: size,
@@ -286,17 +323,15 @@ class ProfileAvatar extends StatelessWidget {
           ],
         ),
         clipBehavior: Clip.antiAlias,
-        child: key != null && key.startsWith('avatar_')
+        child: asset != null
             ? Image.asset(
-                'assets/illustrations/avatars/$key.png',
-                width: size,
-                height: size,
-                fit: BoxFit.cover,
-                filterQuality: FilterQuality.medium,
+                asset,
+                width: key!.startsWith('avatar_') ? size : size * 0.72,
+                height: key.startsWith('avatar_') ? size : size * 0.72,
+                fit: key.startsWith('avatar_') ? BoxFit.cover : BoxFit.contain,
+                filterQuality: FilterQuality.high,
                 excludeFromSemantics: true,
               )
-            : key != null
-            ? LumaEmoji(key, size: size * 0.56)
             : name.isEmpty
             ? Icon(
                 PhosphorIconsRegular.user,

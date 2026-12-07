@@ -257,7 +257,7 @@ class _AccountScreenState extends State<AccountScreen> {
           decoration: lumaFrost(radius: 22),
           child: Column(
             children: [
-              const LumaEmoji('sparkles', size: 44),
+              const SettingsIllustration('settings_premium', size: 44),
               const SizedBox(height: 8),
               Text(
                 l.accSentTitle,
@@ -314,7 +314,7 @@ class _AccountScreenState extends State<AccountScreen> {
         decoration: lumaFrost(radius: 22),
         child: Row(
           children: [
-            const LumaEmoji('shield', size: 40, pink: true),
+            const SettingsIllustration('art_privacy', size: 40),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
@@ -414,7 +414,7 @@ class _Hero extends StatelessWidget {
       ),
       child: Column(
         children: [
-          const LumaEmoji('shield', size: 64, pink: true),
+          const SettingsIllustration('art_privacy', size: 64),
           const SizedBox(height: 10),
           Text(
             l.accHeroTitle,
@@ -597,7 +597,7 @@ class _ChoiceSheet extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const LumaEmoji('shield', size: 52, pink: true),
+            const SettingsIllustration('art_privacy', size: 52),
             const SizedBox(height: 10),
             Text(
               title,

@@ -37,10 +37,10 @@ class SettingsScreen extends StatelessWidget {
           .push(CupertinoPageRoute<void>(builder: (_) => page));
 
   static const _modes = [
-    (Goals.track, 'calendar'),
-    (Goals.trying, 'heart'),
-    (Goals.pregnancy, 'baby'),
-    (Goals.body, 'lotus'),
+    (Goals.track, 'settings_cycle'),
+    (Goals.trying, 'settings_conceive'),
+    (Goals.pregnancy, 'settings_pregnancy'),
+    (Goals.body, 'settings_energy'),
   ];
 
   Future<void> _changeMode(BuildContext context, String goal) async {
@@ -229,16 +229,13 @@ class SettingsScreen extends StatelessWidget {
                   spacing: 12,
                   runSpacing: 12,
                   children: [
-                    for (final (goal, emoji) in _modes)
+                    for (final (goal, art) in _modes)
                       SizedBox(
                         width: w,
                         child: RefOptionCard(
                           label: goalLabel(l, goal),
-                          icon: LumaEmoji(
-                            emoji,
-                            size: 40,
-                            pink: emoji == 'calendar',
-                          ),
+                          art: art,
+                          artSize: 48,
                           selected: s.goal == goal,
                           height: 112,
                           onTap: () => _changeMode(context, goal),
@@ -516,7 +513,12 @@ class _PremiumCard extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            const LumaEmoji('sparkles', size: 64),
+            Image.asset(
+              'assets/illustrations/settings_premium.png',
+              width: 64,
+              height: 64,
+              excludeFromSemantics: true,
+            ),
           ],
         ),
       ),
@@ -540,7 +542,12 @@ class _ProtectedCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const LumaEmoji('shield', size: 52, pink: true),
+              Image.asset(
+                'assets/illustrations/art_privacy.png',
+                width: 52,
+                height: 52,
+                excludeFromSemantics: true,
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(

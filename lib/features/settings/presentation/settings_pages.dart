@@ -118,11 +118,11 @@ class PrivacySettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    Widget fact(String emoji, String text) => Padding(
+    Widget fact(IconData icon, String text) => Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
         children: [
-          LumaEmoji(emoji, size: 26),
+          Icon(icon, size: 24, color: settingsRose),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
@@ -145,7 +145,7 @@ class PrivacySettingsScreen extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  const LumaEmoji('shield', size: 40, pink: true),
+                  const SettingsIllustration('art_privacy', size: 40),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -169,10 +169,10 @@ class PrivacySettingsScreen extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 10),
-              fact('locked', l.svFactPhone),
-              fact('eyes', l.svFactConsent),
-              fact('sparkles', l.svFactNoAds),
-              fact('wastebasket', l.svFactDelete),
+              fact(PhosphorIconsRegular.lockKey, l.svFactPhone),
+              fact(PhosphorIconsRegular.eye, l.svFactConsent),
+              fact(PhosphorIconsRegular.sparkle, l.svFactNoAds),
+              fact(PhosphorIconsRegular.trash, l.svFactDelete),
             ],
           ),
         ),

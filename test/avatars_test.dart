@@ -46,4 +46,40 @@ void main() {
       );
     }
   });
+
+  testWidgets('a legacy flower choice stays visible on Today and in Settings', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(430, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({
+      'onboarded': true,
+      'avatar': 'hibiscus',
+    });
+    final state = await AppState.load(await PreferencesAppRepository.create());
+    await tester.pumpWidget(CycleApp(state: state));
+    await tester.pumpAndSettle();
+    final illustration = find.byWidgetPredicate(
+      (widget) =>
+          widget is Image &&
+          widget.image is AssetImage &&
+          (widget.image as AssetImage).assetName ==
+              'assets/illustrations/settings_hibiscus.png',
+    );
+    expect(illustration, findsOneWidget);
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pumpAndSettle();
+    expect(illustration, findsOneWidget);
+    expect(state.avatar, 'hibiscus');
+    expect(tester.takeException(), isNull);
+  });
+
+  test('all profile choices resolve to existing illustrations', () {
+    for (final key in profileAvatars) {
+      final asset = profileAvatarAsset(key);
+      expect(asset, isNotNull, reason: key);
+      expect(File(asset!).existsSync(), isTrue, reason: key);
+    }
+  });
 }

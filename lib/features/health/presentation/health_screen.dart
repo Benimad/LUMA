@@ -45,7 +45,7 @@ class HealthScreen extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  const LumaEmoji('heart', size: 60),
+                  const SettingsIllustration('settings_conceive', size: 60),
                   const SizedBox(height: 10),
                   Text(
                     l.hlIntro,

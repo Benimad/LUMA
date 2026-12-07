@@ -26,6 +26,8 @@ import 'package:cycle_app/features/pregnancy/presentation/pregnancy_screens.dart
 import 'package:cycle_app/features/programs/presentation/programs.dart';
 import 'package:cycle_app/features/day_log/presentation/day_sheet.dart';
 import 'package:cycle_app/features/settings/presentation/settings_screen.dart';
+import 'package:cycle_app/features/settings/presentation/settings_kit.dart'
+    show profileAvatarAsset;
 import 'package:cycle_app/l10n/l10n.dart' show AppLocalizations, goalLabel;
 
 /// Today tab. Layout and copy: design/DESIGN.md section 8.2.
@@ -431,7 +433,7 @@ class _Header extends StatelessWidget {
   final int unread;
 
   /// Profile picture chosen in Settings → Profile: a portrait
-  /// (`avatar_N`) or a LumaEmoji key.
+  /// (`avatar_N`) or a botanical illustration key.
   final String? avatar;
   final String date;
   final VoidCallback onSettings;
@@ -460,7 +462,14 @@ class _Header extends StatelessWidget {
                       ),
                     )
                   : avatar != null
-                  ? LumaEmoji(avatar!, size: 26)
+                  ? Image.asset(
+                      profileAvatarAsset(avatar!) ??
+                          'assets/illustrations/ref_flower.png',
+                      width: 28,
+                      height: 28,
+                      fit: BoxFit.contain,
+                      excludeFromSemantics: true,
+                    )
                   : name.trim().isEmpty
                   ? const Icon(
                       PhosphorIconsRegular.user,
