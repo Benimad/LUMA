@@ -1,5 +1,7 @@
 # Lessons
 
+2026-12-07 - Adding a program hero moved the back button above the test viewport - Scroll navigation controls into view before tapping them in long pages.
+2026-12-07 - Concurrent Flutter test runs collided while signing a shared native asset - Run visual and full Flutter tests sequentially in the same checkout.
 2026-12-07 - Editing a test while the previous suite was still running caused a stale compiler snapshot to fail - Let test runs finish before changing source or tests, then start a fresh run.
 2026-12-07 - iOS launch timed out while Xcode read build settings under heavy load - Check xcodebuild directly and allow it to finish before retrying the simulator build.
 2026-12-07 - Settings tests could not load illustrations created after the test run started - Add all assets before starting Flutter tests so the asset bundle includes them.

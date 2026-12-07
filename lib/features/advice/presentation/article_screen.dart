@@ -8,6 +8,7 @@ import 'package:cycle_app/features/advice/data/article.dart';
 import 'package:cycle_app/features/advice/data/articles_by_locale.dart';
 import 'package:cycle_app/features/advice/data/saved_articles.dart';
 import 'package:cycle_app/features/advice/presentation/advice_widgets.dart';
+import 'package:cycle_app/features/advice/presentation/advice_photo.dart';
 import 'package:cycle_app/l10n/l10n.dart';
 
 /// The article reader, pushed with a Cupertino route (swipe back works).
@@ -183,30 +184,11 @@ class _Hero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return AdvicePhoto(
+      advicePhotoForArticle(article.id),
+      width: double.infinity,
       height: 188,
-      decoration: ShapeDecoration(
-        color: article.category.tint,
-        shape: const RoundedSuperellipseBorder(
-          borderRadius: BorderRadius.all(Radius.circular(28)),
-        ),
-      ),
-      alignment: Alignment.center,
-      child: GentleFloat(
-        amplitude: 5,
-        child: Container(
-          width: 150,
-          height: 150,
-          decoration: const BoxDecoration(
-            shape: BoxShape.circle,
-            gradient: RadialGradient(
-              colors: [Color(0xFFFFFFFF), Color(0x00FFFFFF)],
-            ),
-          ),
-          alignment: Alignment.center,
-          child: AdviceEmoji(article.emoji, size: 112),
-        ),
-      ),
+      radius: 28,
     );
   }
 }

@@ -3,6 +3,7 @@ import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/features/advice/data/article.dart';
+import 'package:cycle_app/features/advice/presentation/advice_photo.dart';
 import 'package:cycle_app/l10n/l10n.dart';
 
 /// [c]'s name in the app language (ArticleCategory.label stays English).
@@ -24,20 +25,16 @@ String categoryLabel(AppLocalizations l, ArticleCategory c) => switch (c) {
 String articleSemantics(BuildContext context, Article a, {String? title}) =>
     '${title ?? a.title}. ${context.l10n.advReadingTimeLong(a.readingMinutes)}';
 
-/// Blue or yellow art that is recoloured into the rose range (DESIGN.md 13).
-const _pinkArt = {'calendar', 'regular', 'book', 'bell', 'shield', 'backpain'};
-
-/// The 3D emoji for [name], recoloured when it would clash with the palette.
-class AdviceEmoji extends StatelessWidget {
-  const AdviceEmoji(this.name, {super.key, this.size = 40});
-
-  final String name;
-  final double size;
-
-  @override
-  Widget build(BuildContext context) =>
-      LumaEmoji(name, size: size, pink: _pinkArt.contains(name));
-}
+IconData categoryIcon(ArticleCategory category) => switch (category) {
+  ArticleCategory.cycle => PhosphorIconsRegular.arrowsClockwise,
+  ArticleCategory.periods => PhosphorIconsRegular.drop,
+  ArticleCategory.symptoms => PhosphorIconsRegular.heart,
+  ArticleCategory.fertility => PhosphorIconsRegular.plant,
+  ArticleCategory.pregnancy => PhosphorIconsRegular.baby,
+  ArticleCategory.mind => PhosphorIconsRegular.sun,
+  ArticleCategory.nutrition => PhosphorIconsRegular.forkKnife,
+  ArticleCategory.app => PhosphorIconsRegular.bookOpen,
+};
 
 const _cardShadow = [
   BoxShadow(color: Color(0x0D2E2530), blurRadius: 18, offset: Offset(0, 6)),
@@ -95,17 +92,11 @@ class ArticleArtTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return AdvicePhoto(
+      advicePhotoForArticle(article.id),
       width: size,
       height: size,
-      decoration: ShapeDecoration(
-        color: article.category.tint,
-        shape: RoundedSuperellipseBorder(
-          borderRadius: BorderRadius.all(Radius.circular(radius)),
-        ),
-      ),
-      alignment: Alignment.center,
-      child: AdviceEmoji(article.emoji, size: size * 0.62),
+      radius: radius,
     );
   }
 }
@@ -213,20 +204,11 @@ class FeaturedArticleCard extends StatelessWidget {
               ),
             ),
             const SizedBox(width: AppSpacing.sm),
-            GentleFloat(
-              amplitude: 4,
-              child: Container(
-                width: 104,
-                height: 104,
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [Color(0xFFFFFFFF), Color(0x00FFFFFF)],
-                  ),
-                ),
-                alignment: Alignment.center,
-                child: AdviceEmoji(article.emoji, size: 84),
-              ),
+            AdvicePhoto(
+              advicePhotoForArticle(article.id),
+              width: 104,
+              height: 132,
+              radius: 20,
             ),
           ],
         ),
@@ -258,17 +240,10 @@ class ArticleCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              height: 100,
+            AdvicePhoto(
+              advicePhotoForArticle(article.id),
               width: double.infinity,
-              decoration: ShapeDecoration(
-                color: article.category.tint,
-                shape: const RoundedSuperellipseBorder(
-                  borderRadius: AppRadii.tileBorder,
-                ),
-              ),
-              alignment: Alignment.center,
-              child: AdviceEmoji(article.emoji, size: 64),
+              height: 100,
             ),
             Expanded(
               child: Padding(
@@ -401,14 +376,12 @@ class AdviceChip extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.onTap,
-    this.emoji,
     this.icon,
   });
 
   final String label;
   final bool selected;
   final VoidCallback onTap;
-  final String? emoji;
   final IconData? icon;
 
   @override
@@ -422,7 +395,7 @@ class AdviceChip extends StatelessWidget {
           duration: LumaMotion.select,
           height: AppDims.chipHeight,
           padding: EdgeInsetsDirectional.fromSTEB(
-            emoji != null || icon != null ? 10 : 16,
+            icon != null ? 10 : 16,
             0,
             16,
             0,
@@ -438,10 +411,7 @@ class AdviceChip extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (emoji != null) ...[
-                AdviceEmoji(emoji!, size: 22),
-                const SizedBox(width: 6),
-              ] else if (icon != null) ...[
+              if (icon != null) ...[
                 Icon(icon, size: 18, color: fg),
                 const SizedBox(width: 6),
               ],
@@ -530,14 +500,14 @@ class EducationNote extends StatelessWidget {
 class AdviceEmptyState extends StatelessWidget {
   const AdviceEmptyState({
     super.key,
-    required this.emoji,
+    required this.icon,
     required this.title,
     required this.hint,
     this.actionLabel,
     this.onAction,
   });
 
-  final String emoji;
+  final IconData icon;
   final String title;
   final String hint;
   final String? actionLabel;
@@ -549,7 +519,7 @@ class AdviceEmptyState extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.xl),
       child: Column(
         children: [
-          AdviceEmoji(emoji, size: 72),
+          Icon(icon, size: 48, color: AppColors.primary),
           const SizedBox(height: AppSpacing.lg),
           Text(
             title,

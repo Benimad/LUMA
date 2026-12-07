@@ -229,7 +229,7 @@ class _AdviceScreenState extends State<AdviceScreen> {
       for (final c in ArticleCategory.values)
         AdviceChip(
           label: categoryLabel(_l, c),
-          emoji: c.emoji,
+          icon: categoryIcon(c),
           selected: _filter == _Category(c),
           onTap: () => _select(_Category(c)),
         ),
@@ -304,7 +304,7 @@ class _AdviceScreenState extends State<AdviceScreen> {
       if (_query.isNotEmpty) {
         return [
           AdviceEmptyState(
-            emoji: 'thinking',
+            icon: PhosphorIconsRegular.magnifyingGlass,
             title: _l.advNoMatchTitle(_query),
             hint: _l.advNoMatchHint,
             actionLabel: _l.advClearSearch,
@@ -315,7 +315,7 @@ class _AdviceScreenState extends State<AdviceScreen> {
       if (_filter is _Saved) {
         return [
           AdviceEmptyState(
-            emoji: 'book',
+            icon: PhosphorIconsRegular.bookmarkSimple,
             title: _l.advSavedEmptyTitle,
             hint: _l.advSavedEmptyHint,
           ),

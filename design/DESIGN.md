@@ -920,3 +920,13 @@ Reference: Mobbin "How your free trial works" screens (Headspace, Blinkist, Stru
 - When the store confirms a free trial: headline "Try Petaly Premium free for N days" and a 3-step timeline in a frost card: Today (full access, free) → Any time (cancel in the App Store settings) → Day N (subscription starts at the real price). Petaly sends no trial reminder, so none is promised. No confirmed trial = no timeline, no "free" wording.
 - Then "What's included" (3 benefits) and two plan cards; yearly carries a "Best value" pill.
 - Bottom bar pinned (CTA, "No payment due today" only with a trial, one-line terms, Restore · Terms · Privacy). On screens shorter than 700 pt or with large text (above 1.3x) the bar scrolls with the page instead of pinning, so content is never squeezed out.
+
+## 37. Advice editorial photography (2026-12-07)
+
+Advice uses locally bundled, photorealistic editorial images in a warm blush,
+cream and wine palette. Articles and guides select artwork by their stable ID,
+so translated versions show the same subject. The featured card, article rows,
+carousel and reader share the same image; the two seven-day programs use
+matching sleep and self-care photography on Advice, Today and their detail
+pages. Compact category filters use Phosphor icons. Images are decorative; article
+and program labels remain the accessible names and their behavior is unchanged.

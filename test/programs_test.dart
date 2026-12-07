@@ -67,6 +67,8 @@ void main() {
     await tester.tap(start);
     await tester.pumpAndSettle();
     expect(s.programId, 'pms');
+    await tester.ensureVisible(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
     await tester.pageBack();
     await tester.pumpAndSettle();
 

@@ -9,6 +9,7 @@ import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
+import 'package:cycle_app/features/advice/presentation/advice_photo.dart';
 import 'package:cycle_app/domain/services/cycle_engine.dart';
 import 'package:cycle_app/features/settings/presentation/settings_kit.dart';
 import 'package:cycle_app/l10n/l10n.dart';
@@ -122,15 +123,11 @@ class _ProgramTile extends StatelessWidget {
           decoration: lumaFrost(radius: 22),
           child: Row(
             children: [
-              Container(
-                width: 52,
-                height: 52,
-                alignment: Alignment.center,
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: settingsRoseSoft,
-                ),
-                child: LumaEmoji(p.art, size: 30),
+              AdvicePhoto(
+                id == 'sleep' ? 'sleep' : 'pms',
+                width: 56,
+                height: 56,
+                radius: 16,
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -194,7 +191,12 @@ class ProgramTodayCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                LumaEmoji(p.art, size: 30),
+                AdvicePhoto(
+                  state.programId == 'sleep' ? 'sleep' : 'pms',
+                  width: 36,
+                  height: 36,
+                  radius: 10,
+                ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -290,7 +292,12 @@ class ProgramScreen extends StatelessWidget {
           title: p.name,
           subtitle: p.description,
           children: [
-            Center(child: LumaEmoji(p.art, size: 72)),
+            AdvicePhoto(
+              id == 'sleep' ? 'sleep' : 'pms',
+              width: double.infinity,
+              height: 180,
+              radius: 24,
+            ),
             const SizedBox(height: 16),
             if (active) ...[_Dots(done: doneCount), const SizedBox(height: 16)],
             for (var i = 0; i < 7; i++)
