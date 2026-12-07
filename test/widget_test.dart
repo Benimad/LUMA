@@ -300,6 +300,24 @@ void main() {
   });
 
   group('calendar', () {
+    testWidgets('next period summary respects energy and pregnancy modes', (
+      tester,
+    ) async {
+      final state = await pumpApp(tester, startedDaysAgo(5));
+      tester.view.physicalSize = const Size(430, 2000);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Calendar'));
+      await tester.pumpAndSettle();
+      expect(find.text('Next period'), findsOneWidget);
+      await state.updatePlanPreferences(useEnergy: true);
+      await tester.pumpAndSettle();
+      expect(find.text('Next period'), findsNothing);
+      await state.updatePlanPreferences(useEnergy: false);
+      await state.changeGoal('Follow my pregnancy');
+      await tester.pumpAndSettle();
+      expect(find.text('Next period'), findsNothing);
+    });
+
     testWidgets('grid and legend sit in one card', (tester) async {
       await pumpApp(tester, startedDaysAgo(5));
       await tester.tap(find.text('Calendar'));
@@ -307,7 +325,7 @@ void main() {
 
       final card = find.ancestor(
         of: find.byType(TableCalendar<dynamic>),
-        matching: find.byType(LumaCard),
+        matching: find.byKey(const ValueKey('calendar-card')),
       );
       expect(card, findsOneWidget);
       for (final label in [

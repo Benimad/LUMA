@@ -930,3 +930,13 @@ carousel and reader share the same image; the two seven-day programs use
 matching sleep and self-care photography on Advice, Today and their detail
 pages. Compact category filters use Phosphor icons. Images are decorative; article
 and program labels remain the accessible names and their behavior is unchanged.
+
+## 38. Calendar polish (2026-12-07)
+
+Calendar uses a frosted month surface, a clearly labelled 44-point edit
+period pill, and a compact header icon. The selected-day card remains directly
+below the grid; when cycle estimates are available, a blush botanical summary
+shows the next-period window and confidence before the existing statistics.
+Pregnancy and energy modes do not show this prediction. Calendar bands,
+selection, editing, accessibility labels and prediction calculations stay as
+specified in section 19.

@@ -1,5 +1,8 @@
 # Lessons
 
+2026-12-07 - A calendar assertion could not reach a lazily built summary through nested scrolling - Give the widget test enough viewport height when checking summary visibility across modes.
+2026-12-07 - Calendar summary test scrolled the hidden Today tab instead of the calendar - Scope scroll finders to the active screen when tabs keep their widgets mounted.
+2026-12-07 - A calendar surface redesign broke a test tied to a specific card widget - Assert that the grid and legend share the named calendar surface rather than its implementation type.
 2026-12-07 - Adding a program hero moved the back button above the test viewport - Scroll navigation controls into view before tapping them in long pages.
 2026-12-07 - Concurrent Flutter test runs collided while signing a shared native asset - Run visual and full Flutter tests sequentially in the same checkout.
 2026-12-07 - Editing a test while the previous suite was still running caused a stale compiler snapshot to fail - Let test runs finish before changing source or tests, then start a fresh run.
