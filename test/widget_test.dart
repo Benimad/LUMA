@@ -564,9 +564,9 @@ void main() {
       await tester.tap(find.text('View profile').last);
       await tester.pumpAndSettle();
       expect(find.text('Profile'), findsOneWidget);
-      await tester.tap(find.bySemanticsLabel('tulip'));
+      await tester.tap(find.bySemanticsLabel('rose'));
       await tester.pumpAndSettle();
-      expect(state.avatar, 'tulip');
+      expect(state.avatar, 'rose');
       await tester.enterText(find.byType(TextField), 'Sam');
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pumpAndSettle();

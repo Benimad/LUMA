@@ -468,7 +468,7 @@ class _Header extends StatelessWidget {
               child: avatar != null && avatar!.startsWith('avatar_')
                   ? ClipOval(
                       child: Image.asset(
-                        'assets/illustrations/avatars/$avatar.png',
+                        profileAvatarAsset(avatar!)!,
                         width: 38,
                         height: 38,
                         fit: BoxFit.cover,

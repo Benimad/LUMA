@@ -28,7 +28,7 @@ void main() {
           w is Image &&
           w.image is AssetImage &&
           (w.image as AssetImage).assetName ==
-              'assets/illustrations/avatars/avatar_3.png',
+              'assets/illustrations/avatars/avatar_3.webp',
     );
     expect(portrait, findsOneWidget);
     await tester.tap(find.byTooltip('Settings'));
@@ -40,7 +40,7 @@ void main() {
   test('every portrait key has its file', () {
     for (final key in profileAvatars.where((k) => k.startsWith('avatar_'))) {
       expect(
-        File('assets/illustrations/avatars/$key.png').existsSync(),
+        File('assets/illustrations/avatars/$key.webp').existsSync(),
         isTrue,
         reason: key,
       );
@@ -65,7 +65,7 @@ void main() {
           widget is Image &&
           widget.image is AssetImage &&
           (widget.image as AssetImage).assetName ==
-              'assets/illustrations/settings_hibiscus.png',
+              'assets/illustrations/avatars/flower_hibiscus.webp',
     );
     expect(illustration, findsOneWidget);
     await tester.tap(find.byTooltip('Settings'));

@@ -25,31 +25,27 @@ const profileAvatars = [
   'avatar_6',
   'blossom',
   'hibiscus',
-  'tulip',
-  'lotus',
   'rose',
   'seedling',
-  'sparkles',
-  'heart',
 ];
 
 /// Illustration for a stored profile choice, including legacy flower keys.
 String? profileAvatarAsset(String key) {
   if (key.startsWith('avatar_')) {
-    return 'assets/illustrations/avatars/$key.png';
+    return 'assets/illustrations/avatars/$key.webp';
   }
-  final art = switch (key) {
-    'blossom' => 'settings_blossom',
-    'hibiscus' => 'settings_hibiscus',
-    'tulip' => 'ref_flower',
-    'lotus' => 'settings_energy',
-    'rose' => 'settings_rose',
-    'seedling' => 'settings_seedling',
-    'sparkles' => 'settings_premium',
-    'heart' => 'settings_conceive',
+  // Painted flowers (DESIGN.md 40.3). Older keys that left the picker
+  // (tulip, lotus, sparkles, heart) show the closest flower.
+  final flower = switch (key) {
+    'blossom' || 'sparkles' => 'blossom',
+    'hibiscus' || 'lotus' => 'hibiscus',
+    'rose' || 'tulip' || 'heart' => 'rose',
+    'seedling' => 'seedling',
     _ => null,
   };
-  return art == null ? null : 'assets/illustrations/$art.png';
+  return flower == null
+      ? null
+      : 'assets/illustrations/avatars/flower_$flower.webp';
 }
 
 /// Decorative artwork used consistently across Settings and its subpages.
