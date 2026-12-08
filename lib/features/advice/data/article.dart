@@ -15,7 +15,7 @@ enum ArticleCategory {
 
   final String label;
 
-  /// File name in `assets/emoji/` (shown with `LumaEmoji`).
+  /// A `LumaEmoji` glyph key (see `LumaEmoji.glyphs`).
   final String emoji;
 
   /// Pastel behind the art on cards and in the reader.
@@ -63,7 +63,7 @@ class Article {
   final ArticleCategory category;
   final String summary;
 
-  /// File name in `assets/emoji/`.
+  /// A `LumaEmoji` glyph key.
   final String emoji;
 
   final List<ArticleSection> sections;

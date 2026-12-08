@@ -479,7 +479,7 @@ class _Header extends StatelessWidget {
                   : avatar != null
                   ? Image.asset(
                       profileAvatarAsset(avatar!) ??
-                          'assets/illustrations/ref_flower.png',
+                          'assets/illustrations/avatars/flower_rose.webp',
                       width: 28,
                       height: 28,
                       fit: BoxFit.contain,

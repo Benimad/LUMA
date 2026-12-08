@@ -57,7 +57,7 @@ Future<void> confirmDeleteAll(BuildContext context, AppState s) async {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const SettingsIllustration('settings_delete', size: 64),
+                const LumaEmoji('wastebasket', size: 64),
                 const SizedBox(height: 10),
                 Text(
                   l.setDeleteTitle,

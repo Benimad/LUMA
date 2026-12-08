@@ -1,5 +1,4 @@
-import 'dart:io';
-
+import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/features/advice/data/article.dart';
 import 'package:cycle_app/features/advice/data/articles.dart';
 import 'package:cycle_app/features/advice/data/saved_articles.dart';
@@ -184,20 +183,12 @@ void main() {
       expect(articleById(featuredArticleId), isNotNull);
     });
 
-    test('every article and category art file exists', () {
+    test('every article and category icon has a duotone glyph', () {
       for (final a in articles) {
-        expect(
-          File('assets/emoji/${a.emoji}.png').existsSync(),
-          isTrue,
-          reason: a.emoji,
-        );
+        expect(LumaEmoji.glyphs.containsKey(a.emoji), isTrue, reason: a.emoji);
       }
       for (final c in ArticleCategory.values) {
-        expect(
-          File('assets/emoji/${c.emoji}.png').existsSync(),
-          isTrue,
-          reason: c.emoji,
-        );
+        expect(LumaEmoji.glyphs.containsKey(c.emoji), isTrue, reason: c.emoji);
       }
     });
 

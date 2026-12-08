@@ -208,7 +208,7 @@ class LumaChoiceTile extends StatelessWidget {
   final String? subtitle;
   final String? detail;
 
-  /// Name of a file in assets/emoji (without .png). Wins over [icon].
+  /// A `LumaEmoji` glyph key. Wins over [icon].
   final String? emoji;
   final IconData? icon;
   final Color tint;

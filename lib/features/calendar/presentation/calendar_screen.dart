@@ -730,13 +730,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           ),
           child: Row(
             children: [
-              Image.asset(
-                'assets/illustrations/settings_blossom.png',
-                width: 54,
-                height: 54,
-                fit: BoxFit.contain,
-                excludeFromSemantics: true,
-              ),
+              const LumaEmoji('blossom', size: 54),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(

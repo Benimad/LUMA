@@ -101,3 +101,45 @@ A soft low bed of pink tulips, peonies and small blossoms along the bottom, a fe
 
 ### 29. `scene_pregnancy.png` (1024x1365, portrait)
 The same woman sitting in an armchair by a window, one hand on her belly, reading a small book, soft afternoon light.
+
+---
+
+## Group 5: more Advice covers (12, landscape 1536x1024)
+
+So every article has its own cover. Same rules as Group 2: a different scene and pose from all the covers already in `design/scenes_src/advice_*.png` (look at them first).
+
+### 30. `advice_cycle_normal.png`
+Four small ceramic cups in a row on a shelf, each holding a flower at a different stage: bud, half open, full bloom, a few fallen petals. No person.
+
+### 31. `advice_cycle_irregular.png`
+A winding garden path of stepping stones through pink flowers, the stones unevenly spaced, soft light. No person.
+
+### 32. `advice_period_heavy.png`
+The woman sitting on the edge of her bed in the morning, a hand on her lower belly, a glass of water and a small wall calendar nearby, calm and thoughtful.
+
+### 33. `advice_headaches.png`
+The woman resting on a sofa with her eyes closed, a cool folded cloth on her forehead, curtains half drawn, soft dim light.
+
+### 34. `advice_discharge.png`
+A few clear dew drops resting on soft pink petals and a green leaf, close-up, fresh and clean. No person.
+
+### 35. `advice_ovulation_tests.png`
+A bright morning bathroom shelf with a small cup, a folded towel, a tiny potted plant and a calendar card, sunlight. No person, nothing medical shown in detail.
+
+### 36. `advice_ttc.png`
+Two hands, a woman's and a partner's, gently holding a small potted sprout together, warm light.
+
+### 37. `advice_pregnancy_weeks.png`
+A tiny pair of knitted baby booties next to a small bouquet of baby's breath and a cup of tea on a windowsill. No person.
+
+### 38. `advice_stress.png`
+The woman sitting on a balcony at sunset, wrapped in a cardigan, eyes closed, taking a slow deep breath, a plant beside her.
+
+### 39. `advice_low_energy.png`
+The woman lying on a sofa with a book open on her chest, a warm lamp, a blanket, slow cozy afternoon.
+
+### 40. `advice_meals.png`
+The woman in a bright kitchen stirring a pot of soup, a bowl of vegetables and herbs on the counter, steam rising.
+
+### 41. `advice_journal.png`
+The woman writing in a small diary at a desk by the window, a cup of tea and a few flowers in a vase.

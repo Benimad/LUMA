@@ -87,8 +87,6 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/
-    # Microsoft Fluent Emoji 3D (MIT, assets/emoji/LICENSE.txt).
-    - assets/emoji/
     # Original Petaly illustrations (design/ILLUSTRATION_BRIEF.md).
     - assets/illustrations/
     - assets/illustrations/avatars/

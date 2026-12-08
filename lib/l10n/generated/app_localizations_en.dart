@@ -3335,7 +3335,8 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other:
           'Based on your cycle length setting ($days days). Log your next period and Petaly starts learning your rhythm.',
-      one: 'Based on your cycle length setting (1 day). Log your next period and Petaly starts learning your rhythm.',
+      one:
+          'Based on your cycle length setting (1 day). Log your next period and Petaly starts learning your rhythm.',
     );
     return '$_temp0';
   }
