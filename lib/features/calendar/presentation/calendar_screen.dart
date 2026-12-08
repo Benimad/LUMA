@@ -1192,8 +1192,9 @@ class _BandPainter extends CustomPainter {
         c,
         18,
         Paint()
-          ..shader = const RadialGradient(colors: [Color(0xFFB394DB), _iris])
-              .createShader(Rect.fromCircle(center: c, radius: 18)),
+          ..shader = const RadialGradient(
+            colors: [Color(0xFFB394DB), _iris],
+          ).createShader(Rect.fromCircle(center: c, radius: 18)),
       );
       return;
     }

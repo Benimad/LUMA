@@ -3335,7 +3335,8 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other:
           'Based on your cycle length setting ($days days). Log your next period and Petaly starts learning your rhythm.',
-      one: 'Based on your cycle length setting (1 day). Log your next period and Petaly starts learning your rhythm.',
+      one:
+          'Based on your cycle length setting (1 day). Log your next period and Petaly starts learning your rhythm.',
     );
     return '$_temp0';
   }
@@ -4064,6 +4065,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String tdStoryOf(int index, int total) {
     return 'Story $index of $total';
   }
+
+  @override
+  String get tdGreetMorning => 'Good morning';
+
+  @override
+  String get tdGreetAfternoon => 'Good afternoon';
+
+  @override
+  String get tdGreetEvening => 'Good evening';
+
+  @override
+  String tdGreetName(String greeting, String name) {
+    return '$greeting, $name';
+  }
+
+  @override
+  String get tdNoteTitle => 'Petaly’s note';
 
   @override
   String get ttcFertileTitle => 'Your fertile window is open';

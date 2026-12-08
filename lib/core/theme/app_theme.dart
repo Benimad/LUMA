@@ -271,6 +271,27 @@ abstract final class AppText {
     color: AppColors.wine,
   );
 
+  /// v3 editorial headline (DESIGN.md 40): Fraunces, for greetings and the
+  /// one sentence that matters on a screen.
+  static const editorial = TextStyle(
+    fontFamily: AppFonts.heading,
+    fontSize: 28,
+    height: 34 / 28,
+    fontWeight: FontWeight.w600,
+    letterSpacing: -0.3,
+    color: AppColors.wine,
+  );
+
+  /// Smaller editorial line (card statements).
+  static const editorialSmall = TextStyle(
+    fontFamily: AppFonts.heading,
+    fontSize: 22,
+    height: 28 / 22,
+    fontWeight: FontWeight.w600,
+    letterSpacing: -0.2,
+    color: AppColors.wine,
+  );
+
   /// Hint under a hero headline.
   static const lead = TextStyle(
     fontFamily: AppFonts.body,

@@ -1279,7 +1279,8 @@ class AppLocalizationsNb extends AppLocalizations {
       locale: localeName,
       other:
           'Registrert $count ganger så langt. Registrer det i 2 sykluser for å se et mønster.',
-      one: 'Registrert 1 gang så langt. Registrer det i 2 sykluser for å se et mønster.',
+      one:
+          'Registrert 1 gang så langt. Registrer det i 2 sykluser for å se et mønster.',
     );
     return '$_temp0';
   }
@@ -2670,7 +2671,8 @@ class AppLocalizationsNb extends AppLocalizations {
       locale: localeName,
       other:
           'Den kan starte om omtrent $days dager. Et anslag basert på syklusene dine.',
-      one: 'Den kan starte om omtrent 1 dag. Et anslag basert på syklusene dine.',
+      one:
+          'Den kan starte om omtrent 1 dag. Et anslag basert på syklusene dine.',
     );
     return '$_temp0';
   }
@@ -2903,7 +2905,8 @@ class AppLocalizationsNb extends AppLocalizations {
       locale: localeName,
       other:
           'Lagret. Den kom $days dager tidligere enn anslått. Prognosene er oppdatert.',
-      one: 'Lagret. Den kom 1 dag tidligere enn anslått. Prognosene er oppdatert.',
+      one:
+          'Lagret. Den kom 1 dag tidligere enn anslått. Prognosene er oppdatert.',
     );
     return '$_temp0';
   }
@@ -3350,7 +3353,8 @@ class AppLocalizationsNb extends AppLocalizations {
       locale: localeName,
       other:
           'Basert på sykluslengden du har valgt ($days dager). Registrer neste mens, så begynner Petaly å lære rytmen din.',
-      one: 'Basert på sykluslengden du har valgt (1 dag). Registrer neste mens, så begynner Petaly å lære rytmen din.',
+      one:
+          'Basert på sykluslengden du har valgt (1 dag). Registrer neste mens, så begynner Petaly å lære rytmen din.',
     );
     return '$_temp0';
   }
@@ -4084,6 +4088,23 @@ class AppLocalizationsNb extends AppLocalizations {
   String tdStoryOf(int index, int total) {
     return 'Historie $index av $total';
   }
+
+  @override
+  String get tdGreetMorning => 'God morgen';
+
+  @override
+  String get tdGreetAfternoon => 'God ettermiddag';
+
+  @override
+  String get tdGreetEvening => 'God kveld';
+
+  @override
+  String tdGreetName(String greeting, String name) {
+    return '$greeting, $name';
+  }
+
+  @override
+  String get tdNoteTitle => 'Petalys notat';
 
   @override
   String get ttcFertileTitle => 'Det fruktbare vinduet er åpent';

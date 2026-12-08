@@ -470,8 +470,9 @@ class RefStepper extends StatelessWidget {
         Container(
           height: 104,
           padding: const EdgeInsets.symmetric(horizontal: 18),
-          decoration: refCard(radius: 22)
-              .copyWith(color: const Color(0x80FCEFF3)),
+          decoration: refCard(
+            radius: 22,
+          ).copyWith(color: const Color(0x80FCEFF3)),
           child: Row(
             children: [
               _round(

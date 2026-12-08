@@ -18,7 +18,8 @@ const List<Article> articlesNb = [
     id: 'cycle-phases',
     title: "De fire fasene i syklusen din",
     category: ArticleCategory.cycle,
-    summary: "Syklusen din er mer enn mensen. Her ser du hva kroppen gjør i hver fase, og hvorfor du kan føle deg forskjellig fra uke til uke.",
+    summary:
+        "Syklusen din er mer enn mensen. Her ser du hva kroppen gjør i hver fase, og hvorfor du kan føle deg forskjellig fra uke til uke.",
     emoji: 'blossom',
     sections: [
       ArticleSection(
@@ -57,7 +58,8 @@ const List<Article> articlesNb = [
         ],
       ),
     ],
-    doctorNote: "Snakk med en lege hvis mensen plutselig endrer seg mye, hvis den uteblir i 3 måneder eller mer og du ikke er gravid, eller hvis du blør mellom mensene eller etter sex.",
+    doctorNote:
+        "Snakk med en lege hvis mensen plutselig endrer seg mye, hvis den uteblir i 3 måneder eller mer og du ikke er gravid, eller hvis du blør mellom mensene eller etter sex.",
     sources: [
       ArticleSource(_owh, 'Your menstrual cycle'),
       ArticleSource(_nhs, 'Periods and fertility in the menstrual cycle'),
@@ -69,7 +71,8 @@ const List<Article> articlesNb = [
     id: 'cycle-normal',
     title: "Hva er en normal syklus?",
     category: ArticleCategory.cycle,
-    summary: "Tjueåtte dager er et gjennomsnitt, ikke en regel. Lær de vanlige variasjonene for sykluslengde, menslengde og blødning.",
+    summary:
+        "Tjueåtte dager er et gjennomsnitt, ikke en regel. Lær de vanlige variasjonene for sykluslengde, menslengde og blødning.",
     emoji: 'regular',
     sections: [
       ArticleSection(
@@ -99,7 +102,8 @@ const List<Article> articlesNb = [
         ],
       ),
     ],
-    doctorNote: "Gå til lege hvis syklusene dine ofte er kortere enn 21 dager eller lengre enn 35 dager, hvis en mens varer mer enn 7 dager, hvis mensen uteblir i 3 måneder eller mer, eller hvis du blør mellom mensene, etter sex eller etter overgangsalderen.",
+    doctorNote:
+        "Gå til lege hvis syklusene dine ofte er kortere enn 21 dager eller lengre enn 35 dager, hvis en mens varer mer enn 7 dager, hvis mensen uteblir i 3 måneder eller mer, eller hvis du blør mellom mensene, etter sex eller etter overgangsalderen.",
     sources: [
       ArticleSource(_nhs, 'Periods'),
       ArticleSource(_acog, 'Abnormal Uterine Bleeding'),
@@ -111,7 +115,8 @@ const List<Article> articlesNb = [
     id: 'cycle-irregular',
     title: "Hvorfor syklusen endrer seg fra måned til måned",
     category: ArticleCategory.cycle,
-    summary: "Det er vanlig at mensen kommer sent eller tidlig. Her er noen hverdagslige grunner til at syklusen kan forskyve seg, og tegn som er verdt å sjekke.",
+    summary:
+        "Det er vanlig at mensen kommer sent eller tidlig. Her er noen hverdagslige grunner til at syklusen kan forskyve seg, og tegn som er verdt å sjekke.",
     emoji: 'irregular',
     sections: [
       ArticleSection(
@@ -150,7 +155,8 @@ const List<Article> articlesNb = [
         ],
       ),
     ],
-    doctorNote: "Gå til lege hvis mensen uteblir i 3 måneder eller mer og du ikke er gravid, hvis sykluslengden svinger mye fra måned til måned, hvis du blør mellom mensene eller etter sex, eller hvis du også merker økt hårvekst, kviser eller vektendring du ikke kan forklare.",
+    doctorNote:
+        "Gå til lege hvis mensen uteblir i 3 måneder eller mer og du ikke er gravid, hvis sykluslengden svinger mye fra måned til måned, hvis du blør mellom mensene eller etter sex, eller hvis du også merker økt hårvekst, kviser eller vektendring du ikke kan forklare.",
     sources: [
       ArticleSource(_nhs, 'Irregular periods'),
       ArticleSource(_nhs, 'Stopped or missed periods'),
@@ -164,7 +170,8 @@ const List<Article> articlesNb = [
     id: 'period-cramps',
     title: "Menssmerter: hvorfor de kommer",
     category: ArticleCategory.periods,
-    summary: "Menssmerter er vanlige, men de bør ikke stoppe livet ditt. Hva som forårsaker dem, hva mange synes hjelper, og når du bør sjekke det.",
+    summary:
+        "Menssmerter er vanlige, men de bør ikke stoppe livet ditt. Hva som forårsaker dem, hva mange synes hjelper, og når du bør sjekke det.",
     emoji: 'cramps',
     sections: [
       ArticleSection(
@@ -200,7 +207,8 @@ const List<Article> articlesNb = [
         ],
       ),
     ],
-    doctorNote: "Gå til lege hvis smertene hindrer deg i å gå på skole, jobb eller gjøre daglige aktiviteter, hvis smertestillende ikke hjelper, hvis smertene er nye eller blir verre, eller hvis du også har smerter under sex, feber eller uvanlig utflod.",
+    doctorNote:
+        "Gå til lege hvis smertene hindrer deg i å gå på skole, jobb eller gjøre daglige aktiviteter, hvis smertestillende ikke hjelper, hvis smertene er nye eller blir verre, eller hvis du også har smerter under sex, feber eller uvanlig utflod.",
     sources: [
       ArticleSource(_nhs, 'Period pain'),
       ArticleSource(_acog, 'Dysmenorrhea: Painful Periods'),
@@ -212,7 +220,8 @@ const List<Article> articlesNb = [
     id: 'period-heavy',
     title: "Når er blødningen for kraftig?",
     category: ArticleCategory.periods,
-    summary: "Kraftig mens er vanlig og kan ofte behandles. Enkle tegn kan hjelpe deg å se om blødningen din er kraftigere enn vanlig.",
+    summary:
+        "Kraftig mens er vanlig og kan ofte behandles. Enkle tegn kan hjelpe deg å se om blødningen din er kraftigere enn vanlig.",
     emoji: 'drop',
     sections: [
       ArticleSection(
@@ -250,7 +259,8 @@ const List<Article> articlesNb = [
         ],
       ),
     ],
-    doctorNote: "Gå til lege hvis kraftig mens påvirker hverdagen din eller du merker noen av tegnene over. Søk akutt hjelp hvis du blør gjennom mer enn ett bind eller én tampong i timen i over 2 timer, eller hvis du føler deg nær ved å besvime eller er svimmel.",
+    doctorNote:
+        "Gå til lege hvis kraftig mens påvirker hverdagen din eller du merker noen av tegnene over. Søk akutt hjelp hvis du blør gjennom mer enn ett bind eller én tampong i timen i over 2 timer, eller hvis du føler deg nær ved å besvime eller er svimmel.",
     sources: [
       ArticleSource(_nhs, 'Heavy periods'),
       ArticleSource(_acog, 'Heavy Menstrual Bleeding'),
@@ -262,7 +272,8 @@ const List<Article> articlesNb = [
     id: 'period-pms',
     title: "PMS: dagene før mensen",
     category: ArticleCategory.periods,
-    summary: "Oppblåsthet, ømme bryster, nedstemthet eller søtsug i uka før mensen er vanlig. Her er hva som ligger bak.",
+    summary:
+        "Oppblåsthet, ømme bryster, nedstemthet eller søtsug i uka før mensen er vanlig. Her er hva som ligger bak.",
     emoji: 'worried',
     sections: [
       ArticleSection(
@@ -307,7 +318,8 @@ const List<Article> articlesNb = [
         ],
       ),
     ],
-    doctorNote: "Gå til lege hvis plagene gjør hverdagen vanskelig eller ikke letter etter at mensen har startet. Hvis du noen gang har tanker om å skade deg selv, kontakt nødetatene eller en krisetelefon med en gang.",
+    doctorNote:
+        "Gå til lege hvis plagene gjør hverdagen vanskelig eller ikke letter etter at mensen har startet. Hvis du noen gang har tanker om å skade deg selv, kontakt nødetatene eller en krisetelefon med en gang.",
     sources: [
       ArticleSource(_nhs, 'PMS (premenstrual syndrome)'),
       ArticleSource(_acog, 'Premenstrual Syndrome (PMS)'),
@@ -319,7 +331,8 @@ const List<Article> articlesNb = [
     id: 'period-products',
     title: "Bind, tamponger, menskopper og menstruasjonstruser",
     category: ArticleCategory.periods,
-    summary: "Det finnes ikke ett riktig valg. En kort guide til de vanligste mensproduktene og hvordan du bruker dem trygt.",
+    summary:
+        "Det finnes ikke ett riktig valg. En kort guide til de vanligste mensproduktene og hvordan du bruker dem trygt.",
     emoji: 'hibiscus',
     sections: [
       ArticleSection(
@@ -355,7 +368,8 @@ const List<Article> articlesNb = [
         ],
       ),
     ],
-    doctorNote: "Søk akutt medisinsk hjelp hvis du plutselig blir svært dårlig mens du bruker tampong eller menskopp, med høy feber, utslett som ligner solbrenthet, oppkast, diaré eller svimmelhet. Ta ut produktet med en gang.",
+    doctorNote:
+        "Søk akutt medisinsk hjelp hvis du plutselig blir svært dårlig mens du bruker tampong eller menskopp, med høy feber, utslett som ligner solbrenthet, oppkast, diaré eller svimmelhet. Ta ut produktet med en gang.",
     sources: [
       ArticleSource(_fda, 'The Facts on Tampons—and How to Use Them Safely'),
       ArticleSource(_nhs, 'Toxic shock syndrome'),
@@ -368,7 +382,8 @@ const List<Article> articlesNb = [
     id: 'bloating',
     title: "Oppblåsthet rundt mensen",
     category: ArticleCategory.symptoms,
-    summary: "Den stramme, oppsvulmede følelsen kommer og går ofte med syklusen. Hvorfor det skjer, og noen skånsomme måter å lindre den på.",
+    summary:
+        "Den stramme, oppsvulmede følelsen kommer og går ofte med syklusen. Hvorfor det skjer, og noen skånsomme måter å lindre den på.",
     emoji: 'bloating',
     sections: [
       ArticleSection(
@@ -405,7 +420,8 @@ const List<Article> articlesNb = [
         ],
       ),
     ],
-    doctorNote: "Gå til lege hvis du føler deg oppblåst de fleste dager i 3 uker eller mer, eller hvis oppblåstheten kommer sammen med vekttap du ikke kan forklare, blod i avføringen, vedvarende magesmerter eller at du blir mett veldig fort.",
+    doctorNote:
+        "Gå til lege hvis du føler deg oppblåst de fleste dager i 3 uker eller mer, eller hvis oppblåstheten kommer sammen med vekttap du ikke kan forklare, blod i avføringen, vedvarende magesmerter eller at du blir mett veldig fort.",
     sources: [
       ArticleSource(_nhs, 'Bloating'),
       ArticleSource(_nhs, 'PMS (premenstrual syndrome)'),
@@ -416,7 +432,8 @@ const List<Article> articlesNb = [
     id: 'headaches',
     title: "Hodepine og syklusen din",
     category: ArticleCategory.symptoms,
-    summary: "Noe hodepine følger en månedlig rytme. Hvordan hormonene spiller inn, og hvordan en enkel dagbok kan hjelpe deg og legen din.",
+    summary:
+        "Noe hodepine følger en månedlig rytme. Hvordan hormonene spiller inn, og hvordan en enkel dagbok kan hjelpe deg og legen din.",
     emoji: 'headache',
     sections: [
       ArticleSection(
@@ -457,7 +474,8 @@ const List<Article> articlesNb = [
         ],
       ),
     ],
-    doctorNote: "Gå til lege hvis hodepinen er hyppig, sterk eller endrer seg. Ring nødnummeret ved plutselig, svært sterk hodepine, eller hodepine med stiv nakke og feber, forvirring, svakhet, utydelig tale eller synstap.",
+    doctorNote:
+        "Gå til lege hvis hodepinen er hyppig, sterk eller endrer seg. Ring nødnummeret ved plutselig, svært sterk hodepine, eller hodepine med stiv nakke og feber, forvirring, svakhet, utydelig tale eller synstap.",
     sources: [
       ArticleSource(_nhs, 'Migraine'),
       ArticleSource(_nhs, 'Headaches'),
@@ -468,7 +486,8 @@ const List<Article> articlesNb = [
     id: 'discharge',
     title: "Utflod gjennom måneden",
     category: ArticleCategory.symptoms,
-    summary: "Utflod er normalt, og den endrer seg gjennom syklusen. Hva som er typisk, og hvilke endringer som er verdt å sjekke.",
+    summary:
+        "Utflod er normalt, og den endrer seg gjennom syklusen. Hva som er typisk, og hvilke endringer som er verdt å sjekke.",
     emoji: 'sparkles',
     sections: [
       ArticleSection(
@@ -507,7 +526,8 @@ const List<Article> articlesNb = [
         ],
       ),
     ],
-    doctorNote: "Gå til lege eller en klinikk for seksuell helse hvis utfloden endrer farge, lukt eller konsistens, eller kommer sammen med kløe, svie, smerter når du tisser, smerter i bekkenet eller blødning mellom mensene eller etter sex.",
+    doctorNote:
+        "Gå til lege eller en klinikk for seksuell helse hvis utfloden endrer farge, lukt eller konsistens, eller kommer sammen med kløe, svie, smerter når du tisser, smerter i bekkenet eller blødning mellom mensene eller etter sex.",
     sources: [
       ArticleSource(_nhs, 'Vaginal discharge'),
       ArticleSource(_owh, 'Vaginal yeast infections'),
@@ -518,7 +538,8 @@ const List<Article> articlesNb = [
     id: 'sleep-cycle',
     title: "Søvn gjennom syklusen",
     category: ArticleCategory.symptoms,
-    summary: "Urolige netter før mensen er vanlig. Hvordan hormonene påvirker søvnen, og små vaner som støtter den.",
+    summary:
+        "Urolige netter før mensen er vanlig. Hvordan hormonene påvirker søvnen, og små vaner som støtter den.",
     emoji: 'moon',
     sections: [
       ArticleSection(
@@ -555,7 +576,8 @@ const List<Article> articlesNb = [
         ],
       ),
     ],
-    doctorNote: "Gå til lege hvis dårlig søvn varer i flere uker og påvirker dagene dine, hvis du snorker høyt eller slutter å puste i søvne, eller hvis nedstemthet holder deg våken.",
+    doctorNote:
+        "Gå til lege hvis dårlig søvn varer i flere uker og påvirker dagene dine, hvis du snorker høyt eller slutter å puste i søvne, eller hvis nedstemthet holder deg våken.",
     sources: [
       ArticleSource(_nhs, 'Insomnia'),
       ArticleSource(_owh, 'Premenstrual syndrome (PMS)'),
@@ -568,7 +590,8 @@ const List<Article> articlesNb = [
     id: 'fertile-window',
     title: "Det fruktbare vinduet, forklart",
     category: ArticleCategory.fertility,
-    summary: "Graviditet er bare mulig på noen dager i syklusen. Hvordan det fruktbare vinduet fungerer, og hvorfor datoene i appen er anslag.",
+    summary:
+        "Graviditet er bare mulig på noen dager i syklusen. Hvordan det fruktbare vinduet fungerer, og hvorfor datoene i appen er anslag.",
     emoji: 'seedling',
     sections: [
       ArticleSection(
@@ -601,7 +624,8 @@ const List<Article> articlesNb = [
         ],
       ),
     ],
-    doctorNote: "Hvis du vil unngå graviditet, snakk med en lege, helsesykepleier eller apoteket om prevensjon. Hvis du prøver å få barn og syklusene dine er svært uregelmessige, be en lege om råd tidlig.",
+    doctorNote:
+        "Hvis du vil unngå graviditet, snakk med en lege, helsesykepleier eller apoteket om prevensjon. Hvis du prøver å få barn og syklusene dine er svært uregelmessige, be en lege om råd tidlig.",
     sources: [
       ArticleSource(_mayo, 'Ovulation signs: When is conception most likely?'),
       ArticleSource(
@@ -616,7 +640,8 @@ const List<Article> articlesNb = [
     id: 'ovulation-tests',
     title: "Slik fungerer eggløsningstester",
     category: ArticleCategory.fertility,
-    summary: "Eggløsningstester for hjemmebruk ser etter en hormontopp før eggløsning. Når du bør begynne å teste, og hvordan du leser resultatene.",
+    summary:
+        "Eggløsningstester for hjemmebruk ser etter en hormontopp før eggløsning. Når du bør begynne å teste, og hvordan du leser resultatene.",
     emoji: 'eyes',
     sections: [
       ArticleSection(
@@ -651,7 +676,8 @@ const List<Article> articlesNb = [
         ],
       ),
     ],
-    doctorNote: "Snakk med en lege hvis du aldri får et positivt resultat over flere sykluser, hvis mensen din er svært uregelmessig, eller hvis du har prøvd å bli gravid i et år (eller 6 måneder hvis du er 35 eller eldre).",
+    doctorNote:
+        "Snakk med en lege hvis du aldri får et positivt resultat over flere sykluser, hvis mensen din er svært uregelmessig, eller hvis du har prøvd å bli gravid i et år (eller 6 måneder hvis du er 35 eller eldre).",
     sources: [
       ArticleSource(_mayo, 'Ovulation signs: When is conception most likely?'),
       ArticleSource(_nhs, 'Trying to get pregnant'),
@@ -662,7 +688,8 @@ const List<Article> articlesNb = [
     id: 'ttc-first-steps',
     title: "Å prøve å bli gravid: de første stegene",
     category: ArticleCategory.fertility,
-    summary: "Tenker du på å få barn? Noen enkle steg før og mens dere prøver, kan gi en god start.",
+    summary:
+        "Tenker du på å få barn? Noen enkle steg før og mens dere prøver, kan gi en god start.",
     emoji: 'heart',
     sections: [
       ArticleSection(
@@ -698,7 +725,8 @@ const List<Article> articlesNb = [
         ],
       ),
     ],
-    doctorNote: "Gå til lege hvis dere har prøvd i 12 måneder (eller 6 måneder hvis du er 35 eller eldre), eller tidligere hvis mensen er uregelmessig eller uteblir, eller hvis du vet om en tilstand som kan påvirke fruktbarheten.",
+    doctorNote:
+        "Gå til lege hvis dere har prøvd i 12 måneder (eller 6 måneder hvis du er 35 eller eldre), eller tidligere hvis mensen er uregelmessig eller uteblir, eller hvis du vet om en tilstand som kan påvirke fruktbarheten.",
     sources: [
       ArticleSource(_nhs, 'Trying to get pregnant'),
       ArticleSource(_cdc, 'Folic Acid'),
@@ -712,7 +740,8 @@ const List<Article> articlesNb = [
     id: 'pregnancy-signs',
     title: "Tidlige tegn på graviditet og når du bør teste",
     category: ArticleCategory.pregnancy,
-    summary: "Utebliven mens er det mest kjente tegnet, men ikke det eneste. Når en hjemmetest gir det mest pålitelige svaret.",
+    summary:
+        "Utebliven mens er det mest kjente tegnet, men ikke det eneste. Når en hjemmetest gir det mest pålitelige svaret.",
     emoji: 'hourglass',
     sections: [
       ArticleSection(
@@ -750,7 +779,8 @@ const List<Article> articlesNb = [
         ],
       ),
     ],
-    doctorNote: "Søk akutt medisinsk hjelp hvis du kan være gravid og har blødning med sterke smerter på den ene siden av magen, smerter ytterst på skulderen, eller føler deg nær ved å besvime. Dette kan være tegn på svangerskap utenfor livmoren.",
+    doctorNote:
+        "Søk akutt medisinsk hjelp hvis du kan være gravid og har blødning med sterke smerter på den ene siden av magen, smerter ytterst på skulderen, eller føler deg nær ved å besvime. Dette kan være tegn på svangerskap utenfor livmoren.",
     sources: [
       ArticleSource(_nhs, 'Signs and symptoms of pregnancy'),
       ArticleSource(_nhs, 'Doing a pregnancy test'),
@@ -762,7 +792,8 @@ const List<Article> articlesNb = [
     id: 'pregnancy-first-weeks',
     title: "De første ukene etter en positiv test",
     category: ArticleCategory.pregnancy,
-    summary: "En rolig sjekkliste for de første ukene: hvem du bør kontakte, hva du bør begynne med og hva du bør unngå.",
+    summary:
+        "En rolig sjekkliste for de første ukene: hvem du bør kontakte, hva du bør begynne med og hva du bør unngå.",
     emoji: 'baby',
     sections: [
       ArticleSection(
@@ -802,7 +833,8 @@ const List<Article> articlesNb = [
         ],
       ),
     ],
-    doctorNote: "Kontakt lege eller jordmor raskt hvis du har blødning, kramper eller sterke smerter, hvis du ikke klarer å holde på noe mat eller drikke, eller hvis du har høy feber.",
+    doctorNote:
+        "Kontakt lege eller jordmor raskt hvis du har blødning, kramper eller sterke smerter, hvis du ikke klarer å holde på noe mat eller drikke, eller hvis du har høy feber.",
     sources: [
       ArticleSource(_nhs, 'Vitamins, supplements and nutrition in pregnancy'),
       ArticleSource(_acog, 'Nutrition During Pregnancy'),
@@ -816,7 +848,8 @@ const List<Article> articlesNb = [
     id: 'mood-cycle',
     title: "Hvorfor humøret ditt svinger med syklusen",
     category: ArticleCategory.mind,
-    summary: "Å føle seg lys til sinns én uke og flat den neste er vanlig. Hvordan hormonene kan spille inn, og måter å være snill med deg selv på.",
+    summary:
+        "Å føle seg lys til sinns én uke og flat den neste er vanlig. Hvordan hormonene kan spille inn, og måter å være snill med deg selv på.",
     emoji: 'thinking',
     sections: [
       ArticleSection(
@@ -853,7 +886,8 @@ const List<Article> articlesNb = [
         ],
       ),
     ],
-    doctorNote: "Gå til lege hvis nedstemthet eller angst varer mer enn 2 uker, hvis det gjør hverdagen vanskelig, eller hvis humørsvingningene før mensen er sterke. Hvis du har tanker om å skade deg selv, kontakt nødetatene eller en krisetelefon med en gang.",
+    doctorNote:
+        "Gå til lege hvis nedstemthet eller angst varer mer enn 2 uker, hvis det gjør hverdagen vanskelig, eller hvis humørsvingningene før mensen er sterke. Hvis du har tanker om å skade deg selv, kontakt nødetatene eller en krisetelefon med en gang.",
     sources: [
       ArticleSource(_nhs, 'PMS (premenstrual syndrome)'),
       ArticleSource(_owh, 'Premenstrual syndrome (PMS)'),
@@ -864,7 +898,8 @@ const List<Article> articlesNb = [
     id: 'stress-cycle',
     title: "Stress og syklusen din",
     category: ArticleCategory.mind,
-    summary: "En stressende måned kan forskyve mensen. Hvordan stress og syklus henger sammen, og små måter å lette på trykket.",
+    summary:
+        "En stressende måned kan forskyve mensen. Hvordan stress og syklus henger sammen, og små måter å lette på trykket.",
     emoji: 'lotus',
     sections: [
       ArticleSection(
@@ -902,7 +937,8 @@ const List<Article> articlesNb = [
         bullets: ["Stress kan også gjøre PMS og menssmerter sterkere."],
       ),
     ],
-    doctorNote: "Gå til lege hvis mensen uteblir i 3 måneder eller mer og du ikke er gravid, eller hvis stresset føles vanskelig å håndtere. Det finnes hjelp å få, og å be om den er et sterkt steg.",
+    doctorNote:
+        "Gå til lege hvis mensen uteblir i 3 måneder eller mer og du ikke er gravid, eller hvis stresset føles vanskelig å håndtere. Det finnes hjelp å få, og å be om den er et sterkt steg.",
     sources: [
       ArticleSource(_nhs, 'Stopped or missed periods'),
       ArticleSource(_mayo, 'Stress management'),
@@ -915,7 +951,8 @@ const List<Article> articlesNb = [
     id: 'iron-periods',
     title: "Jern, mens og tretthet",
     category: ArticleCategory.nutrition,
-    summary: "Den månedlige blødningen bruker opp jern. Tegn på at du kan ha lite, og matvarer som er rike på det.",
+    summary:
+        "Den månedlige blødningen bruker opp jern. Tegn på at du kan ha lite, og matvarer som er rike på det.",
     emoji: 'herb',
     sections: [
       ArticleSection(
@@ -963,7 +1000,8 @@ const List<Article> articlesNb = [
         ],
       ),
     ],
-    doctorNote: "Gå til lege hvis du er sliten hele tiden, andpusten eller svimmel, eller hvis du har kraftig mens. En blodprøve kan sjekke jernnivået ditt.",
+    doctorNote:
+        "Gå til lege hvis du er sliten hele tiden, andpusten eller svimmel, eller hvis du har kraftig mens. En blodprøve kan sjekke jernnivået ditt.",
     sources: [
       ArticleSource(_nhs, 'Iron deficiency anaemia'),
       ArticleSource(_mayo, 'Iron deficiency anemia'),
@@ -975,7 +1013,8 @@ const List<Article> articlesNb = [
     id: 'move-cycle',
     title: "Bevegelse gjennom syklusen",
     category: ArticleCategory.nutrition,
-    summary: "Du kan trene i alle faser. Hvordan du lytter til energien din, og hvorfor regelmessig bevegelse kan lindre mensplager.",
+    summary:
+        "Du kan trene i alle faser. Hvordan du lytter til energien din, og hvorfor regelmessig bevegelse kan lindre mensplager.",
     emoji: 'tulip',
     sections: [
       ArticleSection(
@@ -1010,7 +1049,8 @@ const List<Article> articlesNb = [
         ],
       ),
     ],
-    doctorNote: "Gå til lege hvis mensen stopper eller blir uregelmessig mens du trener mye, hvis trening gir brystsmerter eller besvimelse, eller før du starter en ny rutine hvis du har en helsetilstand eller er gravid.",
+    doctorNote:
+        "Gå til lege hvis mensen stopper eller blir uregelmessig mens du trener mye, hvis trening gir brystsmerter eller besvimelse, eller før du starter en ny rutine hvis du har en helsetilstand eller er gravid.",
     sources: [
       ArticleSource(_who, 'Physical activity'),
       ArticleSource(_nhs, 'Period pain'),

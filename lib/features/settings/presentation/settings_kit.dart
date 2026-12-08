@@ -105,8 +105,9 @@ class SettingsPage extends StatelessWidget {
                   children: [
                     // Standard back tooltip: VoiceOver and tester.pageBack().
                     Tooltip(
-                      message: MaterialLocalizations.of(context)
-                          .backButtonTooltip,
+                      message: MaterialLocalizations.of(
+                        context,
+                      ).backButtonTooltip,
                       child: LumaIconButton(
                         icon: PhosphorIconsRegular.caretLeft,
                         semanticLabel: context.l10n.commonBack,

@@ -6642,6 +6642,36 @@ abstract class AppLocalizations {
   /// **'Story {index} of {total}'**
   String tdStoryOf(int index, int total);
 
+  /// No description provided for @tdGreetMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get tdGreetMorning;
+
+  /// No description provided for @tdGreetAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get tdGreetAfternoon;
+
+  /// No description provided for @tdGreetEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get tdGreetEvening;
+
+  /// No description provided for @tdGreetName.
+  ///
+  /// In en, this message translates to:
+  /// **'{greeting}, {name}'**
+  String tdGreetName(String greeting, String name);
+
+  /// No description provided for @tdNoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Petaly’s note'**
+  String get tdNoteTitle;
+
   /// No description provided for @ttcFertileTitle.
   ///
   /// In en, this message translates to:

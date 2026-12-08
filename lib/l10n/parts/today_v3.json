@@ -1,0 +1,18 @@
+{
+ "tdGreetMorning": {
+  "en": "Good morning", "fr": "Bonjour", "es": "Buenos días", "de": "Guten Morgen", "it": "Buongiorno", "nb": "God morgen", "ar": "صباح الخير"
+ },
+ "tdGreetAfternoon": {
+  "en": "Good afternoon", "fr": "Bon après-midi", "es": "Buenas tardes", "de": "Guten Tag", "it": "Buon pomeriggio", "nb": "God ettermiddag", "ar": "مساء الخير"
+ },
+ "tdGreetEvening": {
+  "en": "Good evening", "fr": "Bonsoir", "es": "Buenas noches", "de": "Guten Abend", "it": "Buonasera", "nb": "God kveld", "ar": "مساء الخير"
+ },
+ "tdGreetName": {
+  "en": "{greeting}, {name}", "fr": "{greeting}, {name}", "es": "{greeting}, {name}", "de": "{greeting}, {name}", "it": "{greeting}, {name}", "nb": "{greeting}, {name}", "ar": "{greeting}، {name}",
+  "@": {"placeholders": {"greeting": {"type": "String"}, "name": {"type": "String"}}}
+ },
+ "tdNoteTitle": {
+  "en": "Petaly’s note", "fr": "Le mot de Petaly", "es": "La nota de Petaly", "de": "Petalys Notiz", "it": "La nota di Petaly", "nb": "Petalys notat", "ar": "ملاحظة Petaly"
+ }
+}

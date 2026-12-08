@@ -109,6 +109,34 @@ class HomeScreen extends StatelessWidget {
           );
     final todayIndex = cd != null && cd <= petals.length ? cd - 1 : null;
 
+    final shortcuts = [
+      if (state.goal != 'Follow my pregnancy')
+        _Shortcut(
+          primary: true,
+          icon: PhosphorIconsRegular.drop,
+          label: onPeriod ? l.todayEditPeriod : l.todayLogPeriodStart,
+          action: () => onPeriod
+              ? showDaySheet(context, state, e.lastStart ?? today)
+              : pickPeriodStart(context, state),
+        ),
+      _Shortcut(
+        icon: PhosphorIconsRegular.heart,
+        label: l.todayLogFeels,
+        action: () => showDaySheet(context, state, today, moodFirst: true),
+      ),
+      _Shortcut(
+        icon: PhosphorIconsRegular.plus,
+        label: l.todaySymptoms,
+        action: () => showDaySheet(context, state, today),
+      ),
+      if (state.goal == 'Trying to conceive')
+        _Shortcut(
+          icon: PhosphorIconsRegular.testTube,
+          label: l.todayLogTest,
+          action: () => showDaySheet(context, state, today, testFirst: true),
+        ),
+    ];
+
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -124,7 +152,8 @@ class HomeScreen extends StatelessWidget {
               name: state.displayName,
               avatar: state.avatar,
               onCalendar: onOpenCalendar,
-              date: DateFormat.MMMMd().format(today),
+              date: DateFormat.MMMMEEEEd().format(today),
+              greeting: _greeting(l, now, state.displayName),
               onSettings: () => Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => SettingsScreen(state: state)),
               ),
@@ -144,87 +173,78 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: AppSpacing.lg),
             _WeekStrip(state: state, today: today),
             const SizedBox(height: AppSpacing.xl),
-            if (state.goal == 'Follow my pregnancy')
-              PregnancyToday(state: state)
-            else ...[
-              if (petals.isNotEmpty) ...[
-                Center(
-                  child: PetalRing(
-                    petals: petals,
-                    todayIndex: todayIndex,
-                    size: 248,
-                    center: _RingCenter(cycleDay: cd, phase: phase),
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.xl),
-              ],
-              Text(
-                status,
-                style: AppText.hero.copyWith(fontSize: 26, height: 32 / 26),
-                textAlign: TextAlign.center,
-              ),
-              if (sub != null) ...[
-                const SizedBox(height: AppSpacing.xs),
-                Wrap(
-                  alignment: WrapAlignment.center,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  spacing: AppSpacing.sm,
-                  runSpacing: AppSpacing.xs,
-                  children: [
-                    Text(sub, style: AppText.onGlass(AppText.bodySmall)),
-                    if (showEstimate) const EstimateBadge(),
-                  ],
-                ),
-              ],
-              if (petals.isEmpty) ...[
-                const SizedBox(height: AppSpacing.lg),
-                Center(
-                  child: _RingDisc(
-                    cycleDay: state.energyMode ? state.energyFor(today) : cd,
-                    energyMode: state.energyMode,
-                    phase: phase,
-                  ),
-                ),
-              ],
+            if (state.goal == 'Follow my pregnancy') ...[
+              PregnancyToday(state: state),
               const SizedBox(height: AppSpacing.xl),
-            ],
-            TodayAskBubble(
-              state: state,
-              today: today,
-              periodDay: onPeriod ? cd : null,
-            ),
-            const SizedBox(height: AppSpacing.xl),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (state.goal != 'Follow my pregnancy')
-                  _Shortcut(
-                    primary: true,
-                    icon: PhosphorIconsRegular.drop,
-                    label: onPeriod ? l.todayEditPeriod : l.todayLogPeriodStart,
-                    action: () => onPeriod
-                        ? showDaySheet(context, state, e.lastStart ?? today)
-                        : pickPeriodStart(context, state),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: shortcuts,
+              ),
+            ] else
+              StaggerIn(
+                child: LumaCard(
+                  padding: const EdgeInsets.fromLTRB(16, 22, 16, 18),
+                  child: Column(
+                    children: [
+                      if (petals.isNotEmpty)
+                        PetalRing(
+                          petals: petals,
+                          todayIndex: todayIndex,
+                          size: 216,
+                          center: _RingCenter(cycleDay: cd, phase: phase),
+                        )
+                      else
+                        _RingDisc(
+                          cycleDay: state.energyMode
+                              ? state.energyFor(today)
+                              : cd,
+                          energyMode: state.energyMode,
+                          phase: phase,
+                        ),
+                      const SizedBox(height: AppSpacing.lg),
+                      Text(
+                        status,
+                        style: AppText.editorialSmall,
+                        textAlign: TextAlign.center,
+                      ),
+                      if (sub != null) ...[
+                        const SizedBox(height: AppSpacing.xs),
+                        Wrap(
+                          alignment: WrapAlignment.center,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          spacing: AppSpacing.sm,
+                          runSpacing: AppSpacing.xs,
+                          children: [
+                            Text(
+                              sub,
+                              style: AppText.bodySmall.copyWith(
+                                color: AppColors.plumSoft,
+                              ),
+                            ),
+                            if (showEstimate) const EstimateBadge(),
+                          ],
+                        ),
+                      ],
+                      const SizedBox(height: AppSpacing.lg),
+                      const Divider(height: 1, color: AppColors.hairline),
+                      const SizedBox(height: AppSpacing.lg),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: shortcuts,
+                      ),
+                    ],
                   ),
-                _Shortcut(
-                  icon: PhosphorIconsRegular.heart,
-                  label: l.todayLogFeels,
-                  action: () =>
-                      showDaySheet(context, state, today, moodFirst: true),
                 ),
-                _Shortcut(
-                  icon: PhosphorIconsRegular.plus,
-                  label: l.todaySymptoms,
-                  action: () => showDaySheet(context, state, today),
-                ),
-                if (state.goal == 'Trying to conceive')
-                  _Shortcut(
-                    icon: PhosphorIconsRegular.testTube,
-                    label: l.todayLogTest,
-                    action: () =>
-                        showDaySheet(context, state, today, testFirst: true),
-                  ),
-              ],
+              ),
+            const SizedBox(height: AppSpacing.lg),
+            StaggerIn(
+              index: 1,
+              child: _PetalyNote(
+                state: state,
+                today: today,
+                phase: state.goal == 'Follow my pregnancy' ? null : phase,
+                periodDay: onPeriod ? cd : null,
+              ),
             ),
             if (HealthController.instance case final h? when h.connected) ...[
               const SizedBox(height: AppSpacing.lg),
@@ -268,34 +288,6 @@ class HomeScreen extends StatelessWidget {
               ),
             if (state.goal != 'Follow my pregnancy')
               DailyPlan(state: state, date: today),
-            if (state.goal != 'Follow my pregnancy' && phase != null) ...[
-              const SizedBox(height: AppSpacing.xl),
-              LumaCard(
-                highlighted: true,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const LumaIconBadge(
-                      icon: PhosphorIconsDuotone.sparkle,
-                      tint: AppColors.surface,
-                      size: 40,
-                      square: true,
-                    ),
-                    const SizedBox(width: AppSpacing.md),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          PhaseBadge(phase: phase),
-                          const SizedBox(height: AppSpacing.sm),
-                          Text(phaseHintL10n(l, phase), style: AppText.body),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
             if (state.goal != 'Follow my pregnancy' && ovulation != null) ...[
               const SizedBox(height: AppSpacing.lg),
               _EstimateCard(ovulation: ovulation),
@@ -424,9 +416,13 @@ class _Header extends StatelessWidget {
     required this.onSettings,
     required this.onCalendar,
     required this.onBell,
+    required this.greeting,
     this.unread = 0,
   });
   final String name;
+
+  /// "Good evening, Sara" (Fraunces), under the date.
+  final String greeting;
   final VoidCallback onBell;
 
   /// New notifications: a rose dot on the bell.
@@ -439,7 +435,26 @@ class _Header extends StatelessWidget {
   final VoidCallback onSettings;
   final VoidCallback onCalendar;
   @override
-  Widget build(BuildContext context) => Row(
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      _icons(context),
+      const SizedBox(height: AppSpacing.sm),
+      Padding(
+        padding: const EdgeInsetsDirectional.only(start: 4),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(date, style: AppText.eyebrow),
+            const SizedBox(height: 2),
+            Text(greeting, style: AppText.editorial),
+          ],
+        ),
+      ),
+    ],
+  );
+
+  Widget _icons(BuildContext context) => Row(
     children: [
       IconButton(
         tooltip: l10nOf(context).todaySettingsTooltip,
@@ -484,13 +499,7 @@ class _Header extends StatelessWidget {
           ),
         ),
       ),
-      Expanded(
-        child: Text(
-          date,
-          textAlign: TextAlign.center,
-          style: AppText.titleSmall,
-        ),
-      ),
+      const Spacer(),
       Stack(
         clipBehavior: Clip.none,
         children: [
@@ -876,6 +885,82 @@ class _LinkRow extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+String _greeting(AppLocalizations l, DateTime now, String name) {
+  final g = now.hour < 12
+      ? l.tdGreetMorning
+      : now.hour < 18
+      ? l.tdGreetAfternoon
+      : l.tdGreetEvening;
+  final n = name.trim();
+  return n.isEmpty ? g : l.tdGreetName(g, n);
+}
+
+// ---------------------------------------------------------------------------
+// Petaly's note (DESIGN.md 40.1): the phase hint in Petaly's voice and the
+// day's question, which opens Ask.
+// ---------------------------------------------------------------------------
+
+class _PetalyNote extends StatelessWidget {
+  const _PetalyNote({
+    required this.state,
+    required this.today,
+    required this.phase,
+    required this.periodDay,
+  });
+
+  final AppState state;
+  final DateTime today;
+  final Phase? phase;
+  final int? periodDay;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = l10nOf(context);
+    final p = askPromptFor(l, state, today: today, periodDay: periodDay);
+    return LumaCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // A Wrap: long phase names (other languages, large text) move
+          // the badge to its own line instead of overflowing.
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: [
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    PhosphorIconsFill.sparkle,
+                    size: 16,
+                    color: AppColors.primary,
+                  ),
+                  const SizedBox(width: 6),
+                  Text(l.tdNoteTitle, style: AppText.eyebrow),
+                ],
+              ),
+              if (phase != null) PhaseBadge(phase: phase!),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Text(
+            phase != null ? phaseHintL10n(l, phase!) : p.text,
+            style: AppText.lead.copyWith(color: AppColors.plum, fontSize: 16),
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          LumaButton.secondary(
+            label: phase != null ? p.text : l.askTitle,
+            icon: PhosphorIconsRegular.sparkle,
+            onPressed: () => openAsk(context, state, p.question),
+          ),
+        ],
       ),
     );
   }

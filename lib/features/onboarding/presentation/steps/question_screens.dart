@@ -423,8 +423,9 @@ class FeelScreen extends StatelessWidget {
               // "Rückenschmerzen") would have to shrink a lot to fit.
               double widthFor(int columns) =>
                   (constraints.maxWidth - gap * (columns - 1)) / columns;
-              final style = DefaultTextStyle.of(context).style
-                  .merge(RefText.label);
+              final style = DefaultTextStyle.of(
+                context,
+              ).style.merge(RefText.label);
               var longest = 0.0;
               for (final s in symptomList) {
                 for (final word in symptomLabel(l, s).split(' ')) {

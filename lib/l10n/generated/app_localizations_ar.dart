@@ -3437,8 +3437,10 @@ class AppLocalizationsAr extends AppLocalizations {
           'بناءً على طول الدورة الذي اخترتِه ($days يومًا). سجّلي دورتك القادمة وستبدأ Petaly بتعلّم إيقاعك.',
       few:
           'بناءً على طول الدورة الذي اخترتِه ($days أيام). سجّلي دورتك القادمة وستبدأ Petaly بتعلّم إيقاعك.',
-      two: 'بناءً على طول الدورة الذي اخترتِه (يومان). سجّلي دورتك القادمة وستبدأ Petaly بتعلّم إيقاعك.',
-      one: 'بناءً على طول الدورة الذي اخترتِه (يوم واحد). سجّلي دورتك القادمة وستبدأ Petaly بتعلّم إيقاعك.',
+      two:
+          'بناءً على طول الدورة الذي اخترتِه (يومان). سجّلي دورتك القادمة وستبدأ Petaly بتعلّم إيقاعك.',
+      one:
+          'بناءً على طول الدورة الذي اخترتِه (يوم واحد). سجّلي دورتك القادمة وستبدأ Petaly بتعلّم إيقاعك.',
       zero:
           'بناءً على طول الدورة الذي اخترتِه ($days يوم). سجّلي دورتك القادمة وستبدأ Petaly بتعلّم إيقاعك.',
     );
@@ -4214,6 +4216,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String tdStoryOf(int index, int total) {
     return 'القصة $index من $total';
   }
+
+  @override
+  String get tdGreetMorning => 'صباح الخير';
+
+  @override
+  String get tdGreetAfternoon => 'مساء الخير';
+
+  @override
+  String get tdGreetEvening => 'مساء الخير';
+
+  @override
+  String tdGreetName(String greeting, String name) {
+    return '$greeting، $name';
+  }
+
+  @override
+  String get tdNoteTitle => 'ملاحظة Petaly';
 
   @override
   String get ttcFertileTitle => 'نافذة خصوبتك مفتوحة';

@@ -108,6 +108,11 @@ void main() {
       );
 
       final card = find.text('Symptoms to expect');
+      await tester.scrollUntilVisible(
+        card,
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
       // Centre it: ensureVisible leaves it under the tab bar.
       await Scrollable.ensureVisible(tester.element(card), alignment: 0.5);
       await tester.pumpAndSettle();

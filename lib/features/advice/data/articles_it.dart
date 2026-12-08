@@ -18,7 +18,8 @@ const List<Article> articlesIt = [
     id: 'cycle-phases',
     title: "Le quattro fasi del tuo ciclo",
     category: ArticleCategory.cycle,
-    summary: "Il tuo ciclo non è solo le mestruazioni. Ecco cosa fa il tuo corpo in ogni fase, e perché puoi sentirti diversa da una settimana all'altra.",
+    summary:
+        "Il tuo ciclo non è solo le mestruazioni. Ecco cosa fa il tuo corpo in ogni fase, e perché puoi sentirti diversa da una settimana all'altra.",
     emoji: 'blossom',
     sections: [
       ArticleSection(
@@ -57,7 +58,8 @@ const List<Article> articlesIt = [
         ],
       ),
     ],
-    doctorNote: "Parla con un medico se le mestruazioni cambiano molto all'improvviso, se si fermano per 3 mesi o più e non sei incinta, o se hai sanguinamenti tra un ciclo e l'altro o dopo i rapporti.",
+    doctorNote:
+        "Parla con un medico se le mestruazioni cambiano molto all'improvviso, se si fermano per 3 mesi o più e non sei incinta, o se hai sanguinamenti tra un ciclo e l'altro o dopo i rapporti.",
     sources: [
       ArticleSource(_owh, 'Your menstrual cycle'),
       ArticleSource(_nhs, 'Periods and fertility in the menstrual cycle'),
@@ -69,7 +71,8 @@ const List<Article> articlesIt = [
     id: 'cycle-normal',
     title: "Cosa si intende per ciclo normale?",
     category: ArticleCategory.cycle,
-    summary: "Ventotto giorni sono una media, non una regola. Scopri gli intervalli abituali per la durata del ciclo, delle mestruazioni e del flusso.",
+    summary:
+        "Ventotto giorni sono una media, non una regola. Scopri gli intervalli abituali per la durata del ciclo, delle mestruazioni e del flusso.",
     emoji: 'regular',
     sections: [
       ArticleSection(
@@ -99,7 +102,8 @@ const List<Article> articlesIt = [
         ],
       ),
     ],
-    doctorNote: "Rivolgiti a un medico se i tuoi cicli sono spesso più brevi di 21 giorni o più lunghi di 35, se le mestruazioni durano più di 7 giorni, se si fermano per 3 mesi o più, o se hai sanguinamenti tra un ciclo e l'altro, dopo i rapporti o dopo la menopausa.",
+    doctorNote:
+        "Rivolgiti a un medico se i tuoi cicli sono spesso più brevi di 21 giorni o più lunghi di 35, se le mestruazioni durano più di 7 giorni, se si fermano per 3 mesi o più, o se hai sanguinamenti tra un ciclo e l'altro, dopo i rapporti o dopo la menopausa.",
     sources: [
       ArticleSource(_nhs, 'Periods'),
       ArticleSource(_acog, 'Abnormal Uterine Bleeding'),
@@ -111,7 +115,8 @@ const List<Article> articlesIt = [
     id: 'cycle-irregular',
     title: "Perché il ciclo cambia da un mese all'altro",
     category: ArticleCategory.cycle,
-    summary: "Un ciclo in ritardo o in anticipo è comune. Ecco alcuni motivi quotidiani per cui il tuo ciclo può spostarsi, e i segnali da controllare.",
+    summary:
+        "Un ciclo in ritardo o in anticipo è comune. Ecco alcuni motivi quotidiani per cui il tuo ciclo può spostarsi, e i segnali da controllare.",
     emoji: 'irregular',
     sections: [
       ArticleSection(
@@ -150,7 +155,8 @@ const List<Article> articlesIt = [
         ],
       ),
     ],
-    doctorNote: "Rivolgiti a un medico se le mestruazioni si fermano per 3 mesi o più e non sei incinta, se la durata dei cicli cambia molto da un mese all'altro, se hai sanguinamenti tra un ciclo e l'altro o dopo i rapporti, o se noti anche una crescita di peli in eccesso, acne o cambiamenti di peso che non riesci a spiegarti.",
+    doctorNote:
+        "Rivolgiti a un medico se le mestruazioni si fermano per 3 mesi o più e non sei incinta, se la durata dei cicli cambia molto da un mese all'altro, se hai sanguinamenti tra un ciclo e l'altro o dopo i rapporti, o se noti anche una crescita di peli in eccesso, acne o cambiamenti di peso che non riesci a spiegarti.",
     sources: [
       ArticleSource(_nhs, 'Irregular periods'),
       ArticleSource(_nhs, 'Stopped or missed periods'),
@@ -164,7 +170,8 @@ const List<Article> articlesIt = [
     id: 'period-cramps',
     title: "Crampi mestruali: perché si presentano",
     category: ArticleCategory.periods,
-    summary: "I crampi sono comuni, ma non dovrebbero fermare la tua vita. Cosa li causa, cosa trovano utile molte persone e quando farsi controllare.",
+    summary:
+        "I crampi sono comuni, ma non dovrebbero fermare la tua vita. Cosa li causa, cosa trovano utile molte persone e quando farsi controllare.",
     emoji: 'cramps',
     sections: [
       ArticleSection(
@@ -200,7 +207,8 @@ const List<Article> articlesIt = [
         ],
       ),
     ],
-    doctorNote: "Rivolgiti a un medico se il dolore ti impedisce di andare a scuola, al lavoro o di fare le attività quotidiane, se gli antidolorifici non aiutano, se il dolore è nuovo o sta peggiorando, o se hai anche dolore durante i rapporti, febbre o perdite insolite.",
+    doctorNote:
+        "Rivolgiti a un medico se il dolore ti impedisce di andare a scuola, al lavoro o di fare le attività quotidiane, se gli antidolorifici non aiutano, se il dolore è nuovo o sta peggiorando, o se hai anche dolore durante i rapporti, febbre o perdite insolite.",
     sources: [
       ArticleSource(_nhs, 'Period pain'),
       ArticleSource(_acog, 'Dysmenorrhea: Painful Periods'),
@@ -212,7 +220,8 @@ const List<Article> articlesIt = [
     id: 'period-heavy',
     title: "Quando il flusso è troppo abbondante?",
     category: ArticleCategory.periods,
-    summary: "Le mestruazioni abbondanti sono comuni e spesso si possono trattare. Alcuni segnali semplici ti aiutano a capire se il tuo flusso è più abbondante del solito.",
+    summary:
+        "Le mestruazioni abbondanti sono comuni e spesso si possono trattare. Alcuni segnali semplici ti aiutano a capire se il tuo flusso è più abbondante del solito.",
     emoji: 'drop',
     sections: [
       ArticleSection(
@@ -250,7 +259,8 @@ const List<Article> articlesIt = [
         ],
       ),
     ],
-    doctorNote: "Rivolgiti a un medico se le mestruazioni abbondanti influiscono sulla tua vita quotidiana o se noti uno dei segnali qui sopra. Chiedi aiuto urgente se inzuppi più di un assorbente o tampone all'ora per più di 2 ore, o se ti senti svenire o hai le vertigini.",
+    doctorNote:
+        "Rivolgiti a un medico se le mestruazioni abbondanti influiscono sulla tua vita quotidiana o se noti uno dei segnali qui sopra. Chiedi aiuto urgente se inzuppi più di un assorbente o tampone all'ora per più di 2 ore, o se ti senti svenire o hai le vertigini.",
     sources: [
       ArticleSource(_nhs, 'Heavy periods'),
       ArticleSource(_acog, 'Heavy Menstrual Bleeding'),
@@ -262,7 +272,8 @@ const List<Article> articlesIt = [
     id: 'period-pms',
     title: "SPM: i giorni prima delle mestruazioni",
     category: ArticleCategory.periods,
-    summary: "Gonfiore, seno dolente, umore basso o voglie di cibo nella settimana prima delle mestruazioni sono comuni. Ecco cosa c'è dietro.",
+    summary:
+        "Gonfiore, seno dolente, umore basso o voglie di cibo nella settimana prima delle mestruazioni sono comuni. Ecco cosa c'è dietro.",
     emoji: 'worried',
     sections: [
       ArticleSection(
@@ -307,7 +318,8 @@ const List<Article> articlesIt = [
         ],
       ),
     ],
-    doctorNote: "Rivolgiti a un medico se i sintomi rendono difficile la vita quotidiana o non si attenuano dopo l'inizio delle mestruazioni. Se ti capita di avere pensieri di farti del male, contatta subito i servizi di emergenza o una linea di supporto per le crisi.",
+    doctorNote:
+        "Rivolgiti a un medico se i sintomi rendono difficile la vita quotidiana o non si attenuano dopo l'inizio delle mestruazioni. Se ti capita di avere pensieri di farti del male, contatta subito i servizi di emergenza o una linea di supporto per le crisi.",
     sources: [
       ArticleSource(_nhs, 'PMS (premenstrual syndrome)'),
       ArticleSource(_acog, 'Premenstrual Syndrome (PMS)'),
@@ -319,7 +331,8 @@ const List<Article> articlesIt = [
     id: 'period-products',
     title: "Assorbenti, tamponi, coppette e slip mestruali",
     category: ArticleCategory.periods,
-    summary: "Non esiste un'unica scelta giusta. Una breve guida ai principali prodotti mestruali e a come usarli in sicurezza.",
+    summary:
+        "Non esiste un'unica scelta giusta. Una breve guida ai principali prodotti mestruali e a come usarli in sicurezza.",
     emoji: 'hibiscus',
     sections: [
       ArticleSection(
@@ -355,7 +368,8 @@ const List<Article> articlesIt = [
         ],
       ),
     ],
-    doctorNote: "Chiedi subito aiuto medico se all'improvviso ti senti molto male mentre usi un tampone o una coppetta, con febbre alta, un'eruzione cutanea simile a una scottatura solare, vomito, diarrea o vertigini. Togli subito il prodotto.",
+    doctorNote:
+        "Chiedi subito aiuto medico se all'improvviso ti senti molto male mentre usi un tampone o una coppetta, con febbre alta, un'eruzione cutanea simile a una scottatura solare, vomito, diarrea o vertigini. Togli subito il prodotto.",
     sources: [
       ArticleSource(_fda, 'The Facts on Tampons—and How to Use Them Safely'),
       ArticleSource(_nhs, 'Toxic shock syndrome'),
@@ -368,7 +382,8 @@ const List<Article> articlesIt = [
     id: 'bloating',
     title: "Il gonfiore intorno alle mestruazioni",
     category: ArticleCategory.symptoms,
-    summary: "Quella sensazione di pancia tesa e gonfia spesso va e viene con il ciclo. Perché succede e qualche modo delicato per alleviarla.",
+    summary:
+        "Quella sensazione di pancia tesa e gonfia spesso va e viene con il ciclo. Perché succede e qualche modo delicato per alleviarla.",
     emoji: 'bloating',
     sections: [
       ArticleSection(
@@ -405,7 +420,8 @@ const List<Article> articlesIt = [
         ],
       ),
     ],
-    doctorNote: "Rivolgiti a un medico se ti senti gonfia quasi tutti i giorni per 3 settimane o più, o se il gonfiore si accompagna a una perdita di peso che non riesci a spiegarti, sangue nelle feci, mal di pancia persistente o una sensazione di sazietà molto rapida.",
+    doctorNote:
+        "Rivolgiti a un medico se ti senti gonfia quasi tutti i giorni per 3 settimane o più, o se il gonfiore si accompagna a una perdita di peso che non riesci a spiegarti, sangue nelle feci, mal di pancia persistente o una sensazione di sazietà molto rapida.",
     sources: [
       ArticleSource(_nhs, 'Bloating'),
       ArticleSource(_nhs, 'PMS (premenstrual syndrome)'),
@@ -416,7 +432,8 @@ const List<Article> articlesIt = [
     id: 'headaches',
     title: "Il mal di testa e il tuo ciclo",
     category: ArticleCategory.symptoms,
-    summary: "Alcuni mal di testa seguono un ritmo mensile. Che ruolo hanno gli ormoni e come un semplice diario può aiutare te e il tuo medico.",
+    summary:
+        "Alcuni mal di testa seguono un ritmo mensile. Che ruolo hanno gli ormoni e come un semplice diario può aiutare te e il tuo medico.",
     emoji: 'headache',
     sections: [
       ArticleSection(
@@ -457,7 +474,8 @@ const List<Article> articlesIt = [
         ],
       ),
     ],
-    doctorNote: "Rivolgiti a un medico se il mal di testa è frequente, forte o sta cambiando. Chiedi aiuto d'emergenza per un mal di testa improvviso e molto forte, o un mal di testa con rigidità del collo e febbre, confusione, debolezza, difficoltà a parlare o perdita della vista.",
+    doctorNote:
+        "Rivolgiti a un medico se il mal di testa è frequente, forte o sta cambiando. Chiedi aiuto d'emergenza per un mal di testa improvviso e molto forte, o un mal di testa con rigidità del collo e febbre, confusione, debolezza, difficoltà a parlare o perdita della vista.",
     sources: [
       ArticleSource(_nhs, 'Migraine'),
       ArticleSource(_nhs, 'Headaches'),
@@ -468,7 +486,8 @@ const List<Article> articlesIt = [
     id: 'discharge',
     title: "Le perdite vaginali nel corso del mese",
     category: ArticleCategory.symptoms,
-    summary: "Le perdite sono normali e cambiano durante il ciclo. Cosa è tipico e quali cambiamenti vale la pena far controllare.",
+    summary:
+        "Le perdite sono normali e cambiano durante il ciclo. Cosa è tipico e quali cambiamenti vale la pena far controllare.",
     emoji: 'sparkles',
     sections: [
       ArticleSection(
@@ -507,7 +526,8 @@ const List<Article> articlesIt = [
         ],
       ),
     ],
-    doctorNote: "Rivolgiti a un medico o a un consultorio se le tue perdite cambiano colore, odore o consistenza, o se si accompagnano a prurito, bruciore, dolore quando fai pipì, dolore pelvico o sanguinamenti tra un ciclo e l'altro o dopo i rapporti.",
+    doctorNote:
+        "Rivolgiti a un medico o a un consultorio se le tue perdite cambiano colore, odore o consistenza, o se si accompagnano a prurito, bruciore, dolore quando fai pipì, dolore pelvico o sanguinamenti tra un ciclo e l'altro o dopo i rapporti.",
     sources: [
       ArticleSource(_nhs, 'Vaginal discharge'),
       ArticleSource(_owh, 'Vaginal yeast infections'),
@@ -518,7 +538,8 @@ const List<Article> articlesIt = [
     id: 'sleep-cycle',
     title: "Il sonno durante il ciclo",
     category: ArticleCategory.symptoms,
-    summary: "Le notti agitate prima delle mestruazioni sono comuni. Come gli ormoni influiscono sul sonno e piccole abitudini che lo aiutano.",
+    summary:
+        "Le notti agitate prima delle mestruazioni sono comuni. Come gli ormoni influiscono sul sonno e piccole abitudini che lo aiutano.",
     emoji: 'moon',
     sections: [
       ArticleSection(
@@ -555,7 +576,8 @@ const List<Article> articlesIt = [
         ],
       ),
     ],
-    doctorNote: "Rivolgiti a un medico se il sonno scarso va avanti per diverse settimane e influisce sulle tue giornate, se russi forte o smetti di respirare nel sonno, o se l'umore basso ti tiene sveglia.",
+    doctorNote:
+        "Rivolgiti a un medico se il sonno scarso va avanti per diverse settimane e influisce sulle tue giornate, se russi forte o smetti di respirare nel sonno, o se l'umore basso ti tiene sveglia.",
     sources: [
       ArticleSource(_nhs, 'Insomnia'),
       ArticleSource(_owh, 'Premenstrual syndrome (PMS)'),
@@ -568,7 +590,8 @@ const List<Article> articlesIt = [
     id: 'fertile-window',
     title: "La finestra fertile, spiegata",
     category: ArticleCategory.fertility,
-    summary: "Una gravidanza è possibile solo in alcuni giorni del ciclo. Come funziona la finestra fertile e perché le date dell'app sono stime.",
+    summary:
+        "Una gravidanza è possibile solo in alcuni giorni del ciclo. Come funziona la finestra fertile e perché le date dell'app sono stime.",
     emoji: 'seedling',
     sections: [
       ArticleSection(
@@ -601,7 +624,8 @@ const List<Article> articlesIt = [
         ],
       ),
     ],
-    doctorNote: "Se vuoi evitare una gravidanza, parla di contraccezione con un medico, un'infermiera o un farmacista. Se stai cercando un bambino e i tuoi cicli sono molto irregolari, chiedi presto consiglio a un medico.",
+    doctorNote:
+        "Se vuoi evitare una gravidanza, parla di contraccezione con un medico, un'infermiera o un farmacista. Se stai cercando un bambino e i tuoi cicli sono molto irregolari, chiedi presto consiglio a un medico.",
     sources: [
       ArticleSource(_mayo, 'Ovulation signs: When is conception most likely?'),
       ArticleSource(
@@ -616,7 +640,8 @@ const List<Article> articlesIt = [
     id: 'ovulation-tests',
     title: "Come funzionano i test di ovulazione",
     category: ArticleCategory.fertility,
-    summary: "I test di ovulazione da fare a casa cercano un picco ormonale prima dell'ovulazione. Quando iniziare a usarli e come leggere i risultati.",
+    summary:
+        "I test di ovulazione da fare a casa cercano un picco ormonale prima dell'ovulazione. Quando iniziare a usarli e come leggere i risultati.",
     emoji: 'eyes',
     sections: [
       ArticleSection(
@@ -651,7 +676,8 @@ const List<Article> articlesIt = [
         ],
       ),
     ],
-    doctorNote: "Parla con un medico se non ottieni mai un risultato positivo per diversi cicli, se le tue mestruazioni sono molto irregolari, o se stai cercando una gravidanza da un anno (o da 6 mesi se hai 35 anni o più).",
+    doctorNote:
+        "Parla con un medico se non ottieni mai un risultato positivo per diversi cicli, se le tue mestruazioni sono molto irregolari, o se stai cercando una gravidanza da un anno (o da 6 mesi se hai 35 anni o più).",
     sources: [
       ArticleSource(_mayo, 'Ovulation signs: When is conception most likely?'),
       ArticleSource(_nhs, 'Trying to get pregnant'),
@@ -662,7 +688,8 @@ const List<Article> articlesIt = [
     id: 'ttc-first-steps',
     title: "Cercare una gravidanza: i primi passi",
     category: ArticleCategory.fertility,
-    summary: "Stai pensando a un bambino? Alcuni semplici passi prima e durante la ricerca possono favorire un inizio sano.",
+    summary:
+        "Stai pensando a un bambino? Alcuni semplici passi prima e durante la ricerca possono favorire un inizio sano.",
     emoji: 'heart',
     sections: [
       ArticleSection(
@@ -698,7 +725,8 @@ const List<Article> articlesIt = [
         ],
       ),
     ],
-    doctorNote: "Rivolgiti a un medico se ci provi da 12 mesi (o da 6 mesi se hai 35 anni o più), o prima se le tue mestruazioni sono irregolari o assenti, o se sai di avere una condizione che può influire sulla fertilità.",
+    doctorNote:
+        "Rivolgiti a un medico se ci provi da 12 mesi (o da 6 mesi se hai 35 anni o più), o prima se le tue mestruazioni sono irregolari o assenti, o se sai di avere una condizione che può influire sulla fertilità.",
     sources: [
       ArticleSource(_nhs, 'Trying to get pregnant'),
       ArticleSource(_cdc, 'Folic Acid'),
@@ -712,7 +740,8 @@ const List<Article> articlesIt = [
     id: 'pregnancy-signs',
     title: "Primi segni di gravidanza e quando fare il test",
     category: ArticleCategory.pregnancy,
-    summary: "Il ritardo delle mestruazioni è il segno più noto, ma non l'unico. Quando un test fatto a casa dà la risposta più affidabile.",
+    summary:
+        "Il ritardo delle mestruazioni è il segno più noto, ma non l'unico. Quando un test fatto a casa dà la risposta più affidabile.",
     emoji: 'hourglass',
     sections: [
       ArticleSection(
@@ -750,7 +779,8 @@ const List<Article> articlesIt = [
         ],
       ),
     ],
-    doctorNote: "Chiedi subito aiuto medico se potresti essere incinta e hai sanguinamento con un forte dolore su un lato della pancia, dolore sulla punta della spalla, o ti senti svenire. Possono essere segni di una gravidanza extrauterina.",
+    doctorNote:
+        "Chiedi subito aiuto medico se potresti essere incinta e hai sanguinamento con un forte dolore su un lato della pancia, dolore sulla punta della spalla, o ti senti svenire. Possono essere segni di una gravidanza extrauterina.",
     sources: [
       ArticleSource(_nhs, 'Signs and symptoms of pregnancy'),
       ArticleSource(_nhs, 'Doing a pregnancy test'),
@@ -762,7 +792,8 @@ const List<Article> articlesIt = [
     id: 'pregnancy-first-weeks',
     title: "Le prime settimane dopo un test positivo",
     category: ArticleCategory.pregnancy,
-    summary: "Una lista tranquilla per le prime settimane: chi contattare, cosa iniziare e cosa evitare.",
+    summary:
+        "Una lista tranquilla per le prime settimane: chi contattare, cosa iniziare e cosa evitare.",
     emoji: 'baby',
     sections: [
       ArticleSection(
@@ -802,7 +833,8 @@ const List<Article> articlesIt = [
         ],
       ),
     ],
-    doctorNote: "Contatta con urgenza un medico o un'ostetrica se hai sanguinamento, crampi o un forte dolore, se non riesci a trattenere né cibo né liquidi, o se hai la febbre alta.",
+    doctorNote:
+        "Contatta con urgenza un medico o un'ostetrica se hai sanguinamento, crampi o un forte dolore, se non riesci a trattenere né cibo né liquidi, o se hai la febbre alta.",
     sources: [
       ArticleSource(_nhs, 'Vitamins, supplements and nutrition in pregnancy'),
       ArticleSource(_acog, 'Nutrition During Pregnancy'),
@@ -816,7 +848,8 @@ const List<Article> articlesIt = [
     id: 'mood-cycle',
     title: "Perché il tuo umore cambia con il ciclo",
     category: ArticleCategory.mind,
-    summary: "Sentirsi piena di luce una settimana e spenta quella dopo è comune. Che ruolo possono avere gli ormoni e come essere gentile con te stessa.",
+    summary:
+        "Sentirsi piena di luce una settimana e spenta quella dopo è comune. Che ruolo possono avere gli ormoni e come essere gentile con te stessa.",
     emoji: 'thinking',
     sections: [
       ArticleSection(
@@ -853,7 +886,8 @@ const List<Article> articlesIt = [
         ],
       ),
     ],
-    doctorNote: "Rivolgiti a un medico se l'umore basso o l'ansia durano più di 2 settimane, se rendono difficile la vita quotidiana, o se gli sbalzi d'umore prima delle mestruazioni sono forti. Se hai pensieri di farti del male, contatta subito i servizi di emergenza o una linea di supporto per le crisi.",
+    doctorNote:
+        "Rivolgiti a un medico se l'umore basso o l'ansia durano più di 2 settimane, se rendono difficile la vita quotidiana, o se gli sbalzi d'umore prima delle mestruazioni sono forti. Se hai pensieri di farti del male, contatta subito i servizi di emergenza o una linea di supporto per le crisi.",
     sources: [
       ArticleSource(_nhs, 'PMS (premenstrual syndrome)'),
       ArticleSource(_owh, 'Premenstrual syndrome (PMS)'),
@@ -864,7 +898,8 @@ const List<Article> articlesIt = [
     id: 'stress-cycle',
     title: "Lo stress e il tuo ciclo",
     category: ArticleCategory.mind,
-    summary: "Un mese stressante può spostare le mestruazioni. Come stress e ciclo sono collegati, e piccoli modi per alleggerire il carico.",
+    summary:
+        "Un mese stressante può spostare le mestruazioni. Come stress e ciclo sono collegati, e piccoli modi per alleggerire il carico.",
     emoji: 'lotus',
     sections: [
       ArticleSection(
@@ -904,7 +939,8 @@ const List<Article> articlesIt = [
         ],
       ),
     ],
-    doctorNote: "Rivolgiti a un medico se le mestruazioni si fermano per 3 mesi o più e non sei incinta, o se senti che lo stress è difficile da gestire. Il supporto c'è, e chiederlo è un passo coraggioso.",
+    doctorNote:
+        "Rivolgiti a un medico se le mestruazioni si fermano per 3 mesi o più e non sei incinta, o se senti che lo stress è difficile da gestire. Il supporto c'è, e chiederlo è un passo coraggioso.",
     sources: [
       ArticleSource(_nhs, 'Stopped or missed periods'),
       ArticleSource(_mayo, 'Stress management'),
@@ -917,7 +953,8 @@ const List<Article> articlesIt = [
     id: 'iron-periods',
     title: "Ferro, mestruazioni e stanchezza",
     category: ArticleCategory.nutrition,
-    summary: "Il sanguinamento mensile consuma ferro. I segnali che potresti averne poco e gli alimenti che ne sono ricchi.",
+    summary:
+        "Il sanguinamento mensile consuma ferro. I segnali che potresti averne poco e gli alimenti che ne sono ricchi.",
     emoji: 'herb',
     sections: [
       ArticleSection(
@@ -965,7 +1002,8 @@ const List<Article> articlesIt = [
         ],
       ),
     ],
-    doctorNote: "Rivolgiti a un medico se ti senti sempre stanca, senza fiato o con le vertigini, o se hai mestruazioni abbondanti. Un esame del sangue può controllare i tuoi livelli di ferro.",
+    doctorNote:
+        "Rivolgiti a un medico se ti senti sempre stanca, senza fiato o con le vertigini, o se hai mestruazioni abbondanti. Un esame del sangue può controllare i tuoi livelli di ferro.",
     sources: [
       ArticleSource(_nhs, 'Iron deficiency anaemia'),
       ArticleSource(_mayo, 'Iron deficiency anemia'),
@@ -977,7 +1015,8 @@ const List<Article> articlesIt = [
     id: 'move-cycle',
     title: "Muoversi seguendo il ciclo",
     category: ArticleCategory.nutrition,
-    summary: "Puoi fare attività fisica in ogni fase. Come ascoltare la tua energia e perché muoversi regolarmente può alleviare i sintomi mestruali.",
+    summary:
+        "Puoi fare attività fisica in ogni fase. Come ascoltare la tua energia e perché muoversi regolarmente può alleviare i sintomi mestruali.",
     emoji: 'tulip',
     sections: [
       ArticleSection(
@@ -1012,7 +1051,8 @@ const List<Article> articlesIt = [
         ],
       ),
     ],
-    doctorNote: "Rivolgiti a un medico se le mestruazioni si fermano o diventano irregolari mentre ti alleni molto, se l'attività fisica ti provoca dolore al petto o svenimenti, o prima di iniziare una nuova routine se hai un problema di salute o sei incinta.",
+    doctorNote:
+        "Rivolgiti a un medico se le mestruazioni si fermano o diventano irregolari mentre ti alleni molto, se l'attività fisica ti provoca dolore al petto o svenimenti, o prima di iniziare una nuova routine se hai un problema di salute o sei incinta.",
     sources: [
       ArticleSource(_who, 'Physical activity'),
       ArticleSource(_nhs, 'Period pain'),

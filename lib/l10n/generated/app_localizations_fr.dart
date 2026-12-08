@@ -1288,7 +1288,8 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           'Noté $count fois pour l’instant. Notez-le sur 2 cycles pour repérer un schéma.',
-      one: 'Noté une fois pour l’instant. Notez-le sur 2 cycles pour repérer un schéma.',
+      one:
+          'Noté une fois pour l’instant. Notez-le sur 2 cycles pour repérer un schéma.',
     );
     return '$_temp0';
   }
@@ -2427,7 +2428,8 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           'Noté $count fois. Demandez à Petaly ce qui peut aider la prochaine fois.',
-      one: 'Noté une fois. Demandez à Petaly ce qui peut aider la prochaine fois.',
+      one:
+          'Noté une fois. Demandez à Petaly ce qui peut aider la prochaine fois.',
     );
     return '$_temp0';
   }
@@ -3390,7 +3392,8 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           'D’après la durée de cycle choisie ($days jours). Notez vos prochaines règles et Petaly commencera à apprendre votre rythme.',
-      one: 'D’après la durée de cycle choisie (1 jour). Notez vos prochaines règles et Petaly commencera à apprendre votre rythme.',
+      one:
+          'D’après la durée de cycle choisie (1 jour). Notez vos prochaines règles et Petaly commencera à apprendre votre rythme.',
     );
     return '$_temp0';
   }
@@ -4130,6 +4133,23 @@ class AppLocalizationsFr extends AppLocalizations {
   String tdStoryOf(int index, int total) {
     return 'Histoire $index sur $total';
   }
+
+  @override
+  String get tdGreetMorning => 'Bonjour';
+
+  @override
+  String get tdGreetAfternoon => 'Bon après-midi';
+
+  @override
+  String get tdGreetEvening => 'Bonsoir';
+
+  @override
+  String tdGreetName(String greeting, String name) {
+    return '$greeting, $name';
+  }
+
+  @override
+  String get tdNoteTitle => 'Le mot de Petaly';
 
   @override
   String get ttcFertileTitle => 'Votre fenêtre fertile est ouverte';

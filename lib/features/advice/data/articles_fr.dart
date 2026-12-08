@@ -19,7 +19,8 @@ const List<Article> articlesFr = [
     id: 'cycle-phases',
     title: 'Les quatre phases de votre cycle',
     category: ArticleCategory.cycle,
-    summary: "Votre cycle, ce n'est pas seulement vos règles. Voici ce que fait votre corps à chaque phase, et pourquoi vous pouvez vous sentir différente d'une semaine à l'autre.",
+    summary:
+        "Votre cycle, ce n'est pas seulement vos règles. Voici ce que fait votre corps à chaque phase, et pourquoi vous pouvez vous sentir différente d'une semaine à l'autre.",
     emoji: 'blossom',
     sections: [
       ArticleSection(
@@ -58,7 +59,8 @@ const List<Article> articlesFr = [
         ],
       ),
     ],
-    doctorNote: "Consultez un médecin si vos règles changent beaucoup d'un coup, si elles s'arrêtent pendant 3 mois ou plus alors que vous n'êtes pas enceinte, ou si vous saignez entre les règles ou après un rapport sexuel.",
+    doctorNote:
+        "Consultez un médecin si vos règles changent beaucoup d'un coup, si elles s'arrêtent pendant 3 mois ou plus alors que vous n'êtes pas enceinte, ou si vous saignez entre les règles ou après un rapport sexuel.",
     sources: [
       ArticleSource(_owh, 'Your menstrual cycle'),
       ArticleSource(_nhs, 'Periods and fertility in the menstrual cycle'),
@@ -70,7 +72,8 @@ const List<Article> articlesFr = [
     id: 'cycle-normal',
     title: "Qu'est-ce qu'un cycle normal ?",
     category: ArticleCategory.cycle,
-    summary: "Vingt-huit jours, c'est une moyenne, pas une règle. Découvrez les durées habituelles du cycle et des règles, et ce qu'il faut savoir sur le flux.",
+    summary:
+        "Vingt-huit jours, c'est une moyenne, pas une règle. Découvrez les durées habituelles du cycle et des règles, et ce qu'il faut savoir sur le flux.",
     emoji: 'regular',
     sections: [
       ArticleSection(
@@ -100,7 +103,8 @@ const List<Article> articlesFr = [
         ],
       ),
     ],
-    doctorNote: "Consultez un médecin si vos cycles durent souvent moins de 21 jours ou plus de 35 jours, si vos règles durent plus de 7 jours, si elles s'arrêtent pendant 3 mois ou plus, ou si vous saignez entre les règles, après un rapport sexuel ou après la ménopause.",
+    doctorNote:
+        "Consultez un médecin si vos cycles durent souvent moins de 21 jours ou plus de 35 jours, si vos règles durent plus de 7 jours, si elles s'arrêtent pendant 3 mois ou plus, ou si vous saignez entre les règles, après un rapport sexuel ou après la ménopause.",
     sources: [
       ArticleSource(_nhs, 'Periods'),
       ArticleSource(_acog, 'Abnormal Uterine Bleeding'),
@@ -112,7 +116,8 @@ const List<Article> articlesFr = [
     id: 'cycle-irregular',
     title: "Pourquoi le cycle change d'un mois à l'autre",
     category: ArticleCategory.cycle,
-    summary: "Des règles en retard ou en avance, c'est fréquent. Voici quelques raisons du quotidien qui peuvent décaler votre cycle, et les signes qui méritent d'être vérifiés.",
+    summary:
+        "Des règles en retard ou en avance, c'est fréquent. Voici quelques raisons du quotidien qui peuvent décaler votre cycle, et les signes qui méritent d'être vérifiés.",
     emoji: 'irregular',
     sections: [
       ArticleSection(
@@ -151,7 +156,8 @@ const List<Article> articlesFr = [
         ],
       ),
     ],
-    doctorNote: "Consultez un médecin si vos règles s'arrêtent pendant 3 mois ou plus alors que vous n'êtes pas enceinte, si la durée de vos cycles varie beaucoup d'un mois à l'autre, si vous saignez entre les règles ou après un rapport sexuel, ou si vous remarquez aussi une pilosité plus importante, de l'acné ou un changement de poids inexpliqué.",
+    doctorNote:
+        "Consultez un médecin si vos règles s'arrêtent pendant 3 mois ou plus alors que vous n'êtes pas enceinte, si la durée de vos cycles varie beaucoup d'un mois à l'autre, si vous saignez entre les règles ou après un rapport sexuel, ou si vous remarquez aussi une pilosité plus importante, de l'acné ou un changement de poids inexpliqué.",
     sources: [
       ArticleSource(_nhs, 'Irregular periods'),
       ArticleSource(_nhs, 'Stopped or missed periods'),
@@ -165,7 +171,8 @@ const List<Article> articlesFr = [
     id: 'period-cramps',
     title: 'Douleurs de règles : pourquoi elles arrivent',
     category: ArticleCategory.periods,
-    summary: "Les crampes sont fréquentes, mais elles ne devraient pas vous empêcher de vivre. Ce qui les provoque, ce qui soulage beaucoup de personnes, et quand consulter.",
+    summary:
+        "Les crampes sont fréquentes, mais elles ne devraient pas vous empêcher de vivre. Ce qui les provoque, ce qui soulage beaucoup de personnes, et quand consulter.",
     emoji: 'cramps',
     sections: [
       ArticleSection(
@@ -201,7 +208,8 @@ const List<Article> articlesFr = [
         ],
       ),
     ],
-    doctorNote: "Consultez un médecin si la douleur vous empêche d'aller en cours, au travail ou de faire vos activités, si les antidouleurs ne soulagent pas, si la douleur est nouvelle ou s'aggrave, ou si vous avez aussi des douleurs pendant les rapports, de la fièvre ou des pertes inhabituelles.",
+    doctorNote:
+        "Consultez un médecin si la douleur vous empêche d'aller en cours, au travail ou de faire vos activités, si les antidouleurs ne soulagent pas, si la douleur est nouvelle ou s'aggrave, ou si vous avez aussi des douleurs pendant les rapports, de la fièvre ou des pertes inhabituelles.",
     sources: [
       ArticleSource(_nhs, 'Period pain'),
       ArticleSource(_acog, 'Dysmenorrhea: Painful Periods'),
@@ -213,7 +221,8 @@ const List<Article> articlesFr = [
     id: 'period-heavy',
     title: "Des règles abondantes : à partir de quand ?",
     category: ArticleCategory.periods,
-    summary: "Les règles abondantes sont fréquentes et souvent faciles à prendre en charge. Quelques signes simples vous aident à savoir si votre flux est plus fort que la normale.",
+    summary:
+        "Les règles abondantes sont fréquentes et souvent faciles à prendre en charge. Quelques signes simples vous aident à savoir si votre flux est plus fort que la normale.",
     emoji: 'drop',
     sections: [
       ArticleSection(
@@ -251,7 +260,8 @@ const List<Article> articlesFr = [
         ],
       ),
     ],
-    doctorNote: "Consultez un médecin si des règles abondantes perturbent votre quotidien ou si vous remarquez l'un des signes ci-dessus. Demandez une aide urgente si vous traversez plus d'une serviette ou d'un tampon par heure pendant plus de 2 heures, ou si vous vous sentez sur le point de vous évanouir ou prise de vertiges.",
+    doctorNote:
+        "Consultez un médecin si des règles abondantes perturbent votre quotidien ou si vous remarquez l'un des signes ci-dessus. Demandez une aide urgente si vous traversez plus d'une serviette ou d'un tampon par heure pendant plus de 2 heures, ou si vous vous sentez sur le point de vous évanouir ou prise de vertiges.",
     sources: [
       ArticleSource(_nhs, 'Heavy periods'),
       ArticleSource(_acog, 'Heavy Menstrual Bleeding'),
@@ -263,7 +273,8 @@ const List<Article> articlesFr = [
     id: 'period-pms',
     title: 'Le SPM : les jours avant les règles',
     category: ArticleCategory.periods,
-    summary: "Ballonnements, seins douloureux, moral en baisse ou fringales la semaine avant les règles : c'est fréquent. Voici ce qui se cache derrière.",
+    summary:
+        "Ballonnements, seins douloureux, moral en baisse ou fringales la semaine avant les règles : c'est fréquent. Voici ce qui se cache derrière.",
     emoji: 'worried',
     sections: [
       ArticleSection(
@@ -308,7 +319,8 @@ const List<Article> articlesFr = [
         ],
       ),
     ],
-    doctorNote: "Consultez un médecin si les symptômes rendent le quotidien difficile ou ne s'atténuent pas après le début des règles. Si vous avez un jour des pensées de vous faire du mal, contactez immédiatement les services d'urgence ou une ligne d'écoute.",
+    doctorNote:
+        "Consultez un médecin si les symptômes rendent le quotidien difficile ou ne s'atténuent pas après le début des règles. Si vous avez un jour des pensées de vous faire du mal, contactez immédiatement les services d'urgence ou une ligne d'écoute.",
     sources: [
       ArticleSource(_nhs, 'PMS (premenstrual syndrome)'),
       ArticleSource(_acog, 'Premenstrual Syndrome (PMS)'),
@@ -320,7 +332,8 @@ const List<Article> articlesFr = [
     id: 'period-products',
     title: 'Serviettes, tampons, cups et culottes menstruelles',
     category: ArticleCategory.periods,
-    summary: "Il n'y a pas un seul bon choix. Un petit guide des principales protections et de la façon de les utiliser en toute sécurité.",
+    summary:
+        "Il n'y a pas un seul bon choix. Un petit guide des principales protections et de la façon de les utiliser en toute sécurité.",
     emoji: 'hibiscus',
     sections: [
       ArticleSection(
@@ -356,7 +369,8 @@ const List<Article> articlesFr = [
         ],
       ),
     ],
-    doctorNote: "Demandez une aide médicale urgente si vous vous sentez soudain très mal en portant un tampon ou une cup, avec une forte fièvre, une éruption qui ressemble à un coup de soleil, des vomissements, une diarrhée ou des vertiges. Retirez la protection immédiatement.",
+    doctorNote:
+        "Demandez une aide médicale urgente si vous vous sentez soudain très mal en portant un tampon ou une cup, avec une forte fièvre, une éruption qui ressemble à un coup de soleil, des vomissements, une diarrhée ou des vertiges. Retirez la protection immédiatement.",
     sources: [
       ArticleSource(_fda, 'The Facts on Tampons—and How to Use Them Safely'),
       ArticleSource(_nhs, 'Toxic shock syndrome'),
@@ -368,7 +382,8 @@ const List<Article> articlesFr = [
     id: 'bloating',
     title: 'Ballonnements autour des règles',
     category: ArticleCategory.symptoms,
-    summary: "Cette sensation de ventre tendu et gonflé va et vient souvent avec le cycle. Pourquoi elle apparaît, et quelques façons douces de la soulager.",
+    summary:
+        "Cette sensation de ventre tendu et gonflé va et vient souvent avec le cycle. Pourquoi elle apparaît, et quelques façons douces de la soulager.",
     emoji: 'bloating',
     sections: [
       ArticleSection(
@@ -405,7 +420,8 @@ const List<Article> articlesFr = [
         ],
       ),
     ],
-    doctorNote: "Consultez un médecin si vous vous sentez ballonnée presque tous les jours pendant 3 semaines ou plus, ou si les ballonnements s'accompagnent d'une perte de poids inexpliquée, de sang dans les selles, de douleurs au ventre qui persistent ou d'une sensation de satiété très rapide.",
+    doctorNote:
+        "Consultez un médecin si vous vous sentez ballonnée presque tous les jours pendant 3 semaines ou plus, ou si les ballonnements s'accompagnent d'une perte de poids inexpliquée, de sang dans les selles, de douleurs au ventre qui persistent ou d'une sensation de satiété très rapide.",
     sources: [
       ArticleSource(_nhs, 'Bloating'),
       ArticleSource(_nhs, 'PMS (premenstrual syndrome)'),
@@ -416,7 +432,8 @@ const List<Article> articlesFr = [
     id: 'headaches',
     title: 'Maux de tête et cycle',
     category: ArticleCategory.symptoms,
-    summary: "Certains maux de tête suivent un rythme mensuel. Le rôle des hormones, et comment un simple carnet peut vous aider, vous et votre médecin.",
+    summary:
+        "Certains maux de tête suivent un rythme mensuel. Le rôle des hormones, et comment un simple carnet peut vous aider, vous et votre médecin.",
     emoji: 'headache',
     sections: [
       ArticleSection(
@@ -457,7 +474,8 @@ const List<Article> articlesFr = [
         ],
       ),
     ],
-    doctorNote: "Consultez un médecin si vos maux de tête sont fréquents, intenses ou changent. Appelez les urgences en cas de mal de tête soudain et très intense, ou de mal de tête avec raideur de la nuque et fièvre, confusion, faiblesse, difficulté à parler ou perte de la vue.",
+    doctorNote:
+        "Consultez un médecin si vos maux de tête sont fréquents, intenses ou changent. Appelez les urgences en cas de mal de tête soudain et très intense, ou de mal de tête avec raideur de la nuque et fièvre, confusion, faiblesse, difficulté à parler ou perte de la vue.",
     sources: [
       ArticleSource(_nhs, 'Migraine'),
       ArticleSource(_nhs, 'Headaches'),
@@ -468,7 +486,8 @@ const List<Article> articlesFr = [
     id: 'discharge',
     title: 'Les pertes vaginales au fil du mois',
     category: ArticleCategory.symptoms,
-    summary: "Les pertes sont normales et changent au cours du cycle. Ce qui est habituel, et quels changements méritent d'être vérifiés.",
+    summary:
+        "Les pertes sont normales et changent au cours du cycle. Ce qui est habituel, et quels changements méritent d'être vérifiés.",
     emoji: 'sparkles',
     sections: [
       ArticleSection(
@@ -507,7 +526,8 @@ const List<Article> articlesFr = [
         ],
       ),
     ],
-    doctorNote: "Consultez un médecin ou un centre de santé sexuelle si vos pertes changent de couleur, d'odeur ou de texture, ou s'accompagnent de démangeaisons, de brûlures, de douleurs en urinant, de douleurs pelviennes ou de saignements entre les règles ou après un rapport sexuel.",
+    doctorNote:
+        "Consultez un médecin ou un centre de santé sexuelle si vos pertes changent de couleur, d'odeur ou de texture, ou s'accompagnent de démangeaisons, de brûlures, de douleurs en urinant, de douleurs pelviennes ou de saignements entre les règles ou après un rapport sexuel.",
     sources: [
       ArticleSource(_nhs, 'Vaginal discharge'),
       ArticleSource(_owh, 'Vaginal yeast infections'),
@@ -518,7 +538,8 @@ const List<Article> articlesFr = [
     id: 'sleep-cycle',
     title: 'Le sommeil au fil du cycle',
     category: ArticleCategory.symptoms,
-    summary: "Les nuits agitées avant les règles sont fréquentes. Comment les hormones influencent votre sommeil, et de petites habitudes qui l'aident.",
+    summary:
+        "Les nuits agitées avant les règles sont fréquentes. Comment les hormones influencent votre sommeil, et de petites habitudes qui l'aident.",
     emoji: 'moon',
     sections: [
       ArticleSection(
@@ -555,7 +576,8 @@ const List<Article> articlesFr = [
         ],
       ),
     ],
-    doctorNote: "Consultez un médecin si votre mauvais sommeil dure plusieurs semaines et pèse sur vos journées, si vous ronflez fort ou arrêtez de respirer pendant le sommeil, ou si un moral en baisse vous empêche de dormir.",
+    doctorNote:
+        "Consultez un médecin si votre mauvais sommeil dure plusieurs semaines et pèse sur vos journées, si vous ronflez fort ou arrêtez de respirer pendant le sommeil, ou si un moral en baisse vous empêche de dormir.",
     sources: [
       ArticleSource(_nhs, 'Insomnia'),
       ArticleSource(_owh, 'Premenstrual syndrome (PMS)'),
@@ -568,7 +590,8 @@ const List<Article> articlesFr = [
     id: 'fertile-window',
     title: 'Votre fenêtre fertile, expliquée',
     category: ArticleCategory.fertility,
-    summary: "Une grossesse n'est possible que certains jours du cycle. Comment fonctionne la fenêtre fertile, et pourquoi les dates d'une appli sont des estimations.",
+    summary:
+        "Une grossesse n'est possible que certains jours du cycle. Comment fonctionne la fenêtre fertile, et pourquoi les dates d'une appli sont des estimations.",
     emoji: 'seedling',
     sections: [
       ArticleSection(
@@ -601,7 +624,8 @@ const List<Article> articlesFr = [
         ],
       ),
     ],
-    doctorNote: "Si vous voulez éviter une grossesse, parlez de contraception à un médecin, une infirmière ou un pharmacien. Si vous essayez d'avoir un bébé et que vos cycles sont très irréguliers, demandez conseil à un médecin sans attendre.",
+    doctorNote:
+        "Si vous voulez éviter une grossesse, parlez de contraception à un médecin, une infirmière ou un pharmacien. Si vous essayez d'avoir un bébé et que vos cycles sont très irréguliers, demandez conseil à un médecin sans attendre.",
     sources: [
       ArticleSource(_mayo, 'Ovulation signs: When is conception most likely?'),
       ArticleSource(
@@ -616,7 +640,8 @@ const List<Article> articlesFr = [
     id: 'ovulation-tests',
     title: "Comment fonctionnent les tests d'ovulation",
     category: ArticleCategory.fertility,
-    summary: "Les tests d'ovulation à faire chez soi détectent un pic hormonal avant l'ovulation. Quand commencer et comment lire les résultats.",
+    summary:
+        "Les tests d'ovulation à faire chez soi détectent un pic hormonal avant l'ovulation. Quand commencer et comment lire les résultats.",
     emoji: 'eyes',
     sections: [
       ArticleSection(
@@ -651,7 +676,8 @@ const List<Article> articlesFr = [
         ],
       ),
     ],
-    doctorNote: "Parlez-en à un médecin si vous n'obtenez jamais de résultat positif sur plusieurs cycles, si vos règles sont très irrégulières, ou si vous essayez d'être enceinte depuis un an (ou 6 mois si vous avez 35 ans ou plus).",
+    doctorNote:
+        "Parlez-en à un médecin si vous n'obtenez jamais de résultat positif sur plusieurs cycles, si vos règles sont très irrégulières, ou si vous essayez d'être enceinte depuis un an (ou 6 mois si vous avez 35 ans ou plus).",
     sources: [
       ArticleSource(_mayo, 'Ovulation signs: When is conception most likely?'),
       ArticleSource(_nhs, 'Trying to get pregnant'),
@@ -662,7 +688,8 @@ const List<Article> articlesFr = [
     id: 'ttc-first-steps',
     title: 'Essayer de concevoir : les premières étapes',
     category: ArticleCategory.fertility,
-    summary: "Vous pensez à un bébé ? Quelques étapes simples, avant et pendant les essais, peuvent favoriser un bon départ.",
+    summary:
+        "Vous pensez à un bébé ? Quelques étapes simples, avant et pendant les essais, peuvent favoriser un bon départ.",
     emoji: 'heart',
     sections: [
       ArticleSection(
@@ -698,7 +725,8 @@ const List<Article> articlesFr = [
         ],
       ),
     ],
-    doctorNote: "Consultez un médecin si vous essayez depuis 12 mois (ou 6 mois si vous avez 35 ans ou plus), ou plus tôt si vos règles sont irrégulières ou absentes, ou si vous avez une affection connue qui peut influencer la fertilité.",
+    doctorNote:
+        "Consultez un médecin si vous essayez depuis 12 mois (ou 6 mois si vous avez 35 ans ou plus), ou plus tôt si vos règles sont irrégulières ou absentes, ou si vous avez une affection connue qui peut influencer la fertilité.",
     sources: [
       ArticleSource(_nhs, 'Trying to get pregnant'),
       ArticleSource(_cdc, 'Folic Acid'),
@@ -712,7 +740,8 @@ const List<Article> articlesFr = [
     id: 'pregnancy-signs',
     title: 'Premiers signes de grossesse et quand faire un test',
     category: ArticleCategory.pregnancy,
-    summary: "Un retard de règles est le signe le plus connu, mais pas le seul. Quand un test à domicile donne la réponse la plus fiable.",
+    summary:
+        "Un retard de règles est le signe le plus connu, mais pas le seul. Quand un test à domicile donne la réponse la plus fiable.",
     emoji: 'hourglass',
     sections: [
       ArticleSection(
@@ -750,7 +779,8 @@ const List<Article> articlesFr = [
         ],
       ),
     ],
-    doctorNote: "Demandez une aide médicale urgente si vous pourriez être enceinte et que vous avez des saignements avec une forte douleur d'un côté du ventre, une douleur au bout de l'épaule, ou une sensation de malaise. Ce peuvent être des signes de grossesse extra-utérine.",
+    doctorNote:
+        "Demandez une aide médicale urgente si vous pourriez être enceinte et que vous avez des saignements avec une forte douleur d'un côté du ventre, une douleur au bout de l'épaule, ou une sensation de malaise. Ce peuvent être des signes de grossesse extra-utérine.",
     sources: [
       ArticleSource(_nhs, 'Signs and symptoms of pregnancy'),
       ArticleSource(_nhs, 'Doing a pregnancy test'),
@@ -762,7 +792,8 @@ const List<Article> articlesFr = [
     id: 'pregnancy-first-weeks',
     title: 'Les premières semaines après un test positif',
     category: ArticleCategory.pregnancy,
-    summary: "Une liste sereine pour les premières semaines : qui contacter, quoi commencer et quoi éviter.",
+    summary:
+        "Une liste sereine pour les premières semaines : qui contacter, quoi commencer et quoi éviter.",
     emoji: 'baby',
     sections: [
       ArticleSection(
@@ -802,7 +833,8 @@ const List<Article> articlesFr = [
         ],
       ),
     ],
-    doctorNote: "Contactez en urgence un médecin ou une sage-femme si vous avez des saignements, des crampes ou une forte douleur, si vous ne gardez ni nourriture ni boisson, ou si vous avez une forte fièvre.",
+    doctorNote:
+        "Contactez en urgence un médecin ou une sage-femme si vous avez des saignements, des crampes ou une forte douleur, si vous ne gardez ni nourriture ni boisson, ou si vous avez une forte fièvre.",
     sources: [
       ArticleSource(_nhs, 'Vitamins, supplements and nutrition in pregnancy'),
       ArticleSource(_acog, 'Nutrition During Pregnancy'),
@@ -816,7 +848,8 @@ const List<Article> articlesFr = [
     id: 'mood-cycle',
     title: "Pourquoi votre humeur change avec votre cycle",
     category: ArticleCategory.mind,
-    summary: "Se sentir pleine d'entrain une semaine et à plat la suivante, c'est fréquent. Le rôle possible des hormones, et des façons d'être bienveillante avec vous-même.",
+    summary:
+        "Se sentir pleine d'entrain une semaine et à plat la suivante, c'est fréquent. Le rôle possible des hormones, et des façons d'être bienveillante avec vous-même.",
     emoji: 'thinking',
     sections: [
       ArticleSection(
@@ -853,7 +886,8 @@ const List<Article> articlesFr = [
         ],
       ),
     ],
-    doctorNote: "Consultez un médecin si un moral en baisse ou de l'anxiété durent plus de 2 semaines, s'ils rendent le quotidien difficile, ou si les sautes d'humeur avant les règles sont intenses. Si vous avez des pensées de vous faire du mal, contactez immédiatement les services d'urgence ou une ligne d'écoute.",
+    doctorNote:
+        "Consultez un médecin si un moral en baisse ou de l'anxiété durent plus de 2 semaines, s'ils rendent le quotidien difficile, ou si les sautes d'humeur avant les règles sont intenses. Si vous avez des pensées de vous faire du mal, contactez immédiatement les services d'urgence ou une ligne d'écoute.",
     sources: [
       ArticleSource(_nhs, 'PMS (premenstrual syndrome)'),
       ArticleSource(_owh, 'Premenstrual syndrome (PMS)'),
@@ -864,7 +898,8 @@ const List<Article> articlesFr = [
     id: 'stress-cycle',
     title: 'Le stress et votre cycle',
     category: ArticleCategory.mind,
-    summary: "Un mois stressant peut décaler vos règles. Le lien entre stress et cycle, et de petites façons d'alléger la charge.",
+    summary:
+        "Un mois stressant peut décaler vos règles. Le lien entre stress et cycle, et de petites façons d'alléger la charge.",
     emoji: 'lotus',
     sections: [
       ArticleSection(
@@ -904,7 +939,8 @@ const List<Article> articlesFr = [
         ],
       ),
     ],
-    doctorNote: "Consultez un médecin si vos règles s'arrêtent pendant 3 mois ou plus alors que vous n'êtes pas enceinte, ou si le stress devient difficile à gérer. De l'aide existe, et la demander est une démarche courageuse.",
+    doctorNote:
+        "Consultez un médecin si vos règles s'arrêtent pendant 3 mois ou plus alors que vous n'êtes pas enceinte, ou si le stress devient difficile à gérer. De l'aide existe, et la demander est une démarche courageuse.",
     sources: [
       ArticleSource(_nhs, 'Stopped or missed periods'),
       ArticleSource(_mayo, 'Stress management'),
@@ -917,7 +953,8 @@ const List<Article> articlesFr = [
     id: 'iron-periods',
     title: 'Fer, règles et fatigue',
     category: ArticleCategory.nutrition,
-    summary: "Les saignements de chaque mois consomment du fer. Les signes d'un manque possible, et les aliments qui en sont riches.",
+    summary:
+        "Les saignements de chaque mois consomment du fer. Les signes d'un manque possible, et les aliments qui en sont riches.",
     emoji: 'herb',
     sections: [
       ArticleSection(
@@ -965,7 +1002,8 @@ const List<Article> articlesFr = [
         ],
       ),
     ],
-    doctorNote: "Consultez un médecin si vous êtes fatiguée en permanence, essoufflée ou prise de vertiges, ou si vous avez des règles abondantes. Une prise de sang peut vérifier votre taux de fer.",
+    doctorNote:
+        "Consultez un médecin si vous êtes fatiguée en permanence, essoufflée ou prise de vertiges, ou si vous avez des règles abondantes. Une prise de sang peut vérifier votre taux de fer.",
     sources: [
       ArticleSource(_nhs, 'Iron deficiency anaemia'),
       ArticleSource(_mayo, 'Iron deficiency anemia'),
@@ -977,7 +1015,8 @@ const List<Article> articlesFr = [
     id: 'move-cycle',
     title: 'Bouger au rythme de votre cycle',
     category: ArticleCategory.nutrition,
-    summary: "Vous pouvez faire du sport à chaque phase. Comment écouter votre énergie, et pourquoi bouger régulièrement peut atténuer les symptômes des règles.",
+    summary:
+        "Vous pouvez faire du sport à chaque phase. Comment écouter votre énergie, et pourquoi bouger régulièrement peut atténuer les symptômes des règles.",
     emoji: 'tulip',
     sections: [
       ArticleSection(
@@ -1012,7 +1051,8 @@ const List<Article> articlesFr = [
         ],
       ),
     ],
-    doctorNote: "Consultez un médecin si vos règles s'arrêtent ou deviennent irrégulières alors que vous vous entraînez beaucoup, si l'effort provoque une douleur à la poitrine ou un malaise, ou avant de commencer une nouvelle routine si vous avez un problème de santé ou êtes enceinte.",
+    doctorNote:
+        "Consultez un médecin si vos règles s'arrêtent ou deviennent irrégulières alors que vous vous entraînez beaucoup, si l'effort provoque une douleur à la poitrine ou un malaise, ou avant de commencer une nouvelle routine si vous avez un problème de santé ou êtes enceinte.",
     sources: [
       ArticleSource(_who, 'Physical activity'),
       ArticleSource(_nhs, 'Period pain'),
@@ -1026,7 +1066,8 @@ const List<Article> articlesFr = [
     id: 'app-calendar',
     title: 'Lire votre calendrier de cycle',
     category: ArticleCategory.app,
-    summary: 'Comment les jours notés et les jours estimés apparaissent dans Calendrier.',
+    summary:
+        'Comment les jours notés et les jours estimés apparaissent dans Calendrier.',
     emoji: 'calendar',
     sections: [
       ArticleSection(
@@ -1042,7 +1083,8 @@ const List<Article> articlesFr = [
     id: 'app-low-energy',
     title: 'Prévoir une journée à faible énergie',
     category: ArticleCategory.app,
-    summary: "Utilisez le niveau d'énergie dans Aujourd'hui pour construire un programme plus léger.",
+    summary:
+        "Utilisez le niveau d'énergie dans Aujourd'hui pour construire un programme plus léger.",
     emoji: 'fatigue',
     sections: [
       ArticleSection(
@@ -1058,7 +1100,8 @@ const List<Article> articlesFr = [
     id: 'app-journal',
     title: 'Commencer un journal des symptômes',
     category: ArticleCategory.app,
-    summary: 'Notez votre humeur et vos symptômes, puis retrouvez-les dans Analyses.',
+    summary:
+        'Notez votre humeur et vos symptômes, puis retrouvez-les dans Analyses.',
     emoji: 'book',
     sections: [
       ArticleSection(
@@ -1074,7 +1117,8 @@ const List<Article> articlesFr = [
     id: 'app-meals',
     title: 'Choisir des repas adaptés à votre journée',
     category: ArticleCategory.app,
-    summary: "Changez les idées de repas dans Aujourd'hui selon ce que vous avez sous la main.",
+    summary:
+        "Changez les idées de repas dans Aujourd'hui selon ce que vous avez sous la main.",
     emoji: 'cravings',
     sections: [
       ArticleSection(

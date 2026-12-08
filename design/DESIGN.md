@@ -940,3 +940,36 @@ shows the next-period window and confidence before the existing statistics.
 Pregnancy and energy modes do not show this prediction. Calendar bands,
 selection, editing, accessibility labels and prediction calculations stay as
 specified in section 19.
+
+## 40. Direction v3: "editorial warmth + smart dashboard" (2026-12-08)
+
+Chosen by the user: A (editorial: Bloom, 5 Minute Journal, Oura) + B (smart
+dashboard with an AI coach: Google Health "Ask Coach", Bevel, Apple Health
+Summary). References are from outside period trackers on purpose, so Petaly
+never reads as a Flo clone. Wine/blush palette, Fraunces + Plus Jakarta Sans
+and the petal ring stay: they are Petaly's identity.
+
+Rules for every screen redesigned under v3:
+- One hero card per screen (white frosted `LumaCard`, radius 24), then
+  quieter cards. No more than one highlighted (blush) card on screen.
+- Headlines: Fraunces via `AppText.editorial` (28) and `editorialSmall`
+  (22). Eyebrows: `AppText.eyebrow` (sentence case, DESIGN.md 12). Body:
+  Plus Jakarta. No emoji in new UI: Phosphor icons (Regular, Fill for the
+  active state) or illustrations from `assets/illustrations`.
+- The AI is a voice, not a widget: "Petaly's note" cards speak in one or two
+  calm sentences and end with one action ("Ask Petaly").
+- Actions: one primary (wine gradient), others secondary. Round icon actions
+  are 56 pt with a caption under them.
+- Motion: a screen's first frame rises in with `StaggerIn` (hero 0, note 1,
+  actions 2), 420 ms ease-out, 70 ms stagger, never on rebuilds, off with
+  reduce motion. Presses use `LumaPressable` (scale 0.96).
+
+### 40.1 Today v3
+Top to bottom: greeting header (date eyebrow, Fraunces "Good evening, Sara",
+avatar, bell, calendar), week strip, **cycle hero card** (petal ring 216 pt,
+status in `editorialSmall`, estimate line + badge, the day's actions in a row
+inside the card), **Petaly's note** (sparkle eyebrow + phase badge, the phase
+hint in `AppText.lead`, one full-width secondary button with the day's
+question that opens Ask), then the rest as before (programs, daily insights,
+next period, plan, estimates, my cycles, patterns). Pregnancy keeps its own
+hero; energy mode shows the note without a phase.

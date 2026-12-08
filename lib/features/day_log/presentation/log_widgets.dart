@@ -833,9 +833,9 @@ class _LayoutEditorState extends State<_LayoutEditor> {
                 ),
                 LumaButton.text(
                   label: l.logResetDefault,
-                  onPressed: () =>
-                      Navigator.of(context)
-                          .pop((widget.titles.keys.toList(), <String>{})),
+                  onPressed: () => Navigator.of(
+                    context,
+                  ).pop((widget.titles.keys.toList(), <String>{})),
                 ),
               ],
             ),

@@ -244,8 +244,9 @@ class _ThreadScreenState extends State<ThreadScreen> {
                   child: Row(
                     children: [
                       Tooltip(
-                        message: MaterialLocalizations.of(context)
-                            .backButtonTooltip,
+                        message: MaterialLocalizations.of(
+                          context,
+                        ).backButtonTooltip,
                         child: LumaIconButton(
                           icon: PhosphorIconsRegular.caretLeft,
                           semanticLabel: l.commonBack,
