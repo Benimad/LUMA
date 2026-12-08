@@ -164,7 +164,7 @@ function json(body: unknown, status = 200): Response {
 }
 
 export default {
-  fetch: withSupabase({ auth: ["publishable"] }, async (req, ctx) => {
+  fetch: withSupabase({ auth: ["publishable"] }, async (req, sb) => {
     if (req.method !== "POST") return json({ error: "method" }, 405);
     let body: Record<string, unknown>;
     try {
@@ -211,7 +211,7 @@ export default {
       buckets.push("i:" + await sha256("ip:" + ip));
       limits.push(limit("ASK_LIMIT_IP", 400));
     }
-    const { data: allowed, error: limitError } = await ctx.supabaseAdmin.rpc(
+    const { data: allowed, error: limitError } = await sb.supabaseAdmin.rpc(
       "ask_hit",
       { p_buckets: buckets, p_limits: limits },
     );

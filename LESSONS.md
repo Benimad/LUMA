@@ -43,3 +43,4 @@ One line per rule, newest at the top. Format: date - what went wrong - the rule.
 - 2026-12-04 - A new avatar key format (`avatar_N` portraits) crashed the Today avatar, which still read every key as an emoji asset - Grep every reader of a stored value before adding a new kind of value (`test/avatars_test.dart`).
 - 2026-12-04 - `flutter_launcher_icons` rewrote unrelated `ASSETCATALOG_COMPILER_*` settings in project.pbxproj and minified Contents.json - After running it, keep only the PNGs: `git checkout` the pbxproj and Contents.json.
 - When a feature moves behind Premium, tests that walk it must load a premium FakeBillingService and call refreshBilling(); add a test for the locked state too.
+- Type-check Edge Functions (npx -y deno@latest check index.ts) before every deploy: a name clash (ctx) passed review but failed to boot in production.
