@@ -2,21 +2,30 @@ import 'package:flutter/material.dart';
 
 /// Painted advice covers (DESIGN.md 40.3), selected by stable content id across all locales.
 String advicePhotoForArticle(String id) => switch (id) {
-  // Neighbours in one row get different covers.
-  'cycle-phases' || 'cycle-normal' => 'cycle',
-  'cycle-irregular' => 'guide',
+  // One cover per article.
+  'cycle-phases' => 'cycle',
+  'cycle-normal' => 'cycle_normal',
+  'cycle-irregular' => 'cycle_irregular',
   'period-cramps' => 'period',
-  'period-heavy' || 'period-products' => 'products',
-  'period-pms' || 'headaches' => 'pms',
-  'bloating' || 'discharge' => 'symptoms',
+  'period-heavy' => 'period_heavy',
+  'period-products' => 'products',
+  'period-pms' => 'pms',
+  'headaches' => 'headaches',
+  'bloating' => 'symptoms',
+  'discharge' => 'discharge',
   'sleep-cycle' => 'sleep',
-  'fertile-window' || 'ttc-first-steps' => 'fertility',
-  'ovulation-tests' => 'guide',
-  'pregnancy-signs' || 'pregnancy-first-weeks' => 'pregnancy',
-  'mood-cycle' || 'app-low-energy' => 'mood',
-  'stress-cycle' => 'sleep',
-  'iron-periods' || 'app-meals' => 'nutrition',
+  'fertile-window' => 'fertility',
+  'ovulation-tests' => 'ovulation_tests',
+  'ttc-first-steps' => 'ttc',
+  'pregnancy-signs' => 'pregnancy',
+  'pregnancy-first-weeks' => 'pregnancy_weeks',
+  'mood-cycle' => 'mood',
+  'stress-cycle' => 'stress',
+  'app-low-energy' => 'low_energy',
+  'iron-periods' => 'nutrition',
+  'app-meals' => 'meals',
   'move-cycle' => 'movement',
+  'app-journal' => 'journal',
   _ => 'guide',
 };
 
