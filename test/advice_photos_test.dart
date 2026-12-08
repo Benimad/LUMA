@@ -11,7 +11,7 @@ void main() {
       for (final article in articlesFor(locale)) {
         final photo = advicePhotoForArticle(article.id);
         expect(
-          File('assets/illustrations/advice_$photo.png').existsSync(),
+          File('assets/illustrations/advice_$photo.webp').existsSync(),
           isTrue,
           reason: '$locale: ${article.id}',
         );
@@ -25,7 +25,7 @@ void main() {
     }
     for (final photo in ['sleep', 'pms']) {
       expect(
-        File('assets/illustrations/advice_$photo.png').existsSync(),
+        File('assets/illustrations/advice_$photo.webp').existsSync(),
         isTrue,
       );
     }

@@ -45,3 +45,4 @@ One line per rule, newest at the top. Format: date - what went wrong - the rule.
 - When a feature moves behind Premium, tests that walk it must load a premium FakeBillingService and call refreshBilling(); add a test for the locked state too.
 - Type-check Edge Functions (npx -y deno@latest check index.ts) before every deploy: a name clash (ctx) passed review but failed to boot in production.
 - Fade painted art by baking alpha into the asset, never with a ShaderMask over an Image: it made pumpAndSettle time out across widget_test.dart (27 failures).
+- Asset tests must check the exact path the code loads (extension included); advice_photos_test kept passing on stale .png files after the switch to .webp.
