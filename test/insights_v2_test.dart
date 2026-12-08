@@ -69,8 +69,9 @@ void main() {
       rec,
     ).drawRect(const Rect.fromLTWH(0, 0, 4, 4), Paint()..color = Colors.pink);
     final img = await rec.endRecording().toImage(4, 4);
-    final png = (await img.toByteData(format: ui.ImageByteFormat.png))!.buffer
-        .asUint8List();
+    final png = (await img.toByteData(
+      format: ui.ImageByteFormat.png,
+    ))!.buffer.asUint8List();
     final bytes = await buildReportPdf([png, png]);
     final text = latin1.decode(bytes);
     expect(text.startsWith('%PDF'), isTrue);

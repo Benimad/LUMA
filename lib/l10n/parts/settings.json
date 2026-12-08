@@ -863,13 +863,13 @@
   "ar": "مساحة أكبر لأسئلتك"
  },
  "premBenefitAiDetail": {
-  "en": "Expanded AI conversations · Coming soon",
-  "fr": "Conversations IA étendues · Bientôt",
-  "es": "Conversaciones con IA ampliadas · Próximamente",
-  "de": "Erweiterte KI-Gespräche · Bald verfügbar",
-  "it": "Conversazioni IA estese · In arrivo",
-  "nb": "Utvidede KI-samtaler · Kommer snart",
-  "ar": "محادثات أوسع مع الذكاء الاصطناعي · قريبًا"
+  "en": "Ask as much as you like, every day",
+  "fr": "Posez autant de questions que vous voulez, chaque jour",
+  "es": "Pregunta todo lo que quieras, cada día",
+  "de": "Frag so viel du willst, jeden Tag",
+  "it": "Chiedi quanto vuoi, ogni giorno",
+  "nb": "Spør så mye du vil, hver dag",
+  "ar": "أسئلة بلا حدود، كل يوم"
  },
  "premBenefitInsights": {
   "en": "A closer look at your patterns",
@@ -881,13 +881,13 @@
   "ar": "نظرة أقرب إلى أنماطك"
  },
  "premBenefitInsightsDetail": {
-  "en": "Advanced insights · Coming soon",
-  "fr": "Analyses avancées · Bientôt",
-  "es": "Análisis avanzados · Próximamente",
-  "de": "Erweiterte Einblicke · Bald verfügbar",
-  "it": "Analisi avanzate · In arrivo",
-  "nb": "Utvidet innsikt · Kommer snart",
-  "ar": "إحصاءات متقدمة · قريبًا"
+  "en": "Your full cycle history and symptom patterns",
+  "fr": "Tout votre historique de cycles et vos symptômes récurrents",
+  "es": "Todo tu historial de ciclos y patrones de síntomas",
+  "de": "Dein ganzer Zyklusverlauf und deine Symptommuster",
+  "it": "Tutta la storia dei tuoi cicli e gli schemi dei sintomi",
+  "nb": "Hele syklushistorikken og symptommønstrene dine",
+  "ar": "سجل دوراتك كاملًا وأنماط أعراضك"
  },
  "premBenefitReport": {
   "en": "Time to reflect on your week",
@@ -899,13 +899,13 @@
   "ar": "وقت للتأمل في أسبوعك"
  },
  "premBenefitReportDetail": {
-  "en": "Weekly AI reports · Coming soon",
-  "fr": "Bilans IA hebdomadaires · Bientôt",
-  "es": "Informes semanales con IA · Próximamente",
-  "de": "Wöchentliche KI-Berichte · Bald verfügbar",
-  "it": "Report settimanali IA · In arrivo",
-  "nb": "Ukentlige KI-rapporter · Kommer snart",
-  "ar": "تقارير أسبوعية بالذكاء الاصطناعي · قريبًا"
+  "en": "A weekly AI summary and a PDF for your doctor",
+  "fr": "Un bilan IA chaque semaine et un PDF pour votre médecin",
+  "es": "Un resumen semanal con IA y un PDF para tu médico",
+  "de": "Eine wöchentliche KI-Zusammenfassung und ein PDF für deine Ärztin oder deinen Arzt",
+  "it": "Un riepilogo IA ogni settimana e un PDF per il tuo medico",
+  "nb": "Et ukentlig KI-sammendrag og en PDF til legen din",
+  "ar": "ملخص أسبوعي بالذكاء الاصطناعي وملف PDF لطبيبك"
  },
  "premPlannedUsd": {
   "en": "Planned plans · USD",

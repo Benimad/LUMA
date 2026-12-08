@@ -1874,6 +1874,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pwBestValue => 'الأفضل قيمة';
 
   @override
+  String get pwPatternsLocked =>
+      'يُظهر لكِ Premium متى تعود أعراضكِ عادةً خلال دورتكِ.';
+
+  @override
+  String get pwPatternsUnlock => 'اعرضي أنماطي';
+
+  @override
   String get pgTri1 => 'الثلث الأول';
 
   @override
@@ -2773,20 +2780,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get premBenefitAi => 'مساحة أكبر لأسئلتك';
 
   @override
-  String get premBenefitAiDetail => 'محادثات أوسع مع الذكاء الاصطناعي · قريبًا';
+  String get premBenefitAiDetail => 'أسئلة بلا حدود، كل يوم';
 
   @override
   String get premBenefitInsights => 'نظرة أقرب إلى أنماطك';
 
   @override
-  String get premBenefitInsightsDetail => 'إحصاءات متقدمة · قريبًا';
+  String get premBenefitInsightsDetail => 'سجل دوراتك كاملًا وأنماط أعراضك';
 
   @override
   String get premBenefitReport => 'وقت للتأمل في أسبوعك';
 
   @override
   String get premBenefitReportDetail =>
-      'تقارير أسبوعية بالذكاء الاصطناعي · قريبًا';
+      'ملخص أسبوعي بالذكاء الاصطناعي وملف PDF لطبيبك';
 
   @override
   String get premPlannedUsd => 'الخطط المقترحة · USD';

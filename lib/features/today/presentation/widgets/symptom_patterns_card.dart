@@ -4,6 +4,7 @@
 // period / fertile days tinted, logged days in wine) and "Ask Petaly".
 
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -16,6 +17,7 @@ import 'package:cycle_app/core/widgets/luma_widgets.dart';
 import 'package:cycle_app/domain/services/cycle_engine.dart';
 import 'package:cycle_app/domain/services/symptom_patterns.dart';
 import 'package:cycle_app/features/day_log/presentation/day_sheet.dart';
+import 'package:cycle_app/features/premium/presentation/premium_screen.dart';
 import 'package:cycle_app/features/settings/presentation/settings_kit.dart';
 import 'package:cycle_app/features/today/presentation/widgets/ask_bubble.dart';
 import 'package:cycle_app/l10n/l10n.dart';
@@ -77,6 +79,7 @@ class _SymptomPatternsCardState extends State<SymptomPatternsCard> {
       today: widget.today,
     );
     if (patterns.isEmpty) return _empty(context, l);
+    if (!s.isPremium) return _locked(context, l, patterns.first);
     final page = math.min(_page, patterns.length - 1);
     final p = patterns[page];
     final name = symptomLabel(l, p.symptom);
@@ -194,6 +197,52 @@ class _SymptomPatternsCardState extends State<SymptomPatternsCard> {
       ),
     );
   }
+
+  /// Free users see that a pattern exists (its grid, blurred) and the way
+  /// to Premium; the symptom and the sentence stay hidden.
+  Widget _locked(BuildContext context, AppLocalizations l, SymptomPattern p) =>
+      LumaCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(child: Text(l.patTitle, style: AppText.titleSmall)),
+                const Icon(
+                  PhosphorIconsFill.lockSimple,
+                  size: 18,
+                  color: AppColors.primary,
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.md),
+            ExcludeSemantics(
+              child: IgnorePointer(
+                child: ImageFiltered(
+                  imageFilter: ui.ImageFilter.blur(sigmaX: 5, sigmaY: 5),
+                  child: Column(
+                    children: [
+                      for (final r in p.rows.take(4)) _GridRow(row: r),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              l.pwPatternsLocked,
+              style: AppText.body.copyWith(color: AppColors.plum),
+            ),
+            const SizedBox(height: 14),
+            LumaButton(
+              label: l.pwPatternsUnlock,
+              icon: PhosphorIconsRegular.lockSimpleOpen,
+              arrow: false,
+              onPressed: () => openPremium(context, widget.state),
+            ),
+          ],
+        ),
+      );
 
   Widget _empty(BuildContext context, AppLocalizations l) => LumaCard(
     child: Column(

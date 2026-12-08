@@ -1832,6 +1832,13 @@ class AppLocalizationsNb extends AppLocalizations {
   String get pwBestValue => 'Beste pris';
 
   @override
+  String get pwPatternsLocked =>
+      'Premium viser når i syklusen symptomene dine pleier å komme tilbake.';
+
+  @override
+  String get pwPatternsUnlock => 'Se mønstrene mine';
+
+  @override
   String get pgTri1 => 'Første trimester';
 
   @override
@@ -2718,19 +2725,21 @@ class AppLocalizationsNb extends AppLocalizations {
   String get premBenefitAi => 'Mer rom for spørsmålene dine';
 
   @override
-  String get premBenefitAiDetail => 'Utvidede KI-samtaler · Kommer snart';
+  String get premBenefitAiDetail => 'Spør så mye du vil, hver dag';
 
   @override
   String get premBenefitInsights => 'Et nærmere blikk på mønstrene dine';
 
   @override
-  String get premBenefitInsightsDetail => 'Utvidet innsikt · Kommer snart';
+  String get premBenefitInsightsDetail =>
+      'Hele syklushistorikken og symptommønstrene dine';
 
   @override
   String get premBenefitReport => 'Tid til å se tilbake på uken';
 
   @override
-  String get premBenefitReportDetail => 'Ukentlige KI-rapporter · Kommer snart';
+  String get premBenefitReportDetail =>
+      'Et ukentlig KI-sammendrag og en PDF til legen din';
 
   @override
   String get premPlannedUsd => 'Planlagte abonnementer · USD';

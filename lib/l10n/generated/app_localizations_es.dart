@@ -1838,6 +1838,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get pwBestValue => 'Mejor precio';
 
   @override
+  String get pwPatternsLocked =>
+      'Premium te muestra en qué momento del ciclo suelen volver tus síntomas.';
+
+  @override
+  String get pwPatternsUnlock => 'Ver mis patrones';
+
+  @override
   String get pgTri1 => 'Primer trimestre';
 
   @override
@@ -2739,21 +2746,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get premBenefitAi => 'Más espacio para tus preguntas';
 
   @override
-  String get premBenefitAiDetail =>
-      'Conversaciones con IA ampliadas · Próximamente';
+  String get premBenefitAiDetail => 'Pregunta todo lo que quieras, cada día';
 
   @override
   String get premBenefitInsights => 'Una mirada más cercana a tus patrones';
 
   @override
-  String get premBenefitInsightsDetail => 'Análisis avanzados · Próximamente';
+  String get premBenefitInsightsDetail =>
+      'Todo tu historial de ciclos y patrones de síntomas';
 
   @override
   String get premBenefitReport => 'Un momento para repasar tu semana';
 
   @override
   String get premBenefitReportDetail =>
-      'Informes semanales con IA · Próximamente';
+      'Un resumen semanal con IA y un PDF para tu médico';
 
   @override
   String get premPlannedUsd => 'Planes previstos · USD';

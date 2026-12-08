@@ -1847,6 +1847,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pwBestValue => 'Beste Wahl';
 
   @override
+  String get pwPatternsLocked =>
+      'Premium zeigt dir, wann in deinem Zyklus deine Symptome wiederkommen.';
+
+  @override
+  String get pwPatternsUnlock => 'Meine Muster ansehen';
+
+  @override
   String get pgTri1 => 'Erstes Trimester';
 
   @override
@@ -2740,21 +2747,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get premBenefitAi => 'Mehr Raum für deine Fragen';
 
   @override
-  String get premBenefitAiDetail => 'Erweiterte KI-Gespräche · Bald verfügbar';
+  String get premBenefitAiDetail => 'Frag so viel du willst, jeden Tag';
 
   @override
   String get premBenefitInsights => 'Ein genauerer Blick auf deine Muster';
 
   @override
   String get premBenefitInsightsDetail =>
-      'Erweiterte Einblicke · Bald verfügbar';
+      'Dein ganzer Zyklusverlauf und deine Symptommuster';
 
   @override
   String get premBenefitReport => 'Zeit, auf deine Woche zu schauen';
 
   @override
   String get premBenefitReportDetail =>
-      'Wöchentliche KI-Berichte · Bald verfügbar';
+      'Eine wöchentliche KI-Zusammenfassung und ein PDF für deine Ärztin oder deinen Arzt';
 
   @override
   String get premPlannedUsd => 'Geplante Tarife · USD';

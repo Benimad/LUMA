@@ -3114,6 +3114,18 @@ abstract class AppLocalizations {
   /// **'Best value'**
   String get pwBestValue;
 
+  /// No description provided for @pwPatternsLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium shows when your symptoms tend to come back in your cycle.'**
+  String get pwPatternsLocked;
+
+  /// No description provided for @pwPatternsUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'See my patterns'**
+  String get pwPatternsUnlock;
+
   /// No description provided for @pgTri1.
   ///
   /// In en, this message translates to:
@@ -4563,7 +4575,7 @@ abstract class AppLocalizations {
   /// No description provided for @premBenefitAiDetail.
   ///
   /// In en, this message translates to:
-  /// **'Expanded AI conversations · Coming soon'**
+  /// **'Ask as much as you like, every day'**
   String get premBenefitAiDetail;
 
   /// No description provided for @premBenefitInsights.
@@ -4575,7 +4587,7 @@ abstract class AppLocalizations {
   /// No description provided for @premBenefitInsightsDetail.
   ///
   /// In en, this message translates to:
-  /// **'Advanced insights · Coming soon'**
+  /// **'Your full cycle history and symptom patterns'**
   String get premBenefitInsightsDetail;
 
   /// No description provided for @premBenefitReport.
@@ -4587,7 +4599,7 @@ abstract class AppLocalizations {
   /// No description provided for @premBenefitReportDetail.
   ///
   /// In en, this message translates to:
-  /// **'Weekly AI reports · Coming soon'**
+  /// **'A weekly AI summary and a PDF for your doctor'**
   String get premBenefitReportDetail;
 
   /// No description provided for @premPlannedUsd.

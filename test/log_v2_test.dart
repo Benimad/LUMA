@@ -1,6 +1,8 @@
 import 'dart:convert';
 
 import 'package:cycle_app/application/app_state.dart';
+import 'package:cycle_app/data/billing/billing_service.dart';
+import 'package:cycle_app/data/billing/fake_billing_service.dart';
 import 'package:cycle_app/data/export/data_export.dart';
 import 'package:cycle_app/data/repositories/preferences_app_repository.dart';
 import 'package:cycle_app/domain/entities/day_log.dart';
@@ -37,9 +39,14 @@ Map<String, Object> threeCycles({bool fatigue = true}) {
   };
 }
 
-Future<AppState> load(Map<String, Object> prefs) async {
+Future<AppState> load(Map<String, Object> prefs, {bool premium = true}) async {
   SharedPreferences.setMockInitialValues(prefs);
-  return AppState.load(await PreferencesAppRepository.create());
+  final s = await AppState.load(
+    await PreferencesAppRepository.create(),
+    billing: FakeBillingService(current: BillingStatus(active: premium)),
+  );
+  await s.refreshBilling();
+  return s;
 }
 
 void main() {
@@ -106,5 +113,29 @@ void main() {
     await tester.tap(ask);
     await tester.pumpAndSettle();
     expect(find.text('Ask Petaly'), findsOneWidget);
+  });
+
+  testWidgets('free users see a locked pattern that opens Premium', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(430, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final state = await load(threeCycles(), premium: false);
+    await tester.pumpWidget(CycleApp(state: state));
+    await tester.pumpAndSettle();
+    final unlock = find.text('See my patterns');
+    await tester.scrollUntilVisible(
+      unlock,
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await Scrollable.ensureVisible(tester.element(unlock), alignment: 0.5);
+    await tester.pumpAndSettle();
+    expect(find.text('Fatigue'), findsNothing);
+    expect(find.text('Ask Petaly about this'), findsNothing);
+    await tester.tap(unlock);
+    await tester.pumpAndSettle();
+    expect(find.text('What’s included'), findsOneWidget);
   });
 }

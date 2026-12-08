@@ -55,25 +55,28 @@ void main() {
     },
   );
 
-  test('toggle gap merges ranges; removing first day moves start and engine honors exact length', () async {
-    final state = await load();
-    await state.replacePeriodDays({a, c});
-    expect(state.periodStarts, [a, c]);
-    await state.replacePeriodDays({a, b, c});
-    expect(state.periodStarts, [a]);
-    await state.replacePeriodDays({b, c});
-    expect(state.periodStarts, [b]);
-    expect(state.engine.typeOf(a), isNot(DayType.period));
-    expect(state.engine.typeOf(c), DayType.period);
-    expect(state.engine.typeOf(addDays(c, 1)), isNot(DayType.period));
-    await state.replacePeriodDays({});
-    final restored = await AppState.load(
-      await PreferencesAppRepository.create(),
-    );
-    addTearDown(restored.dispose);
-    expect(restored.periodDays, isEmpty);
-    expect(restored.periodStarts, isEmpty);
-  });
+  test(
+    'toggle gap merges ranges; removing first day moves start and engine honors exact length',
+    () async {
+      final state = await load();
+      await state.replacePeriodDays({a, c});
+      expect(state.periodStarts, [a, c]);
+      await state.replacePeriodDays({a, b, c});
+      expect(state.periodStarts, [a]);
+      await state.replacePeriodDays({b, c});
+      expect(state.periodStarts, [b]);
+      expect(state.engine.typeOf(a), isNot(DayType.period));
+      expect(state.engine.typeOf(c), DayType.period);
+      expect(state.engine.typeOf(addDays(c, 1)), isNot(DayType.period));
+      await state.replacePeriodDays({});
+      final restored = await AppState.load(
+        await PreferencesAppRepository.create(),
+      );
+      addTearDown(restored.dispose);
+      expect(restored.periodDays, isEmpty);
+      expect(restored.periodStarts, isEmpty);
+    },
+  );
 
   test(
     'editing retains intensity and clears only flow for removed dates',

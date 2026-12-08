@@ -19,6 +19,7 @@ import 'package:cycle_app/domain/services/insights_stats.dart';
 import 'package:cycle_app/features/insights/presentation/report_screen.dart';
 import 'package:cycle_app/features/insights/presentation/weekly_report_card.dart';
 import 'package:cycle_app/features/insights/presentation/widgets/range_mark.dart';
+import 'package:cycle_app/features/premium/presentation/premium_screen.dart';
 import 'package:cycle_app/features/settings/presentation/settings_kit.dart';
 import 'package:cycle_app/features/today/presentation/widgets/ask_bubble.dart';
 import 'package:cycle_app/features/today/presentation/widgets/symptom_patterns_card.dart';
@@ -130,7 +131,11 @@ class InsightsScreen extends StatelessWidget {
         else ...[
           _TrendCard(cycles: completedCycles(e)),
           const SizedBox(height: AppSpacing.lg),
-          _HistoryCard(cycles: history),
+          _HistoryCard(
+            cycles: history,
+            premium: state.isPremium,
+            onLocked: () => openPremium(context, state),
+          ),
         ],
         if (periods.length >= 2 && measuredPeriod != null) ...[
           const SizedBox(height: AppSpacing.lg),
@@ -162,12 +167,17 @@ class InsightsScreen extends StatelessWidget {
           title: l.ins2Report,
           body: l.ins2ReportBody,
           cta: l.ins2ReportCta,
-          icon: PhosphorIconsRegular.filePdf,
-          onTap: () => Navigator.of(context).push(
-            CupertinoPageRoute<void>(
-              builder: (_) => ReportScreen(state: state),
-            ),
-          ),
+          icon: state.isPremium
+              ? PhosphorIconsRegular.filePdf
+              : PhosphorIconsRegular.lockSimpleOpen,
+          premium: true,
+          onTap: state.isPremium
+              ? () => Navigator.of(context).push(
+                  CupertinoPageRoute<void>(
+                    builder: (_) => ReportScreen(state: state),
+                  ),
+                )
+              : () => openPremium(context, state),
         ),
         const SizedBox(height: AppSpacing.lg),
         _ActionCard(
@@ -518,9 +528,17 @@ const _dashHeight = 8.0;
 const _dashGap = 2.0;
 
 class _HistoryCard extends StatefulWidget {
-  const _HistoryCard({required this.cycles});
+  const _HistoryCard({
+    required this.cycles,
+    required this.premium,
+    required this.onLocked,
+  });
 
   final List<CycleSpan> cycles;
+
+  /// Free users see the last 3 cycles; "All" opens Premium.
+  final bool premium;
+  final VoidCallback onLocked;
 
   @override
   State<_HistoryCard> createState() => _HistoryCardState();
@@ -547,7 +565,10 @@ class _HistoryCardState extends State<_HistoryCard> {
                 _Segmented(
                   options: [l.ins2Last3, l.ins2All],
                   index: _all ? 1 : 0,
-                  onChanged: (i) => setState(() => _all = i == 1),
+                  onChanged: (i) {
+                    if (i == 1 && !widget.premium) return widget.onLocked();
+                    setState(() => _all = i == 1);
+                  },
                 ),
             ],
           ),
@@ -911,8 +932,11 @@ class _ActionCard extends StatelessWidget {
     required this.cta,
     required this.icon,
     required this.onTap,
+    this.premium = false,
   });
 
+  /// Shows a "Premium" pill next to the title.
+  final bool premium;
   final String art;
   final String title;
   final String body;
@@ -956,6 +980,10 @@ class _ActionCard extends StatelessWidget {
                       title,
                       style: AppText.title.copyWith(color: settingsTitleColor),
                     ),
+                    if (premium) ...[
+                      const SizedBox(height: 4),
+                      const _PremiumPill(),
+                    ],
                     const SizedBox(height: 2),
                     Text(
                       body,
@@ -974,4 +1002,21 @@ class _ActionCard extends StatelessWidget {
       ),
     );
   }
+}
+
+class _PremiumPill extends StatelessWidget {
+  const _PremiumPill();
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+    decoration: BoxDecoration(
+      gradient: const LinearGradient(colors: [AppColors.primary, settingsRose]),
+      borderRadius: AppRadii.pillBorder,
+    ),
+    child: Text(
+      'Premium',
+      style: AppText.labelSmall.copyWith(color: Colors.white),
+    ),
+  );
 }

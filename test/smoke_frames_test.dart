@@ -5,6 +5,8 @@
 import 'dart:convert';
 
 import 'package:cycle_app/application/app_state.dart';
+import 'package:cycle_app/data/billing/billing_service.dart';
+import 'package:cycle_app/data/billing/fake_billing_service.dart';
 import 'package:cycle_app/data/repositories/preferences_app_repository.dart';
 import 'package:cycle_app/domain/entities/day_log.dart';
 import 'package:cycle_app/domain/services/cycle_engine.dart';
@@ -53,7 +55,12 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues(richData());
-    final state = await AppState.load(await PreferencesAppRepository.create());
+    // Premium, so the flow walks the full history and the doctor report.
+    final state = await AppState.load(
+      await PreferencesAppRepository.create(),
+      billing: FakeBillingService(current: const BillingStatus(active: true)),
+    );
+    await state.refreshBilling();
     await tester.pumpWidget(CycleApp(state: state));
 
     /// Pumps ~0.6 s frame by frame and fails on the first error.

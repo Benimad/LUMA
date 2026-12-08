@@ -112,8 +112,9 @@ class _ReportScreenState extends State<ReportScreen> {
                   child: Row(
                     children: [
                       Tooltip(
-                        message: MaterialLocalizations.of(context)
-                            .backButtonTooltip,
+                        message: MaterialLocalizations.of(
+                          context,
+                        ).backButtonTooltip,
                         child: LumaIconButton(
                           icon: PhosphorIconsRegular.caretLeft,
                           semanticLabel: l.commonBack,
@@ -224,8 +225,9 @@ class _PageFrame extends StatelessWidget {
             key: boundaryKey,
             child: MediaQuery(
               // A printed page ignores the phone's text size.
-              data: MediaQuery.of(context)
-                  .copyWith(textScaler: TextScaler.noScaling),
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: TextScaler.noScaling),
               child: Container(
                 width: _pageSize.width,
                 height: _pageSize.height,

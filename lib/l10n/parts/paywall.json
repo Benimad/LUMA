@@ -7,7 +7,13 @@
   "it": "Prova Petaly Premium gratis per {days, plural, =1{1 giorno} other{{days} giorni}}",
   "nb": "Prøv Petaly Premium gratis i {days, plural, =1{1 dag} other{{days} dager}}",
   "ar": "جرّبي Petaly Premium مجانًا لمدة {days, plural, =1{يوم واحد} other{{days} أيام}}",
-  "@": {"placeholders": {"days": {"type": "int"}}}
+  "@": {
+   "placeholders": {
+    "days": {
+     "type": "int"
+    }
+   }
+  }
  },
  "pwNoPaymentToday": {
   "en": "No payment due today",
@@ -62,7 +68,13 @@
   "it": "Giorno {day}",
   "nb": "Dag {day}",
   "ar": "اليوم {day}",
-  "@": {"placeholders": {"day": {"type": "int"}}}
+  "@": {
+   "placeholders": {
+    "day": {
+     "type": "int"
+    }
+   }
+  }
  },
  "pwChargeBody": {
   "en": "Your subscription starts at {rate}, unless you cancel before.",
@@ -72,7 +84,13 @@
   "it": "L’abbonamento parte a {rate}, a meno che tu non annulli prima.",
   "nb": "Abonnementet starter til {rate}, med mindre du avslutter før.",
   "ar": "يبدأ اشتراكك بسعر {rate} ما لم تلغي قبل ذلك.",
-  "@": {"placeholders": {"rate": {"type": "String"}}}
+  "@": {
+   "placeholders": {
+    "rate": {
+     "type": "String"
+    }
+   }
+  }
  },
  "pwIncluded": {
   "en": "What’s included",
@@ -91,5 +109,23 @@
   "it": "Più conveniente",
   "nb": "Beste pris",
   "ar": "الأفضل قيمة"
+ },
+ "pwPatternsLocked": {
+  "en": "Premium shows when your symptoms tend to come back in your cycle.",
+  "fr": "Premium vous montre à quel moment du cycle vos symptômes reviennent.",
+  "es": "Premium te muestra en qué momento del ciclo suelen volver tus síntomas.",
+  "de": "Premium zeigt dir, wann in deinem Zyklus deine Symptome wiederkommen.",
+  "it": "Premium ti mostra in quale momento del ciclo tendono a tornare i tuoi sintomi.",
+  "nb": "Premium viser når i syklusen symptomene dine pleier å komme tilbake.",
+  "ar": "يُظهر لكِ Premium متى تعود أعراضكِ عادةً خلال دورتكِ."
+ },
+ "pwPatternsUnlock": {
+  "en": "See my patterns",
+  "fr": "Voir mes tendances",
+  "es": "Ver mis patrones",
+  "de": "Meine Muster ansehen",
+  "it": "Vedi i miei schemi",
+  "nb": "Se mønstrene mine",
+  "ar": "اعرضي أنماطي"
  }
 }
