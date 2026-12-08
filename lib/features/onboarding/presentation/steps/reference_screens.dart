@@ -411,15 +411,17 @@ class AllSetScreen extends StatelessWidget {
             ),
           ),
         ),
-        const Expanded(
+        Expanded(
           child: Align(
             alignment: Alignment.bottomCenter,
-            child: RefArt(
-              'ref_flowers',
-              height: double.infinity,
-              feather: false,
-              alignment: Alignment.bottomCenter,
-              motion: ArtMotion.none,
+            child: ExcludeSemantics(
+              child: Image.asset(
+                'assets/illustrations/scene_allset.webp',
+                width: double.infinity,
+                fit: BoxFit.fitWidth,
+                alignment: Alignment.bottomCenter,
+                filterQuality: FilterQuality.medium,
+              ),
             ),
           ),
         ),

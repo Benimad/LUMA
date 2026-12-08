@@ -3075,7 +3075,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get svCredits =>
-      'Illustrations: Microsoft Fluent Emoji (MIT). Icons: Phosphor (MIT).';
+      'Illustrations: original Petaly artwork. Icons: Phosphor (MIT).';
 
   @override
   String get svPregnancyDueTitle => 'When is your due date?';
@@ -3335,8 +3335,7 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other:
           'Based on your cycle length setting ($days days). Log your next period and Petaly starts learning your rhythm.',
-      one:
-          'Based on your cycle length setting (1 day). Log your next period and Petaly starts learning your rhythm.',
+      one: 'Based on your cycle length setting (1 day). Log your next period and Petaly starts learning your rhythm.',
     );
     return '$_temp0';
   }

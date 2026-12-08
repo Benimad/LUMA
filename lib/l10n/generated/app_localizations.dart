@@ -5121,7 +5121,7 @@ abstract class AppLocalizations {
   /// No description provided for @svCredits.
   ///
   /// In en, this message translates to:
-  /// **'Illustrations: Microsoft Fluent Emoji (MIT). Icons: Phosphor (MIT).'**
+  /// **'Illustrations: original Petaly artwork. Icons: Phosphor (MIT).'**
   String get svCredits;
 
   /// No description provided for @svPregnancyDueTitle.

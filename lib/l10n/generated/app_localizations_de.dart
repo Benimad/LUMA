@@ -1290,8 +1290,7 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other:
           'Bisher $count-mal eingetragen. Trage es in 2 Zyklen ein, um ein Muster zu sehen.',
-      one:
-          'Bisher 1-mal eingetragen. Trage es in 2 Zyklen ein, um ein Muster zu sehen.',
+      one: 'Bisher 1-mal eingetragen. Trage es in 2 Zyklen ein, um ein Muster zu sehen.',
     );
     return '$_temp0';
   }
@@ -2692,8 +2691,7 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other:
           'Sie könnte in etwa $days Tagen beginnen. Eine Schätzung auf Basis deiner Zyklen.',
-      one:
-          'Sie könnte in etwa 1 Tag beginnen. Eine Schätzung auf Basis deiner Zyklen.',
+      one: 'Sie könnte in etwa 1 Tag beginnen. Eine Schätzung auf Basis deiner Zyklen.',
     );
     return '$_temp0';
   }
@@ -2927,8 +2925,7 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other:
           'Gespeichert. Sie kam $days Tage früher als geschätzt. Vorhersagen aktualisiert.',
-      one:
-          'Gespeichert. Sie kam 1 Tag früher als geschätzt. Vorhersagen aktualisiert.',
+      one: 'Gespeichert. Sie kam 1 Tag früher als geschätzt. Vorhersagen aktualisiert.',
     );
     return '$_temp0';
   }
@@ -2940,8 +2937,7 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other:
           'Gespeichert. Sie kam $days Tage später als geschätzt. Vorhersagen aktualisiert.',
-      one:
-          'Gespeichert. Sie kam 1 Tag später als geschätzt. Vorhersagen aktualisiert.',
+      one: 'Gespeichert. Sie kam 1 Tag später als geschätzt. Vorhersagen aktualisiert.',
     );
     return '$_temp0';
   }
@@ -3117,7 +3113,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get svCredits =>
-      'Illustrationen: Microsoft Fluent Emoji (MIT). Icons: Phosphor (MIT).';
+      'Illustrationen: Originalwerke von Petaly. Icons: Phosphor (MIT).';
 
   @override
   String get svPregnancyDueTitle => 'Wann ist dein Geburtstermin?';
@@ -3377,8 +3373,7 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other:
           'Basierend auf deiner eingestellten Zykluslänge ($days Tage). Trag deine nächste Periode ein, dann lernt Petaly deinen Rhythmus.',
-      one:
-          'Basierend auf deiner eingestellten Zykluslänge (1 Tag). Trag deine nächste Periode ein, dann lernt Petaly deinen Rhythmus.',
+      one: 'Basierend auf deiner eingestellten Zykluslänge (1 Tag). Trag deine nächste Periode ein, dann lernt Petaly deinen Rhythmus.',
     );
     return '$_temp0';
   }

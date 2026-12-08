@@ -152,8 +152,8 @@ class PregnancyToday extends StatelessWidget {
       return LumaCard(
         child: Column(
           children: [
-            const LumaEmoji('baby', size: 64),
-            const SizedBox(height: 10),
+            const LumaScene('pregnancy', height: 170, width: 220),
+            const SizedBox(height: 4),
             Text(l.pgPast, textAlign: TextAlign.center, style: AppText.body),
             const SizedBox(height: 10),
             LumaButton.text(
@@ -242,8 +242,8 @@ class _Empty extends StatelessWidget {
       highlighted: true,
       child: Column(
         children: [
-          const LumaEmoji('baby', size: 72),
-          const SizedBox(height: 12),
+          const LumaScene('pregnancy', height: 190, width: 240),
+          const SizedBox(height: 4),
           Text(
             l.pgEmptyTitle,
             textAlign: TextAlign.center,

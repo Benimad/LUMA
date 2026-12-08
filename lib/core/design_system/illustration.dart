@@ -5,7 +5,7 @@ import 'package:cycle_app/core/design_system/selection.dart';
 
 /// Original Petaly illustrations in `assets/illustrations/<name>.png`
 /// (design/ILLUSTRATION_BRIEF.md). Add a name here when its PNG lands; until
-/// then every caller falls back to its Fluent 3D emoji.
+/// then every caller falls back to its duotone glyph.
 abstract final class LumaIllustrations {
   static const available = <String>{};
 

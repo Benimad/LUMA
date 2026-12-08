@@ -1281,8 +1281,7 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other:
           'Registrato $count volte finora. Registralo in 2 cicli per vedere uno schema.',
-      one:
-          'Registrato 1 volta finora. Registralo in 2 cicli per vedere uno schema.',
+      one: 'Registrato 1 volta finora. Registralo in 2 cicli per vedere uno schema.',
     );
     return '$_temp0';
   }
@@ -2417,8 +2416,7 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other:
           'Registrato $count volte. Chiedi a Petaly cosa può aiutare la prossima volta.',
-      one:
-          'Registrato una volta. Chiedi a Petaly cosa può aiutare la prossima volta.',
+      one: 'Registrato una volta. Chiedi a Petaly cosa può aiutare la prossima volta.',
     );
     return '$_temp0';
   }
@@ -2692,8 +2690,7 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other:
           'Potrebbero arrivare tra circa $days giorni. Una stima basata sui tuoi cicli.',
-      one:
-          'Potrebbero arrivare tra circa 1 giorno. Una stima basata sui tuoi cicli.',
+      one: 'Potrebbero arrivare tra circa 1 giorno. Una stima basata sui tuoi cicli.',
     );
     return '$_temp0';
   }
@@ -2928,8 +2925,7 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other:
           'Salvato. Sono arrivate $days giorni prima del previsto. Previsioni aggiornate.',
-      one:
-          'Salvato. Sono arrivate 1 giorno prima del previsto. Previsioni aggiornate.',
+      one: 'Salvato. Sono arrivate 1 giorno prima del previsto. Previsioni aggiornate.',
     );
     return '$_temp0';
   }
@@ -2941,8 +2937,7 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other:
           'Salvato. Sono arrivate $days giorni dopo il previsto. Previsioni aggiornate.',
-      one:
-          'Salvato. Sono arrivate 1 giorno dopo il previsto. Previsioni aggiornate.',
+      one: 'Salvato. Sono arrivate 1 giorno dopo il previsto. Previsioni aggiornate.',
     );
     return '$_temp0';
   }
@@ -3117,7 +3112,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get svCredits =>
-      'Illustrazioni: Microsoft Fluent Emoji (MIT). Icone: Phosphor (MIT).';
+      'Illustrazioni: opere originali di Petaly. Icone: Phosphor (MIT).';
 
   @override
   String get svPregnancyDueTitle => 'Quando è la data presunta del parto?';
@@ -3380,8 +3375,7 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other:
           'In base alla durata del ciclo impostata ($days giorni). Registra le prossime mestruazioni e Petaly inizierà a imparare il tuo ritmo.',
-      one:
-          'In base alla durata del ciclo impostata (1 giorno). Registra le prossime mestruazioni e Petaly inizierà a imparare il tuo ritmo.',
+      one: 'In base alla durata del ciclo impostata (1 giorno). Registra le prossime mestruazioni e Petaly inizierà a imparare il tuo ritmo.',
     );
     return '$_temp0';
   }
