@@ -950,11 +950,31 @@ class _PetalyNote extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.md),
-          Text(
-            phase != null ? phaseHintL10n(l, phase!) : p.text,
-            style: AppText.lead.copyWith(color: AppColors.plum, fontSize: 16),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                child: Text(
+                  phase != null ? phaseHintL10n(l, phase!) : p.text,
+                  style: AppText.lead.copyWith(
+                    color: AppColors.plum,
+                    fontSize: 16,
+                  ),
+                ),
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(AppRadii.tile),
+                child: const LumaScene(
+                  'today',
+                  height: 120,
+                  width: 96,
+                  motion: ArtMotion.none,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: AppSpacing.lg),
+          const SizedBox(height: AppSpacing.md),
           LumaButton.secondary(
             label: phase != null ? p.text : l.askTitle,
             icon: PhosphorIconsRegular.sparkle,

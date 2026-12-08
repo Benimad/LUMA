@@ -155,3 +155,40 @@ class LumaFlowerBed extends StatelessWidget {
     );
   }
 }
+
+/// A painted Petaly scene (`assets/illustrations/scene_<name>.webp`,
+/// DESIGN.md 40.3). The file carries its own faded edges (alpha), so the
+/// painting melts into the blush page instead of sitting in a box.
+/// Decorative.
+class LumaScene extends StatelessWidget {
+  const LumaScene(
+    this.name, {
+    super.key,
+    required this.height,
+    this.width,
+    this.motion = ArtMotion.float,
+  });
+
+  /// One of today, ask, premium, empty, insights.
+  final String name;
+  final double height;
+  final double? width;
+  final ArtMotion motion;
+
+  @override
+  Widget build(BuildContext context) {
+    final art = Image.asset(
+      'assets/illustrations/scene_$name.webp',
+      height: height,
+      width: width,
+      fit: BoxFit.cover,
+      filterQuality: FilterQuality.medium,
+      excludeFromSemantics: true,
+    );
+    return ExcludeSemantics(
+      child: motion == ArtMotion.none
+          ? art
+          : AnimatedArt(motion: motion, child: art),
+    );
+  }
+}

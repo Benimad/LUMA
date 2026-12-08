@@ -124,8 +124,10 @@ class _PremiumScreenState extends State<PremiumScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              const Center(child: _PremiumEmblem()),
-                              const SizedBox(height: 18),
+                              const Center(
+                                child: LumaScene('premium', height: 210),
+                              ),
+                              const SizedBox(height: 6),
                               Text(
                                 state.isPremium
                                     ? l.premHeadlineActive
@@ -407,32 +409,6 @@ class _SmallLink extends StatelessWidget {
 const _plannedYearly = '\$39.99';
 const _plannedMonthly = '\$7.99';
 const _plannedMonthlyEquivalent = '\$3.33';
-
-class _PremiumEmblem extends StatelessWidget {
-  const _PremiumEmblem();
-  @override
-  Widget build(BuildContext context) => Container(
-    width: 76,
-    height: 76,
-    decoration: BoxDecoration(
-      color: AppColors.primarySoft,
-      shape: BoxShape.circle,
-      border: Border.all(color: Colors.white, width: 3),
-      boxShadow: const [
-        BoxShadow(
-          color: Color(0x337A2E52),
-          blurRadius: 28,
-          offset: Offset(0, 10),
-        ),
-      ],
-    ),
-    child: const Icon(
-      PhosphorIconsFill.sparkle,
-      color: AppColors.primary,
-      size: 34,
-    ),
-  );
-}
 
 /// "How your free trial works", as an honest timeline: today, any time (the
 /// user can cancel), and the day the subscription starts. Petaly sends no

@@ -221,8 +221,8 @@ class _AskScreenState extends State<AskScreen> {
     padding: const EdgeInsets.only(top: 12),
     child: Column(
       children: [
-        const LumaEmoji('sparkles', size: 64),
-        const SizedBox(height: 14),
+        const LumaScene('ask', height: 170, width: 220),
+        const SizedBox(height: 6),
         Text(
           l.askIntro,
           textAlign: TextAlign.center,

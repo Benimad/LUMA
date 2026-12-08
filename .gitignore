@@ -54,3 +54,4 @@ env/*.json
 .env.*
 supabase/.temp/
 supabase/.branches/
+design/scenes_src/

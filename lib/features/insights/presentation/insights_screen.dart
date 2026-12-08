@@ -117,6 +117,8 @@ class InsightsScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                const Center(child: LumaScene('insights', height: 150)),
+                const SizedBox(height: AppSpacing.sm),
                 Text(l.insLog2, style: AppText.body),
                 const SizedBox(height: AppSpacing.xs),
                 Text(l.insUntilThen, style: AppText.bodySmall),

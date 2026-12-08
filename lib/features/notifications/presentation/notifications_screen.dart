@@ -232,8 +232,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 padding: const EdgeInsets.symmetric(vertical: 24),
                 child: Column(
                   children: [
-                    const LumaEmoji('bell', size: 64, pink: true),
-                    const SizedBox(height: 12),
+                    const LumaScene('empty', height: 150, width: 180),
+                    const SizedBox(height: 4),
                     Text(
                       l.ncEmpty,
                       textAlign: TextAlign.center,

@@ -973,3 +973,16 @@ hint in `AppText.lead`, one full-width secondary button with the day's
 question that opens Ask), then the rest as before (programs, daily insights,
 next period, plan, estimates, my cycles, patterns). Pregnancy keeps its own
 hero; energy mode shows the note without a phase.
+
+### 40.2 Icons: integrated duotone glyphs
+
+- No 3D emoji or glossy sticker art. `LumaEmoji(key)` draws a Phosphor Duotone glyph in wine (#5A1F3D family) with a rose duotone layer, on a soft blush disc at 32 pt and up, bare below that.
+- Onboarding hero marks (`RefEmojiArt`, glyph-mapped `RefArt`) use the same glyph inside fading rings with one small sparkle.
+- New keys go in `LumaEmoji.glyphs`; unknown keys fall back to `sparkle`.
+
+### 40.3 Painted scenes
+
+- Soft gouache scenes of the same Petaly woman (character reference `assets/illustrations/ref_woman.png`), palette wine/rose/blush/cream, no outlines, no 3D.
+- Files: `assets/illustrations/scene_<name>.webp` (today, ask, premium, empty, insights), 1024 px max, with an elliptical alpha fade baked in so they melt into the page. Sources live in `design/scenes_src/` (not in git).
+- Use `LumaScene(name, height:)`. Never wrap scenes in `ShaderMask`: it makes `pumpAndSettle` time out in widget tests.
+- Placements: Today Petaly's note (96x120, still), Premium hero (210), Ask empty state (170), Insights not-enough-data card (150), Notifications empty (150).
