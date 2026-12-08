@@ -1,3 +1,6 @@
+import 'dart:math';
+
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Why a question could not be answered (shown in plain words by the UI).
@@ -88,10 +91,27 @@ class SupabaseAskService implements AskService {
     ],
   });
 
+  /// A random id for this install, sent so the server can apply its daily
+  /// cost limit per device (it stores only a hash). Not tied to the user,
+  /// not part of backups or exports.
+  static Future<String> _installId() async {
+    const key = 'ask_install_id';
+    final prefs = await SharedPreferences.getInstance();
+    final saved = prefs.getString(key);
+    if (saved != null && saved.isNotEmpty) return saved;
+    final r = Random.secure();
+    final id = List.generate(
+      16,
+      (_) => r.nextInt(256).toRadixString(16).padLeft(2, '0'),
+    ).join();
+    await prefs.setString(key, id);
+    return id;
+  }
+
   Future<String> _call(Map<String, Object> body) async {
     try {
       final res = await Supabase.instance.client.functions
-          .invoke('ask', body: body)
+          .invoke('ask', body: {...body, 'device': await _installId()})
           .timeout(const Duration(seconds: 35));
       final data = res.data;
       final answer = data is Map ? data['answer'] : null;

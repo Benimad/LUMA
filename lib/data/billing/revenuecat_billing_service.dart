@@ -93,8 +93,9 @@ class RevenueCatBillingService implements BillingService {
         annual: annual,
         price: product.priceString,
         monthlyEquivalent: annual
-            ? NumberFormat.simpleCurrency(name: product.currencyCode)
-                  .format(product.price / 12)
+            ? NumberFormat.simpleCurrency(
+                name: product.currencyCode,
+              ).format(product.price / 12)
             : null,
         trialDays: days,
       );
@@ -116,8 +117,9 @@ class RevenueCatBillingService implements BillingService {
     }
     try {
       return fromCustomerInfo(
-        (await Purchases.purchase(PurchaseParams.package(package)))
-            .customerInfo,
+        (await Purchases.purchase(
+          PurchaseParams.package(package),
+        )).customerInfo,
       );
     } on PlatformException catch (e) {
       if (PurchasesErrorHelper.getErrorCode(e) ==

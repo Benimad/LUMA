@@ -10,7 +10,12 @@
 //
 // Privacy: the app sends an anonymous summary (cycle day, phase, logged
 // symptoms and moods of the last days) and the question. Never the name.
-// Nothing is stored or logged here.
+// Questions and answers are never stored or logged here.
+//
+// Cost guard: one daily counter per hashed install id, per hashed IP and in
+// total (table ask_usage, migration ask_usage_limits). Over a limit the
+// function answers 429 "limit". Limits can be changed with the optional
+// secrets ASK_LIMIT_DEVICE, ASK_LIMIT_IP and ASK_LIMIT_TOTAL.
 
 import "@supabase/functions-js/edge-runtime.d.ts";
 import { withSupabase } from "@supabase/server";
@@ -33,6 +38,21 @@ const GOALS = [
   "Follow my pregnancy",
   "Build a daily routine",
 ];
+
+function limit(name: string, fallback: number): number {
+  const n = Number(Deno.env.get(name));
+  return Number.isFinite(n) && n > 0 ? Math.floor(n) : fallback;
+}
+
+async function sha256(value: string): Promise<string> {
+  const bytes = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(value),
+  );
+  return Array.from(new Uint8Array(bytes))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
 
 function text(v: unknown, max: number): string {
   if (typeof v !== "string") return "";
@@ -144,7 +164,7 @@ function json(body: unknown, status = 200): Response {
 }
 
 export default {
-  fetch: withSupabase({ auth: ["publishable"] }, async (req) => {
+  fetch: withSupabase({ auth: ["publishable"] }, async (req, ctx) => {
     if (req.method !== "POST") return json({ error: "method" }, 405);
     let body: Record<string, unknown>;
     try {
@@ -177,6 +197,27 @@ export default {
 
     const apiKey = Deno.env.get("AI_API_KEY");
     if (!apiKey) return json({ error: "not_configured" }, 503);
+
+    // Daily limits (generous: Premium is "unlimited" for a real person).
+    const device = text(body.device, 64);
+    const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim();
+    const buckets: string[] = ["total"];
+    const limits: number[] = [limit("ASK_LIMIT_TOTAL", 20000)];
+    if (device) {
+      buckets.push("d:" + await sha256("device:" + device));
+      limits.push(limit("ASK_LIMIT_DEVICE", 60));
+    }
+    if (ip) {
+      buckets.push("i:" + await sha256("ip:" + ip));
+      limits.push(limit("ASK_LIMIT_IP", 400));
+    }
+    const { data: allowed, error: limitError } = await ctx.supabaseAdmin.rpc(
+      "ask_hit",
+      { p_buckets: buckets, p_limits: limits },
+    );
+    // A counter outage must not take Ask down: fail open, but say so.
+    if (limitError) console.error("ask_hit failed", limitError.message);
+    else if (allowed === false) return json({ error: "limit" }, 429);
     const baseUrl = (Deno.env.get("AI_BASE_URL") ??
       "https://integrate.api.nvidia.com/v1").replace(/\/$/, "");
     const model = Deno.env.get("AI_MODEL") ?? "meta/llama-3.3-70b-instruct";
