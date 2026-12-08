@@ -1,15 +1,20 @@
 import 'package:flutter/material.dart';
 
-/// Local editorial photos, selected by stable content id across all locales.
+/// Painted advice covers (DESIGN.md 40.3), selected by stable content id across all locales.
 String advicePhotoForArticle(String id) => switch (id) {
-  'cycle-phases' || 'cycle-normal' || 'cycle-irregular' => 'cycle',
-  'period-cramps' || 'period-heavy' => 'period',
-  'period-products' => 'products',
-  'period-pms' || 'bloating' || 'headaches' || 'discharge' => 'symptoms',
+  // Neighbours in one row get different covers.
+  'cycle-phases' || 'cycle-normal' => 'cycle',
+  'cycle-irregular' => 'guide',
+  'period-cramps' => 'period',
+  'period-heavy' || 'period-products' => 'products',
+  'period-pms' || 'headaches' => 'pms',
+  'bloating' || 'discharge' => 'symptoms',
   'sleep-cycle' => 'sleep',
-  'fertile-window' || 'ovulation-tests' || 'ttc-first-steps' => 'fertility',
+  'fertile-window' || 'ttc-first-steps' => 'fertility',
+  'ovulation-tests' => 'guide',
   'pregnancy-signs' || 'pregnancy-first-weeks' => 'pregnancy',
-  'mood-cycle' || 'stress-cycle' || 'app-low-energy' => 'mood',
+  'mood-cycle' || 'app-low-energy' => 'mood',
+  'stress-cycle' => 'sleep',
   'iron-periods' || 'app-meals' => 'nutrition',
   'move-cycle' => 'movement',
   _ => 'guide',
@@ -33,7 +38,7 @@ class AdvicePhoto extends StatelessWidget {
   Widget build(BuildContext context) => ClipRRect(
     borderRadius: BorderRadius.circular(radius),
     child: Image.asset(
-      'assets/illustrations/advice_$name.png',
+      'assets/illustrations/advice_$name.webp',
       width: width,
       height: height,
       fit: BoxFit.cover,
