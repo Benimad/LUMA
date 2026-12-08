@@ -7,41 +7,102 @@ import 'package:cycle_app/core/design_system/illustration.dart';
 import 'package:cycle_app/core/design_system/motion.dart';
 import 'package:cycle_app/core/design_system/pressable.dart';
 
-/// A 3D illustrated icon from `assets/emoji/<name>.png` (Microsoft Fluent
-/// Emoji, MIT). Decorative: screen readers read the label next to it.
+/// Petaly's illustrated icon (DESIGN.md 40.2). It replaced the 3D emoji:
+/// a duotone Phosphor glyph in wine, on a soft blush disc when it is shown
+/// on its own (32 pt and up), or bare when it sits inside a container.
+/// [name] keeps the old emoji keys so every caller switched at once.
+/// Decorative: screen readers read the label next to it.
 class LumaEmoji extends StatelessWidget {
   const LumaEmoji(this.name, {super.key, this.size = 40, this.pink = false});
 
   final String name;
   final double size;
 
-  /// Recolours the art into the Petaly rose/wine range while keeping its 3D
-  /// shading (for blue or yellow objects such as the bell or calendar).
+  /// Kept for old callers; every glyph is in the rose/wine range now.
   final bool pink;
 
-  static const _pinkMatrix = <double>[
-    0.20, 0.68, 0.07, 0, 60, //
-    0.12, 0.39, 0.04, 0, 20, //
-    0.14, 0.49, 0.05, 0, 45, //
-    0, 0, 0, 1, 0,
-  ];
+  static const glyphs = <String, IconData>{
+    'acne': PhosphorIconsDuotone.circlesThree,
+    'baby': PhosphorIconsDuotone.baby,
+    'backpain': PhosphorIconsDuotone.bandaids,
+    'bell': PhosphorIconsDuotone.bell,
+    'bloating': PhosphorIconsDuotone.balloon,
+    'blossom': PhosphorIconsDuotone.flower,
+    'book': PhosphorIconsDuotone.bookOpen,
+    'bouquet': PhosphorIconsDuotone.flowerTulip,
+    'calendar': PhosphorIconsDuotone.calendarDots,
+    'check': PhosphorIconsDuotone.checkCircle,
+    'cramps': PhosphorIconsDuotone.lightning,
+    'cravings': PhosphorIconsDuotone.cookie,
+    'drop': PhosphorIconsDuotone.drop,
+    'eyes': PhosphorIconsDuotone.eye,
+    'fatigue': PhosphorIconsDuotone.batteryLow,
+    'feelgood': PhosphorIconsDuotone.sunHorizon,
+    'headache': PhosphorIconsDuotone.headCircuit,
+    'heart': PhosphorIconsDuotone.heart,
+    'herb': PhosphorIconsDuotone.leaf,
+    'hibiscus': PhosphorIconsDuotone.flower,
+    'hourglass': PhosphorIconsDuotone.hourglass,
+    'irregular': PhosphorIconsDuotone.waveSine,
+    'locked': PhosphorIconsDuotone.lockKey,
+    'lotus': PhosphorIconsDuotone.flowerLotus,
+    'mixed': PhosphorIconsDuotone.smileyMeh,
+    'moon': PhosphorIconsDuotone.moon,
+    'nausea': PhosphorIconsDuotone.spiral,
+    'party': PhosphorIconsDuotone.confetti,
+    'regular': PhosphorIconsDuotone.calendarCheck,
+    'rose': PhosphorIconsDuotone.flower,
+    'seedling': PhosphorIconsDuotone.plant,
+    'shield': PhosphorIconsDuotone.shieldCheck,
+    'smiling': PhosphorIconsDuotone.smiley,
+    'sparkles': PhosphorIconsDuotone.sparkle,
+    'thinking': PhosphorIconsDuotone.chatCircleDots,
+    'tulip': PhosphorIconsDuotone.flowerTulip,
+    'wastebasket': PhosphorIconsDuotone.trash,
+    'worried': PhosphorIconsDuotone.smileyNervous,
+  };
 
   @override
   Widget build(BuildContext context) {
-    final image = Image.asset(
-      'assets/emoji/$name.png',
+    final glyph = glyphs[name] ?? PhosphorIconsDuotone.sparkle;
+    if (size < 32) {
+      return PhosphorIcon(
+        glyph,
+        size: size * 0.92,
+        color: AppColors.primary,
+        duotoneSecondaryColor: AppColors.rose,
+        duotoneSecondaryOpacity: 0.35,
+      );
+    }
+    return Container(
       width: size,
       height: size,
-      fit: BoxFit.contain,
-      excludeFromSemantics: true,
-      filterQuality: FilterQuality.medium,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFFFFF4F7), Color(0xFFF6D6E2)],
+        ),
+        border: Border.all(color: const Color(0xFFFFFFFF), width: 1.5),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0x1F7A2E52),
+            blurRadius: size * 0.22,
+            spreadRadius: -size * 0.04,
+            offset: Offset(0, size * 0.08),
+          ),
+        ],
+      ),
+      child: PhosphorIcon(
+        glyph,
+        size: size * 0.5,
+        color: AppColors.primary,
+        duotoneSecondaryColor: AppColors.rose,
+        duotoneSecondaryOpacity: 0.4,
+      ),
     );
-    return pink
-        ? ColorFiltered(
-            colorFilter: const ColorFilter.matrix(_pinkMatrix),
-            child: image,
-          )
-        : image;
   }
 }
 

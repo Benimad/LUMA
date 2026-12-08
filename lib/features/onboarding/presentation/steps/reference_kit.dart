@@ -63,8 +63,31 @@ class RefArt extends StatelessWidget {
   /// full-width scenes of welcome and all set).
   final Alignment alignment;
 
+  /// Reference crops that were 3D objects; they draw as an integrated glyph
+  /// hero now (DESIGN.md 40.2). Scenes (woman, flowers, logo) stay art.
+  static const glyphArt = <String, String>{
+    'ref_bell': 'bell',
+    'ref_calendar': 'calendar',
+    'ref_check': 'check',
+    'ref_cycle': 'drop',
+    'ref_flower': 'tulip',
+    'ref_focus_cycle': 'drop',
+    'ref_focus_pregnancy': 'baby',
+    'ref_focus_symptoms': 'lotus',
+    'ref_goal_learn': 'seedling',
+    'ref_goal_pregnancy': 'baby',
+    'ref_goal_symptoms': 'heart',
+    'ref_goal_track': 'calendar',
+    'ref_leaves': 'herb',
+    'ref_robot': 'thinking',
+  };
+
   @override
   Widget build(BuildContext context) {
+    final glyph = glyphArt[name];
+    if (glyph != null) {
+      return RefEmojiArt(glyph, size: height * 0.8, motion: motion);
+    }
     Widget image = Image.asset(
       'assets/illustrations/$name.png',
       height: height,
@@ -335,12 +358,14 @@ class RefOptionCard extends StatelessWidget {
                     curve: Curves.easeOutBack,
                     child:
                         icon ??
-                        Image.asset(
-                          'assets/illustrations/$art.png',
-                          height: artSize,
-                          filterQuality: FilterQuality.high,
-                          excludeFromSemantics: true,
-                        ),
+                        (RefArt.glyphArt[art] != null
+                            ? LumaEmoji(RefArt.glyphArt[art]!, size: artSize)
+                            : Image.asset(
+                                'assets/illustrations/$art.png',
+                                height: artSize,
+                                filterQuality: FilterQuality.high,
+                                excludeFromSemantics: true,
+                              )),
                   ),
                   const SizedBox(height: 10),
                   _WordFitText(label, style: RefText.label, maxLines: 2),
@@ -701,7 +726,9 @@ class RefSkipLink extends StatelessWidget {
   }
 }
 
-/// A 3D emoji on a soft rose halo, for screens the reference does not draw.
+/// The hero mark of a question screen (DESIGN.md 40.2): a duotone glyph
+/// in wine inside soft blush rings that fade into the background, so it
+/// reads as part of the screen, not a sticker on top of it.
 class RefEmojiArt extends StatelessWidget {
   const RefEmojiArt(
     this.name, {
@@ -712,41 +739,103 @@ class RefEmojiArt extends StatelessWidget {
     this.illustration,
   });
 
+  /// An old emoji key; picks the glyph (see [LumaEmoji.glyphs]).
   final String name;
   final double size;
   final ArtMotion motion;
   final bool pink;
 
-  /// An original illustration (`assets/illustrations/<name>.png`, real
-  /// alpha) shown instead of the emoji.
+  /// Kept for old callers; the 3D art is no longer drawn.
   final String? illustration;
 
   @override
   Widget build(BuildContext context) {
+    final glyph = LumaEmoji.glyphs[name] ?? PhosphorIconsDuotone.sparkle;
+    final core = size * 0.56;
     return ExcludeSemantics(
-      child: AnimatedArt(
-        motion: motion,
-        child: Container(
-          width: size,
-          height: size,
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: Stack(
           alignment: Alignment.center,
-          decoration: const BoxDecoration(
-            shape: BoxShape.circle,
-            gradient: RadialGradient(
-              colors: [Color(0xFFFFFFFF), Color(0x66F9DCE5), Color(0x00F9DCE5)],
-              stops: [0, 0.6, 1],
-            ),
-          ),
-          child: illustration == null
-              ? LumaEmoji(name, size: size * 0.6, pink: pink)
-              : Image.asset(
-                  'assets/illustrations/$illustration.png',
-                  width: size * 0.9,
-                  height: size * 0.9,
-                  fit: BoxFit.contain,
-                  filterQuality: FilterQuality.medium,
-                  excludeFromSemantics: true,
+          children: [
+            // Outer glow that melts into the page.
+            Container(
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: [
+                    Color(0x99FFFFFF),
+                    Color(0x40F4C9D8),
+                    Color(0x00F4C9D8),
+                  ],
+                  stops: [0.35, 0.7, 1],
                 ),
+              ),
+            ),
+            // A thin ring, like a petal outline.
+            Container(
+              width: size * 0.8,
+              height: size * 0.8,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: const Color(0x33B5527A)),
+              ),
+            ),
+            AnimatedArt(
+              motion: motion,
+              child: Container(
+                width: core,
+                height: core,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [Color(0xFFFFFAFC), Color(0xFFF7DCE6)],
+                  ),
+                  border: Border.all(color: const Color(0xFFFFFFFF), width: 2),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x267A2E52),
+                      blurRadius: 24,
+                      spreadRadius: -6,
+                      offset: Offset(0, 10),
+                    ),
+                  ],
+                ),
+                child: PhosphorIcon(
+                  glyph,
+                  size: core * 0.5,
+                  color: RefColors.title,
+                  duotoneSecondaryColor: const Color(0xFFE48AAA),
+                  duotoneSecondaryOpacity: 0.45,
+                ),
+              ),
+            ),
+            PositionedDirectional(
+              top: size * 0.14,
+              end: size * 0.16,
+              child: PhosphorIcon(
+                PhosphorIconsFill.sparkle,
+                size: size * 0.09,
+                color: const Color(0xCCE48AAA),
+              ),
+            ),
+            PositionedDirectional(
+              bottom: size * 0.2,
+              start: size * 0.12,
+              child: Container(
+                width: size * 0.045,
+                height: size * 0.045,
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Color(0x99E48AAA),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
