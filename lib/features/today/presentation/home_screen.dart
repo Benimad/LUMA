@@ -435,130 +435,143 @@ class _Header extends StatelessWidget {
   final VoidCallback onSettings;
   final VoidCallback onCalendar;
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      _icons(context),
-      const SizedBox(height: AppSpacing.sm),
-      Padding(
-        padding: const EdgeInsetsDirectional.only(start: 4),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(date, style: AppText.eyebrow),
-            const SizedBox(height: 2),
-            Text(greeting, style: AppText.editorial),
-          ],
-        ),
-      ),
-    ],
-  );
-
-  Widget _icons(BuildContext context) => Row(
-    children: [
-      IconButton(
-        tooltip: l10nOf(context).todaySettingsTooltip,
-        onPressed: onSettings,
-        icon: SizedBox.square(
-          dimension: 42,
-          child: LumaGlass(
-            tier: LumaGlassTier.clear,
-            borderRadius: AppRadii.pillBorder,
-            child: Center(
-              child: avatar != null && avatar!.startsWith('avatar_')
-                  ? ClipOval(
-                      child: Image.asset(
-                        profileAvatarAsset(avatar!)!,
-                        width: 38,
-                        height: 38,
-                        fit: BoxFit.cover,
-                        filterQuality: FilterQuality.medium,
-                        excludeFromSemantics: true,
-                      ),
-                    )
-                  : avatar != null
-                  ? Image.asset(
-                      profileAvatarAsset(avatar!) ??
-                          'assets/illustrations/avatars/flower_rose.webp',
-                      width: 28,
-                      height: 28,
-                      fit: BoxFit.contain,
-                      excludeFromSemantics: true,
-                    )
-                  : name.trim().isEmpty
-                  ? const Icon(
-                      PhosphorIconsRegular.user,
-                      size: 20,
-                      color: AppColors.plum,
-                    )
-                  : Text(
-                      name.trim().characters.first.toUpperCase(),
-                      style: AppText.label.copyWith(color: AppColors.primary),
-                    ),
-            ),
-          ),
-        ),
-      ),
-      const Spacer(),
-      Stack(
-        clipBehavior: Clip.none,
+  Widget build(BuildContext context) {
+    final icons = _icons(context);
+    // Greeting on the start side, round buttons on the end side
+    // (design/mockups/today_home.png). The avatar comes last.
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(top: AppSpacing.sm),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          IconButton(
-            tooltip: l10nOf(context).ncBellNew(unread),
-            onPressed: onBell,
-            icon: SizedBox.square(
-              dimension: 42,
-              child: LumaGlass(
-                tier: LumaGlassTier.clear,
-                borderRadius: AppRadii.pillBorder,
-                child: const Center(
-                  child: Icon(
-                    PhosphorIconsRegular.bell,
-                    size: 20,
-                    color: AppColors.plum,
-                  ),
-                ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsetsDirectional.only(start: 4, top: 2),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(date, style: AppText.eyebrow),
+                  const SizedBox(height: 2),
+                  Text(greeting, style: AppText.editorial),
+                ],
               ),
             ),
           ),
-          if (unread > 0)
-            PositionedDirectional(
-              top: 8,
-              end: 8,
-              child: IgnorePointer(
-                child: Container(
-                  width: 11,
-                  height: 11,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: const Color(0xFFE07A98),
-                    border: Border.all(color: Colors.white, width: 2),
-                  ),
-                ),
-              ),
-            ),
+          ...icons.skip(1),
+          icons.first,
         ],
       ),
-      IconButton(
-        tooltip: l10nOf(context).todayOpenCalendar,
-        onPressed: onCalendar,
-        icon: SizedBox.square(
-          dimension: 42,
-          child: LumaGlass(
-            tier: LumaGlassTier.clear,
-            borderRadius: AppRadii.pillBorder,
-            child: Center(
-              child: const Icon(
-                PhosphorIconsRegular.calendarBlank,
-                size: 20,
-                color: AppColors.plum,
+    );
+  }
+
+  List<Widget> _icons(BuildContext context) => [
+    IconButton(
+      tooltip: l10nOf(context).todaySettingsTooltip,
+      padding: EdgeInsets.zero,
+      constraints: const BoxConstraints.tightFor(width: 46, height: 46),
+      onPressed: onSettings,
+      icon: SizedBox.square(
+        dimension: 42,
+        child: LumaGlass(
+          tier: LumaGlassTier.clear,
+          borderRadius: AppRadii.pillBorder,
+          child: Center(
+            child: avatar != null && avatar!.startsWith('avatar_')
+                ? ClipOval(
+                    child: Image.asset(
+                      profileAvatarAsset(avatar!)!,
+                      width: 38,
+                      height: 38,
+                      fit: BoxFit.cover,
+                      filterQuality: FilterQuality.medium,
+                      excludeFromSemantics: true,
+                    ),
+                  )
+                : avatar != null
+                ? Image.asset(
+                    profileAvatarAsset(avatar!) ??
+                        'assets/illustrations/avatars/flower_rose.webp',
+                    width: 28,
+                    height: 28,
+                    fit: BoxFit.contain,
+                    excludeFromSemantics: true,
+                  )
+                : name.trim().isEmpty
+                ? const Icon(
+                    PhosphorIconsRegular.user,
+                    size: 20,
+                    color: AppColors.plum,
+                  )
+                : Text(
+                    name.trim().characters.first.toUpperCase(),
+                    style: AppText.label.copyWith(color: AppColors.primary),
+                  ),
+          ),
+        ),
+      ),
+    ),
+    Stack(
+      clipBehavior: Clip.none,
+      children: [
+        IconButton(
+          tooltip: l10nOf(context).ncBellNew(unread),
+          padding: EdgeInsets.zero,
+          constraints: const BoxConstraints.tightFor(width: 46, height: 46),
+          onPressed: onBell,
+          icon: SizedBox.square(
+            dimension: 42,
+            child: LumaGlass(
+              tier: LumaGlassTier.clear,
+              borderRadius: AppRadii.pillBorder,
+              child: const Center(
+                child: Icon(
+                  PhosphorIconsRegular.bell,
+                  size: 20,
+                  color: AppColors.plum,
+                ),
               ),
             ),
           ),
         ),
+        if (unread > 0)
+          PositionedDirectional(
+            top: 8,
+            end: 8,
+            child: IgnorePointer(
+              child: Container(
+                width: 11,
+                height: 11,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: const Color(0xFFE07A98),
+                  border: Border.all(color: Colors.white, width: 2),
+                ),
+              ),
+            ),
+          ),
+      ],
+    ),
+    IconButton(
+      tooltip: l10nOf(context).todayOpenCalendar,
+      padding: EdgeInsets.zero,
+      constraints: const BoxConstraints.tightFor(width: 46, height: 46),
+      onPressed: onCalendar,
+      icon: SizedBox.square(
+        dimension: 42,
+        child: LumaGlass(
+          tier: LumaGlassTier.clear,
+          borderRadius: AppRadii.pillBorder,
+          child: Center(
+            child: const Icon(
+              PhosphorIconsRegular.calendarBlank,
+              size: 20,
+              color: AppColors.plum,
+            ),
+          ),
+        ),
       ),
-    ],
-  );
+    ),
+  ];
 }
 
 // ---------------------------------------------------------------------------
@@ -642,7 +655,11 @@ class _WeekCell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final style = AppPhase.forDay(type);
-    final numberColor = style?.onFill ?? AppColors.plum;
+    // Today is a filled wine disc (design/mockups/today_home.png); the
+    // phase of today stays in the semantics label and the cycle card.
+    final numberColor = isToday
+        ? Colors.white
+        : style?.onFill ?? AppColors.plum;
     final l = l10nOf(context);
     final label = [
       DateFormat.MMMMEEEEd().format(day),
@@ -663,23 +680,32 @@ class _WeekCell extends StatelessWidget {
             children: [
               Text(
                 DateFormat('EEEEE').format(day),
-                style: AppText.caption.copyWith(color: AppColors.plumSoft),
+                style: AppText.caption.copyWith(
+                  color: isToday ? AppColors.primary : AppColors.plumSoft,
+                  fontWeight: isToday ? FontWeight.w700 : null,
+                ),
               ),
               const SizedBox(height: 2),
               SizedBox(
                 width: 36,
                 height: 36,
                 child: CustomPaint(
-                  foregroundPainter: style?.dashedOutline == null
+                  foregroundPainter: isToday || style?.dashedOutline == null
                       ? null
                       : _DashedPillPainter(style!.dashedOutline!),
                   child: Container(
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: style?.fill ?? (isToday ? Colors.white : null),
-                      border: isToday
-                          ? Border.all(color: AppColors.plum, width: 1.5)
+                      color: isToday ? AppColors.primary : style?.fill,
+                      boxShadow: isToday
+                          ? const [
+                              BoxShadow(
+                                color: Color(0x407A2E52),
+                                blurRadius: 10,
+                                offset: Offset(0, 4),
+                              ),
+                            ]
                           : null,
                     ),
                     child: Text(
@@ -977,7 +1003,7 @@ class _PetalyNote extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           LumaButton.secondary(
             label: phase != null ? p.text : l.askTitle,
-            icon: PhosphorIconsRegular.sparkle,
+            icon: PhosphorIconsRegular.chatCircleDots,
             onPressed: () => openAsk(context, state, p.question),
           ),
         ],

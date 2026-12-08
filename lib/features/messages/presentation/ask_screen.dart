@@ -198,7 +198,7 @@ class _AskScreenState extends State<AskScreen> {
             child: Text(
               l.askTitle,
               textAlign: TextAlign.center,
-              style: AppText.title.copyWith(color: settingsTitleColor),
+              style: AppText.editorialSmall,
             ),
           ),
         ),
@@ -226,7 +226,7 @@ class _AskScreenState extends State<AskScreen> {
         Text(
           l.askIntro,
           textAlign: TextAlign.center,
-          style: AppText.title.copyWith(color: settingsTitleColor),
+          style: AppText.editorialSmall.copyWith(fontSize: 22, height: 1.25),
         ),
         const SizedBox(height: 6),
         Text(
@@ -340,10 +340,23 @@ class _AskScreenState extends State<AskScreen> {
             ),
           ),
           const SizedBox(height: 8),
-          Text(
-            [if (!_s.isPremium) l.askLeft(left), l.askNotSaved].join(' · '),
-            textAlign: TextAlign.center,
-            style: AppText.caption.copyWith(color: settingsBodyColor),
+          // Two quiet facts with their own icons; they wrap on narrow
+          // screens and long languages.
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 16,
+            runSpacing: 4,
+            children: [
+              if (!_s.isPremium)
+                _FooterFact(
+                  icon: PhosphorIconsRegular.clock,
+                  text: l.askLeft(left),
+                ),
+              _FooterFact(
+                icon: PhosphorIconsRegular.shieldCheck,
+                text: l.askNotSaved,
+              ),
+            ],
           ),
         ],
       ),
@@ -352,6 +365,29 @@ class _AskScreenState extends State<AskScreen> {
 }
 
 /// A tappable suggested question (Ask screen and Messages hub).
+class _FooterFact extends StatelessWidget {
+  const _FooterFact({required this.icon, required this.text});
+
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Icon(icon, size: 14, color: settingsBodyColor),
+      const SizedBox(width: 5),
+      ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 280),
+        child: Text(
+          text,
+          style: AppText.caption.copyWith(color: settingsBodyColor),
+        ),
+      ),
+    ],
+  );
+}
+
 class AskSuggestion extends StatelessWidget {
   const AskSuggestion({super.key, required this.text, required this.onTap});
 
@@ -372,12 +408,21 @@ class AskSuggestion extends StatelessWidget {
           decoration: lumaFrost(radius: 18),
           child: Row(
             children: [
-              const Icon(
-                PhosphorIconsRegular.sparkle,
-                size: 16,
-                color: settingsRose,
+              Container(
+                width: 30,
+                height: 30,
+                alignment: Alignment.center,
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: settingsRoseSoft,
+                ),
+                child: const Icon(
+                  PhosphorIconsFill.sparkle,
+                  size: 14,
+                  color: AppColors.primary,
+                ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 12),
               Expanded(
                 child: Text(
                   text,
