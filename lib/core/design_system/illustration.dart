@@ -192,3 +192,24 @@ class LumaScene extends StatelessWidget {
     );
   }
 }
+
+/// Old 3D art names that now point to a painted v2 file (DESIGN.md 40.3).
+const _paintedArt = <String, String>{
+  'art_privacy': 'mode_privacy',
+  'settings_conceive': 'mode_conceive',
+  'settings_cycle': 'mode_cycle',
+  'settings_energy': 'mode_energy',
+  'settings_pregnancy': 'mode_pregnancy',
+  'settings_premium': 'mode_premium',
+};
+
+/// The asset path of an illustration name: painted `.webp` art when it
+/// exists, otherwise the original `.png`.
+String illustrationPath(String art) {
+  final painted = _paintedArt[art];
+  if (painted != null) return 'assets/illustrations/$painted.webp';
+  if (art.startsWith('mode_') || art.startsWith('scene_')) {
+    return 'assets/illustrations/$art.webp';
+  }
+  return 'assets/illustrations/$art.png';
+}

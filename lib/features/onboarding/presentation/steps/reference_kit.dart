@@ -361,7 +361,7 @@ class RefOptionCard extends StatelessWidget {
                         (RefArt.glyphArt[art] != null
                             ? LumaEmoji(RefArt.glyphArt[art]!, size: artSize)
                             : Image.asset(
-                                'assets/illustrations/$art.png',
+                                illustrationPath(art),
                                 height: artSize,
                                 filterQuality: FilterQuality.high,
                                 excludeFromSemantics: true,

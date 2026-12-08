@@ -235,9 +235,9 @@ class SettingsScreen extends StatelessWidget {
                         child: RefOptionCard(
                           label: goalLabel(l, goal),
                           art: art,
-                          artSize: 48,
+                          artSize: 64,
                           selected: s.goal == goal,
-                          height: 112,
+                          height: 124,
                           onTap: () => _changeMode(context, goal),
                         ),
                       ),
@@ -514,7 +514,7 @@ class _PremiumCard extends StatelessWidget {
             ),
             const SizedBox(width: 8),
             Image.asset(
-              'assets/illustrations/settings_premium.png',
+              illustrationPath('settings_premium'),
               width: 64,
               height: 64,
               excludeFromSemantics: true,
@@ -543,9 +543,9 @@ class _ProtectedCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Image.asset(
-                'assets/illustrations/art_privacy.png',
-                width: 52,
-                height: 52,
+                illustrationPath('art_privacy'),
+                width: 60,
+                height: 60,
                 excludeFromSemantics: true,
               ),
               const SizedBox(width: 12),

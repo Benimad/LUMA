@@ -61,7 +61,7 @@ class SettingsIllustration extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Image.asset(
-    'assets/illustrations/$art.png',
+    illustrationPath(art),
     width: size,
     height: size,
     fit: BoxFit.contain,
