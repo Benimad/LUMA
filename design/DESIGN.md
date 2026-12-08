@@ -986,3 +986,16 @@ hero; energy mode shows the note without a phase.
 - Files: `assets/illustrations/scene_<name>.webp` (today, ask, premium, empty, insights), 1024 px max, with an elliptical alpha fade baked in so they melt into the page. Sources live in `design/scenes_src/` (not in git).
 - Use `LumaScene(name, height:)`. Never wrap scenes in `ShaderMask`: it makes `pumpAndSettle` time out in widget tests.
 - Placements: Today Petaly's note (96x120, still), Premium hero (210), Ask empty state (170), Insights not-enough-data card (150), Notifications empty (150).
+
+## 41. Today v4 (2026-12-08)
+
+References (Mobbin): Stardust and Ultrahuman (hero ring on the page, serif countdown), Clue (status under the ring), Oura (cycle-day insight with an Ask button), 5 Minute Journal (one-tap mood faces), Bevel (persistent "Ask anything" field). No Flo patterns.
+
+Order, top to bottom:
+1. Header: date eyebrow + Fraunces greeting on the start side; bell, calendar, avatar (last) as 46 pt round buttons on the end side.
+2. Week strip: today is a filled wine disc with white number.
+3. Hero, no card: PetalRing 248, status in Fraunces 25, sub + Estimate badge, then the three round shortcuts, then the phase track (4 short labels, today's bar lit and taller).
+4. Insight card: eyebrow "Cycle day N", phase hint in lead style, small `scene_today`, secondary button "Ask Petaly why" (asks the day's question). No phase badge here: the track already names it.
+5. "How do you feel today?" card: five faces (happy, calm, low, anxious, irritable), 48 pt discs; one tap toggles the mood for today, "Saved for today" appears; the day sheet still holds the full list.
+6. The rest as before (daily insights, next period, plan, cycles, patterns).
+7. "Ask Petaly anything" pill floats 8 pt above the tab bar on Today, with a blush fade under it; the list reserves dockHeight + lg at the bottom.

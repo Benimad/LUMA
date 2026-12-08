@@ -3335,8 +3335,7 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other:
           'Based on your cycle length setting ($days days). Log your next period and Petaly starts learning your rhythm.',
-      one:
-          'Based on your cycle length setting (1 day). Log your next period and Petaly starts learning your rhythm.',
+      one: 'Based on your cycle length setting (1 day). Log your next period and Petaly starts learning your rhythm.',
     );
     return '$_temp0';
   }
@@ -4082,6 +4081,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tdNoteTitle => 'Petaly’s note';
+
+  @override
+  String get tdFeelTitle => 'How do you feel today?';
+
+  @override
+  String get tdFeelSaved => 'Saved for today';
+
+  @override
+  String get tdAskWhy => 'Ask Petaly why';
+
+  @override
+  String get tdAskPill => 'Ask Petaly anything';
+
+  @override
+  String tdCycleDay(int day) {
+    return 'Cycle day $day';
+  }
+
+  @override
+  String get tdPhaseTrack => 'Your cycle phases';
+
+  @override
+  String get tdPhPeriod => 'Period';
+
+  @override
+  String get tdPhFollicular => 'Follicular';
+
+  @override
+  String get tdPhOvulation => 'Ovulation';
+
+  @override
+  String get tdPhLuteal => 'Luteal';
 
   @override
   String get ttcFertileTitle => 'Your fertile window is open';

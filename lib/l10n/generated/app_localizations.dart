@@ -6672,6 +6672,66 @@ abstract class AppLocalizations {
   /// **'Petaly’s note'**
   String get tdNoteTitle;
 
+  /// No description provided for @tdFeelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you feel today?'**
+  String get tdFeelTitle;
+
+  /// No description provided for @tdFeelSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved for today'**
+  String get tdFeelSaved;
+
+  /// No description provided for @tdAskWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Petaly why'**
+  String get tdAskWhy;
+
+  /// No description provided for @tdAskPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Petaly anything'**
+  String get tdAskPill;
+
+  /// No description provided for @tdCycleDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle day {day}'**
+  String tdCycleDay(int day);
+
+  /// No description provided for @tdPhaseTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cycle phases'**
+  String get tdPhaseTrack;
+
+  /// No description provided for @tdPhPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get tdPhPeriod;
+
+  /// No description provided for @tdPhFollicular.
+  ///
+  /// In en, this message translates to:
+  /// **'Follicular'**
+  String get tdPhFollicular;
+
+  /// No description provided for @tdPhOvulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Ovulation'**
+  String get tdPhOvulation;
+
+  /// No description provided for @tdPhLuteal.
+  ///
+  /// In en, this message translates to:
+  /// **'Luteal'**
+  String get tdPhLuteal;
+
   /// No description provided for @ttcFertileTitle.
   ///
   /// In en, this message translates to:

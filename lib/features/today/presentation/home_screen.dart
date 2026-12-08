@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import 'package:cycle_app/application/app_state.dart';
+import 'package:cycle_app/domain/entities/day_log.dart' show DayLog;
 import 'package:cycle_app/domain/services/cycle_engine.dart';
 import 'package:cycle_app/features/today/presentation/widgets/next_period_card.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
@@ -28,7 +29,9 @@ import 'package:cycle_app/features/day_log/presentation/day_sheet.dart';
 import 'package:cycle_app/features/settings/presentation/settings_screen.dart';
 import 'package:cycle_app/features/settings/presentation/settings_kit.dart'
     show profileAvatarAsset;
-import 'package:cycle_app/l10n/l10n.dart' show AppLocalizations, goalLabel;
+import 'package:cycle_app/l10n/l10n.dart'
+    show AppLocalizations, goalLabel, moodLabel;
+import 'package:flutter/services.dart' show HapticFeedback;
 
 /// Today tab. Layout and copy: design/DESIGN.md section 8.2.
 class HomeScreen extends StatelessWidget {
@@ -145,7 +148,7 @@ class HomeScreen extends StatelessWidget {
             AppSpacing.screen,
             AppSpacing.lg,
             AppSpacing.screen,
-            24,
+            24 + AppDims.dockHeight + AppSpacing.lg,
           ),
           children: [
             _Header(
@@ -181,16 +184,18 @@ class HomeScreen extends StatelessWidget {
                 children: shortcuts,
               ),
             ] else
+              // Hero without a card (DESIGN.md 41): the ring sits on the
+              // page, the countdown reads like a headline.
               StaggerIn(
-                child: LumaCard(
-                  padding: const EdgeInsets.fromLTRB(16, 22, 16, 18),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: Column(
                     children: [
                       if (petals.isNotEmpty)
                         PetalRing(
                           petals: petals,
                           todayIndex: todayIndex,
-                          size: 216,
+                          size: 248,
                           center: _RingCenter(cycleDay: cd, phase: phase),
                         )
                       else
@@ -204,7 +209,7 @@ class HomeScreen extends StatelessWidget {
                       const SizedBox(height: AppSpacing.lg),
                       Text(
                         status,
-                        style: AppText.editorialSmall,
+                        style: AppText.editorial.copyWith(fontSize: 25),
                         textAlign: TextAlign.center,
                       ),
                       if (sub != null) ...[
@@ -225,13 +230,15 @@ class HomeScreen extends StatelessWidget {
                           ],
                         ),
                       ],
-                      const SizedBox(height: AppSpacing.lg),
-                      const Divider(height: 1, color: AppColors.hairline),
-                      const SizedBox(height: AppSpacing.lg),
+                      const SizedBox(height: AppSpacing.xl),
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: shortcuts,
                       ),
+                      if (phase != null) ...[
+                        const SizedBox(height: AppSpacing.xl),
+                        _PhaseTrack(phase: phase),
+                      ],
                     ],
                   ),
                 ),
@@ -244,7 +251,13 @@ class HomeScreen extends StatelessWidget {
                 today: today,
                 phase: state.goal == 'Follow my pregnancy' ? null : phase,
                 periodDay: onPeriod ? cd : null,
+                cycleDay: state.goal == 'Follow my pregnancy' ? null : cd,
               ),
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            StaggerIn(
+              index: 2,
+              child: _FeelCard(state: state, today: today),
             ),
             if (HealthController.instance case final h? when h.connected) ...[
               const SizedBox(height: AppSpacing.lg),
@@ -307,6 +320,32 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: AppSpacing.lg),
             _LinkRow(label: l.todayCycleHistory, onTap: onOpenInsights),
           ],
+        ),
+        // Always within reach, like the system search field: the one
+        // feature of the app (DESIGN.md 41).
+        // Content fades out under the pill instead of colliding with it.
+        const Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: AppDims.dockHeight + 36,
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0x00FBEFF3), Color(0xF2FBEFF3)],
+                ),
+              ),
+            ),
+          ),
+        ),
+        PositionedDirectional(
+          start: AppSpacing.screen,
+          end: AppSpacing.screen,
+          bottom: AppDims.dockGap,
+          child: _AskPill(onTap: () => openAsk(context, state)),
         ),
       ],
     );
@@ -937,12 +976,16 @@ class _PetalyNote extends StatelessWidget {
     required this.today,
     required this.phase,
     required this.periodDay,
+    this.cycleDay,
   });
 
   final AppState state;
   final DateTime today;
   final Phase? phase;
   final int? periodDay;
+
+  /// Shown as the eyebrow ("Cycle day 6"); null keeps "Petaly's note".
+  final int? cycleDay;
 
   @override
   Widget build(BuildContext context) {
@@ -969,10 +1012,17 @@ class _PetalyNote extends StatelessWidget {
                     color: AppColors.primary,
                   ),
                   const SizedBox(width: 6),
-                  Text(l.tdNoteTitle, style: AppText.eyebrow),
+                  Text(
+                    cycleDay != null && phase != null
+                        ? l.tdCycleDay(cycleDay!)
+                        : l.tdNoteTitle,
+                    style: AppText.eyebrow,
+                  ),
                 ],
               ),
-              if (phase != null) PhaseBadge(phase: phase!),
+              // The phase track above already names the phase; the badge
+              // only stays where there is no track (energy mode).
+              if (phase != null && cycleDay == null) PhaseBadge(phase: phase!),
             ],
           ),
           const SizedBox(height: AppSpacing.md),
@@ -1002,11 +1052,263 @@ class _PetalyNote extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.md),
           LumaButton.secondary(
-            label: phase != null ? p.text : l.askTitle,
+            label: phase != null ? l.tdAskWhy : p.text,
             icon: PhosphorIconsRegular.chatCircleDots,
             onPressed: () => openAsk(context, state, p.question),
           ),
         ],
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Today v4 pieces (DESIGN.md 41)
+// ---------------------------------------------------------------------------
+
+/// Four phases in a row, today's one lit: where she is in the cycle at a
+/// glance. Informational, not a control.
+class _PhaseTrack extends StatelessWidget {
+  const _PhaseTrack({required this.phase});
+
+  final Phase phase;
+
+  static const _steps = [
+    Phase.menstruation,
+    Phase.follicular,
+    Phase.ovulation,
+    Phase.luteal,
+  ];
+
+  static String _name(AppLocalizations l, Phase p) => switch (p) {
+    Phase.menstruation => l.tdPhPeriod,
+    Phase.follicular => l.tdPhFollicular,
+    Phase.fertile || Phase.ovulation => l.tdPhOvulation,
+    Phase.luteal => l.tdPhLuteal,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final l = l10nOf(context);
+    final current = phase == Phase.fertile ? Phase.ovulation : phase;
+    return Semantics(
+      label: '${l.tdPhaseTrack}: ${_name(l, current)}',
+      excludeSemantics: true,
+      child: Row(
+        children: [
+          for (final (i, p) in _steps.indexed) ...[
+            if (i > 0) const SizedBox(width: 6),
+            Expanded(
+              child: Column(
+                children: [
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 240),
+                    height: p == current ? 8 : 6,
+                    decoration: BoxDecoration(
+                      borderRadius: AppRadii.pillBorder,
+                      color: AppPhase.of(
+                        p,
+                      ).fill.withValues(alpha: p == current ? 1 : 0.35),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    _name(l, p),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppText.caption.copyWith(
+                      color: p == current
+                          ? AppColors.primary
+                          : AppColors.plumSoft,
+                      fontWeight: p == current ? FontWeight.w700 : null,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// "How do you feel today?": one tap logs a mood for today, a second tap
+/// removes it. The day sheet keeps the full list.
+class _FeelCard extends StatelessWidget {
+  const _FeelCard({required this.state, required this.today});
+
+  final AppState state;
+  final DateTime today;
+
+  static const _choices = [
+    ('happy', PhosphorIconsRegular.smiley),
+    ('calm', PhosphorIconsRegular.smileyMeh),
+    ('sad', PhosphorIconsRegular.smileySad),
+    ('anxious', PhosphorIconsRegular.smileyNervous),
+    ('irritable', PhosphorIconsRegular.smileyAngry),
+  ];
+
+  void _toggle(String key) {
+    HapticFeedback.selectionClick();
+    final log = state.logFor(today)?.copy() ?? DayLog();
+    if (!log.moods.remove(key)) log.moods.add(key);
+    state.saveLog(today, log);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = l10nOf(context);
+    final chosen = state.logFor(today)?.moods ?? const <String>{};
+    return LumaCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(child: Text(l.tdFeelTitle, style: AppText.titleSmall)),
+              if (chosen.isNotEmpty)
+                Text(
+                  l.tdFeelSaved,
+                  style: AppText.caption.copyWith(color: AppColors.plumSoft),
+                ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final (key, icon) in _choices)
+                Expanded(
+                  child: _MoodChoice(
+                    icon: icon,
+                    label: moodLabel(l, key),
+                    selected: chosen.contains(key),
+                    onTap: () => _toggle(key),
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MoodChoice extends StatelessWidget {
+  const _MoodChoice({
+    required this.icon,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    selected: selected,
+    label: label,
+    excludeSemantics: true,
+    child: LumaPressable(
+      onPressed: onTap,
+      pressedScale: 0.92,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOut,
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: selected ? AppColors.primary : AppColors.primarySoft,
+            ),
+            child: Icon(
+              icon,
+              size: 26,
+              color: selected ? AppColors.onStrongFill : AppColors.primary,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+            style: AppText.caption.copyWith(
+              color: selected ? AppColors.primary : AppColors.plum,
+              fontWeight: selected ? FontWeight.w700 : null,
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// The floating "Ask Petaly anything" field above the tab bar.
+class _AskPill extends StatelessWidget {
+  const _AskPill({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = l10nOf(context);
+    return Semantics(
+      button: true,
+      label: l.tdAskPill,
+      excludeSemantics: true,
+      child: LumaPressable(
+        onPressed: onTap,
+        pressedScale: 0.98,
+        child: Container(
+          height: AppDims.dockHeight,
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 6, 6, 6),
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: AppRadii.pillBorder,
+            border: Border.all(color: AppColors.hairline),
+            boxShadow: AppShadows.float,
+          ),
+          child: Row(
+            children: [
+              const Icon(
+                PhosphorIconsFill.sparkle,
+                size: 18,
+                color: AppColors.primary,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  l.tdAskPill,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.body.copyWith(color: AppColors.plumSoft),
+                ),
+              ),
+              Container(
+                width: 40,
+                height: 40,
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.primary,
+                ),
+                child: const Icon(
+                  PhosphorIconsBold.arrowUp,
+                  size: 18,
+                  color: AppColors.onStrongFill,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

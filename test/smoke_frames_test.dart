@@ -115,7 +115,7 @@ void main() {
       await frames('story next $i');
     }
     await tapIt(
-      find.text('Why do you feel like this today? Ask Petaly'),
+      find.text('Ask Petaly why'),
       'ask',
     );
     await back();

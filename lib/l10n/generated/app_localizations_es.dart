@@ -1284,8 +1284,7 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other:
           'Registrado $count veces por ahora. Regístralo en 2 ciclos para ver un patrón.',
-      one:
-          'Registrado 1 vez por ahora. Regístralo en 2 ciclos para ver un patrón.',
+      one: 'Registrado 1 vez por ahora. Regístralo en 2 ciclos para ver un patrón.',
     );
     return '$_temp0';
   }
@@ -2416,8 +2415,7 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other:
           'Registrado $count veces. Pregunta a Petaly qué puede ayudar la próxima vez.',
-      one:
-          'Registrado una vez. Pregunta a Petaly qué puede ayudar la próxima vez.',
+      one: 'Registrado una vez. Pregunta a Petaly qué puede ayudar la próxima vez.',
     );
     return '$_temp0';
   }
@@ -2692,8 +2690,7 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other:
           'Podría empezar en aproximadamente $days días. Es una estimación basada en tus ciclos.',
-      one:
-          'Podría empezar en aproximadamente 1 día. Es una estimación basada en tus ciclos.',
+      one: 'Podría empezar en aproximadamente 1 día. Es una estimación basada en tus ciclos.',
     );
     return '$_temp0';
   }
@@ -2928,8 +2925,7 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other:
           'Guardado. Llegó $days días antes de lo estimado. Predicciones actualizadas.',
-      one:
-          'Guardado. Llegó 1 día antes de lo estimado. Predicciones actualizadas.',
+      one: 'Guardado. Llegó 1 día antes de lo estimado. Predicciones actualizadas.',
     );
     return '$_temp0';
   }
@@ -2941,8 +2937,7 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other:
           'Guardado. Llegó $days días después de lo estimado. Predicciones actualizadas.',
-      one:
-          'Guardado. Llegó 1 día después de lo estimado. Predicciones actualizadas.',
+      one: 'Guardado. Llegó 1 día después de lo estimado. Predicciones actualizadas.',
     );
     return '$_temp0';
   }
@@ -3376,8 +3371,7 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other:
           'Según la duración de ciclo que elegiste ($days días). Registra tu próxima regla y Petaly empezará a aprender tu ritmo.',
-      one:
-          'Según la duración de ciclo que elegiste (1 día). Registra tu próxima regla y Petaly empezará a aprender tu ritmo.',
+      one: 'Según la duración de ciclo que elegiste (1 día). Registra tu próxima regla y Petaly empezará a aprender tu ritmo.',
     );
     return '$_temp0';
   }
@@ -4130,6 +4124,38 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tdNoteTitle => 'La nota de Petaly';
+
+  @override
+  String get tdFeelTitle => '¿Cómo te sientes hoy?';
+
+  @override
+  String get tdFeelSaved => 'Guardado para hoy';
+
+  @override
+  String get tdAskWhy => 'Pregúntale a Petaly por qué';
+
+  @override
+  String get tdAskPill => 'Pregúntale a Petaly lo que quieras';
+
+  @override
+  String tdCycleDay(int day) {
+    return 'Día $day del ciclo';
+  }
+
+  @override
+  String get tdPhaseTrack => 'Las fases de tu ciclo';
+
+  @override
+  String get tdPhPeriod => 'Regla';
+
+  @override
+  String get tdPhFollicular => 'Folicular';
+
+  @override
+  String get tdPhOvulation => 'Ovulación';
+
+  @override
+  String get tdPhLuteal => 'Lútea';
 
   @override
   String get ttcFertileTitle => 'Tu ventana fértil está abierta';

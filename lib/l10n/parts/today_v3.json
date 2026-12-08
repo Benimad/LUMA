@@ -1,18 +1,154 @@
 {
  "tdGreetMorning": {
-  "en": "Good morning", "fr": "Bonjour", "es": "Buenos días", "de": "Guten Morgen", "it": "Buongiorno", "nb": "God morgen", "ar": "صباح الخير"
+  "en": "Good morning",
+  "fr": "Bonjour",
+  "es": "Buenos días",
+  "de": "Guten Morgen",
+  "it": "Buongiorno",
+  "nb": "God morgen",
+  "ar": "صباح الخير"
  },
  "tdGreetAfternoon": {
-  "en": "Good afternoon", "fr": "Bon après-midi", "es": "Buenas tardes", "de": "Guten Tag", "it": "Buon pomeriggio", "nb": "God ettermiddag", "ar": "مساء الخير"
+  "en": "Good afternoon",
+  "fr": "Bon après-midi",
+  "es": "Buenas tardes",
+  "de": "Guten Tag",
+  "it": "Buon pomeriggio",
+  "nb": "God ettermiddag",
+  "ar": "مساء الخير"
  },
  "tdGreetEvening": {
-  "en": "Good evening", "fr": "Bonsoir", "es": "Buenas noches", "de": "Guten Abend", "it": "Buonasera", "nb": "God kveld", "ar": "مساء الخير"
+  "en": "Good evening",
+  "fr": "Bonsoir",
+  "es": "Buenas noches",
+  "de": "Guten Abend",
+  "it": "Buonasera",
+  "nb": "God kveld",
+  "ar": "مساء الخير"
  },
  "tdGreetName": {
-  "en": "{greeting}, {name}", "fr": "{greeting}, {name}", "es": "{greeting}, {name}", "de": "{greeting}, {name}", "it": "{greeting}, {name}", "nb": "{greeting}, {name}", "ar": "{greeting}، {name}",
-  "@": {"placeholders": {"greeting": {"type": "String"}, "name": {"type": "String"}}}
+  "en": "{greeting}, {name}",
+  "fr": "{greeting}, {name}",
+  "es": "{greeting}, {name}",
+  "de": "{greeting}, {name}",
+  "it": "{greeting}, {name}",
+  "nb": "{greeting}, {name}",
+  "ar": "{greeting}، {name}",
+  "@": {
+   "placeholders": {
+    "greeting": {
+     "type": "String"
+    },
+    "name": {
+     "type": "String"
+    }
+   }
+  }
  },
  "tdNoteTitle": {
-  "en": "Petaly’s note", "fr": "Le mot de Petaly", "es": "La nota de Petaly", "de": "Petalys Notiz", "it": "La nota di Petaly", "nb": "Petalys notat", "ar": "ملاحظة Petaly"
+  "en": "Petaly’s note",
+  "fr": "Le mot de Petaly",
+  "es": "La nota de Petaly",
+  "de": "Petalys Notiz",
+  "it": "La nota di Petaly",
+  "nb": "Petalys notat",
+  "ar": "ملاحظة Petaly"
+ },
+ "tdFeelTitle": {
+  "en": "How do you feel today?",
+  "fr": "Comment vous sentez-vous aujourd’hui ?",
+  "es": "¿Cómo te sientes hoy?",
+  "de": "Wie fühlst du dich heute?",
+  "it": "Come ti senti oggi?",
+  "nb": "Hvordan har du det i dag?",
+  "ar": "كيف تشعرين اليوم؟"
+ },
+ "tdFeelSaved": {
+  "en": "Saved for today",
+  "fr": "Enregistré pour aujourd’hui",
+  "es": "Guardado para hoy",
+  "de": "Für heute gespeichert",
+  "it": "Salvato per oggi",
+  "nb": "Lagret for i dag",
+  "ar": "تم الحفظ لليوم"
+ },
+ "tdAskWhy": {
+  "en": "Ask Petaly why",
+  "fr": "Demander pourquoi à Petaly",
+  "es": "Pregúntale a Petaly por qué",
+  "de": "Petaly fragen, warum",
+  "it": "Chiedi a Petaly perché",
+  "nb": "Spør Petaly hvorfor",
+  "ar": "اسألي Petaly عن السبب"
+ },
+ "tdAskPill": {
+  "en": "Ask Petaly anything",
+  "fr": "Posez votre question à Petaly",
+  "es": "Pregúntale a Petaly lo que quieras",
+  "de": "Frag Petaly, was du willst",
+  "it": "Chiedi a Petaly quello che vuoi",
+  "nb": "Spør Petaly om hva som helst",
+  "ar": "اسألي Petaly أي سؤال"
+ },
+ "tdCycleDay": {
+  "en": "Cycle day {day}",
+  "fr": "Jour {day} du cycle",
+  "es": "Día {day} del ciclo",
+  "de": "Zyklustag {day}",
+  "it": "Giorno {day} del ciclo",
+  "nb": "Syklusdag {day}",
+  "ar": "اليوم {day} من الدورة",
+  "@": {
+   "placeholders": {
+    "day": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "tdPhaseTrack": {
+  "en": "Your cycle phases",
+  "fr": "Les phases de votre cycle",
+  "es": "Las fases de tu ciclo",
+  "de": "Deine Zyklusphasen",
+  "it": "Le fasi del tuo ciclo",
+  "nb": "Syklusfasene dine",
+  "ar": "مراحل دورتك"
+ },
+ "tdPhPeriod": {
+  "en": "Period",
+  "fr": "Règles",
+  "es": "Regla",
+  "de": "Periode",
+  "it": "Ciclo",
+  "nb": "Mens",
+  "ar": "الدورة"
+ },
+ "tdPhFollicular": {
+  "en": "Follicular",
+  "fr": "Folliculaire",
+  "es": "Folicular",
+  "de": "Follikel",
+  "it": "Follicolare",
+  "nb": "Follikkel",
+  "ar": "الجريبية"
+ },
+ "tdPhOvulation": {
+  "en": "Ovulation",
+  "fr": "Ovulation",
+  "es": "Ovulación",
+  "de": "Eisprung",
+  "it": "Ovulazione",
+  "nb": "Eggløsning",
+  "ar": "الإباضة"
+ },
+ "tdPhLuteal": {
+  "en": "Luteal",
+  "fr": "Lutéale",
+  "es": "Lútea",
+  "de": "Luteal",
+  "it": "Luteale",
+  "nb": "Luteal",
+  "ar": "الأصفرية"
  }
 }

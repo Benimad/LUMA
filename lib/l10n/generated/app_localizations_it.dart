@@ -1281,8 +1281,7 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other:
           'Registrato $count volte finora. Registralo in 2 cicli per vedere uno schema.',
-      one:
-          'Registrato 1 volta finora. Registralo in 2 cicli per vedere uno schema.',
+      one: 'Registrato 1 volta finora. Registralo in 2 cicli per vedere uno schema.',
     );
     return '$_temp0';
   }
@@ -2417,8 +2416,7 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other:
           'Registrato $count volte. Chiedi a Petaly cosa può aiutare la prossima volta.',
-      one:
-          'Registrato una volta. Chiedi a Petaly cosa può aiutare la prossima volta.',
+      one: 'Registrato una volta. Chiedi a Petaly cosa può aiutare la prossima volta.',
     );
     return '$_temp0';
   }
@@ -2692,8 +2690,7 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other:
           'Potrebbero arrivare tra circa $days giorni. Una stima basata sui tuoi cicli.',
-      one:
-          'Potrebbero arrivare tra circa 1 giorno. Una stima basata sui tuoi cicli.',
+      one: 'Potrebbero arrivare tra circa 1 giorno. Una stima basata sui tuoi cicli.',
     );
     return '$_temp0';
   }
@@ -2928,8 +2925,7 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other:
           'Salvato. Sono arrivate $days giorni prima del previsto. Previsioni aggiornate.',
-      one:
-          'Salvato. Sono arrivate 1 giorno prima del previsto. Previsioni aggiornate.',
+      one: 'Salvato. Sono arrivate 1 giorno prima del previsto. Previsioni aggiornate.',
     );
     return '$_temp0';
   }
@@ -2941,8 +2937,7 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other:
           'Salvato. Sono arrivate $days giorni dopo il previsto. Previsioni aggiornate.',
-      one:
-          'Salvato. Sono arrivate 1 giorno dopo il previsto. Previsioni aggiornate.',
+      one: 'Salvato. Sono arrivate 1 giorno dopo il previsto. Previsioni aggiornate.',
     );
     return '$_temp0';
   }
@@ -3380,8 +3375,7 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other:
           'In base alla durata del ciclo impostata ($days giorni). Registra le prossime mestruazioni e Petaly inizierà a imparare il tuo ritmo.',
-      one:
-          'In base alla durata del ciclo impostata (1 giorno). Registra le prossime mestruazioni e Petaly inizierà a imparare il tuo ritmo.',
+      one: 'In base alla durata del ciclo impostata (1 giorno). Registra le prossime mestruazioni e Petaly inizierà a imparare il tuo ritmo.',
     );
     return '$_temp0';
   }
@@ -4137,6 +4131,38 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tdNoteTitle => 'La nota di Petaly';
+
+  @override
+  String get tdFeelTitle => 'Come ti senti oggi?';
+
+  @override
+  String get tdFeelSaved => 'Salvato per oggi';
+
+  @override
+  String get tdAskWhy => 'Chiedi a Petaly perché';
+
+  @override
+  String get tdAskPill => 'Chiedi a Petaly quello che vuoi';
+
+  @override
+  String tdCycleDay(int day) {
+    return 'Giorno $day del ciclo';
+  }
+
+  @override
+  String get tdPhaseTrack => 'Le fasi del tuo ciclo';
+
+  @override
+  String get tdPhPeriod => 'Ciclo';
+
+  @override
+  String get tdPhFollicular => 'Follicolare';
+
+  @override
+  String get tdPhOvulation => 'Ovulazione';
+
+  @override
+  String get tdPhLuteal => 'Luteale';
 
   @override
   String get ttcFertileTitle => 'La tua finestra fertile è aperta';

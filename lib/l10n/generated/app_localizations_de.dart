@@ -1290,8 +1290,7 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other:
           'Bisher $count-mal eingetragen. Trage es in 2 Zyklen ein, um ein Muster zu sehen.',
-      one:
-          'Bisher 1-mal eingetragen. Trage es in 2 Zyklen ein, um ein Muster zu sehen.',
+      one: 'Bisher 1-mal eingetragen. Trage es in 2 Zyklen ein, um ein Muster zu sehen.',
     );
     return '$_temp0';
   }
@@ -2692,8 +2691,7 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other:
           'Sie könnte in etwa $days Tagen beginnen. Eine Schätzung auf Basis deiner Zyklen.',
-      one:
-          'Sie könnte in etwa 1 Tag beginnen. Eine Schätzung auf Basis deiner Zyklen.',
+      one: 'Sie könnte in etwa 1 Tag beginnen. Eine Schätzung auf Basis deiner Zyklen.',
     );
     return '$_temp0';
   }
@@ -2927,8 +2925,7 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other:
           'Gespeichert. Sie kam $days Tage früher als geschätzt. Vorhersagen aktualisiert.',
-      one:
-          'Gespeichert. Sie kam 1 Tag früher als geschätzt. Vorhersagen aktualisiert.',
+      one: 'Gespeichert. Sie kam 1 Tag früher als geschätzt. Vorhersagen aktualisiert.',
     );
     return '$_temp0';
   }
@@ -2940,8 +2937,7 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other:
           'Gespeichert. Sie kam $days Tage später als geschätzt. Vorhersagen aktualisiert.',
-      one:
-          'Gespeichert. Sie kam 1 Tag später als geschätzt. Vorhersagen aktualisiert.',
+      one: 'Gespeichert. Sie kam 1 Tag später als geschätzt. Vorhersagen aktualisiert.',
     );
     return '$_temp0';
   }
@@ -3377,8 +3373,7 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other:
           'Basierend auf deiner eingestellten Zykluslänge ($days Tage). Trag deine nächste Periode ein, dann lernt Petaly deinen Rhythmus.',
-      one:
-          'Basierend auf deiner eingestellten Zykluslänge (1 Tag). Trag deine nächste Periode ein, dann lernt Petaly deinen Rhythmus.',
+      one: 'Basierend auf deiner eingestellten Zykluslänge (1 Tag). Trag deine nächste Periode ein, dann lernt Petaly deinen Rhythmus.',
     );
     return '$_temp0';
   }
@@ -4134,6 +4129,38 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tdNoteTitle => 'Petalys Notiz';
+
+  @override
+  String get tdFeelTitle => 'Wie fühlst du dich heute?';
+
+  @override
+  String get tdFeelSaved => 'Für heute gespeichert';
+
+  @override
+  String get tdAskWhy => 'Petaly fragen, warum';
+
+  @override
+  String get tdAskPill => 'Frag Petaly, was du willst';
+
+  @override
+  String tdCycleDay(int day) {
+    return 'Zyklustag $day';
+  }
+
+  @override
+  String get tdPhaseTrack => 'Deine Zyklusphasen';
+
+  @override
+  String get tdPhPeriod => 'Periode';
+
+  @override
+  String get tdPhFollicular => 'Follikel';
+
+  @override
+  String get tdPhOvulation => 'Eisprung';
+
+  @override
+  String get tdPhLuteal => 'Luteal';
 
   @override
   String get ttcFertileTitle => 'Dein fruchtbares Fenster ist offen';

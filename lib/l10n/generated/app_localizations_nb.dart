@@ -1279,8 +1279,7 @@ class AppLocalizationsNb extends AppLocalizations {
       locale: localeName,
       other:
           'Registrert $count ganger så langt. Registrer det i 2 sykluser for å se et mønster.',
-      one:
-          'Registrert 1 gang så langt. Registrer det i 2 sykluser for å se et mønster.',
+      one: 'Registrert 1 gang så langt. Registrer det i 2 sykluser for å se et mønster.',
     );
     return '$_temp0';
   }
@@ -2671,8 +2670,7 @@ class AppLocalizationsNb extends AppLocalizations {
       locale: localeName,
       other:
           'Den kan starte om omtrent $days dager. Et anslag basert på syklusene dine.',
-      one:
-          'Den kan starte om omtrent 1 dag. Et anslag basert på syklusene dine.',
+      one: 'Den kan starte om omtrent 1 dag. Et anslag basert på syklusene dine.',
     );
     return '$_temp0';
   }
@@ -2905,8 +2903,7 @@ class AppLocalizationsNb extends AppLocalizations {
       locale: localeName,
       other:
           'Lagret. Den kom $days dager tidligere enn anslått. Prognosene er oppdatert.',
-      one:
-          'Lagret. Den kom 1 dag tidligere enn anslått. Prognosene er oppdatert.',
+      one: 'Lagret. Den kom 1 dag tidligere enn anslått. Prognosene er oppdatert.',
     );
     return '$_temp0';
   }
@@ -3353,8 +3350,7 @@ class AppLocalizationsNb extends AppLocalizations {
       locale: localeName,
       other:
           'Basert på sykluslengden du har valgt ($days dager). Registrer neste mens, så begynner Petaly å lære rytmen din.',
-      one:
-          'Basert på sykluslengden du har valgt (1 dag). Registrer neste mens, så begynner Petaly å lære rytmen din.',
+      one: 'Basert på sykluslengden du har valgt (1 dag). Registrer neste mens, så begynner Petaly å lære rytmen din.',
     );
     return '$_temp0';
   }
@@ -4105,6 +4101,38 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get tdNoteTitle => 'Petalys notat';
+
+  @override
+  String get tdFeelTitle => 'Hvordan har du det i dag?';
+
+  @override
+  String get tdFeelSaved => 'Lagret for i dag';
+
+  @override
+  String get tdAskWhy => 'Spør Petaly hvorfor';
+
+  @override
+  String get tdAskPill => 'Spør Petaly om hva som helst';
+
+  @override
+  String tdCycleDay(int day) {
+    return 'Syklusdag $day';
+  }
+
+  @override
+  String get tdPhaseTrack => 'Syklusfasene dine';
+
+  @override
+  String get tdPhPeriod => 'Mens';
+
+  @override
+  String get tdPhFollicular => 'Follikkel';
+
+  @override
+  String get tdPhOvulation => 'Eggløsning';
+
+  @override
+  String get tdPhLuteal => 'Luteal';
 
   @override
   String get ttcFertileTitle => 'Det fruktbare vinduet er åpent';

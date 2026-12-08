@@ -1288,8 +1288,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           'Noté $count fois pour l’instant. Notez-le sur 2 cycles pour repérer un schéma.',
-      one:
-          'Noté une fois pour l’instant. Notez-le sur 2 cycles pour repérer un schéma.',
+      one: 'Noté une fois pour l’instant. Notez-le sur 2 cycles pour repérer un schéma.',
     );
     return '$_temp0';
   }
@@ -2428,8 +2427,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           'Noté $count fois. Demandez à Petaly ce qui peut aider la prochaine fois.',
-      one:
-          'Noté une fois. Demandez à Petaly ce qui peut aider la prochaine fois.',
+      one: 'Noté une fois. Demandez à Petaly ce qui peut aider la prochaine fois.',
     );
     return '$_temp0';
   }
@@ -3392,8 +3390,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           'D’après la durée de cycle choisie ($days jours). Notez vos prochaines règles et Petaly commencera à apprendre votre rythme.',
-      one:
-          'D’après la durée de cycle choisie (1 jour). Notez vos prochaines règles et Petaly commencera à apprendre votre rythme.',
+      one: 'D’après la durée de cycle choisie (1 jour). Notez vos prochaines règles et Petaly commencera à apprendre votre rythme.',
     );
     return '$_temp0';
   }
@@ -4150,6 +4147,38 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tdNoteTitle => 'Le mot de Petaly';
+
+  @override
+  String get tdFeelTitle => 'Comment vous sentez-vous aujourd’hui ?';
+
+  @override
+  String get tdFeelSaved => 'Enregistré pour aujourd’hui';
+
+  @override
+  String get tdAskWhy => 'Demander pourquoi à Petaly';
+
+  @override
+  String get tdAskPill => 'Posez votre question à Petaly';
+
+  @override
+  String tdCycleDay(int day) {
+    return 'Jour $day du cycle';
+  }
+
+  @override
+  String get tdPhaseTrack => 'Les phases de votre cycle';
+
+  @override
+  String get tdPhPeriod => 'Règles';
+
+  @override
+  String get tdPhFollicular => 'Folliculaire';
+
+  @override
+  String get tdPhOvulation => 'Ovulation';
+
+  @override
+  String get tdPhLuteal => 'Lutéale';
 
   @override
   String get ttcFertileTitle => 'Votre fenêtre fertile est ouverte';

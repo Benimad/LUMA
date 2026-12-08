@@ -103,7 +103,7 @@ void main() {
         'starts': [dateKey(addDays(today, -5))],
       });
       expect(
-        find.text('Why do you feel like this today? Ask Petaly'),
+        find.text('Ask Petaly why'),
         findsOneWidget,
       );
 
@@ -127,6 +127,30 @@ void main() {
       await tester.tap(find.text('Ask Petaly about it'));
       await tester.pumpAndSettle();
       expect(find.text('Ask Petaly'), findsOneWidget);
+    });
+
+    testWidgets('one tap on a mood logs it for today, a second removes it', (
+      tester,
+    ) async {
+      final state = await pumpApp(tester, {
+        'onboarded': true,
+        'starts': [dateKey(addDays(today, -5))],
+      });
+      final calm = find.bySemanticsLabel('Calm');
+      await tester.scrollUntilVisible(
+        calm,
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await Scrollable.ensureVisible(tester.element(calm), alignment: 0.5);
+      await tester.pumpAndSettle();
+      await tester.tap(calm);
+      await tester.pumpAndSettle();
+      expect(state.logFor(today)?.moods, contains('calm'));
+      expect(find.text('Saved for today'), findsOneWidget);
+      await tester.tap(calm);
+      await tester.pumpAndSettle();
+      expect(state.logFor(today)?.moods ?? const <String>{}, isEmpty);
     });
 
     testWidgets('My cycles shows the last cycle with its range mark', (

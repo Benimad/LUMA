@@ -3437,10 +3437,8 @@ class AppLocalizationsAr extends AppLocalizations {
           'بناءً على طول الدورة الذي اخترتِه ($days يومًا). سجّلي دورتك القادمة وستبدأ Petaly بتعلّم إيقاعك.',
       few:
           'بناءً على طول الدورة الذي اخترتِه ($days أيام). سجّلي دورتك القادمة وستبدأ Petaly بتعلّم إيقاعك.',
-      two:
-          'بناءً على طول الدورة الذي اخترتِه (يومان). سجّلي دورتك القادمة وستبدأ Petaly بتعلّم إيقاعك.',
-      one:
-          'بناءً على طول الدورة الذي اخترتِه (يوم واحد). سجّلي دورتك القادمة وستبدأ Petaly بتعلّم إيقاعك.',
+      two: 'بناءً على طول الدورة الذي اخترتِه (يومان). سجّلي دورتك القادمة وستبدأ Petaly بتعلّم إيقاعك.',
+      one: 'بناءً على طول الدورة الذي اخترتِه (يوم واحد). سجّلي دورتك القادمة وستبدأ Petaly بتعلّم إيقاعك.',
       zero:
           'بناءً على طول الدورة الذي اخترتِه ($days يوم). سجّلي دورتك القادمة وستبدأ Petaly بتعلّم إيقاعك.',
     );
@@ -4233,6 +4231,38 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tdNoteTitle => 'ملاحظة Petaly';
+
+  @override
+  String get tdFeelTitle => 'كيف تشعرين اليوم؟';
+
+  @override
+  String get tdFeelSaved => 'تم الحفظ لليوم';
+
+  @override
+  String get tdAskWhy => 'اسألي Petaly عن السبب';
+
+  @override
+  String get tdAskPill => 'اسألي Petaly أي سؤال';
+
+  @override
+  String tdCycleDay(int day) {
+    return 'اليوم $day من الدورة';
+  }
+
+  @override
+  String get tdPhaseTrack => 'مراحل دورتك';
+
+  @override
+  String get tdPhPeriod => 'الدورة';
+
+  @override
+  String get tdPhFollicular => 'الجريبية';
+
+  @override
+  String get tdPhOvulation => 'الإباضة';
+
+  @override
+  String get tdPhLuteal => 'الأصفرية';
 
   @override
   String get ttcFertileTitle => 'نافذة خصوبتك مفتوحة';

@@ -2101,6 +2101,23 @@
     }
   },
   "tdNoteTitle": "Petaly’s note",
+  "tdFeelTitle": "How do you feel today?",
+  "tdFeelSaved": "Saved for today",
+  "tdAskWhy": "Ask Petaly why",
+  "tdAskPill": "Ask Petaly anything",
+  "tdCycleDay": "Cycle day {day}",
+  "@tdCycleDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "tdPhaseTrack": "Your cycle phases",
+  "tdPhPeriod": "Period",
+  "tdPhFollicular": "Follicular",
+  "tdPhOvulation": "Ovulation",
+  "tdPhLuteal": "Luteal",
   "ttcFertileTitle": "Your fertile window is open",
   "ttcFertileBody": "These are your best days to try. Ovulation tests can show the hormone surge 24 to 36 hours before ovulation.",
   "ttcSoonBody": "Start ovulation tests a few days before, at the same time each day.",
