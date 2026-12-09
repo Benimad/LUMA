@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:g1455/g1455.dart' as g;
 import 'package:intl/intl.dart' show DateFormat, NumberFormat;
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
@@ -203,12 +202,12 @@ class _DaySheetState extends State<DaySheet> {
   /// One choice (tap again to clear).
   Widget _single(
     String id,
-    IconData icon,
+    Ix icon,
     List<String> options,
     String? value,
     ValueChanged<String?> onChanged, {
     required String Function(AppLocalizations, String) label,
-    Map<String, IconData> icons = const {},
+    Map<String, Ix> icons = const {},
   }) {
     final shown = _visible(_words(id), options, label);
     if (shown.isEmpty) return const SizedBox.shrink();
@@ -232,12 +231,12 @@ class _DaySheetState extends State<DaySheet> {
   /// Several choices; [exclusive] clears the others (and is cleared by them).
   Widget _multi(
     String id,
-    IconData icon,
+    Ix icon,
     List<String> options,
     Set<String> values, {
     required String Function(AppLocalizations, String) label,
     String? exclusive,
-    Map<String, IconData> icons = const {},
+    Map<String, Ix> icons = const {},
     String keywords = '',
   }) {
     final shown = _visible(_words(id, keywords), options, label);
@@ -284,7 +283,7 @@ class _DaySheetState extends State<DaySheet> {
     }
     return LogCard(
       title: l.logCatPeriod,
-      icon: PhosphorIconsFill.drop,
+      icon: Ix.bold('drop'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -300,8 +299,8 @@ class _DaySheetState extends State<DaySheet> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             for (var d = 0; d < i; d++)
-                              const Icon(
-                                PhosphorIconsFill.drop,
+                              const LumaIcon(
+                                Ix.bold('drop'),
                                 size: 11,
                                 color: AppColors.phaseMenstruation,
                               ),
@@ -339,19 +338,19 @@ class _DaySheetState extends State<DaySheet> {
 
   Widget _moodCard() => _multi(
     'mood',
-    PhosphorIconsRegular.smiley,
+    Ix.emojiHappy,
     moods.keys.toList(),
     _log.moods,
     label: moodLabel,
     icons: const {
-      'calm': PhosphorIconsRegular.flowerLotus,
-      'happy': PhosphorIconsRegular.smiley,
-      'energetic': PhosphorIconsRegular.lightning,
-      'sad': PhosphorIconsRegular.smileySad,
-      'irritable': PhosphorIconsRegular.smileyAngry,
-      'anxious': PhosphorIconsRegular.smileyNervous,
-      'sensitive': PhosphorIconsRegular.heartBreak,
-      'swings': PhosphorIconsRegular.waves,
+      'calm': Ix.flower,
+      'happy': Ix.emojiHappy,
+      'energetic': Ix.flash,
+      'sad': Ix.emojiSad,
+      'irritable': Ix.emojiAngry,
+      'anxious': Ix.emojiAnxious,
+      'sensitive': Ix.heartSlash,
+      'swings': Ix.waves,
     },
   );
 
@@ -396,7 +395,7 @@ class _DaySheetState extends State<DaySheet> {
     );
     return LogCard(
       title: l.logCatTests,
-      icon: PhosphorIconsRegular.testTube,
+      icon: Ix.testTube,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -425,7 +424,7 @@ class _DaySheetState extends State<DaySheet> {
               ),
               LumaButton.text(
                 label: l.ttcReadStrip,
-                icon: PhosphorIconsRegular.eyedropper,
+                icon: Ix.colorfilter,
                 onPressed: () async {
                   final r = await showOvulationStrip(context);
                   if (r != null) _edit(() => _log.ovulationTest = r);
@@ -452,19 +451,19 @@ class _DaySheetState extends State<DaySheet> {
     }
     return LogCard(
       title: l.logCatWater,
-      icon: PhosphorIconsRegular.drop,
+      icon: Ix.drop,
       subtitle: l.logWaterServing,
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           LogRoundButton(
-            icon: PhosphorIconsBold.minus,
+            icon: Ix.minus,
             label: l.logWaterLess,
             onPressed: _log.water > 0 ? () => _edit(() => _log.water--) : null,
           ),
           const SizedBox(width: 8),
           LogRoundButton(
-            icon: PhosphorIconsBold.plus,
+            icon: Ix.plus,
             label: l.logWaterMore,
             onPressed: _log.water < 30 ? () => _edit(() => _log.water++) : null,
           ),
@@ -513,7 +512,7 @@ class _DaySheetState extends State<DaySheet> {
     final lbUnit = l.logUnitLb;
     return LogMeasureCard(
       title: l.logCatWeight,
-      icon: PhosphorIconsRegular.scales,
+      icon: Ix.scale,
       prompt: l.logWeightPrompt,
       clearLabel: l.logClearWeight,
       editLabel: l.logEditWeight,
@@ -567,7 +566,7 @@ class _DaySheetState extends State<DaySheet> {
     final f = c == null ? null : cToF(c);
     return LogMeasureCard(
       title: l.logCatTemperature,
-      icon: PhosphorIconsRegular.thermometerSimple,
+      icon: Ix.thermometer,
       prompt: l.logTempPrompt,
       clearLabel: l.logClearTemp,
       editLabel: l.logEditTemp,
@@ -621,7 +620,7 @@ class _DaySheetState extends State<DaySheet> {
     );
     return LogCard(
       title: l.logCatPills,
-      icon: PhosphorIconsRegular.pill,
+      icon: Ix.pill,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -646,7 +645,7 @@ class _DaySheetState extends State<DaySheet> {
               for (final p in custom)
                 LogChip(
                   label: p,
-                  icon: PhosphorIconsRegular.pill,
+                  icon: Ix.pill,
                   selected: _log.pills.contains(p),
                   onTap: () => _edit(
                     () => _log.pills.contains(p)
@@ -656,9 +655,7 @@ class _DaySheetState extends State<DaySheet> {
                 ),
               LogChip(
                 label: custom.isEmpty ? l.logAddPill : l.logEditPills,
-                icon: custom.isEmpty
-                    ? PhosphorIconsBold.plus
-                    : PhosphorIconsRegular.pencilSimple,
+                icon: custom.isEmpty ? Ix.plus : Ix.edit,
                 selected: false,
                 onTap: () async {
                   await showPillsEditor(
@@ -684,7 +681,7 @@ class _DaySheetState extends State<DaySheet> {
     if (!_matches(_words('notes'))) return const SizedBox.shrink();
     return LogCard(
       title: _l.logCatNotes,
-      icon: PhosphorIconsRegular.notePencil,
+      icon: Ix.note,
       child: TextField(
         controller: _note,
         maxLines: 4,
@@ -713,7 +710,7 @@ class _DaySheetState extends State<DaySheet> {
     'symptoms' => _symptomsCard(),
     'discharge' => _single(
       'discharge',
-      PhosphorIconsRegular.dropHalf,
+      Ix.drop,
       dischargeOptions,
       _log.discharge,
       (v) => _log.discharge = v,
@@ -764,86 +761,86 @@ class _DaySheetState extends State<DaySheet> {
 
   Widget _symptomsCard() => _multi(
     'symptoms',
-    PhosphorIconsRegular.bandaids,
+    Ix.bandaid,
     allSymptoms,
     _log.symptoms,
     label: symptomLabel,
     exclusive: noSymptoms,
     icons: const {
-      noSymptoms: PhosphorIconsRegular.handHeart,
-      'Cramps': PhosphorIconsRegular.lightning,
-      'Headache': PhosphorIconsRegular.brain,
-      'Bloating': PhosphorIconsRegular.cloud,
-      'Fatigue': PhosphorIconsRegular.bed,
-      'Acne': PhosphorIconsRegular.sparkle,
-      'Back pain': PhosphorIconsRegular.personArmsSpread,
-      'Nausea': PhosphorIconsRegular.spiral,
-      'Cravings': PhosphorIconsRegular.cookie,
-      'Tender breasts': PhosphorIconsRegular.heart,
-      'Abdominal pain': PhosphorIconsRegular.fire,
-      'Insomnia': PhosphorIconsRegular.moon,
-      'Dizziness': PhosphorIconsRegular.spiral,
-      'Diarrhea': PhosphorIconsRegular.toilet,
-      'Constipation': PhosphorIconsRegular.toilet,
-      'Joint pain': PhosphorIconsRegular.bandaids,
+      noSymptoms: Ix.lovely,
+      'Cramps': Ix.flash,
+      'Headache': Ix.brain,
+      'Bloating': Ix.cloud,
+      'Fatigue': Ix.bed,
+      'Acne': Ix.sparkle,
+      'Back pain': Ix.user,
+      'Nausea': Ix.spiral,
+      'Cravings': Ix.cookie,
+      'Tender breasts': Ix.heart,
+      'Abdominal pain': Ix.fire,
+      'Insomnia': Ix.moon,
+      'Dizziness': Ix.spiral,
+      'Diarrhea': Ix.toilet,
+      'Constipation': Ix.toilet,
+      'Joint pain': Ix.bandaid,
     },
   );
 
   Widget _sexCard() => _multi(
     'sex',
-    PhosphorIconsRegular.heartStraight,
+    Ix.heart,
     sexOptions,
     _log.sex,
     label: sexLabel,
     exclusive: noSex,
     icons: const {
-      noSex: PhosphorIconsRegular.prohibit,
-      'Protected sex': PhosphorIconsRegular.shieldCheck,
-      'Unprotected sex': PhosphorIconsRegular.shieldSlash,
-      'Masturbation': PhosphorIconsRegular.hand,
-      'High sex drive': PhosphorIconsRegular.fire,
-      'Neutral sex drive': PhosphorIconsRegular.heart,
-      'Low sex drive': PhosphorIconsRegular.snowflake,
+      noSex: Ix.forbidden,
+      'Protected sex': Ix.shieldCheck,
+      'Unprotected sex': Ix.shieldSlash,
+      'Masturbation': Ix.lovely,
+      'High sex drive': Ix.fire,
+      'Neutral sex drive': Ix.heart,
+      'Low sex drive': Ix.snow,
     },
   );
 
   Widget _activityCard() => _multi(
     'activity',
-    PhosphorIconsRegular.personSimpleRun,
+    Ix.walk,
     activityOptions,
     _log.activity,
     label: activityLabel,
     exclusive: noActivity,
     icons: const {
-      noActivity: PhosphorIconsRegular.prohibit,
-      'Walking': PhosphorIconsRegular.personSimpleWalk,
-      'Yoga': PhosphorIconsRegular.flowerLotus,
-      'Gym': PhosphorIconsRegular.barbell,
-      'Running': PhosphorIconsRegular.personSimpleRun,
-      'Cycling': PhosphorIconsRegular.personSimpleBike,
-      'Swimming': PhosphorIconsRegular.personSimpleSwim,
-      'Dancing': PhosphorIconsRegular.musicNotes,
-      'Team sports': PhosphorIconsRegular.soccerBall,
+      noActivity: Ix.forbidden,
+      'Walking': Ix.walk,
+      'Yoga': Ix.flower,
+      'Gym': Ix.dumbbell,
+      'Running': Ix.walk,
+      'Cycling': Ix.bike,
+      'Swimming': Ix.waves,
+      'Dancing': Ix.music,
+      'Team sports': Ix.people,
     },
   );
 
   Widget _otherCard() => _multi(
     'other',
-    PhosphorIconsRegular.sparkle,
+    Ix.sparkle,
     otherOptions,
     _log.other,
     label: otherLabel,
     keywords: _l.logKwOther,
     icons: const {
-      'Stress': PhosphorIconsRegular.lightning,
-      'Poor sleep': PhosphorIconsRegular.moonStars,
-      'Travel': PhosphorIconsRegular.airplaneTilt,
-      'Illness or injury': PhosphorIconsRegular.firstAidKit,
-      'Alcohol': PhosphorIconsRegular.wine,
-      'Meditation': PhosphorIconsRegular.flowerLotus,
-      'Breathing exercises': PhosphorIconsRegular.wind,
-      'Journaling': PhosphorIconsRegular.notebook,
-      'Pelvic floor exercises': PhosphorIconsRegular.heartbeat,
+      'Stress': Ix.flash,
+      'Poor sleep': Ix.moon,
+      'Travel': Ix.airplane,
+      'Illness or injury': Ix.hospital,
+      'Alcohol': Ix.wine,
+      'Meditation': Ix.flower,
+      'Breathing exercises': Ix.wind,
+      'Journaling': Ix.journal,
+      'Pelvic floor exercises': Ix.pulse,
     },
   );
 
@@ -866,7 +863,7 @@ class _DaySheetState extends State<DaySheet> {
                 // The Row mirrors in Arabic (previous day on the right), so
                 // the carets swap to keep pointing outwards.
                 LumaIconButton(
-                  icon: PhosphorIconsRegular.caretLeft,
+                  icon: Ix.chevronLeft,
                   semanticLabel: l.logPrevDay,
                   onPressed: () => _shift(-1),
                 ),
@@ -903,7 +900,7 @@ class _DaySheetState extends State<DaySheet> {
                 Opacity(
                   opacity: isToday ? 0.35 : 1,
                   child: LumaIconButton(
-                    icon: PhosphorIconsRegular.caretRight,
+                    icon: Ix.chevronRight,
                     semanticLabel: l.logNextDay,
                     onPressed: isToday ? null : () => _shift(1),
                   ),
@@ -920,11 +917,7 @@ class _DaySheetState extends State<DaySheet> {
               decoration: lumaFrost(radius: 14),
               child: Row(
                 children: [
-                  const Icon(
-                    PhosphorIconsRegular.magnifyingGlass,
-                    size: 18,
-                    color: Color(0xFF654A5A),
-                  ),
+                  const LumaIcon(Ix.search, size: 18, color: Color(0xFF654A5A)),
                   const SizedBox(width: 8),
                   Expanded(
                     child: TextField(
@@ -946,8 +939,8 @@ class _DaySheetState extends State<DaySheet> {
                     LumaPressable(
                       semanticLabel: l.logSearchClear,
                       onPressed: _search.clear,
-                      child: const Icon(
-                        PhosphorIconsFill.xCircle,
+                      child: const LumaIcon(
+                        Ix.bold('close_circle'),
                         size: 18,
                         color: Color(0xFFB596A6),
                       ),

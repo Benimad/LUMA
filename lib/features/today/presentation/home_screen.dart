@@ -1049,7 +1049,7 @@ class _PetalyNote extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           LumaButton.secondary(
             label: phase != null ? l.tdAskWhy : p.text,
-            ix: Ix.message,
+            icon: Ix.message,
             onPressed: () => openAsk(context, state, p.question),
           ),
         ],

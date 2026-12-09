@@ -3,7 +3,6 @@ import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:g1455/g1455.dart' as g;
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/application/backup_controller.dart';
@@ -147,8 +146,8 @@ class SettingsScreen extends StatelessWidget {
                             shape: BoxShape.circle,
                             border: Border.all(color: Colors.white, width: 2),
                           ),
-                          child: const Icon(
-                            PhosphorIconsBold.pencilSimple,
+                          child: const LumaIcon(
+                            Ix.edit,
                             size: 13,
                             color: Colors.white,
                           ),
@@ -255,13 +254,13 @@ class SettingsScreen extends StatelessWidget {
               title: l.svSecCycle,
               children: [
                 SettingsRow(
-                  icon: PhosphorIconsRegular.arrowsClockwise,
+                  icon: Ix.refresh,
                   title: l.svCycleOvulation,
                   subtitle: l.svCycleSummary(s.cycleLength, s.periodLength),
                   onTap: () => _push(context, CycleSettingsScreen(state: s)),
                 ),
                 SettingsRow(
-                  icon: PhosphorIconsRegular.bell,
+                  icon: Ix.notification,
                   title: l.remTitle,
                   subtitle: remindersOn == 0
                       ? l.setRemindersAllOff
@@ -274,13 +273,13 @@ class SettingsScreen extends StatelessWidget {
               title: l.svSecApp,
               children: [
                 SettingsRow(
-                  icon: PhosphorIconsRegular.translate,
+                  icon: Ix.translate,
                   title: l.settingsLanguage,
                   subtitle: languageChoiceLabel(context, s),
                   onTap: () => showLanguageSheet(context, s),
                 ),
                 SettingsRow(
-                  icon: PhosphorIconsRegular.ruler,
+                  icon: Ix.ruler,
                   title: l.setUnits,
                   subtitle: s.imperialUnits
                       ? l.setUnitsImperial
@@ -303,7 +302,7 @@ class SettingsScreen extends StatelessWidget {
                   builder: (context, _) {
                     final user = BackupController.instance?.user;
                     return SettingsRow(
-                      icon: PhosphorIconsRegular.cloudArrowUp,
+                      icon: Ix.upload,
                       title: l.accTitle,
                       subtitle: user == null
                           ? l.accRowSignedOut
@@ -319,7 +318,7 @@ class SettingsScreen extends StatelessWidget {
                   ListenableBuilder(
                     listenable: HealthController.instance!,
                     builder: (context, _) => SettingsRow(
-                      icon: PhosphorIconsRegular.heartbeat,
+                      icon: Ix.pulse,
                       title: healthName(),
                       subtitle: HealthController.instance!.connected
                           ? l.hlConnected
@@ -331,14 +330,14 @@ class SettingsScreen extends StatelessWidget {
                     ),
                   ),
                 SettingsRow(
-                  icon: PhosphorIconsRegular.lockKey,
+                  icon: Ix.lock,
                   title: l.svPrivacyTitle,
                   subtitle: l.svPrivacyHint,
                   onTap: () => _push(context, PrivacySettingsScreen(state: s)),
                 ),
                 Builder(
                   builder: (rowContext) => SettingsRow(
-                    icon: PhosphorIconsRegular.export,
+                    icon: Ix.export,
                     title: l.setExport,
                     subtitle: l.setExportHint,
                     onTap: () => exportMyData(rowContext, s),
@@ -350,7 +349,7 @@ class SettingsScreen extends StatelessWidget {
               title: l.svSecSubscription,
               children: [
                 SettingsRow(
-                  icon: PhosphorIconsRegular.arrowCounterClockwise,
+                  icon: Ix.undo,
                   title: l.premRestore,
                   onTap: () async {
                     if (s.billingBusy) return;
@@ -372,7 +371,7 @@ class SettingsScreen extends StatelessWidget {
                   },
                 ),
                 SettingsRow(
-                  icon: PhosphorIconsRegular.creditCard,
+                  icon: Ix.card,
                   title: l.setManageSubscription,
                   onTap: () => openPremiumLink(
                     context,
@@ -388,7 +387,7 @@ class SettingsScreen extends StatelessWidget {
               title: l.svSecAbout,
               children: [
                 SettingsRow(
-                  icon: PhosphorIconsRegular.info,
+                  icon: Ix.info,
                   title: l.svAbout,
                   subtitle: l.svAboutHint(appVersion),
                   onTap: () => _push(context, const AboutScreen()),
@@ -470,8 +469,8 @@ class _PremiumCard extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      const Icon(
-                        PhosphorIconsFill.sparkle,
+                      const LumaIcon(
+                        Ix.bold('sparkle'),
                         size: 16,
                         color: Colors.white,
                       ),

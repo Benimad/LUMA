@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:g1455/g1455.dart' as g;
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/l10n/l10n.dart';
@@ -196,9 +195,9 @@ class RefTopBar extends StatelessWidget {
             pressedScale: 0.9,
             child: const SizedBox.square(
               dimension: 40,
-              child: Icon(
+              child: LumaIcon(
                 // Phosphor icons mirror by themselves in RTL.
-                PhosphorIconsRegular.caretLeft,
+                Ix.chevronLeft,
                 size: 24,
                 color: RefColors.title,
               ),
@@ -387,8 +386,8 @@ class RefOptionCard extends StatelessWidget {
                     shape: BoxShape.circle,
                     border: Border.all(color: Colors.white, width: 2),
                   ),
-                  child: const Icon(
-                    PhosphorIconsBold.check,
+                  child: const LumaIcon(
+                    Ix.check,
                     size: 14,
                     color: Colors.white,
                   ),
@@ -471,21 +470,20 @@ class RefStepper extends StatelessWidget {
     }
   }
 
-  Widget _round(IconData icon, String label, VoidCallback? onTap) =>
-      LumaPressable(
-        onPressed: onTap,
-        semanticLabel: label,
-        pressedScale: 0.9,
-        child: Container(
-          width: 54,
-          height: 54,
-          decoration: const BoxDecoration(
-            color: RefColors.roseSoft,
-            shape: BoxShape.circle,
-          ),
-          child: Icon(icon, size: 22, color: RefColors.title),
-        ),
-      );
+  Widget _round(Ix icon, String label, VoidCallback? onTap) => LumaPressable(
+    onPressed: onTap,
+    semanticLabel: label,
+    pressedScale: 0.9,
+    child: Container(
+      width: 54,
+      height: 54,
+      decoration: const BoxDecoration(
+        color: RefColors.roseSoft,
+        shape: BoxShape.circle,
+      ),
+      child: LumaIcon(icon, size: 22, color: RefColors.title),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -501,7 +499,7 @@ class RefStepper extends StatelessWidget {
           child: Row(
             children: [
               _round(
-                PhosphorIconsBold.minus,
+                Ix.minus,
                 l.onbFewerDays,
                 value > min ? () => _set(value - 1) : null,
               ),
@@ -540,7 +538,7 @@ class RefStepper extends StatelessWidget {
                 ),
               ),
               _round(
-                PhosphorIconsBold.plus,
+                Ix.plus,
                 l.onbMoreDays,
                 value < max ? () => _set(value + 1) : null,
               ),
@@ -612,11 +610,7 @@ class RefToggleCard extends StatelessWidget {
         decoration: refCard(radius: 18),
         child: Row(
           children: [
-            const Icon(
-              PhosphorIconsRegular.bell,
-              size: 24,
-              color: RefColors.title,
-            ),
+            const LumaIcon(Ix.notification, size: 24, color: RefColors.title),
             const SizedBox(width: 12),
             Expanded(
               child: Text(label, style: RefText.label.copyWith(fontSize: 17)),
@@ -750,7 +744,7 @@ class RefEmojiArt extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final glyph = LumaEmoji.glyphs[name] ?? PhosphorIconsDuotone.sparkle;
+    final glyph = LumaEmoji.glyphs[name] ?? Ix.bulk('sparkle');
     final core = size * 0.56;
     return ExcludeSemantics(
       child: SizedBox(
@@ -805,20 +799,18 @@ class RefEmojiArt extends StatelessWidget {
                     ),
                   ],
                 ),
-                child: PhosphorIcon(
+                child: LumaIcon(
                   glyph,
                   size: core * 0.5,
                   color: RefColors.title,
-                  duotoneSecondaryColor: const Color(0xFFE48AAA),
-                  duotoneSecondaryOpacity: 0.45,
                 ),
               ),
             ),
             PositionedDirectional(
               top: size * 0.14,
               end: size * 0.16,
-              child: PhosphorIcon(
-                PhosphorIconsFill.sparkle,
+              child: LumaIcon(
+                Ix.bold('sparkle'),
                 size: size * 0.09,
                 color: const Color(0xCCE48AAA),
               ),
@@ -965,11 +957,7 @@ class RefMarker extends StatelessWidget {
         scale: selected ? 1 : 0,
         duration: const Duration(milliseconds: 180),
         curve: Curves.easeOutBack,
-        child: const Icon(
-          PhosphorIconsBold.check,
-          size: 13,
-          color: Colors.white,
-        ),
+        child: const LumaIcon(Ix.check, size: 13, color: Colors.white),
       ),
     );
   }

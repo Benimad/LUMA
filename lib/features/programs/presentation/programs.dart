@@ -5,7 +5,6 @@
 import 'package:flutter/cupertino.dart' show CupertinoPageRoute;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
@@ -153,8 +152,8 @@ class _ProgramTile extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(
-                PhosphorIconsRegular.caretRight,
+              const LumaIcon(
+                Ix.chevronRight,
                 size: 16,
                 color: settingsBodyColor,
               ),
@@ -234,7 +233,7 @@ class ProgramTodayCard extends StatelessWidget {
               LumaButton(
                 label: l.progDoneButton,
                 arrow: false,
-                icon: PhosphorIconsRegular.check,
+                icon: Ix.check,
                 onPressed: () => _markDone(context, state),
               ),
             ],
@@ -333,7 +332,7 @@ class ProgramScreen extends StatelessWidget {
               LumaButton(
                 label: l.progDoneButton,
                 arrow: false,
-                icon: PhosphorIconsRegular.check,
+                icon: Ix.check,
                 onPressed: () => _markDone(context, state),
               )
             else
@@ -392,21 +391,13 @@ class _StepRow extends StatelessWidget {
               color: done ? AppColors.primary : settingsRoseSoft,
             ),
             child: done
-                ? const Icon(
-                    PhosphorIconsBold.check,
-                    size: 16,
-                    color: Colors.white,
-                  )
+                ? const LumaIcon(Ix.check, size: 16, color: Colors.white)
                 : open
                 ? Text(
                     '$number',
                     style: AppText.label.copyWith(color: AppColors.primary),
                   )
-                : const Icon(
-                    PhosphorIconsRegular.lockSimple,
-                    size: 14,
-                    color: settingsBodyColor,
-                  ),
+                : const LumaIcon(Ix.lock, size: 14, color: settingsBodyColor),
           ),
           const SizedBox(width: 12),
           Expanded(

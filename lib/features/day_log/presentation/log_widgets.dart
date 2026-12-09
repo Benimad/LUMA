@@ -7,7 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:g1455/g1455.dart' as g;
 import 'package:intl/intl.dart' show NumberFormat;
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/l10n/l10n.dart';
@@ -35,7 +34,7 @@ class LogCard extends StatelessWidget {
   });
 
   final String title;
-  final IconData icon;
+  final Ix icon;
   final String? subtitle;
   final Widget? trailing;
   final Widget child;
@@ -58,7 +57,7 @@ class LogCard extends StatelessWidget {
                   color: _roseSoft,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(icon, size: 16, color: AppColors.primary),
+                child: LumaIcon(icon, size: 16, color: AppColors.primary),
               ),
               const SizedBox(width: 10),
               Expanded(
@@ -106,7 +105,7 @@ class LogChip extends StatelessWidget {
   final String label;
   final bool selected;
   final VoidCallback onTap;
-  final IconData? icon;
+  final Ix? icon;
 
   /// Replaces [icon] (flow drops).
   final Widget? leading;
@@ -147,8 +146,8 @@ class LogChip extends StatelessWidget {
                     leading!,
                     const SizedBox(width: 6),
                   ] else if (icon != null) ...[
-                    Icon(
-                      icon,
+                    LumaIcon(
+                      icon!,
                       size: 17,
                       color: selected ? AppColors.primary : _rose,
                     ),
@@ -188,11 +187,7 @@ class LogChip extends StatelessWidget {
                     shape: BoxShape.circle,
                     border: Border.all(color: Colors.white, width: 1.5),
                   ),
-                  child: const Icon(
-                    PhosphorIconsBold.check,
-                    size: 9,
-                    color: Colors.white,
-                  ),
+                  child: const LumaIcon(Ix.check, size: 9, color: Colors.white),
                 ),
               ),
             ),
@@ -223,7 +218,7 @@ class LogRoundButton extends StatelessWidget {
     required this.onPressed,
   });
 
-  final IconData icon;
+  final Ix icon;
   final String label;
   final VoidCallback? onPressed;
 
@@ -249,7 +244,7 @@ class LogRoundButton extends StatelessWidget {
             color: _roseSoft,
             shape: BoxShape.circle,
           ),
-          child: Icon(icon, size: 18, color: _title),
+          child: LumaIcon(icon, size: 18, color: _title),
         ),
       ),
     );
@@ -318,7 +313,7 @@ class LogMeasureCard extends StatelessWidget {
   });
 
   final String title;
-  final IconData icon;
+  final Ix icon;
   final String prompt;
 
   /// Opens the chart ("View chart" row under the value).
@@ -346,17 +341,13 @@ class LogMeasureCard extends StatelessWidget {
         children: [
           if (value != null) ...[
             LogRoundButton(
-              icon: PhosphorIconsRegular.trash,
+              icon: Ix.trash,
               label: clearLabel,
               onPressed: onClear,
             ),
             const SizedBox(width: 8),
           ],
-          LogRoundButton(
-            icon: PhosphorIconsRegular.pencilSimple,
-            label: editLabel,
-            onPressed: onEdit,
-          ),
+          LogRoundButton(icon: Ix.edit, label: editLabel, onPressed: onEdit),
         ],
       ),
       child: Column(
@@ -400,11 +391,7 @@ class LogMeasureCard extends StatelessWidget {
                         style: AppText.label.copyWith(color: _body),
                       ),
                     ),
-                    const Icon(
-                      PhosphorIconsRegular.caretRight,
-                      size: 16,
-                      color: _body,
-                    ),
+                    const LumaIcon(Ix.chevronRight, size: 16, color: _body),
                   ],
                 ),
               ),
@@ -780,11 +767,7 @@ class _LayoutEditorState extends State<_LayoutEditor> {
                           label: l.logReorder(widget.titles[_order[i]]!),
                           child: const SizedBox.square(
                             dimension: 40,
-                            child: Icon(
-                              PhosphorIconsRegular.dotsSixVertical,
-                              color: _body,
-                              size: 20,
-                            ),
+                            child: LumaIcon(Ix.menu, color: _body, size: 20),
                           ),
                         ),
                       ),
@@ -955,7 +938,7 @@ class _PillsEditorState extends State<_PillsEditor> {
                     ),
                   ),
                   LogRoundButton(
-                    icon: PhosphorIconsBold.plus,
+                    icon: Ix.plus,
                     label: l.logAddPill,
                     onPressed: _canAdd ? _add : null,
                   ),
@@ -985,7 +968,7 @@ class _PillsEditorState extends State<_PillsEditor> {
                   decoration: lumaFrost(radius: 14),
                   child: Row(
                     children: [
-                      const Icon(PhosphorIconsRegular.pill, color: _rose),
+                      const LumaIcon(Ix.pill, color: _rose),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
@@ -994,7 +977,7 @@ class _PillsEditorState extends State<_PillsEditor> {
                         ),
                       ),
                       LogRoundButton(
-                        icon: PhosphorIconsRegular.trash,
+                        icon: Ix.trash,
                         label: l.logRemovePill(p),
                         onPressed: () async {
                           await widget.onRemove(p);

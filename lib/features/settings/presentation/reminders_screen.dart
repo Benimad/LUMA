@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:g1455/g1455.dart' as g;
 import 'package:intl/intl.dart' show DateFormat;
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/application/reminder_sync.dart' show reminderTextsOf;
@@ -130,7 +129,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
                 Row(
                   children: [
                     LumaIconButton(
-                      icon: PhosphorIconsRegular.caretLeft,
+                      icon: Ix.chevronLeft,
                       semanticLabel: l.commonBack,
                       onPressed: () => Navigator.of(context).maybePop(),
                     ),
@@ -148,24 +147,16 @@ class _RemindersScreenState extends State<RemindersScreen> {
                 Text(l.remIntro, style: AppText.body.copyWith(color: _body)),
                 if (_blocked) ...[
                   const SizedBox(height: 14),
-                  _Notice(
-                    icon: PhosphorIconsRegular.bellSlash,
-                    text: l.remBlocked,
-                  ),
+                  _Notice(icon: Ix.notificationSlash, text: l.remBlocked),
                 ],
                 const SizedBox(height: 20),
                 _Section(
                   title: l.remSectionCycle,
                   children: _pregnant
-                      ? [
-                          _Notice(
-                            icon: PhosphorIconsRegular.baby,
-                            text: l.remPregnancyPaused,
-                          ),
-                        ]
+                      ? [_Notice(icon: Ix.baby, text: l.remPregnancyPaused)]
                       : [
                           _ToggleRow(
-                            icon: PhosphorIconsFill.drop,
+                            icon: Ix.bold('drop'),
                             title: l.remPeriodSoon,
                             subtitle: l.remPeriodSoonHint(r.periodSoonDays),
                             value: r.periodSoon,
@@ -179,14 +170,14 @@ class _RemindersScreenState extends State<RemindersScreen> {
                                 : null,
                           ),
                           _ToggleRow(
-                            icon: PhosphorIconsRegular.calendarCheck,
+                            icon: Ix.calendarCheck,
                             title: l.remPeriodStart,
                             subtitle: l.remPeriodStartHint,
                             value: r.periodStart,
                             onChanged: (v) => _set(r.copyWith(periodStart: v)),
                           ),
                           _ToggleRow(
-                            icon: PhosphorIconsRegular.flowerLotus,
+                            icon: Ix.flower,
                             title: l.remFertile,
                             subtitle: _s.energyMode
                                 ? l.remFertileOff
@@ -197,7 +188,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
                                 : (v) => _set(r.copyWith(fertile: v)),
                           ),
                           _ToggleRow(
-                            icon: PhosphorIconsRegular.sparkle,
+                            icon: Ix.sparkle,
                             title: l.remPatterns,
                             subtitle: l.remPatternsHint,
                             value: r.patterns,
@@ -218,7 +209,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
                   title: l.remSectionDaily,
                   children: [
                     _ToggleRow(
-                      icon: PhosphorIconsRegular.notePencil,
+                      icon: Ix.note,
                       title: l.remDaily,
                       subtitle: l.remAt(_time(r.dailyLogMinutes)),
                       value: r.dailyLog,
@@ -235,7 +226,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
                           : null,
                     ),
                     _ToggleRow(
-                      icon: PhosphorIconsRegular.pill,
+                      icon: Ix.pill,
                       title: l.remPill,
                       subtitle: l.remAt(_time(r.pillMinutes)),
                       value: r.pill,
@@ -258,7 +249,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
                   title: l.remSectionPrivacy,
                   children: [
                     _ToggleRow(
-                      icon: PhosphorIconsRegular.eyeSlash,
+                      icon: Ix.eyeSlash,
                       title: l.remDiscreet,
                       subtitle: l.remDiscreetHint,
                       value: r.discreet,
@@ -338,7 +329,7 @@ class _ToggleRow extends StatelessWidget {
     this.extra,
   });
 
-  final IconData icon;
+  final Ix icon;
   final String title;
   final String subtitle;
   final bool value;
@@ -368,7 +359,7 @@ class _ToggleRow extends StatelessWidget {
                         color: _roseSoft,
                         shape: BoxShape.circle,
                       ),
-                      child: Icon(icon, size: 16, color: AppColors.primary),
+                      child: LumaIcon(icon, size: 16, color: AppColors.primary),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -461,24 +452,23 @@ class _DaysStepper extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    Widget round(IconData icon, String label, VoidCallback? onTap) =>
-        LumaPressable(
-          semanticLabel: label,
-          onPressed: onTap,
-          pressedScale: 0.88,
-          child: Opacity(
-            opacity: onTap == null ? 0.4 : 1,
-            child: Container(
-              width: 32,
-              height: 32,
-              decoration: const BoxDecoration(
-                color: _roseSoft,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(icon, size: 15, color: _title),
-            ),
+    Widget round(Ix icon, String label, VoidCallback? onTap) => LumaPressable(
+      semanticLabel: label,
+      onPressed: onTap,
+      pressedScale: 0.88,
+      child: Opacity(
+        opacity: onTap == null ? 0.4 : 1,
+        child: Container(
+          width: 32,
+          height: 32,
+          decoration: const BoxDecoration(
+            color: _roseSoft,
+            shape: BoxShape.circle,
           ),
-        );
+          child: LumaIcon(icon, size: 15, color: _title),
+        ),
+      ),
+    );
     return Row(
       children: [
         Expanded(
@@ -488,7 +478,7 @@ class _DaysStepper extends StatelessWidget {
           ),
         ),
         round(
-          PhosphorIconsBold.minus,
+          Ix.minus,
           l.remOneLess,
           value > 1 ? () => onChanged(value - 1) : null,
         ),
@@ -501,7 +491,7 @@ class _DaysStepper extends StatelessWidget {
           ),
         ),
         round(
-          PhosphorIconsBold.plus,
+          Ix.plus,
           l.remOneMore,
           value < 5 ? () => onChanged(value + 1) : null,
         ),
@@ -610,7 +600,7 @@ final _sampleEngine = CycleEngine(
 class _Notice extends StatelessWidget {
   const _Notice({required this.icon, required this.text});
 
-  final IconData icon;
+  final Ix icon;
   final String text;
 
   @override
@@ -624,7 +614,7 @@ class _Notice extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: AppColors.primary, size: 20),
+          LumaIcon(icon, color: AppColors.primary, size: 20),
           const SizedBox(width: 10),
           Expanded(
             child: Text(text, style: AppText.bodySmall.copyWith(color: _title)),

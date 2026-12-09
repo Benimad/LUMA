@@ -3167,7 +3167,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get svCredits =>
-      'الرسوم: أعمال أصلية من Petaly. الأيقونات: Phosphor (MIT).';
+      'الرسوم وبعض الأيقونات: أعمال أصلية من Petaly. الأيقونات: Iconsax (MIT).';
 
   @override
   String get svPregnancyDueTitle => 'متى موعد الولادة المتوقع؟';

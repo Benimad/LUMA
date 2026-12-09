@@ -8,7 +8,6 @@ import 'package:flutter/cupertino.dart' show CupertinoPageRoute;
 import 'package:flutter/material.dart';
 import 'package:g1455/g1455.dart' as g;
 import 'package:intl/intl.dart' show DateFormat;
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
@@ -169,9 +168,7 @@ class InsightsScreen extends StatelessWidget {
           title: l.ins2Report,
           body: l.ins2ReportBody,
           cta: l.ins2ReportCta,
-          icon: state.isPremium
-              ? PhosphorIconsRegular.filePdf
-              : PhosphorIconsRegular.lockSimpleOpen,
+          icon: state.isPremium ? Ix.documentPlain : Ix.unlock,
           premium: true,
           onTap: state.isPremium
               ? () => Navigator.of(context).push(
@@ -187,7 +184,7 @@ class InsightsScreen extends StatelessWidget {
           title: l.ins2AskTitle,
           body: l.ins2AskBody,
           cta: l.askTitle,
-          icon: PhosphorIconsRegular.sparkle,
+          icon: Ix.sparkle,
           onTap: () => openAsk(context, state, l.askSuggestNormal),
         ),
       ],
@@ -353,11 +350,7 @@ class _SummaryRow extends StatelessWidget {
         IconButton(
           tooltip: label,
           onPressed: () => showInsightInfo(context, label, info),
-          icon: const Icon(
-            PhosphorIconsRegular.info,
-            size: 20,
-            color: settingsBodyColor,
-          ),
+          icon: const LumaIcon(Ix.info, size: 20, color: settingsBodyColor),
         ),
       ],
     );
@@ -943,7 +936,7 @@ class _ActionCard extends StatelessWidget {
   final String title;
   final String body;
   final String cta;
-  final IconData icon;
+  final Ix icon;
   final VoidCallback onTap;
 
   @override

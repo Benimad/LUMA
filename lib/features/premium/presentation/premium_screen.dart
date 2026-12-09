@@ -1,7 +1,6 @@
 import 'package:flutter/cupertino.dart' show CupertinoPageRoute;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:cycle_app/application/app_state.dart';
@@ -112,7 +111,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
                         child: Align(
                           alignment: AlignmentDirectional.centerEnd,
                           child: LumaIconButton(
-                            icon: PhosphorIconsRegular.x,
+                            icon: Ix.close,
                             semanticLabel: l.premClose,
                             onPressed: () => Navigator.of(context).pop(),
                           ),
@@ -164,20 +163,19 @@ class _PremiumScreenState extends State<PremiumScreen> {
                                   child: Column(
                                     children: [
                                       _Benefit(
-                                        icon:
-                                            PhosphorIconsRegular.chatCircleDots,
+                                        icon: Ix.message,
                                         title: l.premBenefitAi,
                                         detail: l.premBenefitAiDetail,
                                       ),
                                       const SizedBox(height: 16),
                                       _Benefit(
-                                        icon: PhosphorIconsRegular.chartLineUp,
+                                        icon: Ix.trendUp,
                                         title: l.premBenefitInsights,
                                         detail: l.premBenefitInsightsDetail,
                                       ),
                                       const SizedBox(height: 16),
                                       _Benefit(
-                                        icon: PhosphorIconsRegular.notebook,
+                                        icon: Ix.journal,
                                         title: l.premBenefitReport,
                                         detail: l.premBenefitReportDetail,
                                       ),
@@ -293,8 +291,8 @@ class _BottomBar extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(
-                    PhosphorIconsFill.checkCircle,
+                  const LumaIcon(
+                    Ix.bold('check_circle'),
                     size: 16,
                     color: AppColors.success,
                   ),
@@ -425,18 +423,14 @@ class _TrialTimeline extends StatelessWidget {
         (plan.annual ? l.premPerYear(plan.price) : l.premPerMonth(plan.price))
             .replaceAll('/', '/\u2060');
     final steps = [
+      (icon: Ix.bold('unlock'), title: l.pwTodayTitle, body: l.pwTodayBody),
       (
-        icon: PhosphorIconsFill.lockKeyOpen,
-        title: l.pwTodayTitle,
-        body: l.pwTodayBody,
-      ),
-      (
-        icon: PhosphorIconsFill.bellSimple,
+        icon: Ix.bold('notification'),
         title: l.pwAnytimeTitle,
         body: l.pwAnytimeBody,
       ),
       (
-        icon: PhosphorIconsFill.star,
+        icon: Ix.bold('star'),
         title: l.pwChargeTitle(plan.trialDays),
         body: l.pwChargeBody(rate),
       ),
@@ -465,7 +459,7 @@ class _TrialTimeline extends StatelessWidget {
                                   ? AppColors.primary
                                   : AppColors.primarySoft,
                             ),
-                            child: Icon(
+                            child: LumaIcon(
                               steps[i].icon,
                               size: 18,
                               color: i == 0 ? Colors.white : AppColors.primary,
@@ -524,13 +518,13 @@ class _Benefit extends StatelessWidget {
     required this.title,
     required this.detail,
   });
-  final IconData icon;
+  final Ix icon;
   final String title;
   final String detail;
   @override
   Widget build(BuildContext context) => Row(
     children: [
-      Icon(icon, color: AppColors.primary, size: 24),
+      LumaIcon(icon, color: AppColors.primary, size: 24),
       const SizedBox(width: 14),
       Expanded(
         child: Column(
@@ -581,10 +575,8 @@ class _PlanChoice extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Icon(
-                selected
-                    ? PhosphorIconsFill.checkCircle
-                    : PhosphorIconsRegular.circle,
+              LumaIcon(
+                selected ? Ix.bold('check_circle') : Ix.record,
                 color: selected ? AppColors.primary : AppColors.outline,
                 size: 24,
               ),

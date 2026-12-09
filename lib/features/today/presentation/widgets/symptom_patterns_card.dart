@@ -161,7 +161,7 @@ class _SymptomPatternsCardState extends State<SymptomPatternsCard> {
                   const SizedBox(height: 14),
                   LumaButton.secondary(
                     label: l.patAsk,
-                    ix: Ix.sparkle,
+                    icon: Ix.sparkle,
                     onPressed: () => openAsk(context, s, l.patQuestion(name)),
                   ),
                 ],
@@ -235,7 +235,7 @@ class _SymptomPatternsCardState extends State<SymptomPatternsCard> {
             const SizedBox(height: 14),
             LumaButton(
               label: l.pwPatternsUnlock,
-              ix: Ix.unlock,
+              icon: Ix.unlock,
               arrow: false,
               onPressed: () => openPremium(context, widget.state),
             ),
@@ -265,7 +265,7 @@ class _SymptomPatternsCardState extends State<SymptomPatternsCard> {
         const SizedBox(height: 10),
         LumaButton.secondary(
           label: l.tdLogSymptoms,
-          ix: Ix.plus,
+          icon: Ix.plus,
           onPressed: () => showDaySheet(context, widget.state, widget.today),
         ),
       ],

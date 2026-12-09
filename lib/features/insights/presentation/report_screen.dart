@@ -11,7 +11,6 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:pdf/pdf.dart' as pdf;
 import 'package:pdf/widgets.dart' as pw;
-import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:share_plus/share_plus.dart';
 
 import 'package:cycle_app/application/app_state.dart';
@@ -116,7 +115,7 @@ class _ReportScreenState extends State<ReportScreen> {
                           context,
                         ).backButtonTooltip,
                         child: LumaIconButton(
-                          icon: PhosphorIconsRegular.caretLeft,
+                          icon: Ix.chevronLeft,
                           semanticLabel: l.commonBack,
                           onPressed: () => Navigator.of(context).maybePop(),
                         ),
@@ -176,7 +175,7 @@ class _ReportScreenState extends State<ReportScreen> {
                     child: LumaButton(
                       key: _shareKey,
                       label: l.repShare,
-                      icon: PhosphorIconsRegular.shareNetwork,
+                      icon: Ix.share,
                       arrow: false,
                       loading: _busy,
                       onPressed: _busy ? null : _share,

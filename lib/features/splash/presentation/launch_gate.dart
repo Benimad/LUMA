@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/features/splash/presentation/splash_bloom.dart';
@@ -211,11 +210,7 @@ class _LaunchErrorCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  const Icon(
-                    PhosphorIconsRegular.warningCircle,
-                    size: 20,
-                    color: AppColors.error,
-                  ),
+                  const LumaIcon(Ix.warning, size: 20, color: AppColors.error),
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(
                     child: Text(

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:g1455/g1455.dart' as g;
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
@@ -68,8 +67,8 @@ Future<void> showLanguageSheet(BuildContext context, AppState state) {
                   scale: selected ? 1 : 0,
                   duration: const Duration(milliseconds: 180),
                   curve: Curves.easeOutBack,
-                  child: const Icon(
-                    PhosphorIconsFill.checkCircle,
+                  child: const LumaIcon(
+                    Ix.bold('check_circle'),
                     color: _rose,
                     size: 22,
                   ),

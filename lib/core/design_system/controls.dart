@@ -54,16 +54,12 @@ class LumaProgressBar extends StatelessWidget {
 class LumaIconButton extends StatelessWidget {
   const LumaIconButton({
     super.key,
-    this.icon,
-    this.ix,
+    required this.icon,
     required this.semanticLabel,
     required this.onPressed,
-  }) : assert(icon != null || ix != null);
+  });
 
-  final IconData? icon;
-
-  /// SVG icon (Iconsax); wins over [icon] while screens move over.
-  final Ix? ix;
+  final Ix icon;
   final String semanticLabel;
   final VoidCallback? onPressed;
 
@@ -78,11 +74,7 @@ class LumaIconButton extends StatelessWidget {
         child: LumaGlass(
           tier: LumaGlassTier.clear,
           borderRadius: AppRadii.pillBorder,
-          child: Center(
-            child: ix != null
-                ? LumaIcon(ix!, size: 20, color: AppColors.wine)
-                : Icon(icon, size: 20, color: AppColors.wine),
-          ),
+          child: Center(child: LumaIcon(icon, size: 20, color: AppColors.wine)),
         ),
       ),
     );

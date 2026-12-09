@@ -6,7 +6,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:g1455/g1455.dart' as g;
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
@@ -187,7 +186,7 @@ class _AskScreenState extends State<AskScreen> {
         Tooltip(
           message: MaterialLocalizations.of(context).backButtonTooltip,
           child: LumaIconButton(
-            icon: PhosphorIconsRegular.caretLeft,
+            icon: Ix.chevronLeft,
             semanticLabel: l.commonBack,
             onPressed: () => Navigator.of(context).maybePop(),
           ),
@@ -208,7 +207,7 @@ class _AskScreenState extends State<AskScreen> {
           child: _messages.isEmpty
               ? null
               : LumaIconButton(
-                  icon: PhosphorIconsRegular.arrowCounterClockwise,
+                  icon: Ix.undo,
                   semanticLabel: l.askNewChat,
                   onPressed: _busy ? null : _newChat,
                 ),
@@ -328,8 +327,8 @@ class _AskScreenState extends State<AskScreen> {
                             : AppColors.primary.withValues(alpha: 0.25),
                       ),
                       // Points "up": no mirroring needed in RTL.
-                      child: const Icon(
-                        PhosphorIconsBold.arrowUp,
+                      child: const LumaIcon(
+                        Ix.arrowUp,
                         size: 20,
                         color: Colors.white,
                       ),
@@ -348,14 +347,8 @@ class _AskScreenState extends State<AskScreen> {
             runSpacing: 4,
             children: [
               if (!_s.isPremium)
-                _FooterFact(
-                  icon: PhosphorIconsRegular.clock,
-                  text: l.askLeft(left),
-                ),
-              _FooterFact(
-                icon: PhosphorIconsRegular.shieldCheck,
-                text: l.askNotSaved,
-              ),
+                _FooterFact(icon: Ix.clock, text: l.askLeft(left)),
+              _FooterFact(icon: Ix.shieldCheck, text: l.askNotSaved),
             ],
           ),
         ],
@@ -368,14 +361,14 @@ class _AskScreenState extends State<AskScreen> {
 class _FooterFact extends StatelessWidget {
   const _FooterFact({required this.icon, required this.text});
 
-  final IconData icon;
+  final Ix icon;
   final String text;
 
   @override
   Widget build(BuildContext context) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      Icon(icon, size: 14, color: settingsBodyColor),
+      LumaIcon(icon, size: 14, color: settingsBodyColor),
       const SizedBox(width: 5),
       ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 280),
@@ -416,8 +409,8 @@ class AskSuggestion extends StatelessWidget {
                   shape: BoxShape.circle,
                   color: settingsRoseSoft,
                 ),
-                child: const Icon(
-                  PhosphorIconsFill.sparkle,
+                child: const LumaIcon(
+                  Ix.bold('sparkle'),
                   size: 14,
                   color: AppColors.primary,
                 ),

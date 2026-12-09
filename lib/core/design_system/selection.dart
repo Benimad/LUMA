@@ -1,6 +1,5 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/core/theme/app_theme.dart';
 import 'package:cycle_app/core/design_system/illustration.dart';
@@ -22,58 +21,52 @@ class LumaEmoji extends StatelessWidget {
   /// Kept for old callers; every glyph is in the rose/wine range now.
   final bool pink;
 
-  static const glyphs = <String, IconData>{
-    'acne': PhosphorIconsDuotone.circlesThree,
-    'baby': PhosphorIconsDuotone.baby,
-    'backpain': PhosphorIconsDuotone.bandaids,
-    'bell': PhosphorIconsDuotone.bell,
-    'bloating': PhosphorIconsDuotone.balloon,
-    'blossom': PhosphorIconsDuotone.flower,
-    'book': PhosphorIconsDuotone.bookOpen,
-    'bouquet': PhosphorIconsDuotone.flowerTulip,
-    'calendar': PhosphorIconsDuotone.calendarDots,
-    'check': PhosphorIconsDuotone.checkCircle,
-    'cramps': PhosphorIconsDuotone.lightning,
-    'cravings': PhosphorIconsDuotone.cookie,
-    'drop': PhosphorIconsDuotone.drop,
-    'eyes': PhosphorIconsDuotone.eye,
-    'fatigue': PhosphorIconsDuotone.batteryLow,
-    'feelgood': PhosphorIconsDuotone.sunHorizon,
-    'headache': PhosphorIconsDuotone.headCircuit,
-    'heart': PhosphorIconsDuotone.heart,
-    'herb': PhosphorIconsDuotone.leaf,
-    'hibiscus': PhosphorIconsDuotone.flower,
-    'hourglass': PhosphorIconsDuotone.hourglass,
-    'irregular': PhosphorIconsDuotone.waveSine,
-    'locked': PhosphorIconsDuotone.lockKey,
-    'lotus': PhosphorIconsDuotone.flowerLotus,
-    'mixed': PhosphorIconsDuotone.smileyMeh,
-    'moon': PhosphorIconsDuotone.moon,
-    'nausea': PhosphorIconsDuotone.spiral,
-    'party': PhosphorIconsDuotone.confetti,
-    'regular': PhosphorIconsDuotone.calendarCheck,
-    'rose': PhosphorIconsDuotone.flower,
-    'seedling': PhosphorIconsDuotone.plant,
-    'shield': PhosphorIconsDuotone.shieldCheck,
-    'smiling': PhosphorIconsDuotone.smiley,
-    'sparkles': PhosphorIconsDuotone.sparkle,
-    'thinking': PhosphorIconsDuotone.chatCircleDots,
-    'tulip': PhosphorIconsDuotone.flowerTulip,
-    'wastebasket': PhosphorIconsDuotone.trash,
-    'worried': PhosphorIconsDuotone.smileyNervous,
+  static const glyphs = <String, Ix>{
+    'acne': Ix.bulk('blend'),
+    'baby': Ix.bulk('baby'),
+    'backpain': Ix.bulk('bandaid'),
+    'bell': Ix.bulk('notification'),
+    'bloating': Ix.bulk('party'),
+    'blossom': Ix.bulk('flower'),
+    'book': Ix.bulk('book'),
+    'bouquet': Ix.bulk('flower'),
+    'calendar': Ix.bulk('calendar_dots'),
+    'check': Ix.bulk('check_circle'),
+    'cramps': Ix.bulk('flash'),
+    'cravings': Ix.bulk('cookie'),
+    'drop': Ix.bulk('drop'),
+    'eyes': Ix.bulk('eye'),
+    'fatigue': Ix.bulk('battery_low'),
+    'feelgood': Ix.bulk('sunrise'),
+    'headache': Ix.bulk('brain'),
+    'heart': Ix.bulk('heart'),
+    'herb': Ix.bulk('leaf'),
+    'hibiscus': Ix.bulk('flower'),
+    'hourglass': Ix.bulk('hourglass'),
+    'irregular': Ix.bulk('pulse'),
+    'locked': Ix.bulk('lock'),
+    'lotus': Ix.bulk('flower'),
+    'mixed': Ix.bulk('emoji_calm'),
+    'moon': Ix.bulk('moon'),
+    'nausea': Ix.bulk('spiral'),
+    'party': Ix.bulk('party'),
+    'regular': Ix.bulk('calendar_check'),
+    'rose': Ix.bulk('flower'),
+    'seedling': Ix.bulk('leaf'),
+    'shield': Ix.bulk('shield_check'),
+    'smiling': Ix.bulk('emoji_happy'),
+    'sparkles': Ix.bulk('sparkle'),
+    'thinking': Ix.bulk('message'),
+    'tulip': Ix.bulk('flower'),
+    'wastebasket': Ix.bulk('trash'),
+    'worried': Ix.bulk('emoji_anxious'),
   };
 
   @override
   Widget build(BuildContext context) {
-    final glyph = glyphs[name] ?? PhosphorIconsDuotone.sparkle;
+    final glyph = glyphs[name] ?? Ix.bulk('sparkle');
     if (size < 32) {
-      return PhosphorIcon(
-        glyph,
-        size: size * 0.92,
-        color: AppColors.primary,
-        duotoneSecondaryColor: AppColors.rose,
-        duotoneSecondaryOpacity: 0.35,
-      );
+      return LumaIcon(glyph, size: size * 0.92, color: AppColors.primary);
     }
     return Container(
       width: size,
@@ -96,13 +89,7 @@ class LumaEmoji extends StatelessWidget {
           ),
         ],
       ),
-      child: PhosphorIcon(
-        glyph,
-        size: size * 0.5,
-        color: AppColors.primary,
-        duotoneSecondaryColor: AppColors.rose,
-        duotoneSecondaryOpacity: 0.4,
-      ),
+      child: LumaIcon(glyph, size: size * 0.5, color: AppColors.primary),
     );
   }
 }
@@ -112,18 +99,14 @@ class LumaEmoji extends StatelessWidget {
 class LumaIconBadge extends StatelessWidget {
   const LumaIconBadge({
     super.key,
-    this.icon,
-    this.ix,
+    required this.icon,
     this.tint = AppColors.peach,
     this.size = 48,
     this.square = false,
-  }) : assert(icon != null || ix != null);
+  });
 
-  /// A [PhosphorIconsDuotone] icon (regular icons work too).
-  final IconData? icon;
-
-  /// SVG icon (Iconsax), drawn bulk; wins over [icon].
-  final Ix? ix;
+  /// Drawn in its bulk (two-tone) style.
+  final Ix icon;
   final Color tint;
   final double size;
   final bool square;
@@ -142,15 +125,7 @@ class LumaIconBadge extends StatelessWidget {
             )
           : BoxDecoration(color: tint, shape: BoxShape.circle),
       alignment: Alignment.center,
-      child: ix != null
-          ? LumaIcon(ix!.bulk, size: size * 0.5, color: AppColors.plum)
-          : PhosphorIcon(
-              icon!,
-              size: size * 0.52,
-              color: AppColors.plum,
-              duotoneSecondaryColor: AppColors.surface,
-              duotoneSecondaryOpacity: 0.9,
-            ),
+      child: LumaIcon(icon.asBulk, size: size * 0.5, color: AppColors.plum),
     );
   }
 }
@@ -181,11 +156,7 @@ class _Check extends StatelessWidget {
         scale: selected ? 1 : 0,
         duration: LumaMotion.select,
         curve: Curves.easeOutBack,
-        child: Icon(
-          PhosphorIconsBold.check,
-          size: 12,
-          color: AppColors.onStrongFill,
-        ),
+        child: LumaIcon(Ix.check, size: 12, color: AppColors.onStrongFill),
       ),
     );
   }
@@ -217,7 +188,7 @@ class LumaChoiceTile extends StatelessWidget {
 
   /// A `LumaEmoji` glyph key. Wins over [icon].
   final String? emoji;
-  final IconData? icon;
+  final Ix? icon;
   final Color tint;
   final bool selected;
   final bool multi;
@@ -360,7 +331,7 @@ class LumaChoiceCard extends StatelessWidget {
   final String label;
   final String? subtitle;
   final String? emoji;
-  final IconData? icon;
+  final Ix? icon;
   final Color tint;
   final bool selected;
   final bool multi;
@@ -375,7 +346,7 @@ class LumaChoiceCard extends StatelessWidget {
         )
       : emoji != null
       ? LumaEmoji(emoji!, size: size, pink: _pinkArt.contains(emoji))
-      : LumaIconBadge(icon: icon ?? PhosphorIconsDuotone.sparkle, size: size);
+      : LumaIconBadge(icon: icon ?? Ix.bulk('sparkle'), size: size);
 
   @override
   Widget build(BuildContext context) {

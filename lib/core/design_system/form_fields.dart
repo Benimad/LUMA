@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:g1455/g1455.dart' as g;
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/core/design_system/core_l10n.dart';
 import 'package:cycle_app/core/design_system/glass.dart';
@@ -10,6 +9,7 @@ import 'package:cycle_app/core/design_system/luma_button.dart';
 import 'package:cycle_app/core/design_system/month_calendar.dart';
 import 'package:cycle_app/core/design_system/pressable.dart';
 import 'package:cycle_app/core/theme/app_theme.dart';
+import 'package:cycle_app/core/design_system/luma_icon.dart';
 
 /// Frosted white surface used by onboarding fields (DESIGN.md 13).
 ShapeDecoration lumaFrost({double radius = 22}) => ShapeDecoration(
@@ -105,11 +105,7 @@ class LumaDateField extends StatelessWidget {
           height: 58,
           child: Row(
             children: [
-              const Icon(
-                PhosphorIconsRegular.calendarBlank,
-                size: 22,
-                color: AppColors.wine,
-              ),
+              const LumaIcon(Ix.calendar, size: 22, color: AppColors.wine),
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Text(
@@ -120,11 +116,7 @@ class LumaDateField extends StatelessWidget {
                   ),
                 ),
               ),
-              Icon(
-                PhosphorIconsRegular.caretRight,
-                size: 18,
-                color: AppColors.plumSoft,
-              ),
+              LumaIcon(Ix.chevronRight, size: 18, color: AppColors.plumSoft),
             ],
           ),
         ),

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/core/design_system/design_system.dart';
 
@@ -17,8 +16,8 @@ class RangeMark extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(
-          ok ? PhosphorIconsFill.checkCircle : PhosphorIconsFill.info,
+        LumaIcon(
+          ok ? Ix.bold('check_circle') : Ix.bold('info'),
           size: 16,
           color: color,
         ),

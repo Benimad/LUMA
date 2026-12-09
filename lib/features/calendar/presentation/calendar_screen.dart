@@ -465,7 +465,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
             Tooltip(
               message: _l.calPrevYear,
               child: LumaIconButton(
-                ix: _prevIcon,
+                icon: _prevIcon,
                 semanticLabel: _l.calPrevYear,
                 onPressed: year > 2020
                     ? () => setState(() => _focused = DateTime(year - 1))
@@ -482,7 +482,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
             Tooltip(
               message: _l.calNextYear,
               child: LumaIconButton(
-                ix: _nextIcon,
+                icon: _nextIcon,
                 semanticLabel: _l.calNextYear,
                 onPressed: year < last.year
                     ? () => setState(() => _focused = DateTime(year + 1))
@@ -745,7 +745,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
             Center(
               child: LumaButton.text(
                 label: l.todayEditPeriod,
-                ix: Ix.edit,
+                icon: Ix.edit,
                 onPressed: _editPeriod,
               ),
             ),

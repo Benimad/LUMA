@@ -1,7 +1,6 @@
 import 'package:flutter/cupertino.dart' show CupertinoPageRoute;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/features/advice/data/article.dart';
@@ -147,7 +146,7 @@ class _TopBar extends StatelessWidget {
             message: context.l10n.commonBack,
             excludeFromSemantics: true,
             child: LumaIconButton(
-              icon: PhosphorIconsBold.caretLeft,
+              icon: Ix.chevronLeft,
               semanticLabel: context.l10n.commonBack,
               onPressed: () => Navigator.of(context).maybePop(),
             ),
@@ -158,9 +157,7 @@ class _TopBar extends StatelessWidget {
             builder: (context, _) {
               final on = saved.isSaved(article.id);
               return LumaIconButton(
-                icon: on
-                    ? PhosphorIconsFill.bookmarkSimple
-                    : PhosphorIconsBold.bookmarkSimple,
+                icon: on ? Ix.bold('bookmark') : Ix.bookmark,
                 semanticLabel: on
                     ? context.l10n.advRemoveSaved
                     : context.l10n.advSaveArticle,
@@ -274,7 +271,7 @@ class _DoctorNote extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const LumaIconBadge(
-            icon: PhosphorIconsDuotone.stethoscope,
+            icon: Ix.bulk('hospital'),
             tint: AppColors.surface,
             size: 44,
             square: true,
@@ -348,8 +345,8 @@ class _Sources extends StatelessWidget {
                     children: [
                       const Padding(
                         padding: EdgeInsets.only(top: 1),
-                        child: Icon(
-                          PhosphorIconsRegular.bookOpen,
+                        child: LumaIcon(
+                          Ix.book,
                           size: 18,
                           color: AppColors.iris,
                         ),

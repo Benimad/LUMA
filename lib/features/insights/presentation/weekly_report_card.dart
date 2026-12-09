@@ -6,7 +6,6 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show DateFormat;
-import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:cycle_app/application/app_state.dart';
@@ -164,7 +163,7 @@ class _WeeklyReportCardState extends State<WeeklyReportCard> {
             LumaButton(
               label: l.svPremiumCta,
               arrow: false,
-              icon: PhosphorIconsRegular.lockSimpleOpen,
+              icon: Ix.unlock,
               onPressed: () => openPremium(context, _s),
             ),
           ] else if (_text != null) ...[

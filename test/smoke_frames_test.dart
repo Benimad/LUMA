@@ -14,7 +14,6 @@ import 'package:cycle_app/features/messages/presentation/thread_screen.dart';
 import 'package:cycle_app/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'support/ix_finder.dart';
@@ -137,7 +136,7 @@ void main() {
     // Insights: every ⓘ, the history filter, the report.
     await tab(Ix.trendUp, 'insights');
     for (var i = 0; i < 3; i++) {
-      await tapIt(find.byIcon(PhosphorIconsRegular.info).at(i), 'info $i');
+      await tapIt(findIx(Ix.info).at(i), 'info $i');
       await tapIt(find.text('Got it'), 'close info $i');
     }
     final all = find.text('All');

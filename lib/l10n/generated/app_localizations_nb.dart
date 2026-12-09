@@ -3102,7 +3102,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get svCredits =>
-      'Illustrasjoner: originale Petaly-illustrasjoner. Ikoner: Phosphor (MIT).';
+      'Illustrasjoner og noen ikoner: originale Petaly-verk. Ikoner: Iconsax (MIT).';
 
   @override
   String get svPregnancyDueTitle => 'Når har du termin?';

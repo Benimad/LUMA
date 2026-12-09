@@ -4,7 +4,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show NumberFormat;
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/application/health_controller.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
@@ -58,22 +57,19 @@ class HealthScreen extends StatelessWidget {
             if (c.connected) ...[
               SettingsSection(
                 children: [
-                  SettingsRow(
-                    icon: PhosphorIconsRegular.checkCircle,
-                    title: l.hlConnected,
-                  ),
+                  SettingsRow(icon: Ix.checkCircle, title: l.hlConnected),
                   if (c.today != null) ...[
                     SettingsRow(
-                      icon: PhosphorIconsRegular.moonStars,
+                      icon: Ix.moon,
                       title: _sleep(l, c.today!.sleepMinutes) ?? '—',
                     ),
                     SettingsRow(
-                      icon: PhosphorIconsRegular.footprints,
+                      icon: Ix.walk,
                       title: _steps(context, c.today!.steps) ?? '—',
                     ),
                   ],
                   SettingsRow(
-                    icon: PhosphorIconsRegular.linkBreak,
+                    icon: Ix.link,
                     title: l.hlDisconnect,
                     destructive: true,
                     onTap: c.disconnect,
@@ -172,9 +168,9 @@ class HealthTodayCard extends StatelessWidget {
                   runSpacing: 6,
                   children: [
                     if (sleep != null)
-                      _Metric(icon: PhosphorIconsFill.moonStars, text: sleep),
+                      _Metric(icon: Ix.bold('moon'), text: sleep),
                     if (steps != null)
-                      _Metric(icon: PhosphorIconsFill.footprints, text: steps),
+                      _Metric(icon: Ix.bold('walk'), text: steps),
                   ],
                 ),
             ],
@@ -188,14 +184,14 @@ class HealthTodayCard extends StatelessWidget {
 class _Metric extends StatelessWidget {
   const _Metric({required this.icon, required this.text});
 
-  final IconData icon;
+  final Ix icon;
   final String text;
 
   @override
   Widget build(BuildContext context) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      Icon(icon, size: 18, color: AppColors.primary),
+      LumaIcon(icon, size: 18, color: AppColors.primary),
       const SizedBox(width: 6),
       Text(text, style: AppText.label.copyWith(color: settingsTitleColor)),
     ],

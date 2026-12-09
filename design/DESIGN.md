@@ -1021,7 +1021,8 @@ Same family as the developer's other apps (Nodo, Doxygene): Iconsax, as SVG file
 
 - Files: `assets/icons/{linear,bold,bulk}/<name>.svg`, 24 x 24, black, tinted at draw time. Source and licence (Iconsax free, MIT) in `assets/icons/README.md`; regenerate with `tool/export_icons.py`.
 - Health icons Iconsax free lacks are drawn for Petaly on the same grid (stroke 1.5, round ends): flower, pill, test tube, baby, bandaid, walk, bed, thermometer, leaf, waves, cookie, scale, fork and knife, anxious and angry faces. Linear and bulk only; `bold` falls back to bulk.
-- Code: `LumaIcon(Ix.calendar, size:, color:)` behaves like `Icon` (IconTheme defaults, keeps its size inside a bigger box). `Ix.x.bold` for selected states, `Ix.x.bulk` for marks on soft discs (`LumaIconBadge(ix:)`). Chevrons and arrows mirror in RTL.
+- Code: `LumaIcon(Ix.calendar, size:, color:)` behaves like `Icon` (IconTheme defaults, keeps its size inside a bigger box). `Ix.bold('drop')` / `icon.asBold` for selected states, `Ix.bulk('drop')` / `icon.asBulk` for marks on soft discs. Chevrons and arrows mirror in RTL.
 - Styles: linear everywhere by default; the tab bar shows the selected tab in bold; filled drops (period) use bold.
 - Tabs: Today = home, Calendar = calendar, Insights = trend_up, Advice = book, Messages = message.
-- Migration: tab bar, Today and Calendar are on Iconsax. Other screens still use Phosphor through the `icon:` parameters; shared components take `ix:` too until the move is done, then Phosphor is removed and the credits line changes.
+- Every screen is on Iconsax (2026-12-09); `phosphor_icons` is removed. Shared components (`LumaButton`, `LumaIconButton`, `LumaIconBadge`, `LumaEmoji`) take `icon: Ix`. Credits: "Icons: Iconsax (MIT)" plus original Petaly icons.
+- More icons drawn for Petaly (symptoms): brain, spiral, fire, toilet, wine, bike; `notification_slash` is the Iconsax bell with a slash. Constants in `Ix` are generated from the files.

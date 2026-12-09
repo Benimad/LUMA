@@ -4,7 +4,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:g1455/g1455.dart' as g;
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/core/config/env.dart';
@@ -90,7 +89,7 @@ class _CycleSettingsScreenState extends State<CycleSettingsScreen> {
           builder: (context, _) => SettingsSection(
             children: [
               SettingsRow(
-                icon: PhosphorIconsRegular.batteryHigh,
+                icon: Ix.batteryFull,
                 title: l.setEnergyMode,
                 subtitle: l.setEnergyModeHint,
                 trailing: g.GlassSwitch(
@@ -118,11 +117,11 @@ class PrivacySettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    Widget fact(IconData icon, String text) => Padding(
+    Widget fact(Ix icon, String text) => Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
         children: [
-          Icon(icon, size: 24, color: settingsRose),
+          LumaIcon(icon, size: 24, color: settingsRose),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
@@ -169,10 +168,10 @@ class PrivacySettingsScreen extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 10),
-              fact(PhosphorIconsRegular.lockKey, l.svFactPhone),
-              fact(PhosphorIconsRegular.eye, l.svFactConsent),
-              fact(PhosphorIconsRegular.sparkle, l.svFactNoAds),
-              fact(PhosphorIconsRegular.trash, l.svFactDelete),
+              fact(Ix.lock, l.svFactPhone),
+              fact(Ix.eye, l.svFactConsent),
+              fact(Ix.sparkle, l.svFactNoAds),
+              fact(Ix.trash, l.svFactDelete),
             ],
           ),
         ),
@@ -180,14 +179,14 @@ class PrivacySettingsScreen extends StatelessWidget {
           children: [
             Builder(
               builder: (rowContext) => SettingsRow(
-                icon: PhosphorIconsRegular.export,
+                icon: Ix.export,
                 title: l.setExport,
                 subtitle: l.setExportHint,
                 onTap: () => exportMyData(rowContext, state),
               ),
             ),
             SettingsRow(
-              icon: PhosphorIconsRegular.trash,
+              icon: Ix.trash,
               title: l.setDeleteAll,
               destructive: true,
               onTap: () => confirmDeleteAll(context, state),
@@ -198,12 +197,12 @@ class PrivacySettingsScreen extends StatelessWidget {
           title: l.svLegal,
           children: [
             SettingsRow(
-              icon: PhosphorIconsRegular.shieldCheck,
+              icon: Ix.shieldCheck,
               title: l.setPrivacyPolicy,
               onTap: () => openPremiumLink(context, Env.privacyUrl),
             ),
             SettingsRow(
-              icon: PhosphorIconsRegular.fileText,
+              icon: Ix.document,
               title: l.setTerms,
               onTap: () => openPremiumLink(context, Env.termsUrl),
             ),
@@ -257,7 +256,7 @@ class AboutScreen extends StatelessWidget {
         SettingsSection(
           children: [
             SettingsRow(
-              icon: PhosphorIconsRegular.code,
+              icon: Ix.code,
               title: l.svLicenses,
               subtitle: l.svCredits,
               onTap: () => showLicensePage(
@@ -397,7 +396,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         for (final minutes in const [10, 20, 30])
                           LogChip(
                             label: l.setMinutes(minutes),
-                            icon: PhosphorIconsRegular.personSimpleWalk,
+                            icon: Ix.walk,
                             selected: s.moveMinutes == minutes,
                             onTap: () =>
                                 s.updatePlanPreferences(minutes: minutes),
@@ -419,7 +418,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ])
                           LogChip(
                             label: _food(l, diet),
-                            icon: PhosphorIconsRegular.forkKnife,
+                            icon: Ix.forkKnife,
                             selected: s.foodStyle == diet,
                             onTap: () => s.updatePlanPreferences(diet: diet),
                           ),

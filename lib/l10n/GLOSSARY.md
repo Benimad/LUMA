@@ -59,9 +59,9 @@ Languages: en (source), fr, es, de, it, nb (Norwegian Bokmål), ar (Arabic, RTL)
 
 - Use `EdgeInsetsDirectional` / `AlignmentDirectional` / `start`-`end`
   instead of left/right when the side matters.
-- Phosphor icons mirror **by themselves** in RTL (`matchTextDirection:
-  true`): never swap caretLeft/caretRight by hand, or they point the wrong
-  way. Only custom painters and hand-placed arrows need manual mirroring.
+- Arrow and chevron icons (`Ix.chevronLeft`, `Ix.arrowRight`, `Ix.undo`…)
+  mirror **by themselves** in RTL (`Ix.mirror`): never swap chevronLeft /
+  chevronRight by hand, or they point the wrong way. Only custom painters and hand-placed arrows need manual mirroring.
 - Custom painters that depend on left/right (calendar capsules, timelines)
   must mirror in RTL.
 - Check every screen rendered in Arabic (luma-visual-qa harness with

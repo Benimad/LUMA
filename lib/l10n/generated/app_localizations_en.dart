@@ -3088,7 +3088,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get svCredits =>
-      'Illustrations: original Petaly artwork. Icons: Phosphor (MIT).';
+      'Illustrations and some icons: original Petaly artwork. Icons: Iconsax (MIT).';
 
   @override
   String get svPregnancyDueTitle => 'When is your due date?';

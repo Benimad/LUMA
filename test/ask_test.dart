@@ -10,10 +10,11 @@ import 'package:cycle_app/features/messages/presentation/ask_screen.dart';
 import 'package:cycle_app/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:g1455/g1455.dart' as g;
-import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:cycle_app/core/design_system/luma_icon.dart';
+import 'support/ix_finder.dart';
 
 class FakeAsk implements AskService {
   final calls =
@@ -170,7 +171,7 @@ void main() {
       // A focused field under GlassHost never settles (LESSONS.md).
       FocusManager.instance.primaryFocus?.unfocus();
       await tester.pump();
-      await tester.tap(find.byIcon(PhosphorIconsBold.arrowUp));
+      await tester.tap(findIx(Ix.arrowUp));
       await tester.pumpAndSettle();
       expect(fake.calls.last.history, 2);
       expect(find.text('Answer to: Et demain ?'), findsOneWidget);

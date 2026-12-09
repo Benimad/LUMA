@@ -1,6 +1,5 @@
 import 'package:flutter/cupertino.dart' show CupertinoPageRoute;
 import 'package:flutter/material.dart';
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/features/programs/presentation/programs.dart';
@@ -167,11 +166,7 @@ class _AdviceScreenState extends State<AdviceScreen> {
       padding: const EdgeInsetsDirectional.only(start: 16, end: 6),
       child: Row(
         children: [
-          const Icon(
-            PhosphorIconsRegular.magnifyingGlass,
-            size: 20,
-            color: AppColors.plumSoft,
-          ),
+          const LumaIcon(Ix.search, size: 20, color: AppColors.plumSoft),
           const SizedBox(width: AppSpacing.sm + 2),
           Expanded(
             child: TextField(
@@ -199,8 +194,8 @@ class _AdviceScreenState extends State<AdviceScreen> {
               semanticLabel: _l.advClearSearch,
               child: const SizedBox.square(
                 dimension: 40,
-                child: Icon(
-                  PhosphorIconsFill.xCircle,
+                child: LumaIcon(
+                  Ix.bold('close_circle'),
                   size: 20,
                   color: AppColors.plumSoft,
                 ),
@@ -220,9 +215,7 @@ class _AdviceScreenState extends State<AdviceScreen> {
       ),
       AdviceChip(
         label: _l.advSaved,
-        icon: _filter is _Saved
-            ? PhosphorIconsFill.bookmarkSimple
-            : PhosphorIconsRegular.bookmarkSimple,
+        icon: _filter is _Saved ? Ix.bold('bookmark') : Ix.bookmark,
         selected: _filter is _Saved,
         onTap: () => _select(const _Saved()),
       ),
@@ -304,7 +297,7 @@ class _AdviceScreenState extends State<AdviceScreen> {
       if (_query.isNotEmpty) {
         return [
           AdviceEmptyState(
-            icon: PhosphorIconsRegular.magnifyingGlass,
+            icon: Ix.search,
             title: _l.advNoMatchTitle(_query),
             hint: _l.advNoMatchHint,
             actionLabel: _l.advClearSearch,
@@ -315,7 +308,7 @@ class _AdviceScreenState extends State<AdviceScreen> {
       if (_filter is _Saved) {
         return [
           AdviceEmptyState(
-            icon: PhosphorIconsRegular.bookmarkSimple,
+            icon: Ix.bookmark,
             title: _l.advSavedEmptyTitle,
             hint: _l.advSavedEmptyHint,
           ),

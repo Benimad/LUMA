@@ -1,13 +1,13 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/domain/services/cycle_engine.dart';
 import 'package:cycle_app/core/theme/app_theme.dart';
 import 'package:cycle_app/core/design_system/controls.dart';
 import 'package:cycle_app/core/design_system/core_l10n.dart';
 import 'package:cycle_app/core/design_system/pressable.dart';
+import 'package:cycle_app/core/design_system/luma_icon.dart';
 
 /// A one-month date picker in the Petaly style: Monday first, round 40px days,
 /// today ringed, days outside [firstDate]..[lastDate] faded and disabled.
@@ -89,13 +89,13 @@ class _LumaMonthCalendarState extends State<LumaMonthCalendar> {
               ),
             ),
             LumaIconButton(
-              icon: PhosphorIconsRegular.caretLeft,
+              icon: Ix.chevronLeft,
               semanticLabel: l.corePrevMonth,
               onPressed: _canBack ? () => _go(-1) : null,
             ),
             const SizedBox(width: AppSpacing.sm),
             LumaIconButton(
-              icon: PhosphorIconsRegular.caretRight,
+              icon: Ix.chevronRight,
               semanticLabel: l.coreNextMonth,
               onPressed: _canForward ? () => _go(1) : null,
             ),

@@ -537,7 +537,7 @@ class _LinkCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  LumaIconBadge(ix: icon, tint: tint, size: 40, square: true),
+                  LumaIconBadge(icon: icon, tint: tint, size: 40, square: true),
                   const Spacer(),
                   const LumaIcon(
                     Ix.arrowRight,
@@ -647,7 +647,7 @@ class _StoryViewerState extends State<StoryViewer> {
                       ),
                     ),
                     LumaIconButton(
-                      ix: Ix.close,
+                      icon: Ix.close,
                       semanticLabel: l.tdStoryClose,
                       onPressed: () => Navigator.of(context).maybePop(),
                     ),
@@ -731,7 +731,7 @@ class _StoryViewerState extends State<StoryViewer> {
                     child: LumaButton(
                       label: l.tdStoryAsk,
                       arrow: false,
-                      ix: Ix.sparkle,
+                      icon: Ix.sparkle,
                       // Ask replaces the story; back returns to Today.
                       onPressed: () => Navigator.of(context).pushReplacement(
                         CupertinoPageRoute<void>(

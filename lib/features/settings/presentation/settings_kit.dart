@@ -4,7 +4,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
@@ -105,7 +104,7 @@ class SettingsPage extends StatelessWidget {
                         context,
                       ).backButtonTooltip,
                       child: LumaIconButton(
-                        icon: PhosphorIconsRegular.caretLeft,
+                        icon: Ix.chevronLeft,
                         semanticLabel: context.l10n.commonBack,
                         onPressed: () => Navigator.of(context).maybePop(),
                       ),
@@ -199,7 +198,7 @@ class SettingsRow extends StatelessWidget {
     this.destructive = false,
   });
 
-  final IconData icon;
+  final Ix icon;
   final String title;
   final String? subtitle;
   final Widget? trailing;
@@ -224,7 +223,7 @@ class SettingsRow extends StatelessWidget {
                     : settingsRoseSoft,
                 shape: BoxShape.circle,
               ),
-              child: Icon(icon, size: 16, color: tint),
+              child: LumaIcon(icon, size: 16, color: tint),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -251,8 +250,8 @@ class SettingsRow extends StatelessWidget {
             ] else if (onTap != null) ...[
               const SizedBox(width: 8),
               // Phosphor mirrors it in RTL by itself.
-              const Icon(
-                PhosphorIconsRegular.caretRight,
+              const LumaIcon(
+                Ix.chevronRight,
                 size: 16,
                 color: settingsBodyColor,
               ),
@@ -330,11 +329,7 @@ class ProfileAvatar extends StatelessWidget {
                 excludeFromSemantics: true,
               )
             : name.isEmpty
-            ? Icon(
-                PhosphorIconsRegular.user,
-                size: size * 0.4,
-                color: AppColors.primary,
-              )
+            ? LumaIcon(Ix.user, size: size * 0.4, color: AppColors.primary)
             : Text(
                 name.characters.first.toUpperCase(),
                 style: AppText.display.copyWith(

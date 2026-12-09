@@ -12,7 +12,7 @@ Never report a UI change as done without looking at it. Three tools, cheapest fi
 Plain `flutter test` draws text in the Ahem box font and has no icon fonts. This skill loads the real ones, so the PNG looks like the device.
 
 1. Copy `templates/shots_test.dart.tmpl` to `test/zz_shots_tmp_test.dart`. Never commit it. Delete it afterwards.
-2. Replace `__OUT__` with an output folder in the session scratchpad. Replace `__PHOSPHOR__` with the Phosphor fonts dir: `$HOME/.pub-cache/hosted/pub.dev/phosphor_icons-3.0.1/lib/fonts`.
+2. Replace `__OUT__` with an output folder in the session scratchpad. Icons are SVG assets (`LumaIcon`), so no icon font is needed.
 3. Edit the `steps` section to navigate. Use `tap('Label')` and `shot('name')`.
 4. Run it with the project's Flutter (3.47.5 via fvm):
    `~/fvm/versions/3.47.5/bin/flutter test test/zz_shots_tmp_test.dart`

@@ -1,5 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/core/design_system/luma_icon.dart';
 
@@ -23,7 +22,6 @@ class LumaButton extends StatelessWidget {
     required this.onPressed,
     this.variant = LumaButtonVariant.primary,
     this.icon,
-    this.ix,
     this.loading = false,
     this.expand = true,
     this.arrow = true,
@@ -34,7 +32,6 @@ class LumaButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.icon,
-    this.ix,
     this.loading = false,
     this.expand = true,
     this.arrow = false,
@@ -45,7 +42,6 @@ class LumaButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.icon,
-    this.ix,
     this.loading = false,
     this.expand = false,
   }) : variant = LumaButtonVariant.text,
@@ -54,10 +50,7 @@ class LumaButton extends StatelessWidget {
   final String label;
   final VoidCallback? onPressed;
   final LumaButtonVariant variant;
-  final IconData? icon;
-
-  /// SVG icon (Iconsax); wins over [icon] while screens move over.
-  final Ix? ix;
+  final Ix? icon;
   final bool loading;
 
   /// Full width when true; hugs its label when false.
@@ -86,11 +79,8 @@ class LumaButton extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        if (ix != null) ...[
-          LumaIcon(ix!, size: 20, color: fg),
-          const SizedBox(width: 8),
-        ] else if (icon != null) ...[
-          Icon(icon, size: 20, color: fg),
+        if (icon != null) ...[
+          LumaIcon(icon!, size: 20, color: fg),
           const SizedBox(width: AppSpacing.sm),
         ],
         Flexible(
@@ -104,7 +94,7 @@ class LumaButton extends StatelessWidget {
         ),
         if (arrow) ...[
           const SizedBox(width: AppSpacing.sm),
-          Icon(PhosphorIconsBold.arrowRight, size: 16, color: fg),
+          LumaIcon(Ix.arrowRight, size: 16, color: fg),
         ],
       ],
     );

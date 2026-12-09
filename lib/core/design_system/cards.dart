@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/core/theme/app_theme.dart';
+import 'package:cycle_app/core/design_system/luma_icon.dart';
 
 /// Dark plum card with a sparkle tile for one encouraging fact
 /// (design/DESIGN.md 11). At most one per screen.
@@ -34,8 +34,8 @@ class LumaTipCard extends StatelessWidget {
                 borderRadius: BorderRadius.all(Radius.circular(12)),
               ),
             ),
-            child: const Icon(
-              PhosphorIconsRegular.sparkle,
+            child: const LumaIcon(
+              Ix.sparkle,
               size: 20,
               color: AppColors.phaseFertile,
             ),
@@ -81,7 +81,7 @@ class LumaPlanCard extends StatelessWidget {
   final String badge;
 
   /// (day, icon, title, sub-line, highlighted)
-  final List<(String, IconData, String, String, bool)> rows;
+  final List<(String, Ix, String, String, bool)> rows;
 
   @override
   Widget build(BuildContext context) {
@@ -154,7 +154,11 @@ class LumaPlanCard extends StatelessWidget {
                         borderRadius: BorderRadius.all(Radius.circular(12)),
                       ),
                     ),
-                    child: Icon(rows[i].$2, size: 20, color: AppColors.plum),
+                    child: LumaIcon(
+                      rows[i].$2,
+                      size: 20,
+                      color: AppColors.plum,
+                    ),
                   ),
                   const SizedBox(width: AppSpacing.md),
                   Expanded(

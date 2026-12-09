@@ -1,7 +1,6 @@
 import 'package:flutter/cupertino.dart' show CupertinoPageRoute;
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show DateFormat;
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
@@ -65,19 +64,19 @@ class MessagesScreen extends StatelessWidget {
         SettingsSection(
           children: [
             SettingsRow(
-              icon: PhosphorIconsRegular.notePencil,
+              icon: Ix.note,
               title: hasEntry ? l.msgReview : l.msgCheckin,
               subtitle: hasEntry ? l.msgReviewSub : l.msgCheckinSub,
               onTap: onLog,
             ),
             SettingsRow(
-              icon: PhosphorIconsRegular.calendarBlank,
+              icon: Ix.calendar,
               title: l.msgCalendar,
               subtitle: l.msgCalendarSub,
               onTap: onCalendar,
             ),
             SettingsRow(
-              icon: PhosphorIconsRegular.bookOpenText,
+              icon: Ix.book,
               title: l.msgGuides,
               subtitle: l.msgGuidesSub,
               onTap: onAdvice,
@@ -149,8 +148,8 @@ class _AskCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  const Icon(
-                    PhosphorIconsRegular.caretRight,
+                  const LumaIcon(
+                    Ix.chevronRight,
                     size: 16,
                     color: settingsBodyColor,
                   ),

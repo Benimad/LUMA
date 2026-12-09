@@ -7,7 +7,6 @@
 import 'package:flutter/cupertino.dart' show CupertinoPageRoute;
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show DateFormat;
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
@@ -268,10 +267,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 for (final u in upcoming)
                   SettingsRow(
                     icon: switch (u.kind) {
-                      UpcomingKind.period => PhosphorIconsRegular.drop,
-                      UpcomingKind.fertile => PhosphorIconsRegular.flowerLotus,
-                      UpcomingKind.checkIn => PhosphorIconsRegular.notePencil,
-                      UpcomingKind.pill => PhosphorIconsRegular.pill,
+                      UpcomingKind.period => Ix.drop,
+                      UpcomingKind.fertile => Ix.flower,
+                      UpcomingKind.checkIn => Ix.note,
+                      UpcomingKind.pill => Ix.pill,
                     },
                     title: switch (u.kind) {
                       UpcomingKind.period => l.ncNextPeriod(
@@ -285,7 +284,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     },
                   ),
                 SettingsRow(
-                  icon: PhosphorIconsRegular.bellSimple,
+                  icon: Ix.notification,
                   title: l.ncReminderSettings,
                   onTap: () => Navigator.of(context).push(
                     CupertinoPageRoute<void>(

@@ -8,9 +8,9 @@ import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/core/theme/app_theme.dart';
+import 'package:cycle_app/core/design_system/luma_icon.dart';
 
 enum ToastKind { success, info, error }
 
@@ -122,16 +122,13 @@ class _ToastState extends State<_Toast> with SingleTickerProviderStateMixin {
     super.dispose();
   }
 
-  ({IconData icon, Color color}) get _style => switch (widget.kind) {
+  ({Ix icon, Color color}) get _style => switch (widget.kind) {
     ToastKind.success => (
-      icon: PhosphorIconsFill.checkCircle,
+      icon: Ix.bold('check_circle'),
       color: AppColors.success,
     ),
-    ToastKind.info => (icon: PhosphorIconsFill.info, color: AppColors.primary),
-    ToastKind.error => (
-      icon: PhosphorIconsFill.warningCircle,
-      color: AppColors.error,
-    ),
+    ToastKind.info => (icon: Ix.bold('info'), color: AppColors.primary),
+    ToastKind.error => (icon: Ix.bold('warning'), color: AppColors.error),
   };
 
   @override
@@ -203,7 +200,7 @@ class _ToastState extends State<_Toast> with SingleTickerProviderStateMixin {
                                 shape: BoxShape.circle,
                                 color: style.color.withValues(alpha: 0.12),
                               ),
-                              child: Icon(
+                              child: LumaIcon(
                                 style.icon,
                                 size: 18,
                                 color: style.color,

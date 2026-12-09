@@ -61,7 +61,7 @@ class LumaTabBar extends StatelessWidget {
                   label: tabs[visual(v)].label,
                   iconBuilder: (context, look) => LumaIcon(
                     look.selected
-                        ? tabs[visual(v)].icon.bold
+                        ? tabs[visual(v)].icon.asBold
                         : tabs[visual(v)].icon,
                     size: look.iconSize,
                     color: look.color,
@@ -133,7 +133,7 @@ class _TabItem extends StatelessWidget {
               ),
               child: Center(
                 child: LumaIcon(
-                  selected ? tab.icon.bold : tab.icon,
+                  selected ? tab.icon.asBold : tab.icon,
                   size: 22,
                   color: color,
                 ),

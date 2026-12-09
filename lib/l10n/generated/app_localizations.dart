@@ -5145,7 +5145,7 @@ abstract class AppLocalizations {
   /// No description provided for @svCredits.
   ///
   /// In en, this message translates to:
-  /// **'Illustrations: original Petaly artwork. Icons: Phosphor (MIT).'**
+  /// **'Illustrations and some icons: original Petaly artwork. Icons: Iconsax (MIT).'**
   String get svCredits;
 
   /// No description provided for @svPregnancyDueTitle.

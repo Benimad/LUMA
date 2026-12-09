@@ -59,7 +59,7 @@ class MyCyclesCard extends StatelessWidget {
               child: LumaButton.secondary(
                 label: l.tdLogPast,
                 expand: false,
-                ix: Ix.plus,
+                icon: Ix.plus,
                 onPressed: onLogPast,
               ),
             ),

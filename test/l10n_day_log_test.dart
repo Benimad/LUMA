@@ -8,8 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:g1455/g1455.dart' show GlassHost;
 import 'package:intl/intl.dart' show Intl;
-import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'support/ix_finder.dart';
 
 /// Opens the day sheet with the app in [locale].
 Future<AppState> _open(WidgetTester tester, String locale) async {
@@ -107,29 +107,26 @@ void main() {
     expect(find.text('اليوم'), findsOneWidget);
     expect(find.text('حفظ اليوم'), findsOneWidget);
 
-    // Previous day sits on the right. Its icon stays caretLeft: Phosphor icons
-    // mirror themselves in RTL (matchTextDirection), so it is drawn pointing
-    // right. Swapping it by hand would mirror it twice (LESSONS.md).
+    // Previous day sits on the right. Its icon stays chevronLeft: Ix chevrons
+    // mirror themselves in RTL (Ix.mirror), so it is drawn pointing right.
+    // Swapping it by hand would mirror it twice (LESSONS.md).
     final prev = find.bySemanticsLabel('اليوم السابق');
     final next = find.bySemanticsLabel('اليوم التالي');
     expect(tester.getCenter(prev).dx, greaterThan(tester.getCenter(next).dx));
-    final icon = tester.widget<Icon>(
+    final icon = tester.widget<LumaIcon>(
       find.descendant(
         of: find.ancestor(of: prev, matching: find.byType(LumaIconButton)),
-        matching: find.byType(Icon),
+        matching: find.byType(LumaIcon),
       ),
     );
-    expect(icon.icon, PhosphorIconsRegular.caretLeft);
-    expect(icon.icon!.matchTextDirection, isTrue);
+    expect(icon.icon, Ix.chevronLeft);
+    expect(icon.icon.mirror, isTrue);
 
     await _tapChip(tester, 'هادئة'); // calm
     // The check badge sits on the trailing (left) side of the chip.
     final chip = tester.getRect(_chip('هادئة'));
     final badge = tester.getRect(
-      find.descendant(
-        of: _chip('هادئة'),
-        matching: find.byIcon(PhosphorIconsBold.check),
-      ),
+      find.descendant(of: _chip('هادئة'), matching: findIx(Ix.check)),
     );
     expect(badge.center.dx, lessThan(chip.center.dx));
 

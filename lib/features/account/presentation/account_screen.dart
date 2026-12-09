@@ -10,7 +10,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:g1455/g1455.dart' as g;
 import 'package:intl/intl.dart' show DateFormat;
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/application/backup_controller.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
@@ -184,14 +183,14 @@ class _AccountScreenState extends State<AccountScreen> {
       if (s.appleAvailable)
         _ProviderButton(
           label: l.accApple,
-          icon: PhosphorIconsFill.appleLogo,
+          icon: Ix.bold('apple'),
           dark: true,
           onTap: () => _run(s.signInWithApple),
         ),
       if (s.googleAvailable)
         _ProviderButton(
           label: l.accGoogle,
-          icon: PhosphorIconsBold.googleLogo,
+          icon: Ix.google,
           onTap: () => _run(s.signInWithGoogle),
         ),
       if (social)
@@ -226,10 +225,7 @@ class _AccountScreenState extends State<AccountScreen> {
               enabledBorder: InputBorder.none,
               focusedBorder: InputBorder.none,
               filled: false,
-              icon: const Icon(
-                PhosphorIconsRegular.envelopeSimple,
-                color: settingsBodyColor,
-              ),
+              icon: const LumaIcon(Ix.sms, color: settingsBodyColor),
             ),
           ),
         ),
@@ -330,13 +326,13 @@ class _AccountScreenState extends State<AccountScreen> {
         children: [
           SettingsRow(
             icon: c.status == BackupStatus.failed
-                ? PhosphorIconsRegular.cloudWarning
-                : PhosphorIconsRegular.cloudCheck,
+                ? Ix.cloudError
+                : Ix.cloudCheck,
             title: status,
             destructive: c.status == BackupStatus.failed,
           ),
           SettingsRow(
-            icon: PhosphorIconsRegular.arrowsClockwise,
+            icon: Ix.refresh,
             title: l.accAuto,
             subtitle: l.accAutoHint,
             trailing: g.GlassSwitch(
@@ -347,12 +343,12 @@ class _AccountScreenState extends State<AccountScreen> {
             ),
           ),
           SettingsRow(
-            icon: PhosphorIconsRegular.cloudArrowUp,
+            icon: Ix.upload,
             title: l.accBackUpNow,
             onTap: () => _run(c.backUpNow, done: l.accBackedUp),
           ),
           SettingsRow(
-            icon: PhosphorIconsRegular.cloudArrowDown,
+            icon: Ix.download,
             title: l.accRestore,
             onTap: () async {
               if (await _confirm(
@@ -369,13 +365,13 @@ class _AccountScreenState extends State<AccountScreen> {
       SettingsSection(
         children: [
           SettingsRow(
-            icon: PhosphorIconsRegular.signOut,
+            icon: Ix.logout,
             title: l.accSignOut,
             subtitle: l.accSignOutHint,
             onTap: () => _run(c.signOut, done: l.accSignedOutToast),
           ),
           SettingsRow(
-            icon: PhosphorIconsRegular.trash,
+            icon: Ix.trash,
             title: l.accDelete,
             destructive: true,
             onTap: () async {
@@ -464,7 +460,7 @@ class _ProviderButton extends StatelessWidget {
   });
 
   final String label;
-  final IconData icon;
+  final Ix icon;
   final VoidCallback onTap;
   final bool dark;
 
@@ -489,7 +485,11 @@ class _ProviderButton extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 20, color: dark ? Colors.white : Colors.black),
+              LumaIcon(
+                icon,
+                size: 20,
+                color: dark ? Colors.white : Colors.black,
+              ),
               const SizedBox(width: 10),
               Text(
                 label,

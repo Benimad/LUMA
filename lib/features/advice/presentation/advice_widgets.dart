@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/features/advice/data/article.dart';
@@ -25,15 +24,15 @@ String categoryLabel(AppLocalizations l, ArticleCategory c) => switch (c) {
 String articleSemantics(BuildContext context, Article a, {String? title}) =>
     '${title ?? a.title}. ${context.l10n.advReadingTimeLong(a.readingMinutes)}';
 
-IconData categoryIcon(ArticleCategory category) => switch (category) {
-  ArticleCategory.cycle => PhosphorIconsRegular.arrowsClockwise,
-  ArticleCategory.periods => PhosphorIconsRegular.drop,
-  ArticleCategory.symptoms => PhosphorIconsRegular.heart,
-  ArticleCategory.fertility => PhosphorIconsRegular.plant,
-  ArticleCategory.pregnancy => PhosphorIconsRegular.baby,
-  ArticleCategory.mind => PhosphorIconsRegular.sun,
-  ArticleCategory.nutrition => PhosphorIconsRegular.forkKnife,
-  ArticleCategory.app => PhosphorIconsRegular.bookOpen,
+Ix categoryIcon(ArticleCategory category) => switch (category) {
+  ArticleCategory.cycle => Ix.refresh,
+  ArticleCategory.periods => Ix.drop,
+  ArticleCategory.symptoms => Ix.heart,
+  ArticleCategory.fertility => Ix.leaf,
+  ArticleCategory.pregnancy => Ix.baby,
+  ArticleCategory.mind => Ix.sun,
+  ArticleCategory.nutrition => Ix.forkKnife,
+  ArticleCategory.app => Ix.book,
 };
 
 const _cardShadow = [
@@ -62,7 +61,7 @@ class ReadingTime extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(PhosphorIconsRegular.clock, size: 14, color: c),
+        LumaIcon(Ix.clock, size: 14, color: c),
         const SizedBox(width: AppSpacing.xs),
         Flexible(
           child: Text(
@@ -189,8 +188,8 @@ class FeaturedArticleCard extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(width: 6),
-                            Icon(
-                              PhosphorIconsBold.arrowRight,
+                            LumaIcon(
+                              Ix.arrowRight,
                               size: 14,
                               color: AppColors.onStrongFill,
                             ),
@@ -356,11 +355,7 @@ class ArticleRow extends StatelessWidget {
               ),
             ),
             const SizedBox(width: AppSpacing.xs),
-            Icon(
-              PhosphorIconsRegular.caretRight,
-              size: 18,
-              color: AppColors.plumSoft,
-            ),
+            LumaIcon(Ix.chevronRight, size: 18, color: AppColors.plumSoft),
           ],
         ),
       ),
@@ -382,7 +377,7 @@ class AdviceChip extends StatelessWidget {
   final String label;
   final bool selected;
   final VoidCallback onTap;
-  final IconData? icon;
+  final Ix? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -412,7 +407,7 @@ class AdviceChip extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (icon != null) ...[
-                Icon(icon, size: 18, color: fg),
+                LumaIcon(icon!, size: 18, color: fg),
                 const SizedBox(width: 6),
               ],
               Text(label, style: AppText.labelSmall.copyWith(color: fg)),
@@ -478,11 +473,7 @@ class EducationNote extends StatelessWidget {
       children: [
         const Padding(
           padding: EdgeInsets.only(top: 1),
-          child: Icon(
-            PhosphorIconsRegular.info,
-            size: 16,
-            color: AppColors.plumSoft,
-          ),
+          child: LumaIcon(Ix.info, size: 16, color: AppColors.plumSoft),
         ),
         const SizedBox(width: AppSpacing.sm),
         Expanded(
@@ -507,7 +498,7 @@ class AdviceEmptyState extends StatelessWidget {
     this.onAction,
   });
 
-  final IconData icon;
+  final Ix icon;
   final String title;
   final String hint;
   final String? actionLabel;
@@ -519,7 +510,7 @@ class AdviceEmptyState extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.xl),
       child: Column(
         children: [
-          Icon(icon, size: 48, color: AppColors.primary),
+          LumaIcon(icon, size: 48, color: AppColors.primary),
           const SizedBox(height: AppSpacing.lg),
           Text(
             title,

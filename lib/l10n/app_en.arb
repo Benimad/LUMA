@@ -1571,7 +1571,7 @@
   "svLegal": "Legal",
   "svAboutBody": "Petaly helps you understand your cycle. It gives estimates and education, not medical advice or a diagnosis, and it is not a method of contraception. If something worries you, talk to a doctor or nurse.",
   "svLicenses": "Open-source licenses",
-  "svCredits": "Illustrations: original Petaly artwork. Icons: Phosphor (MIT).",
+  "svCredits": "Illustrations and some icons: original Petaly artwork. Icons: Iconsax (MIT).",
   "svPregnancyDueTitle": "When is your due date?",
   "svAvatarPortrait": "Portrait {n}",
   "@svAvatarPortrait": {

@@ -8,7 +8,6 @@ import 'dart:async';
 import 'package:flutter/cupertino.dart' show CupertinoPageRoute;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
@@ -248,7 +247,7 @@ class _ThreadScreenState extends State<ThreadScreen> {
                           context,
                         ).backButtonTooltip,
                         child: LumaIconButton(
-                          icon: PhosphorIconsRegular.caretLeft,
+                          icon: Ix.chevronLeft,
                           semanticLabel: l.commonBack,
                           onPressed: () => Navigator.of(context).maybePop(),
                         ),
@@ -309,7 +308,7 @@ class _ThreadScreenState extends State<ThreadScreen> {
                               LumaButton(
                                 label: l.msgAskMore,
                                 arrow: false,
-                                icon: PhosphorIconsRegular.sparkle,
+                                icon: Ix.sparkle,
                                 onPressed: () =>
                                     Navigator.of(context).pushReplacement(
                                       CupertinoPageRoute<void>(

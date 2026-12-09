@@ -12,7 +12,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:g1455/g1455.dart' as g;
 import 'package:intl/intl.dart' show DateFormat, NumberFormat;
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
@@ -204,12 +203,9 @@ class PregnancyToday extends StatelessWidget {
           spacing: 8,
           runSpacing: 8,
           children: [
+            _Pill(icon: Ix.hourglass, text: l.pgDaysToGo(daysLeft)),
             _Pill(
-              icon: PhosphorIconsRegular.hourglass,
-              text: l.pgDaysToGo(daysLeft),
-            ),
-            _Pill(
-              icon: PhosphorIconsRegular.calendarHeart,
+              icon: Ix.calendar,
               text: l.pgDue(DateFormat.yMMMd().format(due)),
             ),
           ],
@@ -218,7 +214,7 @@ class PregnancyToday extends StatelessWidget {
         LumaButton(
           label: l.pgDetails,
           arrow: false,
-          icon: PhosphorIconsRegular.baby,
+          icon: Ix.baby,
           onPressed: () => openPregnancyWeek(context, state, p.week),
         ),
         LumaButton.text(
@@ -266,7 +262,7 @@ class _Empty extends StatelessWidget {
 class _Pill extends StatelessWidget {
   const _Pill({required this.icon, required this.text});
 
-  final IconData icon;
+  final Ix icon;
   final String text;
 
   @override
@@ -276,7 +272,7 @@ class _Pill extends StatelessWidget {
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 15, color: AppColors.primary),
+        LumaIcon(icon, size: 15, color: AppColors.primary),
         const SizedBox(width: 6),
         Text(
           text,
@@ -557,11 +553,7 @@ class _PregnancyWeekScreenState extends State<PregnancyWeekScreen> {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(
-                PhosphorIconsFill.phoneCall,
-                size: 22,
-                color: AppColors.error,
-              ),
+              const LumaIcon(Ix.bold('call'), size: 22, color: AppColors.error),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -582,7 +574,7 @@ class _PregnancyWeekScreenState extends State<PregnancyWeekScreen> {
         LumaButton(
           label: l.askTitle,
           arrow: false,
-          icon: PhosphorIconsRegular.sparkle,
+          icon: Ix.sparkle,
           onPressed: () => Navigator.of(context).push(
             CupertinoPageRoute<void>(
               builder: (_) => AskScreen(
