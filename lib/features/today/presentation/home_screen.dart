@@ -407,10 +407,19 @@ class _Shortcut extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.sm),
-          Text(
-            label,
-            textAlign: TextAlign.center,
-            style: AppText.caption.copyWith(color: AppColors.plum),
+          // A gap between neighbours so long labels (fr, de) never touch.
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            child: Text(
+              label,
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: AppText.caption.copyWith(
+                color: AppColors.plum,
+                height: 1.25,
+              ),
+            ),
           ),
         ],
       ),
