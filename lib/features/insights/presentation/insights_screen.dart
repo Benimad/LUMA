@@ -104,8 +104,8 @@ class InsightsScreen extends StatelessWidget {
       children: [
         // Editorial header, like Calendar v3.
         Text(
-          l.ins2Based(e.starts.length),
-          style: AppText.caption.copyWith(color: AppColors.plumSoft),
+          l.ins2Based(e.starts.length).toUpperCase(),
+          style: AppText.overline,
         ),
         const SizedBox(height: 2),
         Text(l.shellInsights, style: AppText.editorial),
@@ -134,7 +134,6 @@ class InsightsScreen extends StatelessWidget {
                 LumaButton(
                   label: l.todayOpenCalendar,
                   icon: Ix.calendar,
-                  arrow: false,
                   onPressed: onOpenCalendar,
                 ),
               ],
@@ -242,7 +241,6 @@ Future<void> showInsightInfo(BuildContext context, String title, String body) =>
                 const SizedBox(height: 18),
                 LumaButton(
                   label: c.l10n.ins2GotIt,
-                  arrow: false,
                   onPressed: () => Navigator.of(c).pop(),
                 ),
               ],
@@ -961,8 +959,8 @@ class _Segmented extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.all(3),
-    decoration: BoxDecoration(
-      color: settingsRoseSoft,
+    decoration: const BoxDecoration(
+      color: AppColors.tile,
       borderRadius: AppRadii.pillBorder,
     ),
     child: Row(
@@ -983,6 +981,15 @@ class _Segmented extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: i == index ? Colors.white : Colors.transparent,
                   borderRadius: AppRadii.pillBorder,
+                  boxShadow: i == index
+                      ? const [
+                          BoxShadow(
+                            color: Color(0x1F6A2045),
+                            blurRadius: 10,
+                            offset: Offset(0, 2),
+                          ),
+                        ]
+                      : null,
                 ),
                 child: Text(
                   options[i],

@@ -97,7 +97,6 @@ Future<void> showPregnancyWeekPicker(BuildContext context, AppState state) {
                 const SizedBox(height: 10),
                 LumaButton(
                   label: l.pgSave,
-                  arrow: false,
                   onPressed: () async {
                     await state.updateDueDate(dueFromWeek(week, today));
                     if (c.mounted) Navigator.of(c).pop();
@@ -213,7 +212,6 @@ class PregnancyToday extends StatelessWidget {
         const SizedBox(height: AppSpacing.lg),
         LumaButton(
           label: l.pgDetails,
-          arrow: false,
           icon: Ix.baby,
           onPressed: () => openPregnancyWeek(context, state, p.week),
         ),
@@ -252,7 +250,7 @@ class _Empty extends StatelessWidget {
             style: AppText.body.copyWith(color: settingsBodyColor),
           ),
           const SizedBox(height: 16),
-          LumaButton(label: l.pgAdd, arrow: false, onPressed: onAdd),
+          LumaButton(label: l.pgAdd, onPressed: onAdd),
         ],
       ),
     );
@@ -573,7 +571,6 @@ class _PregnancyWeekScreenState extends State<PregnancyWeekScreen> {
         ),
         LumaButton(
           label: l.askTitle,
-          arrow: false,
           icon: Ix.sparkle,
           onPressed: () => Navigator.of(context).push(
             CupertinoPageRoute<void>(

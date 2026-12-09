@@ -236,7 +236,6 @@ class _SymptomPatternsCardState extends State<SymptomPatternsCard> {
             LumaButton(
               label: l.pwPatternsUnlock,
               icon: Ix.unlock,
-              arrow: false,
               onPressed: () => openPremium(context, widget.state),
             ),
           ],

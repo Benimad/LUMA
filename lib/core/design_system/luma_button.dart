@@ -9,10 +9,11 @@ enum LumaButtonVariant { primary, secondary, text }
 
 /// The app's button (design/DESIGN.md 11).
 ///
-/// - primary: 58px wine gradient pill, white label, trailing arrow, soft
-///   wine shadow (v4, DESIGN.md 13). Disabled = same pill at 35% (stays on brand).
-/// - secondary: white pill with a hairline.
-/// - text: no fill, iris label. "Skip", "I don't remember".
+/// - primary: 56px flat wine pill, white label, barely-there shadow (v5,
+///   DESIGN.md 47). Disabled = same pill at 35% (stays on brand). [arrow]
+///   adds a trailing arrow where it helps (off by default).
+/// - secondary: soft blush-grey pill, no border.
+/// - text: no fill, wine label. "Skip", "I don't remember".
 ///
 /// [loading] swaps the label for a spinner and keeps the width.
 class LumaButton extends StatelessWidget {
@@ -24,7 +25,7 @@ class LumaButton extends StatelessWidget {
     this.icon,
     this.loading = false,
     this.expand = true,
-    this.arrow = true,
+    this.arrow = false,
   });
 
   const LumaButton.secondary({
@@ -59,7 +60,7 @@ class LumaButton extends StatelessWidget {
   /// Trailing arrow (primary only by default).
   final bool arrow;
 
-  static const height = 58.0;
+  static const height = 56.0;
 
   bool get _enabled => onPressed != null && !loading;
 
@@ -71,7 +72,7 @@ class LumaButton extends StatelessWidget {
       LumaButtonVariant.primary => AppColors.onStrongFill,
       LumaButtonVariant.secondary => AppColors.plum,
       LumaButtonVariant.text =>
-        onPressed == null ? AppColors.plumSoft : AppColors.iris,
+        onPressed == null ? AppColors.plumSoft : AppColors.primary,
     };
     final style = AppText.label.copyWith(color: fg, fontSize: isText ? 15 : 16);
 
@@ -100,27 +101,24 @@ class LumaButton extends StatelessWidget {
     );
 
     final decoration = switch (variant) {
+      // v5 (DESIGN.md 47): flat wine pill, barely-there shadow.
       LumaButtonVariant.primary => ShapeDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFF8B3A62), Color(0xFF6A2045)],
-        ),
+        color: AppColors.primary,
         shadows: onPressed == null
             ? const []
             : const [
                 BoxShadow(
-                  color: Color(0x4D7A2E52),
-                  blurRadius: 18,
+                  color: Color(0x297A2E52),
+                  blurRadius: 16,
                   spreadRadius: -6,
-                  offset: Offset(0, 10),
+                  offset: Offset(0, 6),
                 ),
               ],
-        shape: const StadiumBorder(side: BorderSide(color: Color(0x33FFFFFF))),
+        shape: const StadiumBorder(),
       ),
       LumaButtonVariant.secondary => const ShapeDecoration(
-        color: AppColors.surface,
-        shape: StadiumBorder(side: BorderSide(color: AppColors.hairline)),
+        color: AppColors.tile,
+        shape: StadiumBorder(),
       ),
       LumaButtonVariant.text => const ShapeDecoration(shape: StadiumBorder()),
     };

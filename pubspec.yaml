@@ -97,8 +97,21 @@ flutter:
   # Bundled fonts (SIL OFL 1.1, licences in assets/fonts/*-OFL.txt). Static
   # weight instances made from the variable fonts in github.com/google/fonts.
   fonts:
-    # Fraunces (headings) and Plus Jakarta Sans (body), SIL OFL 1.1,
-    # licences in assets/fonts/*-OFL.txt. Static Latin instances.
+    # Newsreader (titles, DESIGN.md 47), Fraunces (wordmark) and Plus
+    # Jakarta Sans (body), SIL OFL 1.1, licences in assets/fonts/*-OFL.txt.
+    # Static instances: Newsreader at opsz 36 (titles) and 72 (Display).
+    - family: Newsreader
+      fonts:
+        - asset: assets/fonts/Newsreader-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Newsreader-Medium.ttf
+          weight: 500
+    - family: NewsreaderDisplay
+      fonts:
+        - asset: assets/fonts/NewsreaderDisplay-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/NewsreaderDisplay-Medium.ttf
+          weight: 500
     - family: Fraunces
       fonts:
         - asset: assets/fonts/Fraunces-SemiBold.ttf

@@ -112,7 +112,9 @@ class SupabaseAskService implements AskService {
     try {
       final res = await Supabase.instance.client.functions
           .invoke('ask', body: {...body, 'device': await _installId()})
-          .timeout(const Duration(seconds: 35));
+          // Gemma thinks before it answers (~30 s, longer for the weekly
+          // report) and the server retries when Google is busy.
+          .timeout(const Duration(seconds: 145));
       final data = res.data;
       final answer = data is Map ? data['answer'] : null;
       if (answer is String && answer.trim().isNotEmpty) return answer.trim();

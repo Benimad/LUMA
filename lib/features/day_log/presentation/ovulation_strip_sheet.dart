@@ -135,7 +135,6 @@ class _StripReaderState extends State<_StripReader> {
           const SizedBox(height: 18),
           LumaButton(
             label: l.ttcStripDone,
-            arrow: false,
             onPressed: () => Navigator.of(context).pop(result),
           ),
         ],

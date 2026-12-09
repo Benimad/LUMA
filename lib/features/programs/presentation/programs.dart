@@ -232,7 +232,6 @@ class ProgramTodayCard extends StatelessWidget {
               const SizedBox(height: 12),
               LumaButton(
                 label: l.progDoneButton,
-                arrow: false,
                 icon: Ix.check,
                 onPressed: () => _markDone(context, state),
               ),
@@ -310,7 +309,6 @@ class ProgramScreen extends StatelessWidget {
             if (!active)
               LumaButton(
                 label: l.progStart,
-                arrow: false,
                 onPressed: () async {
                   HapticFeedback.selectionClick();
                   await state.startProgram(id);
@@ -325,13 +323,11 @@ class ProgramScreen extends StatelessWidget {
               const SizedBox(height: 10),
               LumaButton(
                 label: l.progAgain,
-                arrow: false,
                 onPressed: () => state.startProgram(id),
               ),
             ] else if (!doneToday)
               LumaButton(
                 label: l.progDoneButton,
-                arrow: false,
                 icon: Ix.check,
                 onPressed: () => _markDone(context, state),
               )

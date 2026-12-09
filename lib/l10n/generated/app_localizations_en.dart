@@ -332,7 +332,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get askConsentBody =>
-      'To answer, Petaly sends your question and a short summary of your recent logs (cycle day, phase, symptoms and moods, never your name or notes) to an AI service run by NVIDIA. Nothing is stored. Answers are education only, not medical advice.';
+      'To answer, Petaly sends your question and a summary of your logs (cycle day and phase, cycle lengths, and what you logged in the last 7 days, such as flow, symptoms, moods and habits) to an AI service run by Google. Never your name, notes, sex or weight. Nothing is stored. Answers are education only, not medical advice.';
 
   @override
   String get askConsentAgree => 'I agree';

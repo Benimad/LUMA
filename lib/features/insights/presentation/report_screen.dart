@@ -176,7 +176,6 @@ class _ReportScreenState extends State<ReportScreen> {
                       key: _shareKey,
                       label: l.repShare,
                       icon: Ix.share,
-                      arrow: false,
                       loading: _busy,
                       onPressed: _busy ? null : _share,
                     ),

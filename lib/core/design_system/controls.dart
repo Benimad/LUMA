@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 
 import 'package:cycle_app/core/design_system/core_l10n.dart';
 import 'package:cycle_app/core/theme/app_theme.dart';
-import 'package:cycle_app/core/design_system/glass.dart';
 import 'package:cycle_app/core/design_system/luma_icon.dart';
 import 'package:cycle_app/core/design_system/pressable.dart';
 
@@ -50,7 +49,7 @@ class LumaProgressBar extends StatelessWidget {
   }
 }
 
-/// 44px round icon button (back, close): a clear Liquid Glass disc.
+/// 44px round icon button (back, close): a white disc with a soft shadow.
 class LumaIconButton extends StatelessWidget {
   const LumaIconButton({
     super.key,
@@ -69,13 +68,22 @@ class LumaIconButton extends StatelessWidget {
       onPressed: onPressed,
       pressedScale: 0.92,
       semanticLabel: semanticLabel,
-      child: SizedBox.square(
-        dimension: 44,
-        child: LumaGlass(
-          tier: LumaGlassTier.clear,
-          borderRadius: AppRadii.pillBorder,
-          child: Center(child: LumaIcon(icon, size: 20, color: AppColors.wine)),
+      // v5 (DESIGN.md 47): a solid white disc with a soft shadow.
+      child: Container(
+        width: 44,
+        height: 44,
+        decoration: const BoxDecoration(
+          color: AppColors.surface,
+          shape: BoxShape.circle,
+          boxShadow: [
+            BoxShadow(
+              color: Color(0x1A6A2045),
+              blurRadius: 14,
+              offset: Offset(0, 4),
+            ),
+          ],
         ),
+        child: Center(child: LumaIcon(icon, size: 20, color: AppColors.wine)),
       ),
     );
   }

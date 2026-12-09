@@ -333,7 +333,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get askConsentBody =>
-      'For å svare sender Petaly spørsmålet ditt og et kort sammendrag av de siste registreringene dine (syklusdag, fase, symptomer og humør, aldri navnet eller notatene dine) til en KI-tjeneste drevet av NVIDIA. Ingenting lagres. Svarene er kun kunnskap, ikke medisinske råd.';
+      'For å svare sender Petaly spørsmålet ditt og et sammendrag av registreringene dine (syklusdag og fase, sykluslengder og det du har registrert de siste 7 dagene, som blødning, symptomer, humør og vaner) til en KI-tjeneste drevet av Google. Aldri navnet, notatene, sex eller vekten din. Ingenting lagres. Svarene er kun kunnskap, ikke medisinske råd.';
 
   @override
   String get askConsentAgree => 'Jeg godtar';

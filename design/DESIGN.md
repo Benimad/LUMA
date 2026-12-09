@@ -1068,3 +1068,32 @@ References (Mobbin): Clue "Your typical cycle" feeling strips, WHOOP "Your sympt
 - Charts run left to right in every language (RTL included). Each chart has one screen-reader summary.
 - The "My symptom patterns" card stays on Today only; on Insights the two Premium charts replace it.
 - Every button on these screens is a `LumaButton` (Open calendar, plan Done, See all included).
+
+## 47. Style v5: "quiet journal" (2026-12-09, not committed yet)
+
+Reference: 5 Minute Journal on Mobbin (home, entry, onboarding, settings). We take its **language**, not its assets: a calm editorial serif, small letter-spaced overlines, flat pill buttons, white soft cards, white pill answers with a radio. Petaly keeps its own palette (wine, blush, petal white), its icons and its copy. Their serif is commercial, so titles use **Newsreader** (SIL OFL, Production Type), bundled as static instances (opsz 36 for titles, 72 for display).
+
+Type (`AppText`):
+- `display` NewsreaderDisplay 56 / 400, tracking -1.2. `bigNumber` same family 64 / 400.
+- `hero` NewsreaderDisplay 32 / 500, line 38, tracking -0.7, wine. `headline`, `editorial` NewsreaderDisplay 30 / 500, tracking -0.6, wine. `stat` NewsreaderDisplay 34 / 500.
+- `title` Newsreader 22 / 500, tracking -0.3, wine. `editorialSmall` Newsreader 22 / 500. `titleSmall` (card titles) Newsreader 19 / 500, line 24, tracking -0.2.
+- New `overline`: Plus Jakarta Sans 11.5 / 600, tracking 1.1, plumMuted, always written in capitals (`toUpperCase()`); for the small label above a screen title or a list section ("TUESDAY 9 DECEMBER", "BASED ON 4 CYCLES").
+- Body, labels and captions stay Plus Jakarta Sans. Arabic falls back to the system font, as before.
+
+Buttons (`LumaButton`):
+- Primary: flat wine pill (`AppColors.primary`, no gradient, no rim), 56 tall, white semibold label, a barely-there shadow (wine 16 %, blur 16, y 6, spread -6). No trailing arrow by default (`arrow: true` only where the button moves forward through a flow and the arrow helps).
+- Secondary: soft blush-grey fill (`AppColors.tile`), no border, plum label.
+- Text: wine label, no fill.
+- Press: scale 0.97 and 85 % opacity (LumaPressable), as before.
+
+Icon buttons (`LumaIconButton`): solid white 44 disc with a soft shadow (wine 10 %, blur 14, y 4), wine icon.
+
+Cards (`LumaCard`): white, continuous corners 24, **no hairline**, one soft wide shadow (wine 6 %, blur 30, y 10, spread -4). Highlighted cards keep the primarySoft fill.
+
+Answers (`LumaChoiceTile`): white rounded tile (radius 22, min 60), soft shadow, leading icon or art, label in Plus Jakarta Sans 16 / 500, a trailing radio (single) or check (multi). Selected: 1.5 wine border and a filled wine radio with a white check; the tile stays white (no berry fill, no white text).
+
+Segmented controls: blush-grey track, white thumb with a soft shadow.
+
+Screen headers: overline (capitals) above an editorial title, left aligned (Today greeting, Calendar, Insights, Advice, Messages where they have one).
+
+Motion: unchanged timings; selection radios scale in with easeOutBack; press feedback on every tappable.

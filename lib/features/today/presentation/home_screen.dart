@@ -483,28 +483,39 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final icons = _icons(context);
-    // Greeting on the start side, round buttons on the end side
-    // (design/mockups/today_home.png). The avatar comes last.
+    // v5 (DESIGN.md 47): the date overline and the round buttons share the
+    // top row; the greeting gets the full width under them, so long names
+    // and languages stay on one or two lines. The avatar comes last.
     return Padding(
       padding: const EdgeInsetsDirectional.only(top: AppSpacing.sm),
-      child: Row(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsetsDirectional.only(start: 4, top: 2),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(date, style: AppText.eyebrow),
-                  const SizedBox(height: 2),
-                  Text(greeting, style: AppText.editorial),
-                ],
+          Row(
+            children: [
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.only(start: 4),
+                  child: Text(
+                    date.toUpperCase(),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppText.overline,
+                  ),
+                ),
               ),
+              ...icons.skip(1),
+              icons.first,
+            ],
+          ),
+          const SizedBox(height: 4),
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: 4),
+            child: Semantics(
+              header: true,
+              child: Text(greeting, style: AppText.editorial),
             ),
           ),
-          ...icons.skip(1),
-          icons.first,
         ],
       ),
     );

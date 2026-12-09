@@ -68,7 +68,7 @@ void main() {
       expect(find.text('Conseils du jour'), findsOneWidget);
       expect(find.text('Tous'), findsOneWidget);
       expect(find.text('Les quatre phases de votre cycle'), findsOneWidget);
-      expect(find.text('À la une · Votre cycle'), findsOneWidget);
+      expect(find.text('À LA UNE · VOTRE CYCLE'), findsOneWidget);
       expect(find.text('Pour bien commencer'), findsOneWidget);
     });
 

@@ -162,12 +162,11 @@ class _Check extends StatelessWidget {
   }
 }
 
-const _tileRadius = BorderRadius.all(Radius.circular(18));
+const _tileRadius = BorderRadius.all(Radius.circular(22));
 
-/// A full-width answer (Flo pattern, Petaly style): a soft blush-grey tile
-/// with an optional 3D [emoji] or [icon]. Single choice: when selected the
-/// tile turns berry with white text, and an optional [detail] slides open
-/// under the label. Multi choice: the tile tints and a check appears.
+/// A full-width answer (DESIGN.md 47): a white rounded tile with an optional
+/// [emoji] or [icon] and a radio on the end. Selected: wine border, filled
+/// radio, and an optional [detail] slides open under the label.
 class LumaChoiceTile extends StatelessWidget {
   const LumaChoiceTile({
     super.key,
@@ -196,11 +195,10 @@ class LumaChoiceTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final berry = selected && !multi;
-    final fg = berry ? AppColors.onStrongFill : AppColors.plum;
-    final fgSoft = berry
-        ? AppColors.onStrongFill.withValues(alpha: 0.85)
-        : AppColors.plumMuted;
+    // v5 (DESIGN.md 47): the tile stays white; selection is a wine border
+    // and a filled radio (single) or check (multi) on the end.
+    const fg = AppColors.plum;
+    const fgSoft = AppColors.plumMuted;
     final leading = emoji != null
         ? LumaEmoji(emoji!, size: 34)
         : icon != null
@@ -219,30 +217,25 @@ class LumaChoiceTile extends StatelessWidget {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 220),
           curve: Curves.easeOut,
-          constraints: const BoxConstraints(minHeight: 64),
+          constraints: const BoxConstraints(minHeight: 60),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
           decoration: ShapeDecoration(
-            color: berry
-                ? AppColors.primary
-                : selected
-                ? AppColors.primarySoft
-                : AppColors.tile,
+            color: AppColors.surface,
             shape: RoundedSuperellipseBorder(
               borderRadius: _tileRadius,
-              side: selected && multi
-                  ? const BorderSide(color: AppColors.primary, width: 1.5)
-                  : BorderSide.none,
+              side: BorderSide(
+                color: selected ? AppColors.primary : const Color(0x00000000),
+                width: 1.5,
+              ),
             ),
-            shadows: berry
-                ? const [
-                    BoxShadow(
-                      color: Color(0x33B4485F),
-                      blurRadius: 18,
-                      spreadRadius: -6,
-                      offset: Offset(0, 10),
-                    ),
-                  ]
-                : const [],
+            shadows: const [
+              BoxShadow(
+                color: Color(0x0F6A2045),
+                blurRadius: 18,
+                spreadRadius: -4,
+                offset: Offset(0, 6),
+              ),
+            ],
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -255,10 +248,12 @@ class LumaChoiceTile extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      AnimatedDefaultTextStyle(
-                        duration: const Duration(milliseconds: 220),
-                        style: AppText.label.copyWith(color: fg),
-                        child: Text(label),
+                      Text(
+                        label,
+                        style: AppText.label.copyWith(
+                          color: fg,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                       if (subtitle != null) ...[
                         const SizedBox(height: 2),
@@ -288,13 +283,11 @@ class LumaChoiceTile extends StatelessWidget {
                   ),
                 ),
               ),
-              if (multi) ...[
-                const SizedBox(width: AppSpacing.md),
-                Padding(
-                  padding: EdgeInsets.only(top: leading != null ? 6 : 0),
-                  child: _Check(selected: selected),
-                ),
-              ],
+              const SizedBox(width: AppSpacing.md),
+              Padding(
+                padding: EdgeInsets.only(top: leading != null ? 6 : 0),
+                child: _Check(selected: selected),
+              ),
             ],
           ),
         ),

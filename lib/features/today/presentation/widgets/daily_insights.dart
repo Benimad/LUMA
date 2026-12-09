@@ -973,7 +973,6 @@ class _StoryViewerState extends State<StoryViewer> {
                     ignoring: !last,
                     child: LumaButton(
                       label: l.tdStoryAsk,
-                      arrow: false,
                       icon: Ix.sparkle,
                       // Ask replaces the story; back returns to Today.
                       onPressed: () => Navigator.of(context).pushReplacement(

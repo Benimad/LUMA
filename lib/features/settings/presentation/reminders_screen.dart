@@ -100,7 +100,6 @@ class _RemindersScreenState extends State<RemindersScreen> {
               const SizedBox(height: 8),
               LumaButton(
                 label: context.l10n.commonDone,
-                arrow: false,
                 onPressed: () => Navigator.of(context).pop(true),
               ),
             ],

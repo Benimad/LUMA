@@ -166,9 +166,10 @@ Color washTint(Phase? p) => switch (p) {
 // ---------------------------------------------------------------------------
 
 abstract final class AppFonts {
-  // v4: titles are Plus Jakarta Sans (wine); Fraunces stays for the
-  // wordmark and display numbers (DESIGN.md 13).
-  static const heading = 'Fraunces';
+  // v5 (DESIGN.md 47): titles in Newsreader (opsz 36), big headlines and
+  // numbers in Newsreader Display (opsz 72); body in Plus Jakarta Sans.
+  static const heading = 'Newsreader';
+  static const display = 'NewsreaderDisplay';
   static const body = 'PlusJakartaSans';
 }
 
@@ -176,42 +177,44 @@ const _tabular = [FontFeature.tabularFigures()];
 
 abstract final class AppText {
   static const display = TextStyle(
-    fontFamily: AppFonts.heading,
+    fontFamily: AppFonts.display,
     fontSize: 56,
     height: 60 / 56,
-    fontWeight: FontWeight.w700,
-    letterSpacing: -1.0,
+    fontWeight: FontWeight.w400,
+    letterSpacing: -1.2,
     fontFeatures: _tabular,
     color: AppColors.plum,
   );
   static const headline = TextStyle(
-    fontFamily: AppFonts.body,
-    fontSize: 28,
-    height: 34 / 28,
-    fontWeight: FontWeight.w700,
-    letterSpacing: -0.4,
+    fontFamily: AppFonts.display,
+    fontSize: 30,
+    height: 36 / 30,
+    fontWeight: FontWeight.w500,
+    letterSpacing: -0.6,
     color: AppColors.wine,
   );
   static const title = TextStyle(
-    fontFamily: AppFonts.body,
+    fontFamily: AppFonts.heading,
     fontSize: 22,
     height: 28 / 22,
-    fontWeight: FontWeight.w700,
-    letterSpacing: -0.2,
+    fontWeight: FontWeight.w500,
+    letterSpacing: -0.3,
     color: AppColors.wine,
   );
   static const titleSmall = TextStyle(
-    fontFamily: AppFonts.body,
-    fontSize: 17,
-    height: 22 / 17,
-    fontWeight: FontWeight.w600,
+    fontFamily: AppFonts.heading,
+    fontSize: 19,
+    height: 24 / 19,
+    fontWeight: FontWeight.w500,
+    letterSpacing: -0.2,
     color: AppColors.plum,
   );
   static const stat = TextStyle(
-    fontFamily: AppFonts.heading,
-    fontSize: 32,
-    height: 36 / 32,
-    fontWeight: FontWeight.w700,
+    fontFamily: AppFonts.display,
+    fontSize: 34,
+    height: 38 / 34,
+    fontWeight: FontWeight.w500,
+    letterSpacing: -0.6,
     fontFeatures: _tabular,
     color: AppColors.plum,
   );
@@ -263,22 +266,22 @@ abstract final class AppText {
   // v2 (DESIGN.md 11)
   /// Onboarding and hero headlines: bigger, tighter, left aligned.
   static const hero = TextStyle(
-    fontFamily: AppFonts.body,
-    fontSize: 28,
-    height: 34 / 28,
-    fontWeight: FontWeight.w700,
-    letterSpacing: -0.5,
+    fontFamily: AppFonts.display,
+    fontSize: 32,
+    height: 38 / 32,
+    fontWeight: FontWeight.w500,
+    letterSpacing: -0.7,
     color: AppColors.wine,
   );
 
   /// v3 editorial headline (DESIGN.md 40): Fraunces, for greetings and the
   /// one sentence that matters on a screen.
   static const editorial = TextStyle(
-    fontFamily: AppFonts.heading,
-    fontSize: 28,
-    height: 34 / 28,
-    fontWeight: FontWeight.w600,
-    letterSpacing: -0.3,
+    fontFamily: AppFonts.display,
+    fontSize: 30,
+    height: 36 / 30,
+    fontWeight: FontWeight.w500,
+    letterSpacing: -0.6,
     color: AppColors.wine,
   );
 
@@ -287,8 +290,8 @@ abstract final class AppText {
     fontFamily: AppFonts.heading,
     fontSize: 22,
     height: 28 / 22,
-    fontWeight: FontWeight.w600,
-    letterSpacing: -0.2,
+    fontWeight: FontWeight.w500,
+    letterSpacing: -0.3,
     color: AppColors.wine,
   );
 
@@ -311,12 +314,23 @@ abstract final class AppText {
     color: AppColors.primary,
   );
 
+  /// v5 (DESIGN.md 47): small letter-spaced label above a title or a
+  /// list section. Always pass text through toUpperCase().
+  static const overline = TextStyle(
+    fontFamily: AppFonts.body,
+    fontSize: 11.5,
+    height: 16 / 11.5,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 1.1,
+    color: AppColors.plumMuted,
+  );
+
   /// The value on a picker card.
   static const bigNumber = TextStyle(
-    fontFamily: AppFonts.heading,
+    fontFamily: AppFonts.display,
     fontSize: 64,
     height: 1,
-    fontWeight: FontWeight.w700,
+    fontWeight: FontWeight.w400,
     letterSpacing: -2,
     fontFeatures: _tabular,
     color: AppColors.wine,
@@ -463,9 +477,8 @@ ThemeData buildAppTheme() {
     labelSmall: AppText.caption,
   );
 
-  const buttonShape = RoundedRectangleBorder(
-    borderRadius: BorderRadius.all(Radius.circular(AppRadii.button)),
-  );
+  // v5 (DESIGN.md 47): every button is a flat pill.
+  const buttonShape = StadiumBorder();
 
   return ThemeData(
     useMaterial3: true,
@@ -502,10 +515,7 @@ ThemeData buildAppTheme() {
       elevation: 0,
       margin: EdgeInsets.zero,
       surfaceTintColor: Colors.transparent,
-      shape: RoundedRectangleBorder(
-        borderRadius: AppRadii.cardAll,
-        side: BorderSide(color: AppColors.hairline),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: AppRadii.cardAll),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
@@ -524,7 +534,7 @@ ThemeData buildAppTheme() {
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         minimumSize: const Size.fromHeight(AppDims.buttonHeight),
-        backgroundColor: AppColors.peach,
+        backgroundColor: AppColors.tile,
         foregroundColor: AppColors.plum,
         side: BorderSide.none,
         textStyle: AppText.label,
@@ -533,7 +543,7 @@ ThemeData buildAppTheme() {
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
-        foregroundColor: AppColors.iris,
+        foregroundColor: AppColors.primary,
         textStyle: AppText.labelSmall.copyWith(fontWeight: FontWeight.w600),
       ),
     ),

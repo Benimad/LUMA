@@ -61,10 +61,10 @@ class WelcomeScreen extends StatelessWidget {
             l.onbWelcomeTagline,
             textAlign: TextAlign.center,
             style: AppText.display.copyWith(
-              fontSize: 25,
+              fontSize: 26,
               height: 1.22,
-              letterSpacing: -0.2,
-              fontWeight: FontWeight.w600,
+              letterSpacing: -0.4,
+              fontWeight: FontWeight.w500,
               color: RefColors.title,
             ),
           ),

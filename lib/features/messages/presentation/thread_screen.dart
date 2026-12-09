@@ -307,7 +307,6 @@ class _ThreadScreenState extends State<ThreadScreen> {
                             children: [
                               LumaButton(
                                 label: l.msgAskMore,
-                                arrow: false,
                                 icon: Ix.sparkle,
                                 onPressed: () =>
                                     Navigator.of(context).pushReplacement(

@@ -121,6 +121,66 @@ void main() {
       expect(jsonEncode(ctx), isNot(contains('Acne')));
     });
 
+    test('sends cycle history, each day and phase patterns, never private '
+        'fields', () {
+      final starts = [
+        addDays(today, -62),
+        addDays(today, -32),
+        addDays(today, -3),
+      ];
+      final engine = CycleEngine(
+        starts: starts,
+        cycleLength: 28,
+        periodLength: 5,
+      );
+      final logs = {
+        dateKey(today): DayLog(
+          flow: 2,
+          symptoms: {'Cramps'},
+          moods: {'sad'},
+          other: {'Poor sleep'},
+          activity: {'Yoga'},
+          water: 5,
+          sex: {'Protected sex'},
+          weightKg: 61,
+          note: 'private note',
+          pills: {'My custom pill'},
+        ),
+        dateKey(addDays(today, -1)): DayLog(symptoms: {'Cramps'}),
+        dateKey(addDays(today, -33)): DayLog(symptoms: {'Cramps'}),
+        dateKey(addDays(today, -60)): DayLog(moods: {'sad'}),
+        dateKey(addDays(today, -59)): DayLog(moods: {'sad'}),
+      };
+      final ctx = buildAskContext(
+        engine: engine,
+        logs: logs,
+        goal: 'Track my cycle',
+        energyMode: false,
+        today: today,
+      );
+      final cycles = ctx['cycles']! as Map<String, Object>;
+      expect(cycles['recentLengths'], [30, 29]);
+      expect(cycles['lastStartDaysAgo'], 3);
+      final days = ctx['days']! as List<Map<String, Object>>;
+      expect(days.first['daysAgo'], 0);
+      expect(days.first['flow'], 'Medium');
+      expect(days.first['moods'], ['Low']);
+      expect(days.first['lifestyle'], ['Poor sleep']);
+      expect(days.first['water'], 5);
+      expect(days, hasLength(2));
+      expect(ctx['oftenLogged'], ['Cramps x3']);
+      expect(ctx['phasePatterns'], isNotEmpty);
+      final all = jsonEncode(ctx);
+      for (final secret in [
+        'private note',
+        'Protected sex',
+        '61',
+        'My custom pill',
+      ]) {
+        expect(all, isNot(contains(secret)));
+      }
+    });
+
     test('pregnancy mode sends no cycle estimates', () {
       final ctx = buildAskContext(
         engine: CycleEngine(

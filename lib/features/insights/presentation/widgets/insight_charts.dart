@@ -135,7 +135,6 @@ class PremiumLock extends StatelessWidget {
             LumaButton(
               label: context.l10n.iv4Unlock,
               icon: Ix.unlock,
-              arrow: false,
               expand: false,
               onPressed: onUnlock,
             ),

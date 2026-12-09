@@ -68,7 +68,7 @@ void main() {
       expect(find.text('Your cycle'), findsWidgets);
       expect(find.text('Saved'), findsOneWidget);
       expect(find.text(featuredTitle), findsOneWidget);
-      expect(find.text('Featured · Your cycle'), findsOneWidget);
+      expect(find.text('FEATURED · YOUR CYCLE'), findsOneWidget);
       expect(find.text('Getting started'), findsOneWidget);
     });
 

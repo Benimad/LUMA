@@ -336,7 +336,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get askConsentBody =>
-      'Für die Antwort sendet Petaly deine Frage und eine kurze Zusammenfassung deiner letzten Einträge (Zyklustag, Phase, Symptome und Stimmungen, nie deinen Namen oder deine Notizen) an einen KI-Dienst von NVIDIA. Nichts wird gespeichert. Die Antworten dienen nur der Information und sind keine medizinische Beratung.';
+      'Für die Antwort sendet Petaly deine Frage und eine Zusammenfassung deiner Einträge (Zyklustag und Phase, Zykluslängen und was du in den letzten 7 Tagen eingetragen hast, etwa Blutung, Symptome, Stimmungen und Gewohnheiten) an einen KI-Dienst von Google. Nie deinen Namen, deine Notizen, Sex oder dein Gewicht. Nichts wird gespeichert. Die Antworten dienen nur der Information und sind keine medizinische Beratung.';
 
   @override
   String get askConsentAgree => 'Einverstanden';

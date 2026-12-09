@@ -99,7 +99,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Insights'), findsNWidgets(2)); // nav label + title
-      expect(find.text('Based on 1 cycle you logged'), findsOneWidget);
+      expect(find.text('BASED ON 1 CYCLE YOU LOGGED'), findsOneWidget);
     });
   });
 
@@ -398,6 +398,11 @@ void main() {
         findsOneWidget,
       );
       // Symptoms and moods share one card: switch to Moods.
+      await Scrollable.ensureVisible(
+        tester.element(find.text('Moods')),
+        alignment: 0.5,
+      );
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Moods'));
       await tester.pumpAndSettle();
       expect(

@@ -159,7 +159,6 @@ class DailyPlan extends StatelessWidget {
                               label: state.planDone(date, id)
                                   ? l.todayPlanUndone
                                   : l.todayPlanDone,
-                              arrow: false,
                               onPressed: () {
                                 state.togglePlanDone(date, id);
                                 Navigator.pop(ctx);

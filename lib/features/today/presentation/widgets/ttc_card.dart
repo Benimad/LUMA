@@ -135,7 +135,7 @@ class TtcCard extends StatelessWidget {
             ),
           ],
           const SizedBox(height: 14),
-          LumaButton(label: cta, arrow: false, onPressed: action),
+          LumaButton(label: cta, onPressed: action),
         ],
       ),
     );

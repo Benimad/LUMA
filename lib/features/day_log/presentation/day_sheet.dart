@@ -1011,7 +1011,6 @@ class _DaySheetState extends State<DaySheet> {
               padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
               child: LumaButton(
                 label: l.logSaveDay,
-                arrow: false,
                 loading: _saving,
                 onPressed: _save,
               ),

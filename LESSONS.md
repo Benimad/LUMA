@@ -49,3 +49,5 @@ One line per rule, newest at the top. Format: date - what went wrong - the rule.
 - An SVG icon must not stretch to its parent: LumaIcon centres itself at its own size like Icon, or icons in fixed discs blow up.
 - Compare stored values with the keys they are saved under (moods are lowercase: 'energetic'), and render a logged state in the visual check; a capitalised key silently never matched.
 - Before a redesign moves a label into a tile, a toggle or a row, grep test/ for the old text and update those finders in the same change.
+- When a style change writes labels in capitals (overlines), update every test finder that matched the old casing in the same change.
+- Gemma 4 (ask function): put rules, app guide and her data in ONE short system message; split system messages get ignored and long rule lists make it think until max_tokens with no answer.

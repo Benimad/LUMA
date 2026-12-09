@@ -76,7 +76,6 @@ class LumaDateField extends StatelessWidget {
                 const SizedBox(height: AppSpacing.lg),
                 LumaButton(
                   label: coreL10n(context).commonDone,
-                  arrow: false,
                   onPressed: picked == null
                       ? null
                       : () => Navigator.of(context).pop(),

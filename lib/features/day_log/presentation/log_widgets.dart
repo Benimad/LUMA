@@ -277,10 +277,7 @@ class LogValue extends StatelessWidget {
             value,
             key: ValueKey(value),
             style: AppText.stat.copyWith(
-              fontFamily: AppFonts.body,
-              fontWeight: FontWeight.w700,
-              letterSpacing: -0.5,
-              fontSize: 30,
+              fontSize: 32,
               color: _title,
               fontFeatures: const [FontFeature.tabularFigures()],
             ),
@@ -662,7 +659,6 @@ class _MeasurePickerState extends State<_MeasurePicker> {
             const SizedBox(height: 16),
             LumaButton(
               label: logL10n(context).commonDone,
-              arrow: false,
               onPressed: () =>
                   Navigator.of(context).pop((value: _metric, second: _second)),
             ),
@@ -811,7 +807,6 @@ class _LayoutEditorState extends State<_LayoutEditor> {
               children: [
                 LumaButton(
                   label: l.commonDone,
-                  arrow: false,
                   onPressed: () => Navigator.of(context).pop((_order, _hidden)),
                 ),
                 LumaButton.text(

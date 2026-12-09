@@ -162,7 +162,6 @@ class _WeeklyReportCardState extends State<WeeklyReportCard> {
             const SizedBox(height: 12),
             LumaButton(
               label: l.svPremiumCta,
-              arrow: false,
               icon: Ix.unlock,
               onPressed: () => openPremium(context, _s),
             ),
@@ -190,7 +189,6 @@ class _WeeklyReportCardState extends State<WeeklyReportCard> {
             const SizedBox(height: 12),
             LumaButton(
               label: _busy ? l.wrWriting : l.wrCreate,
-              arrow: false,
               loading: _busy,
               onPressed: _busy ? null : _write,
             ),

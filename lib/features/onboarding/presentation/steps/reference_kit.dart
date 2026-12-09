@@ -17,12 +17,13 @@ abstract final class RefColors {
 }
 
 abstract final class RefText {
+  // v5 (DESIGN.md 47): onboarding titles in Newsreader Display.
   static const title = TextStyle(
-    fontFamily: AppFonts.body,
-    fontSize: 29,
+    fontFamily: AppFonts.display,
+    fontSize: 31,
     height: 1.18,
-    fontWeight: FontWeight.w700,
-    letterSpacing: -0.4,
+    fontWeight: FontWeight.w500,
+    letterSpacing: -0.7,
     color: RefColors.title,
   );
   static const body = TextStyle(
@@ -285,19 +286,21 @@ class RefDots extends StatelessWidget {
   }
 }
 
-/// Frosted white card with a hairline rose border (reference cards).
-BoxDecoration refCard({bool selected = false, double radius = 18}) =>
+/// v5 (DESIGN.md 47): a white card with one soft shadow; selected adds a
+/// wine border (the fill stays white).
+BoxDecoration refCard({bool selected = false, double radius = 22}) =>
     BoxDecoration(
-      color: selected ? RefColors.roseSoft : RefColors.card,
+      color: const Color(0xF7FFFFFF),
       borderRadius: BorderRadius.circular(radius),
       border: Border.all(
-        color: selected ? RefColors.rose : RefColors.border,
-        width: selected ? 1.6 : 1,
+        color: selected ? AppColors.primary : const Color(0x00FFFFFF),
+        width: 1.5,
       ),
       boxShadow: const [
         BoxShadow(
-          color: Color(0x0F7A2E52),
+          color: Color(0x0F6A2045),
           blurRadius: 18,
+          spreadRadius: -4,
           offset: Offset(0, 6),
         ),
       ],
@@ -382,7 +385,7 @@ class RefOptionCard extends StatelessWidget {
                   width: 28,
                   height: 28,
                   decoration: BoxDecoration(
-                    color: RefColors.rose,
+                    color: AppColors.primary,
                     shape: BoxShape.circle,
                     border: Border.all(color: Colors.white, width: 2),
                   ),
@@ -894,7 +897,7 @@ class RefChoiceTile extends StatelessWidget {
                             label,
                             style: RefText.label.copyWith(
                               fontSize: 16,
-                              fontWeight: FontWeight.w600,
+                              fontWeight: FontWeight.w500,
                             ),
                           ),
                           if (subtitle != null) ...[
@@ -947,10 +950,10 @@ class RefMarker extends StatelessWidget {
       decoration: BoxDecoration(
         shape: square ? BoxShape.rectangle : BoxShape.circle,
         borderRadius: radius,
-        color: selected ? RefColors.rose : const Color(0x00FFFFFF),
+        color: selected ? AppColors.primary : const Color(0x00FFFFFF),
         border: Border.all(
-          color: selected ? RefColors.rose : const Color(0xFFD9B3C2),
-          width: 1.6,
+          color: selected ? AppColors.primary : const Color(0xFFD9B3C2),
+          width: 1.5,
         ),
       ),
       child: AnimatedScale(

@@ -157,10 +157,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (eyebrow.isNotEmpty)
-                Text(
-                  eyebrow,
-                  style: AppText.label.copyWith(color: AppColors.plumSoft),
-                ),
+                Text(eyebrow.toUpperCase(), style: AppText.overline),
               Semantics(
                 header: true,
                 child: Text(l.shellCalendar, style: AppText.editorial),
@@ -202,9 +199,15 @@ class _CalendarScreenState extends State<CalendarScreen> {
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: on ? Colors.white : const Color(0x00FFFFFF),
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: AppRadii.pillBorder,
                 boxShadow: on
-                    ? const [BoxShadow(color: Color(0x1A7A2E52), blurRadius: 8)]
+                    ? const [
+                        BoxShadow(
+                          color: Color(0x1F6A2045),
+                          blurRadius: 10,
+                          offset: Offset(0, 2),
+                        ),
+                      ]
                     : null,
               ),
               child: Text(
@@ -225,9 +228,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
     return Container(
       width: 148,
       padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(
-        color: _roseSoft,
-        borderRadius: BorderRadius.circular(11),
+      decoration: const BoxDecoration(
+        color: AppColors.tile,
+        borderRadius: AppRadii.pillBorder,
       ),
       child: Row(children: [seg(_l.calMonth, false), seg(_l.calYear, true)]),
     );
@@ -737,7 +740,6 @@ class _CalendarScreenState extends State<CalendarScreen> {
                 label: entries.isEmpty && note.isEmpty
                     ? l.calLogDay
                     : l.calEditDay,
-                arrow: false,
                 onPressed: () => showDaySheet(context, _s, _selected),
               ),
             ],
@@ -953,7 +955,6 @@ class _CalendarScreenState extends State<CalendarScreen> {
                 const SizedBox(height: 14),
                 LumaButton(
                   label: _savingPeriod ? l.calSaving : l.commonDone,
-                  arrow: false,
                   onPressed: _savingPeriod ? null : _savePeriod,
                 ),
                 LumaButton.text(

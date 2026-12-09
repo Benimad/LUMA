@@ -336,7 +336,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get askConsentBody =>
-      'Pour répondre, Petaly envoie votre question et un court résumé de vos données récentes (jour du cycle, phase, symptômes et humeurs, jamais votre prénom ni vos notes) à un service d’IA géré par NVIDIA. Rien n’est conservé. Les réponses sont informatives, pas un avis médical.';
+      'Pour répondre, Petaly envoie votre question et un résumé de vos données (jour et phase du cycle, durée de vos cycles, et ce que vous avez noté ces 7 derniers jours : flux, symptômes, humeurs, habitudes) à un service d’IA géré par Google. Jamais votre prénom, vos notes, vos rapports ni votre poids. Rien n’est conservé. Les réponses sont informatives, pas un avis médical.';
 
   @override
   String get askConsentAgree => 'J’accepte';

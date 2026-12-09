@@ -70,8 +70,8 @@ class ArticleScreen extends StatelessWidget {
                                     categoryLabel(
                                       context.l10n,
                                       article.category,
-                                    ),
-                                    style: AppText.eyebrow,
+                                    ).toUpperCase(),
+                                    style: AppText.overline,
                                   ),
                                   ReadingTime(article.readingMinutes),
                                 ],

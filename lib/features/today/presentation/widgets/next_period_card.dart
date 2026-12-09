@@ -124,10 +124,10 @@ class NextPeriodCard extends StatelessWidget {
               Text(
                 periodRange(window.earliest, window.latest),
                 style: const TextStyle(
-                  fontFamily: AppFonts.body,
-                  fontSize: 28,
+                  fontFamily: AppFonts.display,
+                  fontSize: 30,
                   height: 1.1,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w500,
                   letterSpacing: -0.6,
                   color: _title,
                 ),
@@ -452,7 +452,6 @@ Future<void> showEstimateExplainer(BuildContext context) {
             const SizedBox(height: 14),
             LumaButton(
               label: l.commonGotIt,
-              arrow: false,
               onPressed: () => Navigator.of(context).pop(),
             ),
           ],

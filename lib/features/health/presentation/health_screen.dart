@@ -84,7 +84,6 @@ class HealthScreen extends StatelessWidget {
             ] else
               LumaButton(
                 label: l.hlConnect,
-                arrow: false,
                 loading: c.busy,
                 onPressed: c.busy
                     ? null

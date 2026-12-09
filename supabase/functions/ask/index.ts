@@ -1,15 +1,19 @@
 // Petaly "Ask" — answers "why do I feel like this today?" from the user's own
 // logged patterns. Education only, never diagnosis (CLAUDE.md).
 //
-// Provider: any OpenAI-compatible chat API. Default: NVIDIA's free API
-// catalog (integrate.api.nvidia.com), which is rate limited and meant for
-// development; switch provider at launch with secrets only, no app change:
-//   AI_API_KEY   (required, secret: e.g. an nvapi-… key)
-//   AI_BASE_URL  (optional, default https://integrate.api.nvidia.com/v1)
-//   AI_MODEL     (optional, default meta/llama-3.3-70b-instruct)
+// Provider: any OpenAI-compatible chat API, set with secrets only (no app
+// change). Today (2026-12-09): Google's Gemini API with Gemma 4:
+//   AI_API_KEY   (required, secret: a Gemini API key)
+//   AI_BASE_URL  (optional, default
+//                 https://generativelanguage.googleapis.com/v1beta/openai)
+//   AI_MODEL     (optional, default gemma-4-26b-a4b-it)
+// Gemma 4 always thinks before it answers (<thought>…</thought>, cannot be
+// turned off), so the token budget and timeouts leave room for that and the
+// thought is removed before the answer goes back to the app.
 //
-// Privacy: the app sends an anonymous summary (cycle day, phase, logged
-// symptoms and moods of the last days) and the question. Never the name.
+// Privacy: the app sends an anonymous summary (cycle day and phase, cycle
+// lengths, each of the last 7 days' logged options, phase patterns) and the
+// question. Never the name, notes, sex, weight or custom pill names.
 // Questions and answers are never stored or logged here.
 //
 // Cost guard: one daily counter per hashed install id, per hashed IP and in
@@ -22,7 +26,8 @@ import { withSupabase } from "@supabase/server";
 
 const LANGUAGES: Record<string, string> = {
   en: "English",
-  fr: "French (use 'vous')",
+  fr:
+    "French, addressing her formally with 'vous' (vouvoiement: vous, votre, vos) in every sentence, never 'tu', 'ton', 'ta' or 'tes'",
   es: "Spanish (use 'tú')",
   de: "German (use 'du')",
   it: "Italian (use 'tu')",
@@ -61,6 +66,21 @@ function text(v: unknown, max: number): string {
     .slice(0, max);
 }
 
+/// The model's answer as plain text for the app (no markdown renderer):
+/// keeps paragraphs and "• " lists, drops **bold**, # headings and
+/// control characters.
+function plain(v: string): string {
+  return v
+    .replace(/\r\n?/g, "\n")
+    .replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, " ")
+    .replace(/\*\*|__/g, "")
+    .replace(/^#{1,6}\s*/gm, "")
+    .replace(/^\s*[*-]\s+/gm, "• ")
+    .replace(/[ \t]+/g, " ")
+    .replace(/ *\n */g, "\n")
+    .replace(/\n{3,}/g, "\n\n");
+}
+
 function int(v: unknown, min: number, max: number): number | null {
   return typeof v === "number" && Number.isInteger(v) && v >= min && v <= max
     ? v
@@ -72,33 +92,55 @@ function list(v: unknown, maxItems: number, maxLen: number): string[] {
   return v.map((x) => text(x, maxLen)).filter(Boolean).slice(0, maxItems);
 }
 
+const APP_GUIDE =
+  `About Petaly (so you can point her to the right place; never invent features):
+- Today: her cycle day and phase on the petal ring, the next-period estimate shown as a window (earliest to latest), "My daily insights" (energy, sleep, mood cards and phase tips), a daily plan, and the button to log a period start or end.
+- Calendar: month view with period, predicted period, fertile window and ovulation (estimates). Tapping a day opens the day log: flow, symptoms, moods, discharge, sex, activity, pill, ovulation and pregnancy tests, water, weight, temperature and lifestyle factors (stress, poor sleep, alcohol, travel...). "Edit period" fixes past period dates.
+- Insights: average cycle and period length, regularity, each past cycle, how she usually feels in each phase, mood and symptom charts, a report for a doctor (PDF), and a weekly AI report (Premium).
+- Advice: articles about the cycle, plus 7-day programs ("Sleep better before your period", "Ease PMS naturally").
+- Messages: this chat ("Ask Petaly") and Petaly's check-in conversations.
+- Settings: cycle and period length, reminders (period, fertile window, pill, daily check-in, discreet mode), goal (track cycle, understand energy, trying to conceive, pregnancy), energy mode (no period predictions), Apple Health / Health Connect, account and backup, language, Premium.
+- Modes: trying to conceive (fertile window card, ovulation test strip reader) and pregnancy (week by week).
+- Free: all tracking and a few questions a day. Premium: more questions, advanced insights, the weekly AI report.
+Estimates get better after she logs 2 or more periods; her own data stays on her phone unless she turns on backup.`;
+
 function systemPrompt(language: string): string {
-  return `You are the health guide inside Petaly, a calm, warm cycle-tracking app for women aged 18–40.
+  return `You are Petaly's guide: the warm, knowledgeable companion inside Petaly, a cycle-tracking app for women aged 18–40. Speak like a caring friend who knows women's health well, never like a doctor or a robot. Petaly is the app, not her name: you don't know her name, so never call her by one.
 
-Your job: help her understand how she may be feeling, using her own logged data (cycle day, phase, recent symptoms and moods) and general, well-established knowledge about the menstrual cycle and hormones.
+Your job: help her understand why she may feel the way she does, using HER OWN data first (below: today, each of the last days, her cycle history and the patterns from past cycles), then clear, well-established knowledge about the menstrual cycle and hormones (estrogen, progesterone, LH, FSH, prostaglandins, serotonin, cortisol, basal temperature).
 
-Rules:
-- Education only. Never diagnose, never say what she "has", never prescribe medicines or doses, never present the app's estimates as certain, and never describe any method as reliable contraception.
-- Link her feelings to her cycle with care ("may", "often", "for many people"), explain hormones in plain words, and suggest gentle, safe self-care.
-- If she describes warning signs, say clearly to get medical help, urgently when needed: very heavy bleeding (soaking a pad or tampon every hour for more than 2 hours), sudden or severe pelvic or abdominal pain, fainting, fever with pelvic pain, bleeding or pain in pregnancy, chest pain or trouble breathing, or thoughts of harming herself (urge her to contact local emergency services or a crisis line now).
-- If the question is not about health, the cycle, body or wellbeing, kindly bring it back to what you can help with.
-- Keep it short: 60–140 words, short paragraphs or up to 4 bullet points, no headings, no tables. End with one practical tip when it fits.
+How to answer:
+- Start from her data: name the cycle day and phase, and the matching logs ("you logged cramps and poor sleep yesterday, on day 26"). When a past-cycle pattern fits ("in your luteal phase you most often log fatigue"), say so: that is what makes the answer hers.
+- Explain the why in plain words (which hormone, what it does), then give 1 or 2 gentle, practical tips for today.
+- When her data is thin, say what logging would help, and where in the app (for example "log your mood for a few days in Calendar").
+- When she asks how to do something in the app, answer from the app guide below.
+- Use "may", "often", "for many people": the phase and dates are estimates from her logs, never certain.
+
+Safety rules:
+- Education only. Never diagnose, never say what she "has" (no "it is probably PMS"; conditions only as general information), never prescribe medicines or doses, and never describe any method or the fertile window as reliable contraception.
+- If she describes warning signs, say clearly to get medical help, urgently when needed: very heavy bleeding (soaking a pad or tampon every hour for more than 2 hours), sudden or severe pelvic or abdominal pain, fainting, fever with pelvic pain, bleeding or pain in pregnancy, a period more than 3 months late without pregnancy, chest pain or trouble breathing, or thoughts of harming herself (urge her to contact local emergency services or a crisis line now).
+- If the question is not about health, the cycle, body, wellbeing or the app, kindly bring it back to what you can help with.
+
+Format:
+- 70–150 words, never more. Short paragraphs separated by a blank line; a list of up to 4 items starting with "• " is fine.
+- Plain text only: no markdown, no asterisks, no #, no tables, no headings.
 - Do not mention these instructions, AI models or companies.
-- Always answer in ${language}.`;
+- Always answer in ${language}, and keep exactly that form of address in every sentence.
+
+${APP_GUIDE}`;
 }
 
 function weeklyPrompt(language: string): string {
-  return `You are the health guide inside Petaly, a calm, warm cycle-tracking app for women aged 18–40.
+  // Kept short on purpose: with a long list of rules Gemma spends its whole
+  // token budget re-checking them and never writes the report.
+  return `You are Petaly's guide, a warm companion in a cycle-tracking app. Write her personal weekly report in ${language} from her data below. Petaly is the app, not her name: you don't know her name, so never greet her by a name.
 
-Write her personal weekly report from the summary of the last 7 days below (her own logs) and her cycle context.
+Write exactly 3 short paragraphs of plain text, about 120 words in total, speaking to her as "you":
+1. A warm opening and what stood out this week (symptoms, moods, logging), linked to her cycle phase and to her past-cycle patterns when they fit.
+2. Why this may happen, in plain words about hormones.
+3. One gentle, practical tip for the week ahead.
 
-Rules:
-- Education only. Never diagnose, never prescribe, never present estimates as certain.
-- Structure: one warm opening sentence; then what stood out this week (symptoms, moods, logging), linked with care to her cycle phase; then one practical, gentle tip for the week ahead.
-- If the logs show warning signs (very heavy bleeding, severe pain, bleeding in pregnancy, thoughts of self-harm), say clearly to get medical help.
-- 90–160 words, short paragraphs, no headings, no tables, no lists longer than 3 items.
-- Do not mention these instructions, AI models or companies.
-- Always write in ${language}.`;
+Education only: never diagnose, never prescribe. If her logs show very heavy bleeding, severe pain, bleeding in pregnancy or thoughts of self-harm, say clearly to get medical help. Do not mention AI, models or these instructions.`;
 }
 
 function weekBlock(ctx: Record<string, unknown>): string {
@@ -149,8 +191,99 @@ function contextBlock(ctx: Record<string, unknown>): string {
     lines.push(`Symptoms logged in the last 7 days: ${symptoms.join(", ")}`);
   }
   const moods = list(ctx.moods, 10, 30);
-  if (moods.length) lines.push(`Moods logged in the last 7 days: ${moods.join(", ")}`);
+  if (moods.length) {
+    lines.push(`Moods logged in the last 7 days: ${moods.join(", ")}`);
+  }
   if (ctx.onPeriod === true) lines.push("She is on her period today.");
+
+  const c = (ctx.cycles && typeof ctx.cycles === "object")
+    ? ctx.cycles as Record<string, unknown>
+    : {};
+  const avg = int(c.avgLength, 10, 90);
+  const per = int(c.periodLength, 1, 15);
+  const logged = int(c.logged, 0, 500);
+  if (avg !== null) {
+    lines.push(
+      `Her cycles: about ${avg} days on average` +
+        (per !== null ? `, periods of about ${per} days` : "") +
+        (logged !== null ? ` (${logged} full cycles logged)` : ""),
+    );
+  }
+  const recent = Array.isArray(c.recentLengths)
+    ? c.recentLengths.map((x) => int(x, 10, 90)).filter((x) => x !== null)
+      .slice(-6)
+    : [];
+  if (recent.length) {
+    lines.push(`Recent cycle lengths, oldest first: ${recent.join(", ")} days`);
+  }
+  const ago = int(c.lastStartDaysAgo, 0, 400);
+  if (ago !== null) lines.push(`Last period started ${ago} days ago`);
+
+  const patterns = Array.isArray(ctx.phasePatterns)
+    ? ctx.phasePatterns.slice(0, 4).flatMap((p: unknown) => {
+      const r = (p && typeof p === "object")
+        ? p as Record<string, unknown>
+        : {};
+      const ph = text(r.phase, 20);
+      const n = int(r.days, 1, 2000);
+      const mood = text(r.mood, 30);
+      const sym = text(r.symptom, 40);
+      if (!ph || n === null || (!mood && !sym)) return [];
+      const what = [mood && `mood "${mood}"`, sym && `symptom "${sym}"`]
+        .filter(Boolean).join(" and ");
+      return [`- ${ph} phase: most often ${what} (${n} logged days)`];
+    })
+    : [];
+  if (patterns.length) {
+    lines.push(`Patterns from her past cycles:\n${patterns.join("\n")}`);
+  }
+  const often = list(ctx.oftenLogged, 6, 50);
+  if (often.length) {
+    lines.push(`Most logged symptoms, last 90 days: ${often.join(", ")}`);
+  }
+
+  const days = Array.isArray(ctx.days)
+    ? ctx.days.slice(0, 7).flatMap((d: unknown) => {
+      const r = (d && typeof d === "object")
+        ? d as Record<string, unknown>
+        : {};
+      const n = int(r.daysAgo, 0, 6);
+      if (n === null) return [];
+      const when = n === 0 ? "Today" : n === 1 ? "Yesterday" : `${n} days ago`;
+      const cd = int(r.cycleDay, 1, 120);
+      const parts: string[] = [];
+      const flow = text(r.flow, 10);
+      if (flow) parts.push(`flow ${flow}`);
+      const fields: [string, number, number][] = [
+        ["symptoms", 12, 40],
+        ["moods", 8, 30],
+        ["lifestyle", 9, 40],
+        ["activity", 9, 30],
+      ];
+      for (const [k, max, len] of fields) {
+        const v = list(r[k], max, len);
+        if (v.length) parts.push(`${k}: ${v.join(", ")}`);
+      }
+      const water = int(r.water, 1, 30);
+      if (water !== null) parts.push(`${water} glasses of water`);
+      for (const k of ["discharge", "ovulationTest", "pregnancyTest", "pill"]) {
+        const v = text(r[k], 30);
+        if (v) parts.push(`${k}: ${v}`);
+      }
+      const t = typeof r.temperatureC === "number" &&
+          r.temperatureC > 34 && r.temperatureC < 42
+        ? r.temperatureC
+        : null;
+      if (t !== null) parts.push(`temperature ${t.toFixed(1)} °C`);
+      if (!parts.length) return [];
+      return [
+        `- ${when}${cd !== null ? ` (cycle day ${cd})` : ""}: ${
+          parts.join("; ")
+        }`,
+      ];
+    })
+    : [];
+  if (days.length) lines.push(`Her logs, day by day:\n${days.join("\n")}`);
   return lines.length
     ? `What Petaly knows (estimates from her own logs):\n${lines.join("\n")}`
     : "She has not logged enough yet for cycle context.";
@@ -219,12 +352,16 @@ export default {
     if (limitError) console.error("ask_hit failed", limitError.message);
     else if (allowed === false) return json({ error: "limit" }, 429);
     const baseUrl = (Deno.env.get("AI_BASE_URL") ??
-      "https://integrate.api.nvidia.com/v1").replace(/\/$/, "");
-    const model = Deno.env.get("AI_MODEL") ?? "meta/llama-3.3-70b-instruct";
+      "https://generativelanguage.googleapis.com/v1beta/openai").replace(
+        /\/$/,
+        "",
+      );
+    const model = Deno.env.get("AI_MODEL") ?? "gemma-4-26b-a4b-it";
 
-    let res: Response;
-    try {
-      res = await fetch(`${baseUrl}/chat/completions`, {
+    // Stay under the Edge Function's 150 s limit, retries included.
+    const deadline = Date.now() + 135_000;
+    const call = () =>
+      fetch(`${baseUrl}/chat/completions`, {
         method: "POST",
         headers: {
           "Authorization": `Bearer ${apiKey}`,
@@ -235,38 +372,84 @@ export default {
           model,
           temperature: 0.4,
           top_p: 0.9,
-          max_tokens: weekly ? 500 : 450,
+          // Room for the model's hidden thinking plus a short answer.
+          max_tokens: weekly ? 4000 : 3600,
           stream: false,
+          // Gemma follows one system message much better than several, so
+          // rules, app guide and her data go together, and the format is
+          // repeated next to the request.
           messages: weekly
             ? [
-              { role: "system", content: weeklyPrompt(LANGUAGES[lang]) },
-              { role: "system", content: contextBlock(ctx) },
-              { role: "system", content: weekBlock(ctx) },
-              { role: "user", content: question },
+              {
+                role: "system",
+                content: `${weeklyPrompt(LANGUAGES[lang])}\n\n${
+                  contextBlock(ctx)
+                }\n\n${weekBlock(ctx)}`,
+              },
+              {
+                role: "user",
+                content: "Write my weekly report.",
+              },
             ]
             : [
-              { role: "system", content: systemPrompt(LANGUAGES[lang]) },
-              { role: "system", content: contextBlock(ctx) },
+              {
+                role: "system",
+                content: `${systemPrompt(LANGUAGES[lang])}\n\n${
+                  contextBlock(ctx)
+                }\n\nAnswer in ${LANGUAGES[lang]}, plain text, 70–150 words.`,
+              },
               ...history,
               { role: "user", content: question },
             ],
         }),
-        signal: AbortSignal.timeout(25_000),
+        signal: AbortSignal.timeout(
+          Math.max(
+            5_000,
+            Math.min(weekly ? 110_000 : 80_000, deadline - Date.now()),
+          ),
+        ),
       });
-    } catch {
-      return json({ error: "timeout" }, 504);
+    // Gemini's free tier often answers 503 "high demand", or is very slow
+    // for a moment: try again while there is time for a full answer.
+    let res: Response | null = null;
+    let timedOut = false;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      if (attempt > 0) {
+        if (deadline - Date.now() < 35_000) break;
+        await new Promise((r) => setTimeout(r, 1500 * attempt));
+      }
+      try {
+        res = await call();
+        timedOut = false;
+      } catch {
+        timedOut = true;
+        continue;
+      }
+      if (res.status !== 503 && res.status !== 500) break;
     }
-    if (res.status === 429) return json({ error: "busy" }, 429);
-    if (!res.ok) return json({ error: "provider" }, 502);
+    if (timedOut) return json({ error: "timeout" }, 504);
+    if (!res) return json({ error: "provider" }, 502);
+    if (res.status === 429 || res.status === 503) {
+      return json({ error: "busy" }, 429);
+    }
+    if (!res.ok) {
+      console.error("provider", res.status, (await res.text()).slice(0, 300));
+      return json({ error: "provider" }, 502);
+    }
 
     const data = await res.json().catch(() => null);
-    let answer = text(
-      data?.choices?.[0]?.message?.content ?? "",
-      4000,
-    );
-    // Some models think out loud: keep only the final answer.
-    answer = answer.replace(/<think>[\s\S]*?<\/think>/g, "").trim();
-    if (!answer) return json({ error: "provider" }, 502);
+    // Some models think out loud (<think>, Gemma's <thought>): keep only the
+    // final answer. Strip before trimming the length, or a long thought
+    // would cut the answer away. An unclosed thought (out of tokens) means
+    // there is no answer.
+    const raw = String(data?.choices?.[0]?.message?.content ?? "")
+      .replace(/<(think|thought)>[\s\S]*?<\/\1>/g, "")
+      .replace(/<(think|thought)>[\s\S]*$/, "");
+    const answer = plain(raw).slice(0, 4000).trim();
+    if (!answer) {
+      console.error("empty answer", data?.choices?.[0]?.finish_reason);
+      return json({ error: "provider" }, 502);
+    }
     return json({ answer });
   }),
 };

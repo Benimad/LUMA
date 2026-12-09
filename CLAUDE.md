@@ -15,7 +15,7 @@ Full product brief: `design/BRIEF.md`. Design system: `design/DESIGN.md`.
 - Flutter (Dart). iOS + Android.
 - Supabase (auth, Postgres with RLS on every private table, Edge Functions). Decided 2026-11-28.
 - RevenueCat (`purchases_flutter`, `purchases_ui_flutter`) for subscriptions and the paywall.
-- AI calls go through a Supabase Edge Function in `supabase/functions/`. API keys never go in the app. AI provider (decided 2026-12-02): NVIDIA's free API catalog (`integrate.api.nvidia.com`, OpenAI-compatible, default model `meta/llama-3.3-70b-instruct`) through the `ask` function. The free tier is rate-limited and meant for development, so choose a paid provider before launch. Switching only changes the Supabase secrets `AI_API_KEY`, `AI_BASE_URL` and `AI_MODEL`, not the app.
+- AI calls go through a Supabase Edge Function in `supabase/functions/`. API keys never go in the app. AI provider (decided 2026-12-09, replaces NVIDIA): Google's Gemini API (OpenAI-compatible endpoint `generativelanguage.googleapis.com/v1beta/openai`, model `gemma-4-26b-a4b-it`) through the `ask` function. Gemma 4 always thinks first (about 30 s per answer, cannot be turned off). On the free tier Google may use prompts to improve its products, so move to a paid (billing-enabled) key before launch. Switching only changes the Supabase secrets `AI_API_KEY`, `AI_BASE_URL` and `AI_MODEL`, not the app.
 - Never copy Flo or any other app's name, logo, assets or copy.
 - The developer is on Windows with no Mac. iOS builds run on Codemagic (a Mac in the cloud) and go to TestFlight; testing happens on a real iPhone.
 - Day-to-day UI work runs in Chrome or on an Android emulator.
@@ -47,7 +47,7 @@ Stop and ask before you: change the idea or the one feature, name the app, set o
 ## Rules
 
 - Keep changes small, and run `flutter analyze` after each one.
-- Before the first photo upload, explain in one sentence that the photo goes to the AI provider (NVIDIA today), and ask for permission.
+- Before the first photo upload, explain in one sentence that the photo goes to the AI provider (Google today), and ask for permission.
 - `ios/Runner/Info.plist` has clear purpose strings for the camera and the photo library.
 - Restore purchases, the privacy policy and the terms are always reachable from the app.
 - No placeholder text or dead links in anything sent to Apple.

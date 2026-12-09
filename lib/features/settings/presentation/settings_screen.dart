@@ -87,7 +87,6 @@ class SettingsScreen extends StatelessWidget {
                   const SizedBox(height: 14),
                   LumaButton(
                     label: c.l10n.commonSave,
-                    arrow: false,
                     onPressed: picked == null
                         ? null
                         : () => Navigator.of(c).pop(true),

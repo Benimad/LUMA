@@ -263,7 +263,6 @@ class _AskScreenState extends State<AskScreen> {
               const SizedBox(height: 12),
               LumaButton(
                 label: l.svPremiumCta,
-                arrow: false,
                 onPressed: () => openPremium(context, _s),
               ),
             ],
@@ -602,7 +601,6 @@ Future<bool?> showAskConsent(BuildContext context) => g.showGlassSheet<bool>(
               const SizedBox(height: 18),
               LumaButton(
                 label: l.askConsentAgree,
-                arrow: false,
                 onPressed: () => Navigator.of(c).pop(true),
               ),
               const SizedBox(height: 4),

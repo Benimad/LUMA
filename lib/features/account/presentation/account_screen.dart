@@ -243,7 +243,6 @@ class _AccountScreenState extends State<AccountScreen> {
         const SizedBox(height: 12),
         LumaButton(
           label: l.accSendLink,
-          arrow: false,
           loading: _busy,
           onPressed: _busy ? null : _sendLink,
         ),
@@ -613,7 +612,6 @@ class _ChoiceSheet extends StatelessWidget {
             const SizedBox(height: 18),
             LumaButton(
               label: primary,
-              arrow: false,
               onPressed: () => Navigator.of(context).pop(true),
             ),
             const SizedBox(height: 8),

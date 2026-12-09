@@ -148,10 +148,12 @@ class FeaturedArticleCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    context.l10n.advFeatured(
-                      categoryLabel(context.l10n, article.category),
-                    ),
-                    style: AppText.eyebrow,
+                    context.l10n
+                        .advFeatured(
+                          categoryLabel(context.l10n, article.category),
+                        )
+                        .toUpperCase(),
+                    style: AppText.overline,
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   Text(article.title, style: AppText.title),

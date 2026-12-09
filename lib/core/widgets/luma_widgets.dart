@@ -10,8 +10,8 @@ import 'package:cycle_app/l10n/l10n.dart';
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/domain/services/cycle_engine.dart';
 
-/// White card with continuous corners (24), hairline and a very soft shadow
-/// (DESIGN.md 11). [highlighted] = primarySoft fill, berry hairline
+/// White card with continuous corners (24) and one soft wide shadow, no
+/// hairline (DESIGN.md 47). [highlighted] = primarySoft fill, berry hairline
 /// (today's insight only). Stays a Material so InkWell rows inside work.
 class LumaCard extends StatelessWidget {
   const LumaCard({
@@ -30,11 +30,13 @@ class LumaCard extends StatelessWidget {
     return DecoratedBox(
       decoration: const ShapeDecoration(
         shape: RoundedSuperellipseBorder(borderRadius: AppRadii.cardBorder),
+        // v5 (DESIGN.md 47): one soft wide shadow, no hairline.
         shadows: [
           BoxShadow(
-            color: Color(0x0D2E2530),
-            blurRadius: 18,
-            offset: Offset(0, 6),
+            color: Color(0x0F6A2045),
+            blurRadius: 30,
+            spreadRadius: -4,
+            offset: Offset(0, 10),
           ),
         ],
       ),
@@ -42,9 +44,9 @@ class LumaCard extends StatelessWidget {
         color: highlighted ? AppColors.primarySoft : AppColors.surface,
         shape: RoundedSuperellipseBorder(
           borderRadius: AppRadii.cardBorder,
-          side: BorderSide(
-            color: highlighted ? const Color(0x33B4485F) : AppColors.hairline,
-          ),
+          side: highlighted
+              ? const BorderSide(color: Color(0x33B4485F))
+              : BorderSide.none,
         ),
         clipBehavior: Clip.antiAlias,
         child: Padding(padding: padding, child: child),
@@ -138,7 +140,6 @@ Future<void> pickPeriodStart(BuildContext context, AppState state) async {
               const SizedBox(height: AppSpacing.lg),
               LumaButton(
                 label: coreL10n(context).commonSave,
-                arrow: false,
                 onPressed: picked == null
                     ? null
                     : () => Navigator.of(context).pop(true),
