@@ -714,6 +714,30 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 free question left today} other{{count} free questions left today}}'**
   String askLeft(int count);
 
+  /// No description provided for @cvPredicted.
+  ///
+  /// In en, this message translates to:
+  /// **'Predicted'**
+  String get cvPredicted;
+
+  /// No description provided for @cvFertile.
+  ///
+  /// In en, this message translates to:
+  /// **'Fertile'**
+  String get cvFertile;
+
+  /// No description provided for @cvMayStart.
+  ///
+  /// In en, this message translates to:
+  /// **'May start'**
+  String get cvMayStart;
+
+  /// No description provided for @cvEstimates.
+  ///
+  /// In en, this message translates to:
+  /// **'Predicted days, fertile window and ovulation are estimates.'**
+  String get cvEstimates;
+
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:

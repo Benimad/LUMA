@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:intl/intl.dart' show DateFormat;
+import 'package:intl/intl.dart' show DateFormat, toBeginningOfSentenceCase;
 import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:table_calendar/table_calendar.dart';
 
@@ -129,6 +129,57 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
   // Header ---------------------------------------------------------------
 
+  static String _phaseName(AppLocalizations l, Phase p) => switch (p) {
+    Phase.menstruation => l.tdPhPeriod,
+    Phase.follicular => l.tdPhFollicular,
+    Phase.fertile || Phase.ovulation => l.tdPhOvulation,
+    Phase.luteal => l.tdPhLuteal,
+  };
+
+  /// Calendar v3 header (DESIGN.md 42): eyebrow + Fraunces title on the
+  /// start side, Month / Year on the end side.
+  Widget _header(DateTime today) {
+    final l = _l;
+    final starts = _s.periodStarts.where((d) => !d.isAfter(today));
+    final cd =
+        starts.isEmpty || _s.energyMode || _s.goal == 'Follow my pregnancy'
+        ? null
+        : diffDays(today, starts.last) + 1;
+    final phase = cd == null ? null : _s.engine.phase(today);
+    final eyebrow = [
+      if (cd != null) l.calCycleDay(cd),
+      if (phase != null) _phaseName(l, phase),
+    ].join(' · ');
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (eyebrow.isNotEmpty)
+                Text(
+                  eyebrow,
+                  style: AppText.label.copyWith(color: AppColors.plumSoft),
+                ),
+              Semantics(
+                header: true,
+                child: Text(l.shellCalendar, style: AppText.editorial),
+              ),
+            ],
+          ),
+        ),
+        if (_periodDraft == null) ...[
+          const SizedBox(width: 12),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 2),
+            child: _segmented(),
+          ),
+        ],
+      ],
+    );
+  }
+
   Widget _segmented() {
     Widget seg(String label, bool year) {
       final on = _yearView == year;
@@ -147,7 +198,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 220),
               curve: Curves.easeOutCubic,
-              height: 34,
+              height: 32,
+              padding: const EdgeInsets.symmetric(horizontal: 6),
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: on ? Colors.white : const Color(0x00FFFFFF),
@@ -158,7 +210,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
               ),
               child: Text(
                 label,
-                style: AppText.label.copyWith(
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppText.labelSmall.copyWith(
                   color: _title,
                   fontWeight: on ? FontWeight.w700 : FontWeight.w500,
                 ),
@@ -170,23 +224,81 @@ class _CalendarScreenState extends State<CalendarScreen> {
     }
 
     return Container(
-      width: 180,
+      width: 148,
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
         color: _roseSoft,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(11),
       ),
       child: Row(children: [seg(_l.calMonth, false), seg(_l.calYear, true)]),
     );
   }
 
+  /// Month name in Fraunces, year lighter; "Today" when away, then the
+  /// round previous / next buttons (Amie, Joi).
   Widget _monthHeader() {
-    final title = DateFormat.yMMMM().format(_focused);
+    final today = dateOnly(DateTime.now());
+    final month = toBeginningOfSentenceCase(DateFormat.MMMM().format(_focused));
+    final year = DateFormat.y().format(_focused);
+    final away =
+        _periodDraft == null &&
+        (_focused.year != today.year ||
+            _focused.month != today.month ||
+            _selected != today);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
+      padding: const EdgeInsetsDirectional.fromSTEB(8, 0, 0, 10),
       child: Row(
         children: [
-          LumaIconButton(
+          Expanded(
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 220),
+              child: Text.rich(
+                key: ValueKey('$month $year'),
+                TextSpan(
+                  children: [
+                    TextSpan(text: month),
+                    TextSpan(
+                      text: ' $year',
+                      style: const TextStyle(color: AppColors.plumSoft),
+                    ),
+                  ],
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppText.editorialSmall,
+              ),
+            ),
+          ),
+          if (away)
+            LumaPressable(
+              semanticLabel: _l.calGoToday,
+              onPressed: () => setState(() {
+                HapticFeedback.selectionClick();
+                _focused = _selected = today;
+              }),
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 44),
+                alignment: Alignment.center,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
+                  decoration: const BoxDecoration(
+                    color: _roseSoft,
+                    borderRadius: AppRadii.pillBorder,
+                  ),
+                  child: Text(
+                    _l.commonToday,
+                    style: AppText.labelSmall.copyWith(
+                      color: _wine,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          _RoundNav(
             icon: _prevIcon,
             semanticLabel: _l.calPrevMonth,
             onPressed: _focused.year == 2020 && _focused.month == 1
@@ -196,18 +308,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                         _focused = DateTime(_focused.year, _focused.month - 1),
                   ),
           ),
-          Expanded(
-            child: AnimatedSwitcher(
-              duration: const Duration(milliseconds: 220),
-              child: Text(
-                title,
-                key: ValueKey(title),
-                textAlign: TextAlign.center,
-                style: AppText.title.copyWith(color: _title),
-              ),
-            ),
-          ),
-          LumaIconButton(
+          _RoundNav(
             icon: _nextIcon,
             semanticLabel: _l.calNextMonth,
             onPressed:
@@ -226,44 +327,6 @@ class _CalendarScreenState extends State<CalendarScreen> {
       ),
     );
   }
-
-  Widget _editPeriodButton() => Align(
-    alignment: AlignmentDirectional.centerEnd,
-    child: LumaPressable(
-      semanticLabel: _l.todayEditPeriod,
-      pressedScale: 0.97,
-      onPressed: _editPeriod,
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 44),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-        decoration: BoxDecoration(
-          color: _roseSoft.withValues(alpha: 0.7),
-          borderRadius: AppRadii.pillBorder,
-          border: Border.all(color: const Color(0xFFF0CAD7)),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(
-              PhosphorIconsRegular.pencilSimple,
-              size: 16,
-              color: _wine,
-            ),
-            const SizedBox(width: 6),
-            Flexible(
-              child: Text(
-                _l.todayEditPeriod,
-                style: AppText.labelSmall.copyWith(
-                  color: _wine,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    ),
-  );
 
   // Month grid -------------------------------------------------------------
 
@@ -507,38 +570,42 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
   // Legend ---------------------------------------------------------------
 
+  /// One wrapping line of short labels plus one estimates caption
+  /// (Ultrahuman).
   Widget _legend(bool showPossible) {
     Widget item(_Band band, String label) => Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         SizedBox(
-          width: 28,
-          height: 16,
+          width: 22,
+          height: 14,
           child: CustomPaint(painter: _SwatchPainter(band)),
         ),
-        const SizedBox(width: 8),
-        Flexible(
-          child: Text(label, style: AppText.caption.copyWith(color: _title)),
-        ),
+        const SizedBox(width: 6),
+        Text(label, style: AppText.caption.copyWith(color: _title)),
       ],
     );
     final l = _l;
-    final items = [
-      item(_Band.period, l.phasePeriod),
-      item(_Band.predicted, l.calLegendPredicted),
-      item(_Band.fertile, l.phaseFertile),
-      item(_Band.ovulation, l.phaseOvulation),
-      if (showPossible) item(_Band.possible, l.calLegendPossible),
-    ];
-    return LayoutBuilder(
-      builder: (context, c) {
-        final half = (c.maxWidth - 12) / 2;
-        return Wrap(
-          spacing: 12,
-          runSpacing: 10,
-          children: [for (final i in items) SizedBox(width: half, child: i)],
-        );
-      },
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: 14,
+          runSpacing: 8,
+          children: [
+            item(_Band.period, l.tdPhPeriod),
+            item(_Band.predicted, l.cvPredicted),
+            item(_Band.fertile, l.cvFertile),
+            item(_Band.ovulation, l.tdPhOvulation),
+            if (showPossible) item(_Band.possible, l.cvMayStart),
+          ],
+        ),
+        const SizedBox(height: 10),
+        Text(
+          l.cvEstimates,
+          style: AppText.caption.copyWith(color: AppColors.plumSoft),
+        ),
+      ],
     );
   }
 
@@ -595,6 +662,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
     ];
     final note = log?.note.trim() ?? '';
     final isToday = _selected == today;
+    final dateLine = isToday
+        ? '${l.commonToday} · ${DateFormat.MMMEd().format(_selected)}'
+        : DateFormat.MMMMEEEEd().format(_selected);
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 240),
       switchInCurve: Curves.easeOutCubic,
@@ -608,11 +678,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
           child: c,
         ),
       ),
-      child: Container(
+      child: LumaCard(
         key: ValueKey(_selected),
-        width: double.infinity,
-        padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
-        decoration: lumaFrost(radius: 24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -623,37 +690,30 @@ class _CalendarScreenState extends State<CalendarScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        isToday
-                            ? l.commonToday
-                            : DateFormat.MMMMEEEEd().format(_selected),
-                        style: AppText.title.copyWith(color: _title),
-                      ),
-                      if (cycleDay != null || isToday)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 2),
-                          child: Text(
-                            [
-                              if (isToday) DateFormat.MMMEd().format(_selected),
-                              if (cycleDay != null) l.calCycleDay(cycleDay),
-                            ].join(' · '),
-                            style: AppText.bodySmall.copyWith(color: _body),
+                      // Eyebrow date, then "Cycle day N" in Fraunces
+                      // (Stardust, Fitbit). Without a cycle day the date
+                      // itself is the title.
+                      if (cycleDay != null)
+                        Text(
+                          dateLine,
+                          style: AppText.label.copyWith(
+                            color: AppColors.plumSoft,
                           ),
                         ),
+                      Text(
+                        cycleDay != null ? l.calCycleDay(cycleDay) : dateLine,
+                        style: AppText.editorialSmall,
+                      ),
                     ],
                   ),
                 ),
-                if (phase != null) ...[
-                  const SizedBox(width: 8),
-                  // Long names ("Fruchtbares Fenster (Schätzung)") wrap
-                  // inside the pill instead of squeezing the date line.
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 150),
-                    child: PhaseBadge(phase: phase),
-                  ),
-                ],
               ],
             ),
+            // Under the title, so long names never squeeze the date line.
+            if (phase != null) ...[
+              const SizedBox(height: 10),
+              PhaseBadge(phase: phase),
+            ],
             if (estimateNote != null && phase == null) ...[
               const SizedBox(height: 10),
               _Chip(
@@ -691,7 +751,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
               ],
             ],
             if (!future) ...[
-              const SizedBox(height: 14),
+              const SizedBox(height: 16),
               LumaButton(
                 label: entries.isEmpty && note.isEmpty
                     ? l.calLogDay
@@ -700,6 +760,14 @@ class _CalendarScreenState extends State<CalendarScreen> {
                 onPressed: () => showDaySheet(context, _s, _selected),
               ),
             ],
+            const SizedBox(height: 4),
+            Center(
+              child: LumaButton.text(
+                label: l.todayEditPeriod,
+                icon: PhosphorIconsRegular.pencilSimple,
+                onPressed: _editPeriod,
+              ),
+            ),
           ],
         ),
       ),
@@ -719,18 +787,22 @@ class _CalendarScreenState extends State<CalendarScreen> {
         confidenceLabel(l, window.confidence),
       ),
       child: ExcludeSemantics(
-        child: Container(
-          padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 16, 14),
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [Color(0xFFFCE9EF), Color(0xFFF8DCE7)],
-            ),
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: const Color(0xE6FFFFFF), width: 1.5),
-          ),
+        child: LumaCard(
           child: Row(
             children: [
-              const LumaEmoji('blossom', size: 54),
+              Container(
+                width: 48,
+                height: 48,
+                decoration: const BoxDecoration(
+                  color: _roseSoft,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  PhosphorIconsFill.drop,
+                  color: _rose,
+                  size: 22,
+                ),
+              ),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
@@ -738,12 +810,12 @@ class _CalendarScreenState extends State<CalendarScreen> {
                   children: [
                     Text(
                       l.todayNextPeriod,
-                      style: AppText.label.copyWith(color: _wine),
+                      style: AppText.label.copyWith(color: AppColors.plumSoft),
                     ),
-                    const SizedBox(height: 3),
+                    const SizedBox(height: 2),
                     Text(
                       periodRange(window.earliest, window.latest),
-                      style: AppText.title.copyWith(color: _title),
+                      style: AppText.editorialSmall,
                     ),
                     const SizedBox(height: 2),
                     Text(
@@ -769,9 +841,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
       }
     }
     Widget tile(String label, String value, IconData icon) => Expanded(
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-        decoration: lumaFrost(radius: 20),
+      child: LumaCard(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -788,30 +859,24 @@ class _CalendarScreenState extends State<CalendarScreen> {
               ],
             ),
             const SizedBox(height: 4),
-            Text(
-              value,
-              style: const TextStyle(
-                fontFamily: AppFonts.body,
-                fontSize: 26,
-                fontWeight: FontWeight.w700,
-                letterSpacing: -0.5,
-                color: _title,
-              ),
-            ),
+            Text(value, style: AppText.editorial),
           ],
         ),
       ),
     );
-    return Row(
-      children: [
-        tile(_l.calStatPeriodDays, '$periodDays', PhosphorIconsFill.drop),
-        const SizedBox(width: 12),
-        tile(
-          _l.calStatCycles,
-          '${e.cycleLengths.length}',
-          PhosphorIconsRegular.arrowsClockwise,
-        ),
-      ],
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          tile(_l.calStatPeriodDays, '$periodDays', PhosphorIconsFill.drop),
+          const SizedBox(width: 12),
+          tile(
+            _l.calStatCycles,
+            '${e.cycleLengths.length}',
+            PhosphorIconsRegular.arrowsClockwise,
+          ),
+        ],
+      ),
     );
   }
 
@@ -833,59 +898,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
         AppDims.bottomReserve(context),
       ),
       children: [
-        Row(
-          children: [
-            Container(
-              width: 42,
-              height: 42,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: const Color(0xB3FFFFFF),
-                shape: BoxShape.circle,
-                border: Border.all(color: Colors.white, width: 1.5),
-              ),
-              child: const Icon(
-                PhosphorIconsRegular.calendarBlank,
-                color: _wine,
-                size: 21,
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Semantics(
-                header: true,
-                child: Text(
-                  l.shellCalendar,
-                  style: AppText.headline.copyWith(color: _title),
-                ),
-              ),
-            ),
-            LumaPressable(
-              semanticLabel: l.calGoToday,
-              onPressed: () => setState(() {
-                HapticFeedback.selectionClick();
-                _focused = _selected = today;
-                _yearView = false;
-              }),
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 8,
-                ),
-                decoration: lumaFrost(radius: 20),
-                child: Text(
-                  l.commonToday,
-                  style: AppText.label.copyWith(
-                    color: _wine,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: AppSpacing.md),
-        if (_periodDraft == null) Center(child: _segmented()),
+        _header(today),
+
         if (_periodDraft == null && noData && !_s.energyMode) ...[
           const SizedBox(height: AppSpacing.md),
           Container(
@@ -920,14 +934,12 @@ class _CalendarScreenState extends State<CalendarScreen> {
           ),
         ],
         const SizedBox(height: AppSpacing.md),
-        Container(
+        LumaCard(
           key: const ValueKey('calendar-card'),
-          padding: const EdgeInsets.fromLTRB(12, 12, 12, 18),
-          decoration: lumaFrost(radius: 28),
+          padding: const EdgeInsets.fromLTRB(10, 16, 10, 18),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (!_yearView && _periodDraft == null) _editPeriodButton(),
               AnimatedSwitcher(
                 duration: const Duration(milliseconds: 260),
                 child: _yearView
@@ -968,7 +980,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
               ],
               if (_periodDraft == null && !_s.energyMode && !_yearView) ...[
                 const SizedBox(height: 14),
-                Container(height: 1, color: const Color(0x14000000)),
+                Container(height: 1, color: AppColors.hairline),
                 const SizedBox(height: 14),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 6),
@@ -998,6 +1010,51 @@ class _CalendarScreenState extends State<CalendarScreen> {
             style: AppText.caption.copyWith(color: _body),
           ),
       ],
+    );
+  }
+}
+
+/// Previous / next month: a 40 pt rose disc inside a 44 pt target.
+class _RoundNav extends StatelessWidget {
+  const _RoundNav({
+    required this.icon,
+    required this.semanticLabel,
+    required this.onPressed,
+  });
+
+  final IconData icon;
+  final String semanticLabel;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final on = onPressed != null;
+    return LumaPressable(
+      semanticLabel: semanticLabel,
+      onPressed: on
+          ? () {
+              HapticFeedback.selectionClick();
+              onPressed!();
+            }
+          : null,
+      child: SizedBox.square(
+        dimension: 44,
+        child: Center(
+          child: Container(
+            width: 38,
+            height: 38,
+            decoration: BoxDecoration(
+              color: on ? _roseSoft : const Color(0x66F9DCE5),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              icon,
+              size: 18,
+              color: on ? _wine : const Color(0x665A1F3D),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

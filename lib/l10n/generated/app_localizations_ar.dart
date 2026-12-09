@@ -389,6 +389,18 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get cvPredicted => 'متوقعة';
+
+  @override
+  String get cvFertile => 'خصوبة';
+
+  @override
+  String get cvMayStart => 'قد تبدأ';
+
+  @override
+  String get cvEstimates => 'الأيام المتوقعة وفترة الخصوبة والإباضة تقديرات.';
+
+  @override
   String get appName => 'Petaly';
 
   @override

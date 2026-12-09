@@ -378,6 +378,19 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get cvPredicted => 'Previste';
+
+  @override
+  String get cvFertile => 'Fertile';
+
+  @override
+  String get cvMayStart => 'Possibile inizio';
+
+  @override
+  String get cvEstimates =>
+      'I giorni previsti, la finestra fertile e l\'ovulazione sono stime.';
+
+  @override
   String get appName => 'Petaly';
 
   @override

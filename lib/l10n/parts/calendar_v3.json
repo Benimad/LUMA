@@ -1,0 +1,38 @@
+{
+ "cvPredicted": {
+  "en": "Predicted",
+  "fr": "Prévues",
+  "es": "Prevista",
+  "de": "Erwartet",
+  "it": "Previste",
+  "nb": "Forventet",
+  "ar": "متوقعة"
+ },
+ "cvFertile": {
+  "en": "Fertile",
+  "fr": "Fertile",
+  "es": "Fértil",
+  "de": "Fruchtbar",
+  "it": "Fertile",
+  "nb": "Fruktbar",
+  "ar": "خصوبة"
+ },
+ "cvMayStart": {
+  "en": "May start",
+  "fr": "Début possible",
+  "es": "Puede empezar",
+  "de": "Möglicher Beginn",
+  "it": "Possibile inizio",
+  "nb": "Kan starte",
+  "ar": "قد تبدأ"
+ },
+ "cvEstimates": {
+  "en": "Predicted days, fertile window and ovulation are estimates.",
+  "fr": "Les jours prévus, la fenêtre fertile et l'ovulation sont des estimations.",
+  "es": "Los días previstos, la ventana fértil y la ovulación son estimaciones.",
+  "de": "Erwartete Tage, fruchtbares Fenster und Eisprung sind Schätzungen.",
+  "it": "I giorni previsti, la finestra fertile e l'ovulazione sono stime.",
+  "nb": "Forventede dager, fruktbart vindu og eggløsning er anslag.",
+  "ar": "الأيام المتوقعة وفترة الخصوبة والإباضة تقديرات."
+ }
+}

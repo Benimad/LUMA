@@ -185,6 +185,10 @@
       }
     }
   },
+  "cvPredicted": "Predicted",
+  "cvFertile": "Fertile",
+  "cvMayStart": "May start",
+  "cvEstimates": "Predicted days, fertile window and ovulation are estimates.",
   "appName": "Petaly",
   "commonContinue": "Continue",
   "commonDone": "Done",

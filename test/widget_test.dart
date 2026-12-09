@@ -330,9 +330,10 @@ void main() {
       expect(card, findsOneWidget);
       for (final label in [
         'Period',
-        'Predicted period',
-        'Fertile window (estimate)',
-        'Ovulation (estimate)',
+        'Predicted',
+        'Fertile',
+        'Ovulation',
+        'Predicted days, fertile window and ovulation are estimates.',
       ]) {
         expect(
           find.descendant(of: card, matching: find.text(label)),
@@ -365,7 +366,7 @@ void main() {
         find.text('Log your last period to see predictions.'),
         findsOneWidget,
       );
-      expect(find.text('Fertile window (estimate)'), findsOneWidget);
+      expect(find.text('Fertile'), findsOneWidget);
     });
   });
 

@@ -378,6 +378,19 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
+  String get cvPredicted => 'Forventet';
+
+  @override
+  String get cvFertile => 'Fruktbar';
+
+  @override
+  String get cvMayStart => 'Kan starte';
+
+  @override
+  String get cvEstimates =>
+      'Forventede dager, fruktbart vindu og eggløsning er anslag.';
+
+  @override
   String get appName => 'Petaly';
 
   @override

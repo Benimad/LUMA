@@ -47,8 +47,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(TableCalendar<dynamic>), findsOneWidget);
     expect(find.text('Modifier les règles'), findsOneWidget);
-    expect(find.text('Règles prévues'), findsOneWidget);
-    expect(find.textContaining('Jour 2 du cycle'), findsOneWidget);
+    expect(find.text('Prévues'), findsOneWidget);
+    // Header eyebrow and the day panel title.
+    expect(find.textContaining('Jour 2 du cycle'), findsWidgets);
     expect(find.text('Mois'), findsOneWidget);
     expect(find.text('Année'), findsOneWidget);
   });
@@ -83,7 +84,7 @@ void main() {
 
     await tester.tap(tab(l.shellCalendar));
     await tester.pumpAndSettle();
-    expect(find.text(l.calLegendPredicted), findsOneWidget);
-    expect(find.textContaining(l.calCycleDay(2)), findsOneWidget);
+    expect(find.text(l.cvPredicted), findsOneWidget);
+    expect(find.textContaining(l.calCycleDay(2)), findsWidgets);
   });
 }

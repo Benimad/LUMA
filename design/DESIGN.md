@@ -999,3 +999,18 @@ Order, top to bottom:
 5. "How do you feel today?" card: five faces (happy, calm, low, anxious, irritable), 48 pt discs; one tap toggles the mood for today, "Saved for today" appears; the day sheet still holds the full list.
 6. The rest as before (daily insights, next period, plan, cycles, patterns).
 7. "Ask Petaly anything" pill floats 8 pt above the tab bar on Today, with a blush fade under it; the list reserves dockHeight + lg at the bottom.
+
+## 42. Calendar v3 (2026-12-09)
+
+References (Mobbin): Apple Health cycle (clean white month card, estimates read lighter), Amie and Joi (month title on the start side with the year lighter, round chevrons on the end side), Stardust and Fitbit (a selected-day panel with "Cycle day N" and one clear log action), Ultrahuman (one compact legend line). No Flo patterns.
+
+Same language as Today v4: Fraunces for the one line that matters, white `LumaCard` surfaces, 46 pt round buttons, no frosted "ledge" shadows.
+
+Order, top to bottom:
+1. Header: eyebrow "Cycle day N · phase" (or nothing without data) and the Fraunces title "Calendar" on the start side; a compact Month / Year segmented control on the end side. No icon disc, no "Today" pill.
+2. Month card (`LumaCard`): month name in Fraunces 22 with the year in plum-soft, then "Today" (only when another month or day is shown) and the previous / next round buttons. Then the grid (bands unchanged: period capsule, dashed predicted, lilac fertile, iris ovulation, wine ring today, wine disc selected). Under a hairline, the legend as one wrapping line of short labels (Period, Predicted, Fertile, Ovulation, May start) and one caption saying these are estimates.
+3. Selected-day panel (`LumaCard`): eyebrow with the date ("Today · Wed, Dec 9"), Fraunces "Cycle day N" (or the date when there is no cycle day), phase badge on the end side, logged chips or "Nothing logged", then one row of actions: "Log this day" / "Edit this day" (primary, filled) and "Edit period" (secondary, tinted). Future days show only "Edit period".
+4. Next period (`LumaCard`): rose disc with a drop, "Next period" eyebrow, range in Fraunces, confidence caption.
+5. Stats: two `LumaCard` tiles, values in Fraunces.
+6. Footer hint.
+Edit-period mode keeps its current flow (tap days, Done / Cancel) inside the month card.
