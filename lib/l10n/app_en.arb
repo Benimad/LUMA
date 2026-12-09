@@ -556,6 +556,28 @@
       }
     }
   },
+  "iv4Unlock": "See with Premium",
+  "iv4MoodTitle": "Mood over time",
+  "iv4Last30": "Last 30 days",
+  "iv4MoodEmpty": "Log your mood on a few days to see your curve here.",
+  "iv4FeelTitle": "When your feelings show up",
+  "iv4FeelSub": "How often you logged each one on each day of your cycle.",
+  "iv4Often": "Often",
+  "iv4Rarely": "Rarely",
+  "iv4FeelEmpty": "Log moods or symptoms through a cycle to see this chart.",
+  "iv4TimeTitle": "Your symptoms, cycle by cycle",
+  "iv4TimeSub": "Each mark is a day you logged it, over your last cycles.",
+  "iv4TimeEmpty": "Log symptoms through a cycle to see this chart.",
+  "iv4CycleDay": "Cycle day",
+  "iv4Now": "Now",
+  "iv4Logs": "{count, plural, =1{1 log} other{{count} logs}}",
+  "@iv4Logs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "lblMoodCalm": "Calm",
   "lblMoodHappy": "Happy",
   "lblMoodEnergetic": "Energetic",

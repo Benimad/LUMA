@@ -1115,6 +1115,64 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
+  String get iv4Unlock => 'Se med Premium';
+
+  @override
+  String get iv4MoodTitle => 'Humøret ditt over tid';
+
+  @override
+  String get iv4Last30 => 'Siste 30 dager';
+
+  @override
+  String get iv4MoodEmpty =>
+      'Logg humøret ditt noen dager for å se kurven din her.';
+
+  @override
+  String get iv4FeelTitle => 'Når følelsene dine dukker opp';
+
+  @override
+  String get iv4FeelSub =>
+      'Hvor ofte du logget hver av dem på hver dag i syklusen.';
+
+  @override
+  String get iv4Often => 'Ofte';
+
+  @override
+  String get iv4Rarely => 'Sjelden';
+
+  @override
+  String get iv4FeelEmpty =>
+      'Logg humør eller symptomer gjennom en syklus for å se dette diagrammet.';
+
+  @override
+  String get iv4TimeTitle => 'Symptomene dine, syklus for syklus';
+
+  @override
+  String get iv4TimeSub =>
+      'Hver strek er en dag du logget det, over de siste syklusene.';
+
+  @override
+  String get iv4TimeEmpty =>
+      'Logg symptomer gjennom en syklus for å se dette diagrammet.';
+
+  @override
+  String get iv4CycleDay => 'Syklusdag';
+
+  @override
+  String get iv4Now => 'Nå';
+
+  @override
+  String iv4Logs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ganger',
+      one: '1 gang',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get lblMoodCalm => 'Rolig';
 
   @override

@@ -473,16 +473,23 @@ void main() {
         find.text('Your last 2 complete cycles were within the usual range.'),
         findsOneWidget,
       );
-      // "30 days": the average, the two finished cycle rows (and the
-      // patterns card rows below them).
+      // "30 days": the two finished cycle rows (the average is a tile).
       await tester.scrollUntilVisible(
         find.text('Your cycles'),
         300,
         scrollable: find.byType(Scrollable).first,
       );
       await tester.pumpAndSettle();
-      expect(find.text('30 days'), findsAtLeastNWidgets(3));
+      expect(find.text('30 days'), findsNWidgets(2));
       expect(find.text('Day 6 so far'), findsOneWidget); // the current cycle
+      // Free: the feelings chart is the user's own, blurred under a lock.
+      final unlock = find.text('See with Premium');
+      await tester.scrollUntilVisible(
+        unlock,
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text('When your feelings show up'), findsOneWidget);
       final moods = find.text('Moods');
       await tester.scrollUntilVisible(
         moods,

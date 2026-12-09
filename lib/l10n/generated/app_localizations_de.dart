@@ -1124,6 +1124,64 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get iv4Unlock => 'Mit Premium ansehen';
+
+  @override
+  String get iv4MoodTitle => 'Deine Stimmung im Verlauf';
+
+  @override
+  String get iv4Last30 => 'Letzte 30 Tage';
+
+  @override
+  String get iv4MoodEmpty =>
+      'Trage an ein paar Tagen deine Stimmung ein, um hier deine Kurve zu sehen.';
+
+  @override
+  String get iv4FeelTitle => 'Wann sich deine Gefühle zeigen';
+
+  @override
+  String get iv4FeelSub =>
+      'Wie oft du jedes an jedem Zyklustag eingetragen hast.';
+
+  @override
+  String get iv4Often => 'Oft';
+
+  @override
+  String get iv4Rarely => 'Selten';
+
+  @override
+  String get iv4FeelEmpty =>
+      'Trage einen Zyklus lang Stimmungen oder Symptome ein, um dieses Diagramm zu sehen.';
+
+  @override
+  String get iv4TimeTitle => 'Deine Symptome, Zyklus für Zyklus';
+
+  @override
+  String get iv4TimeSub =>
+      'Jeder Strich ist ein Tag, an dem du es eingetragen hast, über deine letzten Zyklen.';
+
+  @override
+  String get iv4TimeEmpty =>
+      'Trage einen Zyklus lang Symptome ein, um dieses Diagramm zu sehen.';
+
+  @override
+  String get iv4CycleDay => 'Zyklustag';
+
+  @override
+  String get iv4Now => 'Jetzt';
+
+  @override
+  String iv4Logs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Mal',
+      one: '1 Mal',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get lblMoodCalm => 'Ruhig';
 
   @override

@@ -1150,6 +1150,64 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get iv4Unlock => 'اعرضيه مع Premium';
+
+  @override
+  String get iv4MoodTitle => 'مزاجكِ مع الوقت';
+
+  @override
+  String get iv4Last30 => 'آخر 30 يوماً';
+
+  @override
+  String get iv4MoodEmpty => 'سجّلي مزاجكِ في بضعة أيام لتري منحناكِ هنا.';
+
+  @override
+  String get iv4FeelTitle => 'متى تظهر مشاعركِ';
+
+  @override
+  String get iv4FeelSub => 'كم مرة سجّلتِ كلاً منها في كل يوم من دورتكِ.';
+
+  @override
+  String get iv4Often => 'غالباً';
+
+  @override
+  String get iv4Rarely => 'نادراً';
+
+  @override
+  String get iv4FeelEmpty =>
+      'سجّلي المزاج أو الأعراض خلال دورة لتري هذا الرسم.';
+
+  @override
+  String get iv4TimeTitle => 'أعراضكِ، دورة بعد دورة';
+
+  @override
+  String get iv4TimeSub => 'كل علامة يوم سجّلتِه فيه، خلال دوراتكِ الأخيرة.';
+
+  @override
+  String get iv4TimeEmpty => 'سجّلي الأعراض خلال دورة لتري هذا الرسم.';
+
+  @override
+  String get iv4CycleDay => 'يوم الدورة';
+
+  @override
+  String get iv4Now => 'الآن';
+
+  @override
+  String iv4Logs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مرة',
+      many: '$count مرة',
+      few: '$count مرات',
+      two: 'مرتان',
+      one: 'مرة واحدة',
+      zero: 'لا مرة',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get lblMoodCalm => 'هادئة';
 
   @override

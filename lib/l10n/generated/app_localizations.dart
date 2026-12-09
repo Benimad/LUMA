@@ -1908,6 +1908,96 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{day} other{days}}'**
   String iv3DaysUnit(int count);
 
+  /// No description provided for @iv4Unlock.
+  ///
+  /// In en, this message translates to:
+  /// **'See with Premium'**
+  String get iv4Unlock;
+
+  /// No description provided for @iv4MoodTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood over time'**
+  String get iv4MoodTitle;
+
+  /// No description provided for @iv4Last30.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get iv4Last30;
+
+  /// No description provided for @iv4MoodEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your mood on a few days to see your curve here.'**
+  String get iv4MoodEmpty;
+
+  /// No description provided for @iv4FeelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When your feelings show up'**
+  String get iv4FeelTitle;
+
+  /// No description provided for @iv4FeelSub.
+  ///
+  /// In en, this message translates to:
+  /// **'How often you logged each one on each day of your cycle.'**
+  String get iv4FeelSub;
+
+  /// No description provided for @iv4Often.
+  ///
+  /// In en, this message translates to:
+  /// **'Often'**
+  String get iv4Often;
+
+  /// No description provided for @iv4Rarely.
+  ///
+  /// In en, this message translates to:
+  /// **'Rarely'**
+  String get iv4Rarely;
+
+  /// No description provided for @iv4FeelEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Log moods or symptoms through a cycle to see this chart.'**
+  String get iv4FeelEmpty;
+
+  /// No description provided for @iv4TimeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your symptoms, cycle by cycle'**
+  String get iv4TimeTitle;
+
+  /// No description provided for @iv4TimeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Each mark is a day you logged it, over your last cycles.'**
+  String get iv4TimeSub;
+
+  /// No description provided for @iv4TimeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Log symptoms through a cycle to see this chart.'**
+  String get iv4TimeEmpty;
+
+  /// No description provided for @iv4CycleDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle day'**
+  String get iv4CycleDay;
+
+  /// No description provided for @iv4Now.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get iv4Now;
+
+  /// No description provided for @iv4Logs.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 log} other{{count} logs}}'**
+  String iv4Logs(int count);
+
   /// No description provided for @lblMoodCalm.
   ///
   /// In en, this message translates to:

@@ -1055,3 +1055,16 @@ Order:
 7. **Most logged**: one card, segmented Symptoms | Moods, top 5 with bars (replaces two cards).
 8. Weekly report card, unchanged.
 9. **Go further**: one LumaCard with two list rows (icon badge, title, one-line body, chevron): Report for a doctor (Premium pill, opens the paywall when locked) and Ask Petaly. Replaces two tall CTA cards.
+
+## 46. Insights charts (2026-12-09)
+
+References (Mobbin): Clue "Your typical cycle" feeling strips, WHOOP "Your symptoms" ticks across cycles, Visible trend bars, Bloom / 5 Minute Journal mood curve, Cleo blurred chart under a lock. Code: `widgets/insight_charts.dart`, data `domain/services/chart_data.dart`.
+
+- **Cycle trends (free)**: one rounded bar per complete cycle (oldest first), length on top, start date under it, usual range 21–35 as a soft rose band with its limits on the start side. Latest bar wine, earlier ones rose, outside the range iris.
+- **Mood over time (free)**: last 30 days. Each logged mood scored 1–5 (bright 5, calm 4, sensitive 3, mixed/anxious/irritable 2, low 1); each logged day drawn at the average of the days within ±2 so the line shows the trend; wine 2.5pt line, rose fill fading down, dashed guides with happy / calm / low icons on the start side, the day's phase as a thin strip under it, first date and "Today" below. Shows nothing but a plain sentence until 3 days have a mood.
+- **When your feelings show up (Premium)**: Clue-like. The average cycle as a thin phase strip (axis 1 … cycle day … N), then the 4 most logged moods/symptoms, each a row of day cells from pale rose (rarely) to wine (often), with "N logs". Legend Rarely → Often.
+- **Your symptoms, cycle by cycle (Premium)**: WHOOP-like. The last 3 cycles joined left to right (dates, "Now" for the current one), day-type strip, then the 4 most logged symptoms as a dotted baseline with a wine tick on each logged day and a faint line at each cycle start.
+- **Locked**: `PremiumLock` blurs the user's own chart (sigma 6, decal) and centres one `LumaButton` "See with Premium" (unlock icon) that opens the paywall. The card title keeps a Premium pill. With no data the card shows its empty sentence instead (nothing to blur).
+- Charts run left to right in every language (RTL included). Each chart has one screen-reader summary.
+- The "My symptom patterns" card stays on Today only; on Insights the two Premium charts replace it.
+- Every button on these screens is a `LumaButton` (Open calendar, plan Done, See all included).

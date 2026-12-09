@@ -1,0 +1,144 @@
+{
+ "iv4Unlock": {
+  "en": "See with Premium",
+  "fr": "Voir avec Premium",
+  "es": "Ver con Premium",
+  "de": "Mit Premium ansehen",
+  "it": "Vedi con Premium",
+  "nb": "Se med Premium",
+  "ar": "اعرضيه مع Premium"
+ },
+ "iv4MoodTitle": {
+  "en": "Mood over time",
+  "fr": "Votre humeur dans le temps",
+  "es": "Tu ánimo en el tiempo",
+  "de": "Deine Stimmung im Verlauf",
+  "it": "Il tuo umore nel tempo",
+  "nb": "Humøret ditt over tid",
+  "ar": "مزاجكِ مع الوقت"
+ },
+ "iv4Last30": {
+  "en": "Last 30 days",
+  "fr": "30 derniers jours",
+  "es": "Últimos 30 días",
+  "de": "Letzte 30 Tage",
+  "it": "Ultimi 30 giorni",
+  "nb": "Siste 30 dager",
+  "ar": "آخر 30 يوماً"
+ },
+ "iv4MoodEmpty": {
+  "en": "Log your mood on a few days to see your curve here.",
+  "fr": "Notez votre humeur quelques jours pour voir votre courbe ici.",
+  "es": "Registra tu ánimo algunos días para ver aquí tu curva.",
+  "de": "Trage an ein paar Tagen deine Stimmung ein, um hier deine Kurve zu sehen.",
+  "it": "Registra il tuo umore per qualche giorno per vedere qui la tua curva.",
+  "nb": "Logg humøret ditt noen dager for å se kurven din her.",
+  "ar": "سجّلي مزاجكِ في بضعة أيام لتري منحناكِ هنا."
+ },
+ "iv4FeelTitle": {
+  "en": "When your feelings show up",
+  "fr": "Quand vos ressentis apparaissent",
+  "es": "Cuándo aparece lo que sientes",
+  "de": "Wann sich deine Gefühle zeigen",
+  "it": "Quando compare ciò che senti",
+  "nb": "Når følelsene dine dukker opp",
+  "ar": "متى تظهر مشاعركِ"
+ },
+ "iv4FeelSub": {
+  "en": "How often you logged each one on each day of your cycle.",
+  "fr": "À quelle fréquence vous avez noté chacun, jour par jour dans votre cycle.",
+  "es": "Con qué frecuencia registraste cada uno en cada día de tu ciclo.",
+  "de": "Wie oft du jedes an jedem Zyklustag eingetragen hast.",
+  "it": "Quante volte hai registrato ciascuno in ogni giorno del ciclo.",
+  "nb": "Hvor ofte du logget hver av dem på hver dag i syklusen.",
+  "ar": "كم مرة سجّلتِ كلاً منها في كل يوم من دورتكِ."
+ },
+ "iv4Often": {
+  "en": "Often",
+  "fr": "Souvent",
+  "es": "A menudo",
+  "de": "Oft",
+  "it": "Spesso",
+  "nb": "Ofte",
+  "ar": "غالباً"
+ },
+ "iv4Rarely": {
+  "en": "Rarely",
+  "fr": "Rarement",
+  "es": "Rara vez",
+  "de": "Selten",
+  "it": "Raramente",
+  "nb": "Sjelden",
+  "ar": "نادراً"
+ },
+ "iv4FeelEmpty": {
+  "en": "Log moods or symptoms through a cycle to see this chart.",
+  "fr": "Notez humeurs ou symptômes pendant un cycle pour voir ce graphique.",
+  "es": "Registra ánimo o síntomas durante un ciclo para ver este gráfico.",
+  "de": "Trage einen Zyklus lang Stimmungen oder Symptome ein, um dieses Diagramm zu sehen.",
+  "it": "Registra umore o sintomi per un ciclo per vedere questo grafico.",
+  "nb": "Logg humør eller symptomer gjennom en syklus for å se dette diagrammet.",
+  "ar": "سجّلي المزاج أو الأعراض خلال دورة لتري هذا الرسم."
+ },
+ "iv4TimeTitle": {
+  "en": "Your symptoms, cycle by cycle",
+  "fr": "Vos symptômes, cycle après cycle",
+  "es": "Tus síntomas, ciclo a ciclo",
+  "de": "Deine Symptome, Zyklus für Zyklus",
+  "it": "I tuoi sintomi, ciclo per ciclo",
+  "nb": "Symptomene dine, syklus for syklus",
+  "ar": "أعراضكِ، دورة بعد دورة"
+ },
+ "iv4TimeSub": {
+  "en": "Each mark is a day you logged it, over your last cycles.",
+  "fr": "Chaque trait est un jour où vous l'avez noté, sur vos derniers cycles.",
+  "es": "Cada marca es un día en que lo registraste, en tus últimos ciclos.",
+  "de": "Jeder Strich ist ein Tag, an dem du es eingetragen hast, über deine letzten Zyklen.",
+  "it": "Ogni segno è un giorno in cui l'hai registrato, negli ultimi cicli.",
+  "nb": "Hver strek er en dag du logget det, over de siste syklusene.",
+  "ar": "كل علامة يوم سجّلتِه فيه، خلال دوراتكِ الأخيرة."
+ },
+ "iv4TimeEmpty": {
+  "en": "Log symptoms through a cycle to see this chart.",
+  "fr": "Notez vos symptômes pendant un cycle pour voir ce graphique.",
+  "es": "Registra síntomas durante un ciclo para ver este gráfico.",
+  "de": "Trage einen Zyklus lang Symptome ein, um dieses Diagramm zu sehen.",
+  "it": "Registra i sintomi per un ciclo per vedere questo grafico.",
+  "nb": "Logg symptomer gjennom en syklus for å se dette diagrammet.",
+  "ar": "سجّلي الأعراض خلال دورة لتري هذا الرسم."
+ },
+ "iv4CycleDay": {
+  "en": "Cycle day",
+  "fr": "Jour du cycle",
+  "es": "Día del ciclo",
+  "de": "Zyklustag",
+  "it": "Giorno del ciclo",
+  "nb": "Syklusdag",
+  "ar": "يوم الدورة"
+ },
+ "iv4Now": {
+  "en": "Now",
+  "fr": "Maintenant",
+  "es": "Ahora",
+  "de": "Jetzt",
+  "it": "Ora",
+  "nb": "Nå",
+  "ar": "الآن"
+ },
+ "iv4Logs": {
+  "en": "{count, plural, =1{1 log} other{{count} logs}}",
+  "fr": "{count, plural, =1{1 fois} other{{count} fois}}",
+  "es": "{count, plural, =1{1 vez} other{{count} veces}}",
+  "de": "{count, plural, =1{1 Mal} other{{count} Mal}}",
+  "it": "{count, plural, =1{1 volta} other{{count} volte}}",
+  "nb": "{count, plural, =1{1 gang} other{{count} ganger}}",
+  "ar": "{count, plural, zero{لا مرة} one{مرة واحدة} two{مرتان} few{{count} مرات} many{{count} مرة} other{{count} مرة}}",
+  "@": {
+   "placeholders": {
+    "count": {
+     "type": "int"
+    }
+   }
+  }
+ }
+}

@@ -1113,6 +1113,63 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get iv4Unlock => 'See with Premium';
+
+  @override
+  String get iv4MoodTitle => 'Mood over time';
+
+  @override
+  String get iv4Last30 => 'Last 30 days';
+
+  @override
+  String get iv4MoodEmpty =>
+      'Log your mood on a few days to see your curve here.';
+
+  @override
+  String get iv4FeelTitle => 'When your feelings show up';
+
+  @override
+  String get iv4FeelSub =>
+      'How often you logged each one on each day of your cycle.';
+
+  @override
+  String get iv4Often => 'Often';
+
+  @override
+  String get iv4Rarely => 'Rarely';
+
+  @override
+  String get iv4FeelEmpty =>
+      'Log moods or symptoms through a cycle to see this chart.';
+
+  @override
+  String get iv4TimeTitle => 'Your symptoms, cycle by cycle';
+
+  @override
+  String get iv4TimeSub =>
+      'Each mark is a day you logged it, over your last cycles.';
+
+  @override
+  String get iv4TimeEmpty => 'Log symptoms through a cycle to see this chart.';
+
+  @override
+  String get iv4CycleDay => 'Cycle day';
+
+  @override
+  String get iv4Now => 'Now';
+
+  @override
+  String iv4Logs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count logs',
+      one: '1 log',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get lblMoodCalm => 'Calm';
 
   @override

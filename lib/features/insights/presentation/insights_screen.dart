@@ -19,11 +19,11 @@ import 'package:cycle_app/domain/services/insights_stats.dart';
 import 'package:cycle_app/domain/services/phase_feelings.dart';
 import 'package:cycle_app/features/insights/presentation/report_screen.dart';
 import 'package:cycle_app/features/insights/presentation/weekly_report_card.dart';
+import 'package:cycle_app/features/insights/presentation/widgets/insight_charts.dart';
 import 'package:cycle_app/features/insights/presentation/widgets/range_mark.dart';
 import 'package:cycle_app/features/premium/presentation/premium_screen.dart';
 import 'package:cycle_app/features/settings/presentation/settings_kit.dart';
 import 'package:cycle_app/features/today/presentation/widgets/ask_bubble.dart';
-import 'package:cycle_app/features/today/presentation/widgets/symptom_patterns_card.dart';
 import 'package:cycle_app/l10n/l10n.dart';
 
 /// Logged period length (consecutive flow days from the start) for every
@@ -149,20 +149,26 @@ class InsightsScreen extends StatelessWidget {
             onLocked: () => openPremium(context, state),
           ),
         ],
+        const SizedBox(height: AppSpacing.lg),
+        MoodCurveCard(state: state, today: today),
         if (cycleMode) ...[
           const SizedBox(height: AppSpacing.lg),
           _ByPhaseCard(
             feelings: feelings,
             onAsk: () => openAsk(context, state, l.iv3AskPatternQ),
           ),
+          const SizedBox(height: AppSpacing.lg),
+          FeelingStripsCard(
+            state: state,
+            length: e.avgCycle,
+            period: measuredPeriod ?? e.periodLength,
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          SymptomTimelineCard(state: state, history: history),
         ],
         if (periods.length >= 2 && measuredPeriod != null) ...[
           const SizedBox(height: AppSpacing.lg),
           _PeriodLengthCard(average: measuredPeriod, periods: periods),
-        ],
-        if (cycleMode) ...[
-          const SizedBox(height: AppSpacing.lg),
-          SymptomPatternsCard(state: state, today: today),
         ],
         const SizedBox(height: AppSpacing.lg),
         _MostLoggedCard(symptoms: topSymptoms, moods: topMoods),
@@ -617,7 +623,7 @@ class _TrendCard extends StatelessWidget {
                   height: 170,
                   width: double.infinity,
                   child: CustomPaint(
-                    painter: CycleTrendPainter(cycles: cycles, dateFormat: f),
+                    painter: CycleBarsPainter(cycles: cycles, dateFormat: f),
                   ),
                 ),
               ),
@@ -1359,7 +1365,7 @@ class _MoreRow extends StatelessWidget {
                             color: settingsTitleColor,
                           ),
                         ),
-                        if (premium) const _PremiumPill(),
+                        if (premium) const PremiumPill(),
                       ],
                     ),
                     const SizedBox(height: 2),
@@ -1384,21 +1390,4 @@ class _MoreRow extends StatelessWidget {
       ),
     );
   }
-}
-
-class _PremiumPill extends StatelessWidget {
-  const _PremiumPill();
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-    decoration: BoxDecoration(
-      gradient: const LinearGradient(colors: [AppColors.primary, settingsRose]),
-      borderRadius: AppRadii.pillBorder,
-    ),
-    child: Text(
-      'Premium',
-      style: AppText.labelSmall.copyWith(color: Colors.white),
-    ),
-  );
 }

@@ -1116,6 +1116,64 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get iv4Unlock => 'Vedi con Premium';
+
+  @override
+  String get iv4MoodTitle => 'Il tuo umore nel tempo';
+
+  @override
+  String get iv4Last30 => 'Ultimi 30 giorni';
+
+  @override
+  String get iv4MoodEmpty =>
+      'Registra il tuo umore per qualche giorno per vedere qui la tua curva.';
+
+  @override
+  String get iv4FeelTitle => 'Quando compare ciò che senti';
+
+  @override
+  String get iv4FeelSub =>
+      'Quante volte hai registrato ciascuno in ogni giorno del ciclo.';
+
+  @override
+  String get iv4Often => 'Spesso';
+
+  @override
+  String get iv4Rarely => 'Raramente';
+
+  @override
+  String get iv4FeelEmpty =>
+      'Registra umore o sintomi per un ciclo per vedere questo grafico.';
+
+  @override
+  String get iv4TimeTitle => 'I tuoi sintomi, ciclo per ciclo';
+
+  @override
+  String get iv4TimeSub =>
+      'Ogni segno è un giorno in cui l\'hai registrato, negli ultimi cicli.';
+
+  @override
+  String get iv4TimeEmpty =>
+      'Registra i sintomi per un ciclo per vedere questo grafico.';
+
+  @override
+  String get iv4CycleDay => 'Giorno del ciclo';
+
+  @override
+  String get iv4Now => 'Ora';
+
+  @override
+  String iv4Logs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count volte',
+      one: '1 volta',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get lblMoodCalm => 'Calma';
 
   @override
