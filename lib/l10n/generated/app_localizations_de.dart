@@ -382,6 +382,111 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get bdEnergy => 'Energie';
+
+  @override
+  String get bdSleep => 'Schlaf';
+
+  @override
+  String get bdMood => 'Stimmung';
+
+  @override
+  String get bdFromLog => 'Aus deinem Eintrag';
+
+  @override
+  String get bdEnergyV0 => 'Niedriger';
+
+  @override
+  String get bdEnergyV1 => 'Steigend';
+
+  @override
+  String get bdEnergyV2 => 'Auf dem Höhepunkt';
+
+  @override
+  String get bdEnergyV3 => 'Ruhiger';
+
+  @override
+  String get bdSleepV0 => 'Braucht Ruhe';
+
+  @override
+  String get bdSleepV1 => 'Erholsam';
+
+  @override
+  String get bdSleepV2 => 'Meist ruhig';
+
+  @override
+  String get bdSleepV3 => 'Leichter';
+
+  @override
+  String get bdMoodV0 => 'Nach innen gekehrt';
+
+  @override
+  String get bdMoodV1 => 'Heller';
+
+  @override
+  String get bdMoodV2 => 'Gesellig';
+
+  @override
+  String get bdMoodV3 => 'Empfindlicher';
+
+  @override
+  String get bdEnergyB0 =>
+      'Während der Periode sind die Hormone am niedrigsten, viele fühlen sich langsamer. Sanfte Bewegung und eisenreiches Essen können helfen.';
+
+  @override
+  String get bdEnergyB1 =>
+      'Nach der Periode steigt das Östrogen. Viele haben mehr Energie und Fokus: eine gute Zeit, Neues anzufangen.';
+
+  @override
+  String get bdEnergyB2 =>
+      'Rund um den Eisprung erreicht das Östrogen seinen Höhepunkt. Viele fühlen sich besonders energiegeladen und gesellig.';
+
+  @override
+  String get bdEnergyB3 =>
+      'Nach dem Eisprung steigt das Progesteron. Die Energie wird oft ruhiger, besonders in den letzten Tagen vor der Periode.';
+
+  @override
+  String get bdSleepB0 =>
+      'Krämpfe und Hormonschwankungen können den Schlaf während der Periode stören. Früher ins Bett und etwas Wärme können helfen.';
+
+  @override
+  String get bdSleepB1 =>
+      'In dieser Phase schlafen viele gut. Eine feste Schlafenszeit hilft, gut auszuruhen.';
+
+  @override
+  String get bdSleepB2 =>
+      'Rund um den Eisprung ist der Schlaf oft ruhig. Morgenlicht hilft, deinen Rhythmus zu halten.';
+
+  @override
+  String get bdSleepB3 =>
+      'Progesteron wärmt den Körper etwas, deshalb kann der Schlaf vor der Periode leichter sein. Ein kühleres Zimmer kann helfen.';
+
+  @override
+  String get bdMoodB0 =>
+      'Während der Periode wünschen sich viele mehr Ruhe. Eine gute Zeit, langsamer zu machen und auf dich zu achten.';
+
+  @override
+  String get bdMoodB1 =>
+      'Steigendes Östrogen hebt oft Stimmung und Motivation. Achte darauf, was dir diese Woche leichtfällt.';
+
+  @override
+  String get bdMoodB2 =>
+      'Rund um den Eisprung fühlen sich viele selbstbewusster und geselliger.';
+
+  @override
+  String get bdMoodB3 =>
+      'Hormonschwankungen können Gefühle vor der Periode verstärken. Das ist häufig und geht vorbei.';
+
+  @override
+  String get bdAskEnergy => 'Warum ist meine Energie heute so?';
+
+  @override
+  String get bdAskSleep => 'Warum verändert sich mein Schlaf im Zyklus?';
+
+  @override
+  String get bdAskMood => 'Warum verändert sich meine Stimmung im Zyklus?';
+
+  @override
   String get cvPredicted => 'Erwartet';
 
   @override

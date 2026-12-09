@@ -105,7 +105,7 @@ class LumaIconBadge extends StatelessWidget {
     this.square = false,
   });
 
-  /// Drawn in its bulk (two-tone) style.
+  /// Drawn as a line icon (bulk reads too heavy on the pastel tile).
   final Ix icon;
   final Color tint;
   final double size;
@@ -125,7 +125,7 @@ class LumaIconBadge extends StatelessWidget {
             )
           : BoxDecoration(color: tint, shape: BoxShape.circle),
       alignment: Alignment.center,
-      child: LumaIcon(icon.asBulk, size: size * 0.5, color: AppColors.plum),
+      child: LumaIcon(icon.asLinear, size: size * 0.5, color: AppColors.plum),
     );
   }
 }

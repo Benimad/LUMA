@@ -1160,16 +1160,25 @@ class _FeelCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              Expanded(child: Text(l.tdFeelTitle, style: AppText.titleSmall)),
-              if (chosen.isNotEmpty)
+          Text(l.tdFeelTitle, style: AppText.titleSmall),
+          // Under the title, so long titles (fr, de) keep the full width.
+          if (chosen.isNotEmpty) ...[
+            const SizedBox(height: 2),
+            Row(
+              children: [
+                const LumaIcon(
+                  Ix.checkCircle,
+                  size: 14,
+                  color: AppColors.primary,
+                ),
+                const SizedBox(width: 4),
                 Text(
                   l.tdFeelSaved,
                   style: AppText.caption.copyWith(color: AppColors.plumSoft),
                 ),
-            ],
-          ),
+              ],
+            ),
+          ],
           const SizedBox(height: AppSpacing.md),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,

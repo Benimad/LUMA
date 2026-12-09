@@ -378,6 +378,111 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get bdEnergy => 'Energia';
+
+  @override
+  String get bdSleep => 'Sonno';
+
+  @override
+  String get bdMood => 'Umore';
+
+  @override
+  String get bdFromLog => 'Dal tuo diario';
+
+  @override
+  String get bdEnergyV0 => 'Più bassa';
+
+  @override
+  String get bdEnergyV1 => 'In crescita';
+
+  @override
+  String get bdEnergyV2 => 'Al massimo';
+
+  @override
+  String get bdEnergyV3 => 'Più tranquilla';
+
+  @override
+  String get bdSleepV0 => 'Serve riposo';
+
+  @override
+  String get bdSleepV1 => 'Riposante';
+
+  @override
+  String get bdSleepV2 => 'Di solito stabile';
+
+  @override
+  String get bdSleepV3 => 'Più leggero';
+
+  @override
+  String get bdMoodV0 => 'Più raccolta';
+
+  @override
+  String get bdMoodV1 => 'Più luminoso';
+
+  @override
+  String get bdMoodV2 => 'Socievole';
+
+  @override
+  String get bdMoodV3 => 'Più sensibile';
+
+  @override
+  String get bdEnergyB0 =>
+      'Durante le mestruazioni gli ormoni sono al minimo e molte persone si sentono più lente. Muoversi con dolcezza e mangiare cibi ricchi di ferro può aiutare.';
+
+  @override
+  String get bdEnergyB1 =>
+      'Dopo le mestruazioni l\'estrogeno risale. Molte persone hanno più energia e concentrazione: un buon momento per iniziare cose nuove.';
+
+  @override
+  String get bdEnergyB2 =>
+      'Intorno all\'ovulazione l\'estrogeno raggiunge il picco. Molte persone si sentono al massimo dell\'energia e più socievoli.';
+
+  @override
+  String get bdEnergyB3 =>
+      'Dopo l\'ovulazione sale il progesterone. L\'energia spesso cala un po\', soprattutto negli ultimi giorni prima delle mestruazioni.';
+
+  @override
+  String get bdSleepB0 =>
+      'Crampi e cambi ormonali possono disturbare il sonno durante le mestruazioni. Andare a letto prima e un po\' di calore possono aiutare.';
+
+  @override
+  String get bdSleepB1 =>
+      'In questa fase molte persone dormono bene. Un orario regolare aiuta a fare il pieno di riposo.';
+
+  @override
+  String get bdSleepB2 =>
+      'Intorno all\'ovulazione il sonno è spesso stabile. La luce del mattino aiuta a mantenere il ritmo.';
+
+  @override
+  String get bdSleepB3 =>
+      'Il progesterone scalda un po\' il corpo, quindi prima delle mestruazioni il sonno può essere più leggero. Una stanza più fresca può aiutare.';
+
+  @override
+  String get bdMoodB0 =>
+      'Durante le mestruazioni molte persone cercano più calma. È un buon momento per rallentare e ascoltarsi.';
+
+  @override
+  String get bdMoodB1 =>
+      'L\'estrogeno in aumento spesso migliora umore e motivazione. Nota cosa ti viene facile questa settimana.';
+
+  @override
+  String get bdMoodB2 =>
+      'Intorno all\'ovulazione molte persone si sentono più sicure e socievoli.';
+
+  @override
+  String get bdMoodB3 =>
+      'I cambi ormonali possono rendere le emozioni più forti prima delle mestruazioni. È comune e passa.';
+
+  @override
+  String get bdAskEnergy => 'Perché oggi la mia energia è così?';
+
+  @override
+  String get bdAskSleep => 'Perché il mio sonno cambia durante il ciclo?';
+
+  @override
+  String get bdAskMood => 'Perché il mio umore cambia durante il ciclo?';
+
+  @override
   String get cvPredicted => 'Previste';
 
   @override

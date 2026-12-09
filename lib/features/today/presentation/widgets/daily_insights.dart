@@ -10,6 +10,7 @@ import 'package:flutter/services.dart';
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
+import 'package:cycle_app/domain/entities/day_log.dart' show DayLog;
 import 'package:cycle_app/domain/services/cycle_engine.dart';
 import 'package:cycle_app/features/day_log/presentation/day_sheet.dart';
 import 'package:cycle_app/features/settings/presentation/settings_kit.dart';
@@ -31,6 +32,10 @@ class InsightStory {
     required this.slides,
     this.badge,
     this.question,
+    this.value,
+    this.level,
+    this.fromLog = false,
+    this.icon,
   });
 
   final String id;
@@ -44,6 +49,100 @@ class InsightStory {
 
   /// What "Ask Petaly about it" asks (default: why do I feel like this).
   final String? question;
+
+  /// Body cards ("Energy: Rising"): the value in Fraunces, a 1-5 level
+  /// drawn as dots, and whether the value comes from today's log.
+  final String? value;
+  final int? level;
+  final bool fromLog;
+  final Ix? icon;
+}
+
+/// Energy, sleep and mood for today (DESIGN.md 44): what many people feel
+/// in this phase, or what was logged today when there is something.
+List<InsightStory> bodyStories(AppLocalizations l, Phase phase, DayLog? log) {
+  final g = switch (phase) {
+    Phase.menstruation => 0,
+    Phase.follicular => 1,
+    Phase.fertile || Phase.ovulation => 2,
+    Phase.luteal => 3,
+  };
+  final moods = log?.moods ?? const <String>{};
+  final symptoms = log?.symptoms ?? const <String>{};
+  final other = log?.other ?? const <String>{};
+  final estimate = (title: l.tdStEstimateT, body: l.tdStEstimateB);
+
+  InsightStory story({
+    required String key,
+    required String label,
+    required Ix icon,
+    required Color tint,
+    required String phaseValue,
+    required String body,
+    required String question,
+    int? phaseLevel,
+    (String, int?)? logged,
+  }) {
+    final value = logged?.$1 ?? phaseValue;
+    return InsightStory(
+      id: 'body-$key-$g',
+      label: label,
+      emoji: key,
+      tint: tint,
+      icon: icon,
+      value: value,
+      level: logged != null ? logged.$2 : phaseLevel,
+      fromLog: logged != null,
+      question: question,
+      slides: [(title: '$label: $value', body: body), estimate],
+    );
+  }
+
+  final energy = moods.contains('energetic')
+      ? (moodLabel(l, 'energetic'), 5)
+      : symptoms.contains('Fatigue')
+      ? (symptomLabel(l, 'Fatigue'), 1)
+      : null;
+  final sleep = symptoms.contains('Insomnia')
+      ? (symptomLabel(l, 'Insomnia'), 1)
+      : other.contains('Poor sleep')
+      ? (otherLabel(l, 'Poor sleep'), 2)
+      : null;
+  final feeling = moods.where((m) => m != 'energetic').firstOrNull;
+  return [
+    story(
+      key: 'energy',
+      label: l.bdEnergy,
+      icon: Ix.bulk('flash'),
+      tint: const Color(0xFFF6C9A8),
+      phaseValue: [l.bdEnergyV0, l.bdEnergyV1, l.bdEnergyV2, l.bdEnergyV3][g],
+      phaseLevel: const [2, 4, 5, 3][g],
+      body: [l.bdEnergyB0, l.bdEnergyB1, l.bdEnergyB2, l.bdEnergyB3][g],
+      question: l.bdAskEnergy,
+      logged: energy,
+    ),
+    story(
+      key: 'sleep',
+      label: l.bdSleep,
+      icon: Ix.bulk('moon'),
+      tint: const Color(0xFFD9CCF0),
+      phaseValue: [l.bdSleepV0, l.bdSleepV1, l.bdSleepV2, l.bdSleepV3][g],
+      phaseLevel: const [2, 4, 4, 3][g],
+      body: [l.bdSleepB0, l.bdSleepB1, l.bdSleepB2, l.bdSleepB3][g],
+      question: l.bdAskSleep,
+      logged: sleep,
+    ),
+    story(
+      key: 'mood',
+      label: l.bdMood,
+      icon: Ix.bulk('emoji_happy'),
+      tint: const Color(0xFFF6C6D6),
+      phaseValue: [l.bdMoodV0, l.bdMoodV1, l.bdMoodV2, l.bdMoodV3][g],
+      body: [l.bdMoodB0, l.bdMoodB1, l.bdMoodB2, l.bdMoodB3][g],
+      question: l.bdAskMood,
+      logged: feeling == null ? null : (moodLabel(l, feeling), null),
+    ),
+  ];
 }
 
 /// "Your last cycle in review" (DESIGN.md 35): Wrapped-style slides.
@@ -272,8 +371,11 @@ class _DailyInsightsState extends State<DailyInsights> {
               ),
           ]
         : [
-            // The review of the cycle that just ended comes first.
+            // The review of the cycle that just ended comes first, then
+            // energy, sleep and mood for today.
             if (recap != null) recapStory(l, recap),
+            if (widget.phase != null && !s.energyMode)
+              ...bodyStories(l, widget.phase!, s.logFor(widget.today)),
             ...storiesFor(
               l,
               phase: widget.phase,
@@ -286,8 +388,9 @@ class _DailyInsightsState extends State<DailyInsights> {
       for (final sym in log?.symptoms ?? const <String>{}) ?_symptomArt[sym],
     ];
     return SizedBox(
-      height: 156,
+      height: 172,
       child: ListView(
+        key: const ValueKey('daily-insights-row'),
         scrollDirection: Axis.horizontal,
         clipBehavior: Clip.none,
         children: [
@@ -297,30 +400,41 @@ class _DailyInsightsState extends State<DailyInsights> {
             onTap: () => showDaySheet(context, s, widget.today),
           ),
           for (final story in stories)
-            _StoryCard(
-              story: story,
-              seen: _seen.contains(_key(story.id)),
-              onTap: () => _open(story),
+            if (story.value != null)
+              _BodyCard(
+                story: story,
+                seen: _seen.contains(_key(story.id)),
+                onTap: () => _open(story),
+              )
+            else
+              _StoryCard(
+                story: story,
+                seen: _seen.contains(_key(story.id)),
+                onTap: () => _open(story),
+              ),
+          // Shortcuts only when there is nothing personal to show yet.
+          if (stories.isEmpty) ...[
+            _LinkCard(
+              label: l.todayDailyGuides,
+              icon: Ix('book', style: IxStyle.bulk),
+              tint: AppColors.peach,
+              onTap: widget.onOpenAdvice,
             ),
-          _LinkCard(
-            label: l.todayDailyGuides,
-            icon: Ix('book', style: IxStyle.bulk),
-            tint: AppColors.peach,
-            onTap: widget.onOpenAdvice,
-          ),
-          _LinkCard(
-            label: l.todayPatterns,
-            icon: Ix('trend_up', style: IxStyle.bulk),
-            tint: AppColors.phaseFollicular,
-            onTap: widget.onOpenInsights,
-          ),
+            _LinkCard(
+              label: l.todayPatterns,
+              icon: Ix('trend_up', style: IxStyle.bulk),
+              tint: AppColors.phaseFollicular,
+              onTap: widget.onOpenInsights,
+            ),
+          ],
         ],
       ),
     );
   }
 }
 
-const _cardWidth = 120.0;
+// One width for every card; 138 keeps long French and German words whole.
+const _cardWidth = 138.0;
 
 ShapeDecoration _cardShape({
   Color? color,
@@ -498,6 +612,135 @@ class _StoryCard extends StatelessWidget {
                     alignment: AlignmentDirectional.bottomEnd,
                     child: LumaEmoji(story.emoji, size: 44),
                   ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A body card (DESIGN.md 44): tinted glass, the icon in a white disc, the
+/// label, today's value in Fraunces and a five-dot level. A rose ring marks
+/// it unseen, like the stories.
+class _BodyCard extends StatelessWidget {
+  const _BodyCard({
+    required this.story,
+    required this.seen,
+    required this.onTap,
+  });
+
+  final InsightStory story;
+  final bool seen;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final level = story.level;
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(end: AppSpacing.md),
+      child: Semantics(
+        button: true,
+        label: story.fromLog
+            ? '${story.label}: ${story.value}, ${l.bdFromLog}'
+            : '${story.label}: ${story.value}',
+        excludeSemantics: true,
+        child: LumaPressable(
+          onPressed: onTap,
+          pressedScale: 0.96,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 300),
+            width: _cardWidth,
+            padding: const EdgeInsets.all(3),
+            decoration: _cardShape(
+              color: seen ? AppColors.hairline : settingsRose,
+              side: BorderSide.none,
+            ),
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+              decoration: ShapeDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    Color.lerp(Colors.white, story.tint, 0.55)!,
+                    Color.lerp(Colors.white, story.tint, 0.15)!,
+                  ],
+                ),
+                shape: const RoundedSuperellipseBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(19)),
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        width: 36,
+                        height: 36,
+                        decoration: const BoxDecoration(
+                          color: Color(0xE6FFFFFF),
+                          shape: BoxShape.circle,
+                        ),
+                        child: LumaIcon(
+                          story.icon ?? Ix.bulk('sparkle'),
+                          size: 20,
+                          color: AppColors.primary,
+                        ),
+                      ),
+                      const Spacer(),
+                      if (story.fromLog)
+                        const LumaIcon(
+                          Ix.checkCircle,
+                          size: 16,
+                          color: AppColors.primary,
+                        ),
+                    ],
+                  ),
+                  const Spacer(),
+                  // The check up top says "from your log"; the caption stays
+                  // short so long languages keep the whole label.
+                  Text(
+                    story.label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppText.caption.copyWith(color: AppColors.plumSoft),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    story.value!,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppText.editorialSmall.copyWith(
+                      fontSize: 18,
+                      height: 22 / 18,
+                    ),
+                  ),
+                  if (level != null) ...[
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        for (var i = 1; i <= 5; i++)
+                          Container(
+                            width: 14,
+                            height: 5,
+                            margin: const EdgeInsetsDirectional.only(end: 3),
+                            decoration: BoxDecoration(
+                              color: i <= level
+                                  ? AppColors.primary
+                                  : const Color(0x337A2E52),
+                              borderRadius: AppRadii.pillBorder,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ] else
+                    // Same height as the bar, so every value sits on one line.
+                    const SizedBox(height: 13),
                 ],
               ),
             ),

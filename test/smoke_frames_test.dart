@@ -104,10 +104,20 @@ void main() {
       await back();
     }
     final story = find.text('Symptoms to expect');
+    // The row sits below the fold, and the phase stories come after
+    // the recap and the three body cards.
+    final row = find.byKey(const ValueKey('daily-insights-row'));
+    await tester.scrollUntilVisible(
+      row,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.scrollUntilVisible(
       story,
       200,
-      scrollable: find.byType(Scrollable).first,
+      scrollable: find
+          .descendant(of: row, matching: find.byType(Scrollable))
+          .first,
     );
     await Scrollable.ensureVisible(tester.element(story), alignment: 0.5);
     await frames('scroll to stories');

@@ -47,3 +47,4 @@ One line per rule, newest at the top. Format: date - what went wrong - the rule.
 - Fade painted art by baking alpha into the asset, never with a ShaderMask over an Image: it made pumpAndSettle time out across widget_test.dart (27 failures).
 - Asset tests must check the exact path the code loads (extension included); advice_photos_test kept passing on stale .png files after the switch to .webp.
 - An SVG icon must not stretch to its parent: LumaIcon centres itself at its own size like Icon, or icons in fixed discs blow up.
+- Compare stored values with the keys they are saved under (moods are lowercase: 'energetic'), and render a logged state in the visual check; a capitalised key silently never matched.

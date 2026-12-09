@@ -1026,3 +1026,14 @@ Same family as the developer's other apps (Nodo, Doxygene): Iconsax, as SVG file
 - Tabs: Today = home, Calendar = calendar, Insights = trend_up, Advice = book, Messages = message.
 - Every screen is on Iconsax (2026-12-09); `phosphor_icons` is removed. Shared components (`LumaButton`, `LumaIconButton`, `LumaIconBadge`, `LumaEmoji`) take `icon: Ix`. Credits: "Icons: Iconsax (MIT)" plus original Petaly icons.
 - More icons drawn for Petaly (symptoms): brain, spiral, fire, toilet, wine, bike; `notification_slash` is the Iconsax bell with a slash. Constants in `Ix` are generated from the files.
+
+## 44. Today: body cards in "My daily insights" (2026-12-09)
+
+The row now tells you something about your own day instead of linking out.
+
+- Order: Logged today, last-cycle recap (when there is one), then **Energy**, **Sleep**, **Mood**, then the phase stories. Guides/Patterns link cards show only when there is no story at all.
+- Body card (138 wide, same as every card in the row): diagonal gradient from the card's tint (energy peach `#F6C9A8`, sleep lilac `#D9CCF0`, mood rose `#F6C6D6`), white 36pt disc with a 20pt bulk icon, label in caption plumSoft, value in `editorialSmall` 18, then a 5-pill level bar (energy and sleep). Mood has no bar; a 13pt spacer keeps the value on the same line as its neighbours.
+- Value: from today's log first (energetic mood → energy 5; Fatigue → 1; Insomnia → sleep 1; Poor sleep → 2; first logged mood other than energetic → mood), with a check icon top right and "from your log" in the screen-reader label. Otherwise the typical value for the phase (period, follicular, fertile/ovulation, luteal), worded as "many people…" in the story.
+- Tap opens a two-slide story (what it means + "this is an estimate") with an Ask Petaly question. Ids `body-<key>-<phase group>`, so the unseen rose ring comes back when the phase changes.
+- Mood card header: "Saved for today" sits under the title with a small check, never beside it (French and German titles need the full width).
+- Badges (`LumaIconBadge`) draw the linear icon in plum; bulk icons read as dark blobs at 24pt.

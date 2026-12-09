@@ -377,6 +377,111 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get bdEnergy => 'Energy';
+
+  @override
+  String get bdSleep => 'Sleep';
+
+  @override
+  String get bdMood => 'Mood';
+
+  @override
+  String get bdFromLog => 'From your log';
+
+  @override
+  String get bdEnergyV0 => 'Lower';
+
+  @override
+  String get bdEnergyV1 => 'Rising';
+
+  @override
+  String get bdEnergyV2 => 'At its peak';
+
+  @override
+  String get bdEnergyV3 => 'Winding down';
+
+  @override
+  String get bdSleepV0 => 'Needs more rest';
+
+  @override
+  String get bdSleepV1 => 'Restful';
+
+  @override
+  String get bdSleepV2 => 'Usually steady';
+
+  @override
+  String get bdSleepV3 => 'Lighter';
+
+  @override
+  String get bdMoodV0 => 'Turned inward';
+
+  @override
+  String get bdMoodV1 => 'Brighter';
+
+  @override
+  String get bdMoodV2 => 'Outgoing';
+
+  @override
+  String get bdMoodV3 => 'More sensitive';
+
+  @override
+  String get bdEnergyB0 =>
+      'Hormones are at their lowest during your period, so many people feel slower. Gentle movement and iron-rich meals can help.';
+
+  @override
+  String get bdEnergyB1 =>
+      'Estrogen climbs after your period. Many people feel more energy and focus: a good time to start new things.';
+
+  @override
+  String get bdEnergyB2 =>
+      'Around ovulation estrogen peaks. Many people feel at their most energetic and social.';
+
+  @override
+  String get bdEnergyB3 =>
+      'Progesterone rises after ovulation. Energy often softens, especially in the last days before your period.';
+
+  @override
+  String get bdSleepB0 =>
+      'Cramps and hormone shifts can disturb sleep during your period. An earlier night and some warmth can help.';
+
+  @override
+  String get bdSleepB1 =>
+      'Many people sleep well in this phase. A steady bedtime helps you bank good rest.';
+
+  @override
+  String get bdSleepB2 =>
+      'Sleep is often steady around ovulation. Morning light helps keep your rhythm.';
+
+  @override
+  String get bdSleepB3 =>
+      'Progesterone warms your body a little, so sleep can feel lighter before your period. A cooler room can help.';
+
+  @override
+  String get bdMoodB0 =>
+      'Many people want more quiet during their period. It\'s a good time to slow down and check in with yourself.';
+
+  @override
+  String get bdMoodB1 =>
+      'Rising estrogen often lifts mood and motivation. Notice what feels easy this week.';
+
+  @override
+  String get bdMoodB2 =>
+      'Many people feel more confident and social around ovulation.';
+
+  @override
+  String get bdMoodB3 =>
+      'Shifting hormones can make feelings stronger before your period. That\'s common, and it passes.';
+
+  @override
+  String get bdAskEnergy => 'Why is my energy like this today?';
+
+  @override
+  String get bdAskSleep => 'Why does my sleep change during my cycle?';
+
+  @override
+  String get bdAskMood => 'Why does my mood change during my cycle?';
+
+  @override
   String get cvPredicted => 'Predicted';
 
   @override

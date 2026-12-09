@@ -389,6 +389,110 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get bdEnergy => 'الطاقة';
+
+  @override
+  String get bdSleep => 'النوم';
+
+  @override
+  String get bdMood => 'المزاج';
+
+  @override
+  String get bdFromLog => 'من سجلّك';
+
+  @override
+  String get bdEnergyV0 => 'أقل';
+
+  @override
+  String get bdEnergyV1 => 'في ارتفاع';
+
+  @override
+  String get bdEnergyV2 => 'في ذروتها';
+
+  @override
+  String get bdEnergyV3 => 'أهدأ';
+
+  @override
+  String get bdSleepV0 => 'تحتاجين راحة';
+
+  @override
+  String get bdSleepV1 => 'مريح';
+
+  @override
+  String get bdSleepV2 => 'مستقر غالبًا';
+
+  @override
+  String get bdSleepV3 => 'أخفّ';
+
+  @override
+  String get bdMoodV0 => 'هادئة ومتأمّلة';
+
+  @override
+  String get bdMoodV1 => 'أكثر إشراقًا';
+
+  @override
+  String get bdMoodV2 => 'اجتماعية';
+
+  @override
+  String get bdMoodV3 => 'أكثر حساسية';
+
+  @override
+  String get bdEnergyB0 =>
+      'تكون الهرمونات في أدنى مستوياتها أثناء الدورة، فتشعر كثيرات بالبطء. الحركة الخفيفة والأطعمة الغنية بالحديد قد تساعد.';
+
+  @override
+  String get bdEnergyB1 =>
+      'يرتفع الإستروجين بعد الدورة. تشعر كثيرات بطاقة وتركيز أكبر: وقت جيد لبدء أشياء جديدة.';
+
+  @override
+  String get bdEnergyB2 =>
+      'يبلغ الإستروجين ذروته حول الإباضة. تشعر كثيرات بأعلى طاقة وبرغبة أكبر في التواصل.';
+
+  @override
+  String get bdEnergyB3 =>
+      'يرتفع البروجسترون بعد الإباضة. غالبًا ما تهدأ الطاقة، خاصة في الأيام الأخيرة قبل الدورة.';
+
+  @override
+  String get bdSleepB0 =>
+      'قد تؤثر التقلصات وتغيّر الهرمونات على النوم أثناء الدورة. النوم مبكرًا وقليل من الدفء قد يساعدان.';
+
+  @override
+  String get bdSleepB1 =>
+      'تنام كثيرات جيدًا في هذه المرحلة. موعد نوم ثابت يساعدك على راحة أفضل.';
+
+  @override
+  String get bdSleepB2 =>
+      'غالبًا ما يكون النوم مستقرًا حول الإباضة. ضوء الصباح يساعدك على الحفاظ على إيقاعك.';
+
+  @override
+  String get bdSleepB3 =>
+      'يرفع البروجسترون حرارة الجسم قليلًا، لذا قد يصبح النوم أخفّ قبل الدورة. غرفة أبرد قد تساعد.';
+
+  @override
+  String get bdMoodB0 =>
+      'ترغب كثيرات في الهدوء أثناء الدورة. إنه وقت جيد للتمهّل والاهتمام بنفسك.';
+
+  @override
+  String get bdMoodB1 =>
+      'غالبًا ما يحسّن ارتفاع الإستروجين المزاج والحماس. لاحظي ما يبدو سهلًا هذا الأسبوع.';
+
+  @override
+  String get bdMoodB2 => 'تشعر كثيرات بثقة أكبر وبرغبة في التواصل حول الإباضة.';
+
+  @override
+  String get bdMoodB3 =>
+      'قد تجعل تقلبات الهرمونات المشاعر أقوى قبل الدورة. هذا شائع ويزول.';
+
+  @override
+  String get bdAskEnergy => 'لماذا طاقتي هكذا اليوم؟';
+
+  @override
+  String get bdAskSleep => 'لماذا يتغيّر نومي خلال دورتي؟';
+
+  @override
+  String get bdAskMood => 'لماذا يتغيّر مزاجي خلال دورتي؟';
+
+  @override
   String get cvPredicted => 'متوقعة';
 
   @override

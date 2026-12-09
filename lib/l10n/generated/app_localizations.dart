@@ -714,6 +714,192 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 free question left today} other{{count} free questions left today}}'**
   String askLeft(int count);
 
+  /// No description provided for @bdEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy'**
+  String get bdEnergy;
+
+  /// No description provided for @bdSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get bdSleep;
+
+  /// No description provided for @bdMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood'**
+  String get bdMood;
+
+  /// No description provided for @bdFromLog.
+  ///
+  /// In en, this message translates to:
+  /// **'From your log'**
+  String get bdFromLog;
+
+  /// No description provided for @bdEnergyV0.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower'**
+  String get bdEnergyV0;
+
+  /// No description provided for @bdEnergyV1.
+  ///
+  /// In en, this message translates to:
+  /// **'Rising'**
+  String get bdEnergyV1;
+
+  /// No description provided for @bdEnergyV2.
+  ///
+  /// In en, this message translates to:
+  /// **'At its peak'**
+  String get bdEnergyV2;
+
+  /// No description provided for @bdEnergyV3.
+  ///
+  /// In en, this message translates to:
+  /// **'Winding down'**
+  String get bdEnergyV3;
+
+  /// No description provided for @bdSleepV0.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs more rest'**
+  String get bdSleepV0;
+
+  /// No description provided for @bdSleepV1.
+  ///
+  /// In en, this message translates to:
+  /// **'Restful'**
+  String get bdSleepV1;
+
+  /// No description provided for @bdSleepV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Usually steady'**
+  String get bdSleepV2;
+
+  /// No description provided for @bdSleepV3.
+  ///
+  /// In en, this message translates to:
+  /// **'Lighter'**
+  String get bdSleepV3;
+
+  /// No description provided for @bdMoodV0.
+  ///
+  /// In en, this message translates to:
+  /// **'Turned inward'**
+  String get bdMoodV0;
+
+  /// No description provided for @bdMoodV1.
+  ///
+  /// In en, this message translates to:
+  /// **'Brighter'**
+  String get bdMoodV1;
+
+  /// No description provided for @bdMoodV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Outgoing'**
+  String get bdMoodV2;
+
+  /// No description provided for @bdMoodV3.
+  ///
+  /// In en, this message translates to:
+  /// **'More sensitive'**
+  String get bdMoodV3;
+
+  /// No description provided for @bdEnergyB0.
+  ///
+  /// In en, this message translates to:
+  /// **'Hormones are at their lowest during your period, so many people feel slower. Gentle movement and iron-rich meals can help.'**
+  String get bdEnergyB0;
+
+  /// No description provided for @bdEnergyB1.
+  ///
+  /// In en, this message translates to:
+  /// **'Estrogen climbs after your period. Many people feel more energy and focus: a good time to start new things.'**
+  String get bdEnergyB1;
+
+  /// No description provided for @bdEnergyB2.
+  ///
+  /// In en, this message translates to:
+  /// **'Around ovulation estrogen peaks. Many people feel at their most energetic and social.'**
+  String get bdEnergyB2;
+
+  /// No description provided for @bdEnergyB3.
+  ///
+  /// In en, this message translates to:
+  /// **'Progesterone rises after ovulation. Energy often softens, especially in the last days before your period.'**
+  String get bdEnergyB3;
+
+  /// No description provided for @bdSleepB0.
+  ///
+  /// In en, this message translates to:
+  /// **'Cramps and hormone shifts can disturb sleep during your period. An earlier night and some warmth can help.'**
+  String get bdSleepB0;
+
+  /// No description provided for @bdSleepB1.
+  ///
+  /// In en, this message translates to:
+  /// **'Many people sleep well in this phase. A steady bedtime helps you bank good rest.'**
+  String get bdSleepB1;
+
+  /// No description provided for @bdSleepB2.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep is often steady around ovulation. Morning light helps keep your rhythm.'**
+  String get bdSleepB2;
+
+  /// No description provided for @bdSleepB3.
+  ///
+  /// In en, this message translates to:
+  /// **'Progesterone warms your body a little, so sleep can feel lighter before your period. A cooler room can help.'**
+  String get bdSleepB3;
+
+  /// No description provided for @bdMoodB0.
+  ///
+  /// In en, this message translates to:
+  /// **'Many people want more quiet during their period. It\'s a good time to slow down and check in with yourself.'**
+  String get bdMoodB0;
+
+  /// No description provided for @bdMoodB1.
+  ///
+  /// In en, this message translates to:
+  /// **'Rising estrogen often lifts mood and motivation. Notice what feels easy this week.'**
+  String get bdMoodB1;
+
+  /// No description provided for @bdMoodB2.
+  ///
+  /// In en, this message translates to:
+  /// **'Many people feel more confident and social around ovulation.'**
+  String get bdMoodB2;
+
+  /// No description provided for @bdMoodB3.
+  ///
+  /// In en, this message translates to:
+  /// **'Shifting hormones can make feelings stronger before your period. That\'s common, and it passes.'**
+  String get bdMoodB3;
+
+  /// No description provided for @bdAskEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Why is my energy like this today?'**
+  String get bdAskEnergy;
+
+  /// No description provided for @bdAskSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Why does my sleep change during my cycle?'**
+  String get bdAskSleep;
+
+  /// No description provided for @bdAskMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Why does my mood change during my cycle?'**
+  String get bdAskMood;
+
   /// No description provided for @cvPredicted.
   ///
   /// In en, this message translates to:

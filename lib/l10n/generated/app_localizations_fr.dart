@@ -381,6 +381,114 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get bdEnergy => 'Énergie';
+
+  @override
+  String get bdSleep => 'Sommeil';
+
+  @override
+  String get bdMood => 'Humeur';
+
+  @override
+  String get bdFromLog => 'D\'après votre journal';
+
+  @override
+  String get bdEnergyV0 => 'Plus basse';
+
+  @override
+  String get bdEnergyV1 => 'En hausse';
+
+  @override
+  String get bdEnergyV2 => 'Au top';
+
+  @override
+  String get bdEnergyV3 => 'Plus douce';
+
+  @override
+  String get bdSleepV0 => 'Besoin de repos';
+
+  @override
+  String get bdSleepV1 => 'Réparateur';
+
+  @override
+  String get bdSleepV2 => 'Plutôt stable';
+
+  @override
+  String get bdSleepV3 => 'Plus léger';
+
+  @override
+  String get bdMoodV0 => 'Tournée vers soi';
+
+  @override
+  String get bdMoodV1 => 'Plus légère';
+
+  @override
+  String get bdMoodV2 => 'Sociable';
+
+  @override
+  String get bdMoodV3 => 'Plus sensible';
+
+  @override
+  String get bdEnergyB0 =>
+      'Les hormones sont au plus bas pendant les règles, beaucoup de personnes se sentent plus lentes. Bouger en douceur et manger des aliments riches en fer peut aider.';
+
+  @override
+  String get bdEnergyB1 =>
+      'L\'œstrogène remonte après les règles. Beaucoup de personnes ont plus d\'énergie et de concentration : un bon moment pour lancer de nouvelles choses.';
+
+  @override
+  String get bdEnergyB2 =>
+      'Autour de l\'ovulation, l\'œstrogène atteint son pic. Beaucoup de personnes se sentent au maximum de leur énergie et plus sociables.';
+
+  @override
+  String get bdEnergyB3 =>
+      'La progestérone monte après l\'ovulation. L\'énergie baisse souvent un peu, surtout les derniers jours avant les règles.';
+
+  @override
+  String get bdSleepB0 =>
+      'Les crampes et les variations hormonales peuvent perturber le sommeil pendant les règles. Se coucher plus tôt et un peu de chaleur peuvent aider.';
+
+  @override
+  String get bdSleepB1 =>
+      'Beaucoup de personnes dorment bien dans cette phase. Une heure de coucher régulière aide à faire le plein de repos.';
+
+  @override
+  String get bdSleepB2 =>
+      'Le sommeil est souvent stable autour de l\'ovulation. La lumière du matin aide à garder votre rythme.';
+
+  @override
+  String get bdSleepB3 =>
+      'La progestérone réchauffe un peu le corps, le sommeil peut donc être plus léger avant les règles. Une chambre plus fraîche peut aider.';
+
+  @override
+  String get bdMoodB0 =>
+      'Beaucoup de personnes ont besoin de calme pendant les règles. C\'est un bon moment pour ralentir et prendre soin de soi.';
+
+  @override
+  String get bdMoodB1 =>
+      'L\'œstrogène qui remonte améliore souvent l\'humeur et la motivation. Remarquez ce qui vous semble facile cette semaine.';
+
+  @override
+  String get bdMoodB2 =>
+      'Beaucoup de personnes se sentent plus confiantes et sociables autour de l\'ovulation.';
+
+  @override
+  String get bdMoodB3 =>
+      'Les variations hormonales peuvent rendre les émotions plus fortes avant les règles. C\'est fréquent, et ça passe.';
+
+  @override
+  String get bdAskEnergy =>
+      'Pourquoi mon énergie est-elle comme ça aujourd\'hui ?';
+
+  @override
+  String get bdAskSleep =>
+      'Pourquoi mon sommeil change-t-il pendant mon cycle ?';
+
+  @override
+  String get bdAskMood =>
+      'Pourquoi mon humeur change-t-elle pendant mon cycle ?';
+
+  @override
   String get cvPredicted => 'Prévues';
 
   @override

@@ -379,6 +379,111 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get bdEnergy => 'Energía';
+
+  @override
+  String get bdSleep => 'Sueño';
+
+  @override
+  String get bdMood => 'Ánimo';
+
+  @override
+  String get bdFromLog => 'Según tu registro';
+
+  @override
+  String get bdEnergyV0 => 'Más baja';
+
+  @override
+  String get bdEnergyV1 => 'En aumento';
+
+  @override
+  String get bdEnergyV2 => 'En su punto alto';
+
+  @override
+  String get bdEnergyV3 => 'Más suave';
+
+  @override
+  String get bdSleepV0 => 'Necesita descanso';
+
+  @override
+  String get bdSleepV1 => 'Reparador';
+
+  @override
+  String get bdSleepV2 => 'Bastante estable';
+
+  @override
+  String get bdSleepV3 => 'Más ligero';
+
+  @override
+  String get bdMoodV0 => 'Más introspectiva';
+
+  @override
+  String get bdMoodV1 => 'Más luminosa';
+
+  @override
+  String get bdMoodV2 => 'Sociable';
+
+  @override
+  String get bdMoodV3 => 'Más sensible';
+
+  @override
+  String get bdEnergyB0 =>
+      'Las hormonas están en su nivel más bajo durante la regla y muchas personas se sienten más lentas. Moverte con suavidad y comer alimentos ricos en hierro puede ayudar.';
+
+  @override
+  String get bdEnergyB1 =>
+      'El estrógeno sube después de la regla. Muchas personas sienten más energía y concentración: buen momento para empezar cosas nuevas.';
+
+  @override
+  String get bdEnergyB2 =>
+      'Alrededor de la ovulación el estrógeno llega a su pico. Muchas personas se sienten con más energía y más sociables.';
+
+  @override
+  String get bdEnergyB3 =>
+      'La progesterona sube después de la ovulación. La energía suele bajar un poco, sobre todo los últimos días antes de la regla.';
+
+  @override
+  String get bdSleepB0 =>
+      'Los cólicos y los cambios hormonales pueden alterar el sueño durante la regla. Acostarte antes y un poco de calor pueden ayudar.';
+
+  @override
+  String get bdSleepB1 =>
+      'Muchas personas duermen bien en esta fase. Acostarte a la misma hora te ayuda a descansar mejor.';
+
+  @override
+  String get bdSleepB2 =>
+      'El sueño suele ser estable alrededor de la ovulación. La luz de la mañana ayuda a mantener tu ritmo.';
+
+  @override
+  String get bdSleepB3 =>
+      'La progesterona sube un poco la temperatura del cuerpo, así que el sueño puede ser más ligero antes de la regla. Un cuarto más fresco puede ayudar.';
+
+  @override
+  String get bdMoodB0 =>
+      'Muchas personas necesitan más calma durante la regla. Es buen momento para bajar el ritmo y escucharte.';
+
+  @override
+  String get bdMoodB1 =>
+      'El estrógeno en aumento suele mejorar el ánimo y la motivación. Fíjate en lo que te resulta fácil esta semana.';
+
+  @override
+  String get bdMoodB2 =>
+      'Muchas personas se sienten más seguras y sociables alrededor de la ovulación.';
+
+  @override
+  String get bdMoodB3 =>
+      'Los cambios hormonales pueden hacer que las emociones sean más intensas antes de la regla. Es habitual y pasa.';
+
+  @override
+  String get bdAskEnergy => '¿Por qué tengo esta energía hoy?';
+
+  @override
+  String get bdAskSleep => '¿Por qué cambia mi sueño durante el ciclo?';
+
+  @override
+  String get bdAskMood => '¿Por qué cambia mi ánimo durante el ciclo?';
+
+  @override
   String get cvPredicted => 'Prevista';
 
   @override

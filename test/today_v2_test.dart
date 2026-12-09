@@ -105,10 +105,20 @@ void main() {
       expect(find.text('Ask Petaly why'), findsOneWidget);
 
       final card = find.text('Symptoms to expect');
+      // The row sits below the fold, and the phase stories come after
+      // the recap and the three body cards.
+      final row = find.byKey(const ValueKey('daily-insights-row'));
       await tester.scrollUntilVisible(
-        card,
+        row,
         300,
         scrollable: find.byType(Scrollable).first,
+      );
+      await tester.scrollUntilVisible(
+        card,
+        200,
+        scrollable: find
+            .descendant(of: row, matching: find.byType(Scrollable))
+            .first,
       );
       // Centre it: ensureVisible leaves it under the tab bar.
       await Scrollable.ensureVisible(tester.element(card), alignment: 0.5);

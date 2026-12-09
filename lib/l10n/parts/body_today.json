@@ -1,0 +1,281 @@
+{
+ "bdEnergy": {
+  "en": "Energy",
+  "fr": "Énergie",
+  "es": "Energía",
+  "de": "Energie",
+  "it": "Energia",
+  "nb": "Energi",
+  "ar": "الطاقة"
+ },
+ "bdSleep": {
+  "en": "Sleep",
+  "fr": "Sommeil",
+  "es": "Sueño",
+  "de": "Schlaf",
+  "it": "Sonno",
+  "nb": "Søvn",
+  "ar": "النوم"
+ },
+ "bdMood": {
+  "en": "Mood",
+  "fr": "Humeur",
+  "es": "Ánimo",
+  "de": "Stimmung",
+  "it": "Umore",
+  "nb": "Humør",
+  "ar": "المزاج"
+ },
+ "bdFromLog": {
+  "en": "From your log",
+  "fr": "D'après votre journal",
+  "es": "Según tu registro",
+  "de": "Aus deinem Eintrag",
+  "it": "Dal tuo diario",
+  "nb": "Fra loggen din",
+  "ar": "من سجلّك"
+ },
+ "bdEnergyV0": {
+  "en": "Lower",
+  "fr": "Plus basse",
+  "es": "Más baja",
+  "de": "Niedriger",
+  "it": "Più bassa",
+  "nb": "Lavere",
+  "ar": "أقل"
+ },
+ "bdEnergyV1": {
+  "en": "Rising",
+  "fr": "En hausse",
+  "es": "En aumento",
+  "de": "Steigend",
+  "it": "In crescita",
+  "nb": "Stigende",
+  "ar": "في ارتفاع"
+ },
+ "bdEnergyV2": {
+  "en": "At its peak",
+  "fr": "Au top",
+  "es": "En su punto alto",
+  "de": "Auf dem Höhepunkt",
+  "it": "Al massimo",
+  "nb": "På topp",
+  "ar": "في ذروتها"
+ },
+ "bdEnergyV3": {
+  "en": "Winding down",
+  "fr": "Plus douce",
+  "es": "Más suave",
+  "de": "Ruhiger",
+  "it": "Più tranquilla",
+  "nb": "Roligere",
+  "ar": "أهدأ"
+ },
+ "bdSleepV0": {
+  "en": "Needs more rest",
+  "fr": "Besoin de repos",
+  "es": "Necesita descanso",
+  "de": "Braucht Ruhe",
+  "it": "Serve riposo",
+  "nb": "Trenger hvile",
+  "ar": "تحتاجين راحة"
+ },
+ "bdSleepV1": {
+  "en": "Restful",
+  "fr": "Réparateur",
+  "es": "Reparador",
+  "de": "Erholsam",
+  "it": "Riposante",
+  "nb": "God hvile",
+  "ar": "مريح"
+ },
+ "bdSleepV2": {
+  "en": "Usually steady",
+  "fr": "Plutôt stable",
+  "es": "Bastante estable",
+  "de": "Meist ruhig",
+  "it": "Di solito stabile",
+  "nb": "Ofte stabil",
+  "ar": "مستقر غالبًا"
+ },
+ "bdSleepV3": {
+  "en": "Lighter",
+  "fr": "Plus léger",
+  "es": "Más ligero",
+  "de": "Leichter",
+  "it": "Più leggero",
+  "nb": "Lettere",
+  "ar": "أخفّ"
+ },
+ "bdMoodV0": {
+  "en": "Turned inward",
+  "fr": "Tournée vers soi",
+  "es": "Más introspectiva",
+  "de": "Nach innen gekehrt",
+  "it": "Più raccolta",
+  "nb": "Mer innadvendt",
+  "ar": "هادئة ومتأمّلة"
+ },
+ "bdMoodV1": {
+  "en": "Brighter",
+  "fr": "Plus légère",
+  "es": "Más luminosa",
+  "de": "Heller",
+  "it": "Più luminoso",
+  "nb": "Lysere",
+  "ar": "أكثر إشراقًا"
+ },
+ "bdMoodV2": {
+  "en": "Outgoing",
+  "fr": "Sociable",
+  "es": "Sociable",
+  "de": "Gesellig",
+  "it": "Socievole",
+  "nb": "Sosial",
+  "ar": "اجتماعية"
+ },
+ "bdMoodV3": {
+  "en": "More sensitive",
+  "fr": "Plus sensible",
+  "es": "Más sensible",
+  "de": "Empfindlicher",
+  "it": "Più sensibile",
+  "nb": "Mer følsom",
+  "ar": "أكثر حساسية"
+ },
+ "bdEnergyB0": {
+  "en": "Hormones are at their lowest during your period, so many people feel slower. Gentle movement and iron-rich meals can help.",
+  "fr": "Les hormones sont au plus bas pendant les règles, beaucoup de personnes se sentent plus lentes. Bouger en douceur et manger des aliments riches en fer peut aider.",
+  "es": "Las hormonas están en su nivel más bajo durante la regla y muchas personas se sienten más lentas. Moverte con suavidad y comer alimentos ricos en hierro puede ayudar.",
+  "de": "Während der Periode sind die Hormone am niedrigsten, viele fühlen sich langsamer. Sanfte Bewegung und eisenreiches Essen können helfen.",
+  "it": "Durante le mestruazioni gli ormoni sono al minimo e molte persone si sentono più lente. Muoversi con dolcezza e mangiare cibi ricchi di ferro può aiutare.",
+  "nb": "Under mensen er hormonene på sitt laveste, og mange føler seg tregere. Rolig bevegelse og jernrik mat kan hjelpe.",
+  "ar": "تكون الهرمونات في أدنى مستوياتها أثناء الدورة، فتشعر كثيرات بالبطء. الحركة الخفيفة والأطعمة الغنية بالحديد قد تساعد."
+ },
+ "bdEnergyB1": {
+  "en": "Estrogen climbs after your period. Many people feel more energy and focus: a good time to start new things.",
+  "fr": "L'œstrogène remonte après les règles. Beaucoup de personnes ont plus d'énergie et de concentration : un bon moment pour lancer de nouvelles choses.",
+  "es": "El estrógeno sube después de la regla. Muchas personas sienten más energía y concentración: buen momento para empezar cosas nuevas.",
+  "de": "Nach der Periode steigt das Östrogen. Viele haben mehr Energie und Fokus: eine gute Zeit, Neues anzufangen.",
+  "it": "Dopo le mestruazioni l'estrogeno risale. Molte persone hanno più energia e concentrazione: un buon momento per iniziare cose nuove.",
+  "nb": "Østrogenet stiger etter mensen. Mange får mer energi og fokus: en fin tid å starte noe nytt.",
+  "ar": "يرتفع الإستروجين بعد الدورة. تشعر كثيرات بطاقة وتركيز أكبر: وقت جيد لبدء أشياء جديدة."
+ },
+ "bdEnergyB2": {
+  "en": "Around ovulation estrogen peaks. Many people feel at their most energetic and social.",
+  "fr": "Autour de l'ovulation, l'œstrogène atteint son pic. Beaucoup de personnes se sentent au maximum de leur énergie et plus sociables.",
+  "es": "Alrededor de la ovulación el estrógeno llega a su pico. Muchas personas se sienten con más energía y más sociables.",
+  "de": "Rund um den Eisprung erreicht das Östrogen seinen Höhepunkt. Viele fühlen sich besonders energiegeladen und gesellig.",
+  "it": "Intorno all'ovulazione l'estrogeno raggiunge il picco. Molte persone si sentono al massimo dell'energia e più socievoli.",
+  "nb": "Rundt eggløsning når østrogenet toppen. Mange føler seg ekstra energiske og sosiale.",
+  "ar": "يبلغ الإستروجين ذروته حول الإباضة. تشعر كثيرات بأعلى طاقة وبرغبة أكبر في التواصل."
+ },
+ "bdEnergyB3": {
+  "en": "Progesterone rises after ovulation. Energy often softens, especially in the last days before your period.",
+  "fr": "La progestérone monte après l'ovulation. L'énergie baisse souvent un peu, surtout les derniers jours avant les règles.",
+  "es": "La progesterona sube después de la ovulación. La energía suele bajar un poco, sobre todo los últimos días antes de la regla.",
+  "de": "Nach dem Eisprung steigt das Progesteron. Die Energie wird oft ruhiger, besonders in den letzten Tagen vor der Periode.",
+  "it": "Dopo l'ovulazione sale il progesterone. L'energia spesso cala un po', soprattutto negli ultimi giorni prima delle mestruazioni.",
+  "nb": "Progesteronet stiger etter eggløsning. Energien blir ofte roligere, særlig de siste dagene før mensen.",
+  "ar": "يرتفع البروجسترون بعد الإباضة. غالبًا ما تهدأ الطاقة، خاصة في الأيام الأخيرة قبل الدورة."
+ },
+ "bdSleepB0": {
+  "en": "Cramps and hormone shifts can disturb sleep during your period. An earlier night and some warmth can help.",
+  "fr": "Les crampes et les variations hormonales peuvent perturber le sommeil pendant les règles. Se coucher plus tôt et un peu de chaleur peuvent aider.",
+  "es": "Los cólicos y los cambios hormonales pueden alterar el sueño durante la regla. Acostarte antes y un poco de calor pueden ayudar.",
+  "de": "Krämpfe und Hormonschwankungen können den Schlaf während der Periode stören. Früher ins Bett und etwas Wärme können helfen.",
+  "it": "Crampi e cambi ormonali possono disturbare il sonno durante le mestruazioni. Andare a letto prima e un po' di calore possono aiutare.",
+  "nb": "Kramper og hormonendringer kan forstyrre søvnen under mensen. Å legge seg tidligere og litt varme kan hjelpe.",
+  "ar": "قد تؤثر التقلصات وتغيّر الهرمونات على النوم أثناء الدورة. النوم مبكرًا وقليل من الدفء قد يساعدان."
+ },
+ "bdSleepB1": {
+  "en": "Many people sleep well in this phase. A steady bedtime helps you bank good rest.",
+  "fr": "Beaucoup de personnes dorment bien dans cette phase. Une heure de coucher régulière aide à faire le plein de repos.",
+  "es": "Muchas personas duermen bien en esta fase. Acostarte a la misma hora te ayuda a descansar mejor.",
+  "de": "In dieser Phase schlafen viele gut. Eine feste Schlafenszeit hilft, gut auszuruhen.",
+  "it": "In questa fase molte persone dormono bene. Un orario regolare aiuta a fare il pieno di riposo.",
+  "nb": "Mange sover godt i denne fasen. Faste leggetider hjelper deg å hvile godt.",
+  "ar": "تنام كثيرات جيدًا في هذه المرحلة. موعد نوم ثابت يساعدك على راحة أفضل."
+ },
+ "bdSleepB2": {
+  "en": "Sleep is often steady around ovulation. Morning light helps keep your rhythm.",
+  "fr": "Le sommeil est souvent stable autour de l'ovulation. La lumière du matin aide à garder votre rythme.",
+  "es": "El sueño suele ser estable alrededor de la ovulación. La luz de la mañana ayuda a mantener tu ritmo.",
+  "de": "Rund um den Eisprung ist der Schlaf oft ruhig. Morgenlicht hilft, deinen Rhythmus zu halten.",
+  "it": "Intorno all'ovulazione il sonno è spesso stabile. La luce del mattino aiuta a mantenere il ritmo.",
+  "nb": "Søvnen er ofte stabil rundt eggløsning. Morgenlys hjelper deg å holde rytmen.",
+  "ar": "غالبًا ما يكون النوم مستقرًا حول الإباضة. ضوء الصباح يساعدك على الحفاظ على إيقاعك."
+ },
+ "bdSleepB3": {
+  "en": "Progesterone warms your body a little, so sleep can feel lighter before your period. A cooler room can help.",
+  "fr": "La progestérone réchauffe un peu le corps, le sommeil peut donc être plus léger avant les règles. Une chambre plus fraîche peut aider.",
+  "es": "La progesterona sube un poco la temperatura del cuerpo, así que el sueño puede ser más ligero antes de la regla. Un cuarto más fresco puede ayudar.",
+  "de": "Progesteron wärmt den Körper etwas, deshalb kann der Schlaf vor der Periode leichter sein. Ein kühleres Zimmer kann helfen.",
+  "it": "Il progesterone scalda un po' il corpo, quindi prima delle mestruazioni il sonno può essere più leggero. Una stanza più fresca può aiutare.",
+  "nb": "Progesteron gjør kroppen litt varmere, så søvnen kan bli lettere før mensen. Et kjøligere rom kan hjelpe.",
+  "ar": "يرفع البروجسترون حرارة الجسم قليلًا، لذا قد يصبح النوم أخفّ قبل الدورة. غرفة أبرد قد تساعد."
+ },
+ "bdMoodB0": {
+  "en": "Many people want more quiet during their period. It's a good time to slow down and check in with yourself.",
+  "fr": "Beaucoup de personnes ont besoin de calme pendant les règles. C'est un bon moment pour ralentir et prendre soin de soi.",
+  "es": "Muchas personas necesitan más calma durante la regla. Es buen momento para bajar el ritmo y escucharte.",
+  "de": "Während der Periode wünschen sich viele mehr Ruhe. Eine gute Zeit, langsamer zu machen und auf dich zu achten.",
+  "it": "Durante le mestruazioni molte persone cercano più calma. È un buon momento per rallentare e ascoltarsi.",
+  "nb": "Mange ønsker mer ro under mensen. Det er en fin tid å senke tempoet og kjenne etter.",
+  "ar": "ترغب كثيرات في الهدوء أثناء الدورة. إنه وقت جيد للتمهّل والاهتمام بنفسك."
+ },
+ "bdMoodB1": {
+  "en": "Rising estrogen often lifts mood and motivation. Notice what feels easy this week.",
+  "fr": "L'œstrogène qui remonte améliore souvent l'humeur et la motivation. Remarquez ce qui vous semble facile cette semaine.",
+  "es": "El estrógeno en aumento suele mejorar el ánimo y la motivación. Fíjate en lo que te resulta fácil esta semana.",
+  "de": "Steigendes Östrogen hebt oft Stimmung und Motivation. Achte darauf, was dir diese Woche leichtfällt.",
+  "it": "L'estrogeno in aumento spesso migliora umore e motivazione. Nota cosa ti viene facile questa settimana.",
+  "nb": "Stigende østrogen løfter ofte humøret og motivasjonen. Legg merke til hva som føles lett denne uken.",
+  "ar": "غالبًا ما يحسّن ارتفاع الإستروجين المزاج والحماس. لاحظي ما يبدو سهلًا هذا الأسبوع."
+ },
+ "bdMoodB2": {
+  "en": "Many people feel more confident and social around ovulation.",
+  "fr": "Beaucoup de personnes se sentent plus confiantes et sociables autour de l'ovulation.",
+  "es": "Muchas personas se sienten más seguras y sociables alrededor de la ovulación.",
+  "de": "Rund um den Eisprung fühlen sich viele selbstbewusster und geselliger.",
+  "it": "Intorno all'ovulazione molte persone si sentono più sicure e socievoli.",
+  "nb": "Mange føler seg tryggere og mer sosiale rundt eggløsning.",
+  "ar": "تشعر كثيرات بثقة أكبر وبرغبة في التواصل حول الإباضة."
+ },
+ "bdMoodB3": {
+  "en": "Shifting hormones can make feelings stronger before your period. That's common, and it passes.",
+  "fr": "Les variations hormonales peuvent rendre les émotions plus fortes avant les règles. C'est fréquent, et ça passe.",
+  "es": "Los cambios hormonales pueden hacer que las emociones sean más intensas antes de la regla. Es habitual y pasa.",
+  "de": "Hormonschwankungen können Gefühle vor der Periode verstärken. Das ist häufig und geht vorbei.",
+  "it": "I cambi ormonali possono rendere le emozioni più forti prima delle mestruazioni. È comune e passa.",
+  "nb": "Hormonendringer kan gjøre følelser sterkere før mensen. Det er vanlig, og det går over.",
+  "ar": "قد تجعل تقلبات الهرمونات المشاعر أقوى قبل الدورة. هذا شائع ويزول."
+ },
+ "bdAskEnergy": {
+  "en": "Why is my energy like this today?",
+  "fr": "Pourquoi mon énergie est-elle comme ça aujourd'hui ?",
+  "es": "¿Por qué tengo esta energía hoy?",
+  "de": "Warum ist meine Energie heute so?",
+  "it": "Perché oggi la mia energia è così?",
+  "nb": "Hvorfor er energien min slik i dag?",
+  "ar": "لماذا طاقتي هكذا اليوم؟"
+ },
+ "bdAskSleep": {
+  "en": "Why does my sleep change during my cycle?",
+  "fr": "Pourquoi mon sommeil change-t-il pendant mon cycle ?",
+  "es": "¿Por qué cambia mi sueño durante el ciclo?",
+  "de": "Warum verändert sich mein Schlaf im Zyklus?",
+  "it": "Perché il mio sonno cambia durante il ciclo?",
+  "nb": "Hvorfor endrer søvnen seg gjennom syklusen?",
+  "ar": "لماذا يتغيّر نومي خلال دورتي؟"
+ },
+ "bdAskMood": {
+  "en": "Why does my mood change during my cycle?",
+  "fr": "Pourquoi mon humeur change-t-elle pendant mon cycle ?",
+  "es": "¿Por qué cambia mi ánimo durante el ciclo?",
+  "de": "Warum verändert sich meine Stimmung im Zyklus?",
+  "it": "Perché il mio umore cambia durante il ciclo?",
+  "nb": "Hvorfor endrer humøret seg gjennom syklusen?",
+  "ar": "لماذا يتغيّر مزاجي خلال دورتي؟"
+ }
+}

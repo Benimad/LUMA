@@ -378,6 +378,111 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
+  String get bdEnergy => 'Energi';
+
+  @override
+  String get bdSleep => 'Søvn';
+
+  @override
+  String get bdMood => 'Humør';
+
+  @override
+  String get bdFromLog => 'Fra loggen din';
+
+  @override
+  String get bdEnergyV0 => 'Lavere';
+
+  @override
+  String get bdEnergyV1 => 'Stigende';
+
+  @override
+  String get bdEnergyV2 => 'På topp';
+
+  @override
+  String get bdEnergyV3 => 'Roligere';
+
+  @override
+  String get bdSleepV0 => 'Trenger hvile';
+
+  @override
+  String get bdSleepV1 => 'God hvile';
+
+  @override
+  String get bdSleepV2 => 'Ofte stabil';
+
+  @override
+  String get bdSleepV3 => 'Lettere';
+
+  @override
+  String get bdMoodV0 => 'Mer innadvendt';
+
+  @override
+  String get bdMoodV1 => 'Lysere';
+
+  @override
+  String get bdMoodV2 => 'Sosial';
+
+  @override
+  String get bdMoodV3 => 'Mer følsom';
+
+  @override
+  String get bdEnergyB0 =>
+      'Under mensen er hormonene på sitt laveste, og mange føler seg tregere. Rolig bevegelse og jernrik mat kan hjelpe.';
+
+  @override
+  String get bdEnergyB1 =>
+      'Østrogenet stiger etter mensen. Mange får mer energi og fokus: en fin tid å starte noe nytt.';
+
+  @override
+  String get bdEnergyB2 =>
+      'Rundt eggløsning når østrogenet toppen. Mange føler seg ekstra energiske og sosiale.';
+
+  @override
+  String get bdEnergyB3 =>
+      'Progesteronet stiger etter eggløsning. Energien blir ofte roligere, særlig de siste dagene før mensen.';
+
+  @override
+  String get bdSleepB0 =>
+      'Kramper og hormonendringer kan forstyrre søvnen under mensen. Å legge seg tidligere og litt varme kan hjelpe.';
+
+  @override
+  String get bdSleepB1 =>
+      'Mange sover godt i denne fasen. Faste leggetider hjelper deg å hvile godt.';
+
+  @override
+  String get bdSleepB2 =>
+      'Søvnen er ofte stabil rundt eggløsning. Morgenlys hjelper deg å holde rytmen.';
+
+  @override
+  String get bdSleepB3 =>
+      'Progesteron gjør kroppen litt varmere, så søvnen kan bli lettere før mensen. Et kjøligere rom kan hjelpe.';
+
+  @override
+  String get bdMoodB0 =>
+      'Mange ønsker mer ro under mensen. Det er en fin tid å senke tempoet og kjenne etter.';
+
+  @override
+  String get bdMoodB1 =>
+      'Stigende østrogen løfter ofte humøret og motivasjonen. Legg merke til hva som føles lett denne uken.';
+
+  @override
+  String get bdMoodB2 =>
+      'Mange føler seg tryggere og mer sosiale rundt eggløsning.';
+
+  @override
+  String get bdMoodB3 =>
+      'Hormonendringer kan gjøre følelser sterkere før mensen. Det er vanlig, og det går over.';
+
+  @override
+  String get bdAskEnergy => 'Hvorfor er energien min slik i dag?';
+
+  @override
+  String get bdAskSleep => 'Hvorfor endrer søvnen seg gjennom syklusen?';
+
+  @override
+  String get bdAskMood => 'Hvorfor endrer humøret seg gjennom syklusen?';
+
+  @override
   String get cvPredicted => 'Forventet';
 
   @override
