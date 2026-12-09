@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/domain/services/cycle_engine.dart';
-import 'package:cycle_app/core/theme/app_theme.dart';
 import 'package:cycle_app/core/theme/phase_copy.dart' show l10nOf;
 import 'package:cycle_app/l10n/l10n.dart' show AppLocalizations;
 import 'package:cycle_app/core/widgets/luma_widgets.dart';
-import 'package:cycle_app/core/design_system/luma_icon.dart';
 
 typedef _Idea = ({String title, String steps});
 
@@ -156,16 +155,15 @@ class DailyPlan extends StatelessWidget {
                               Text(l.todayPlanStop, style: AppText.bodySmall),
                             ],
                             const SizedBox(height: AppSpacing.xl),
-                            FilledButton(
+                            LumaButton(
+                              label: state.planDone(date, id)
+                                  ? l.todayPlanUndone
+                                  : l.todayPlanDone,
+                              arrow: false,
                               onPressed: () {
                                 state.togglePlanDone(date, id);
                                 Navigator.pop(ctx);
                               },
-                              child: Text(
-                                state.planDone(date, id)
-                                    ? l.todayPlanUndone
-                                    : l.todayPlanDone,
-                              ),
                             ),
                           ],
                         ),

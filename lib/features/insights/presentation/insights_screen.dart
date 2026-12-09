@@ -131,9 +131,11 @@ class InsightsScreen extends StatelessWidget {
                 const SizedBox(height: AppSpacing.xs),
                 Text(l.insUntilThen, style: AppText.bodySmall),
                 const SizedBox(height: AppSpacing.md),
-                OutlinedButton(
+                LumaButton(
+                  label: l.todayOpenCalendar,
+                  icon: Ix.calendar,
+                  arrow: false,
                   onPressed: onOpenCalendar,
-                  child: Text(l.todayOpenCalendar),
                 ),
               ],
             ),

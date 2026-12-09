@@ -47,7 +47,7 @@ class MyCyclesCard extends StatelessWidget {
             children: [
               Expanded(child: Text(l.tdMyCycles, style: AppText.titleSmall)),
               if (lengths.isNotEmpty)
-                TextButton(onPressed: onSeeAll, child: Text(l.insSeeAll)),
+                LumaButton.text(label: l.insSeeAll, onPressed: onSeeAll),
             ],
           ),
           if (lengths.isEmpty) ...[
