@@ -1,6 +1,7 @@
-// Insights v2 (DESIGN.md 26): Flo's "My cycles", "Cycle trends", "Cycle
-// history", period length, body patterns and "Report for a doctor", in
-// Petaly's look, with plain-word explanations (ⓘ) and Ask Petaly.
+// Insights v3 (DESIGN.md 45): your typical cycle with a phase ribbon, cycle
+// trends and history, how you feel in each phase, period length, body
+// patterns, most logged, weekly report, then the doctor report and Ask
+// Petaly as compact rows. Plain-word explanations (ⓘ) everywhere.
 
 import 'dart:math' as math;
 
@@ -15,6 +16,7 @@ import 'package:cycle_app/core/widgets/luma_widgets.dart';
 import 'package:cycle_app/domain/entities/day_log.dart' hide moodLabel;
 import 'package:cycle_app/domain/services/cycle_engine.dart';
 import 'package:cycle_app/domain/services/insights_stats.dart';
+import 'package:cycle_app/domain/services/phase_feelings.dart';
 import 'package:cycle_app/features/insights/presentation/report_screen.dart';
 import 'package:cycle_app/features/insights/presentation/weekly_report_card.dart';
 import 'package:cycle_app/features/insights/presentation/widgets/range_mark.dart';
@@ -88,6 +90,10 @@ class InsightsScreen extends StatelessWidget {
     );
     final topMoods = _ranked(state.logs.values.expand((l) => l.moods));
 
+    final cycleMode = !state.energyMode && state.goal != 'Follow my pregnancy';
+    final ribbon = cycleMode && e.estimatesEnabled;
+    final feelings = phaseFeelings(state.logs, e);
+
     return ListView(
       padding: EdgeInsets.fromLTRB(
         AppSpacing.screen,
@@ -96,19 +102,22 @@ class InsightsScreen extends StatelessWidget {
         AppDims.bottomReserve(context),
       ),
       children: [
-        Text(l.shellInsights, style: AppText.headline),
-        const SizedBox(height: 2),
+        // Editorial header, like Calendar v3.
         Text(
           l.ins2Based(e.starts.length),
-          style: AppText.bodySmall.copyWith(color: settingsBodyColor),
+          style: AppText.caption.copyWith(color: AppColors.plumSoft),
         ),
+        const SizedBox(height: 2),
+        Text(l.shellInsights, style: AppText.editorial),
         const SizedBox(height: AppSpacing.lg),
-        _SummaryCard(
+        _TypicalCycleCard(
           avgCycle: lengths.isEmpty ? null : e.avgCycle,
           cycleSetting: e.avgCycle,
           avgPeriod: measuredPeriod,
           periodSetting: e.periodLength,
           variation: cycleVariation(e),
+          ribbon: ribbon,
+          cycleDay: ribbon ? e.cycleDay(today) : null,
         ),
         const SizedBox(height: AppSpacing.lg),
         if (lengths.isEmpty)
@@ -138,54 +147,56 @@ class InsightsScreen extends StatelessWidget {
             onLocked: () => openPremium(context, state),
           ),
         ],
+        if (cycleMode) ...[
+          const SizedBox(height: AppSpacing.lg),
+          _ByPhaseCard(
+            feelings: feelings,
+            onAsk: () => openAsk(context, state, l.iv3AskPatternQ),
+          ),
+        ],
         if (periods.length >= 2 && measuredPeriod != null) ...[
           const SizedBox(height: AppSpacing.lg),
           _PeriodLengthCard(average: measuredPeriod, periods: periods),
         ],
-        if (!state.energyMode && state.goal != 'Follow my pregnancy') ...[
+        if (cycleMode) ...[
           const SizedBox(height: AppSpacing.lg),
           SymptomPatternsCard(state: state, today: today),
         ],
         const SizedBox(height: AppSpacing.lg),
-        _RankedCard(
-          title: l.insTopSymptoms,
-          items: topSymptoms,
-          label: (s) => symptomLabel(l, s),
-          empty: l.insSymptomsEmpty,
-        ),
-        const SizedBox(height: AppSpacing.lg),
-        _RankedCard(
-          title: l.insTopMoods,
-          items: topMoods,
-          label: (m) => moodLabel(l, m),
-          empty: l.insMoodsEmpty,
-        ),
+        _MostLoggedCard(symptoms: topSymptoms, moods: topMoods),
         const SizedBox(height: AppSpacing.lg),
         WeeklyReportCard(state: state),
         const SizedBox(height: AppSpacing.lg),
-        _ActionCard(
-          art: 'book',
-          title: l.ins2Report,
-          body: l.ins2ReportBody,
-          cta: l.ins2ReportCta,
-          icon: state.isPremium ? Ix.documentPlain : Ix.unlock,
-          premium: true,
-          onTap: state.isPremium
-              ? () => Navigator.of(context).push(
-                  CupertinoPageRoute<void>(
-                    builder: (_) => ReportScreen(state: state),
-                  ),
-                )
-              : () => openPremium(context, state),
-        ),
-        const SizedBox(height: AppSpacing.lg),
-        _ActionCard(
-          art: 'sparkles',
-          title: l.ins2AskTitle,
-          body: l.ins2AskBody,
-          cta: l.askTitle,
-          icon: Ix.sparkle,
-          onTap: () => openAsk(context, state, l.askSuggestNormal),
+        LumaCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(l.iv3More, style: AppText.titleSmall),
+              const SizedBox(height: AppSpacing.xs),
+              _MoreRow(
+                icon: Ix.documentPlain,
+                tint: AppColors.peach,
+                title: l.ins2Report,
+                body: l.ins2ReportBody,
+                premium: !state.isPremium,
+                onTap: state.isPremium
+                    ? () => Navigator.of(context).push(
+                        CupertinoPageRoute<void>(
+                          builder: (_) => ReportScreen(state: state),
+                        ),
+                      )
+                    : () => openPremium(context, state),
+              ),
+              const Divider(height: 1),
+              _MoreRow(
+                icon: Ix.sparkle,
+                tint: AppColors.phaseFertile,
+                title: l.ins2AskTitle,
+                body: l.ins2AskBody,
+                onTap: () => openAsk(context, state, l.askSuggestNormal),
+              ),
+            ],
+          ),
         ),
       ],
     );
@@ -233,13 +244,15 @@ Future<void> showInsightInfo(BuildContext context, String title, String body) =>
       ),
     );
 
-class _SummaryCard extends StatelessWidget {
-  const _SummaryCard({
+class _TypicalCycleCard extends StatelessWidget {
+  const _TypicalCycleCard({
     required this.avgCycle,
     required this.cycleSetting,
     required this.avgPeriod,
     required this.periodSetting,
     required this.variation,
+    required this.ribbon,
+    this.cycleDay,
   });
 
   /// null until 2 periods: the setting is shown instead.
@@ -249,60 +262,112 @@ class _SummaryCard extends StatelessWidget {
   final int periodSetting;
   final int? variation;
 
+  /// Shows "Your cycle at a glance" (off in energy mode and pregnancy).
+  final bool ribbon;
+  final int? cycleDay;
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final cycle = avgCycle ?? cycleSetting;
     final period = avgPeriod ?? periodSetting;
+    final periodOk = period >= usualPeriod.min && period <= usualPeriod.max;
+    final v = variation;
     return LumaCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(l.tdMyCycles, style: AppText.titleSmall),
-          const SizedBox(height: AppSpacing.sm),
-          _SummaryRow(
-            label: avgCycle == null ? l.insCycleSetting : l.ins2AvgCycle,
-            value: l.todayDayCount(cycle),
-            mark: avgCycle == null
-                ? null
-                : RangeMark(
-                    label: inUsualCycle(cycle) ? l.tdNormal : l.tdOutside,
-                    ok: inUsualCycle(cycle),
-                  ),
-            info: l.ins2InfoCycle,
-          ),
-          const Divider(height: AppSpacing.xl),
-          _SummaryRow(
-            label: avgPeriod == null ? l.insPeriodSetting : l.ins2AvgPeriod,
-            value: l.todayDayCount(period),
-            mark: avgPeriod == null
-                ? null
-                : RangeMark(
-                    label:
-                        period >= usualPeriod.min && period <= usualPeriod.max
-                        ? l.tdNormal
-                        : l.tdOutside,
-                    ok: period >= usualPeriod.min && period <= usualPeriod.max,
-                  ),
-            info: l.ins2InfoPeriod,
-          ),
-          const Divider(height: AppSpacing.xl),
-          _SummaryRow(
-            label: l.ins2Variation,
-            value: variation == null
-                ? l.ins2NeedMore
-                : l.ins2VarDays(variation!),
-            mark: variation == null
-                ? null
-                : RangeMark(
-                    label: variation! <= regularVariation
-                        ? l.ins2Regular
-                        : l.ins2Irregular,
-                    ok: variation! <= regularVariation,
-                  ),
-            info: l.ins2InfoVariation,
-          ),
+          Text(l.iv3Typical, style: AppText.titleSmall),
           const SizedBox(height: AppSpacing.md),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: _StatTile(
+                    label: l.iv3Cycle,
+                    number: '$cycle',
+                    unit: l.iv3DaysUnit(cycle),
+                    infoTitle: avgCycle == null
+                        ? l.insCycleSetting
+                        : l.ins2AvgCycle,
+                    info: l.ins2InfoCycle,
+                    mark: avgCycle == null
+                        ? null
+                        : RangeMark(
+                            compact: true,
+                            label: inUsualCycle(cycle)
+                                ? l.tdNormal
+                                : l.tdOutside,
+                            ok: inUsualCycle(cycle),
+                          ),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: _StatTile(
+                    label: l.iv3Period,
+                    number: '$period',
+                    unit: l.iv3DaysUnit(period),
+                    infoTitle: avgPeriod == null
+                        ? l.insPeriodSetting
+                        : l.ins2AvgPeriod,
+                    info: l.ins2InfoPeriod,
+                    mark: avgPeriod == null
+                        ? null
+                        : RangeMark(
+                            compact: true,
+                            label: periodOk ? l.tdNormal : l.tdOutside,
+                            ok: periodOk,
+                          ),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: _StatTile(
+                    label: l.iv3Variation,
+                    number: v == null ? '–' : (v == 0 ? '0' : '±$v'),
+                    unit: v == null ? l.ins2NeedMore : l.iv3DaysUnit(v),
+                    infoTitle: l.ins2Variation,
+                    info: l.ins2InfoVariation,
+                    mark: v == null
+                        ? null
+                        : RangeMark(
+                            compact: true,
+                            label: v <= regularVariation
+                                ? l.ins2Regular
+                                : l.ins2Irregular,
+                            ok: v <= regularVariation,
+                          ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (ribbon) ...[
+            const SizedBox(height: AppSpacing.lg),
+            Text(
+              l.iv3Glance,
+              style: AppText.labelSmall.copyWith(color: settingsTitleColor),
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            _PhaseRibbon(cycle: cycle, period: period, today: cycleDay),
+            const SizedBox(height: AppSpacing.sm),
+            Wrap(
+              spacing: 12,
+              runSpacing: 4,
+              children: [
+                _Legend(AppColors.phaseMenstruation, l.tdPhPeriod),
+                _Legend(AppColors.phaseFollicular, l.tdPhFollicular),
+                _Legend(AppColors.phaseFertile, l.cvFertile),
+                _Legend(AppColors.phaseOvulation, l.tdPhOvulation),
+                _Legend(AppColors.phaseLuteal, l.tdPhLuteal),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Text(l.iv3GlanceNote, style: AppText.caption),
+          ],
+          const SizedBox(height: AppSpacing.sm),
           Text(l.tdRangesNote, style: AppText.caption),
         ],
       ),
@@ -310,49 +375,205 @@ class _SummaryCard extends StatelessWidget {
   }
 }
 
-class _SummaryRow extends StatelessWidget {
-  const _SummaryRow({
+/// One number of "Your typical cycle": label, big number, unit, status.
+/// Tapping it explains the number in plain words.
+class _StatTile extends StatelessWidget {
+  const _StatTile({
     required this.label,
-    required this.value,
+    required this.number,
+    required this.unit,
+    required this.infoTitle,
     required this.info,
     this.mark,
   });
 
   final String label;
-  final String value;
+  final String number;
+  final String unit;
+  final String infoTitle;
   final String info;
   final Widget? mark;
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: [
-        Expanded(
-          child: MergeSemantics(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  label,
-                  style: AppText.bodySmall.copyWith(color: settingsBodyColor),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  value,
-                  style: AppText.title.copyWith(color: settingsTitleColor),
-                ),
-                if (mark != null) ...[const SizedBox(height: 4), mark!],
+    return Semantics(
+      button: true,
+      label: '$infoTitle: $number $unit',
+      excludeSemantics: true,
+      child: LumaPressable(
+        onPressed: () => showInsightInfo(context, infoTitle, info),
+        pressedScale: 0.97,
+        child: Container(
+          padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 8, 12),
+          decoration: BoxDecoration(
+            color: settingsRoseSoft.withValues(alpha: 0.55),
+            borderRadius: BorderRadius.circular(18),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppText.caption.copyWith(
+                        color: AppColors.plumSoft,
+                      ),
+                    ),
+                  ),
+                  const LumaIcon(Ix.info, size: 14, color: settingsBodyColor),
+                ],
+              ),
+              const SizedBox(height: 6),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(number, style: AppText.editorial),
+              ),
+              Text(unit, style: AppText.caption),
+              if (mark != null) ...[
+                const Spacer(),
+                const SizedBox(height: 8),
+                mark!,
               ],
-            ),
+            ],
           ),
         ),
-        IconButton(
-          tooltip: label,
-          onPressed: () => showInsightInfo(context, label, info),
-          icon: const LumaIcon(Ix.info, size: 20, color: settingsBodyColor),
+      ),
+    );
+  }
+}
+
+/// "Your cycle at a glance": the average cycle as one bar split by phase,
+/// with the start day of each part and a pin on today.
+class _PhaseRibbon extends StatelessWidget {
+  const _PhaseRibbon({required this.cycle, required this.period, this.today});
+
+  final int cycle;
+  final int period;
+
+  /// 1-based cycle day; no pin when null or past the average cycle.
+  final int? today;
+
+  /// (first day 0-based, length, colour), in cycle order. Same split as
+  /// [phaseGroupOn]: fertile window 5 days before ovulation and 1 after.
+  List<(int, int, Color)> get _parts {
+    final ov = cycle - CycleEngine.lutealLength;
+    final p = period.clamp(1, cycle);
+    final fertileStart = (ov - 5).clamp(p, cycle);
+    final out = <(int, int, Color)>[];
+    void add(int start, int end, Color c) {
+      if (end > start) out.add((start, end - start, c));
+    }
+
+    add(0, p, AppColors.phaseMenstruation);
+    add(p, fertileStart, AppColors.phaseFollicular);
+    add(fertileStart, ov.clamp(fertileStart, cycle), AppColors.phaseFertile);
+    if (ov >= p && ov < cycle) add(ov, ov + 1, AppColors.phaseOvulation);
+    add(math.max(ov + 1, p), math.min(ov + 2, cycle), AppColors.phaseFertile);
+    add(math.max(ov + 2, p), cycle, AppColors.phaseLuteal);
+    return out;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final parts = _parts;
+    final day = today;
+    final pin = day != null && day >= 1 && day <= cycle;
+    final small = AppText.caption.copyWith(fontSize: 11);
+    return Semantics(
+      label: pin ? '${l.iv3Glance}. ${l.calCycleDay(day)}' : l.iv3Glance,
+      child: ExcludeSemantics(
+        child: Directionality(
+          // Time runs left to right in every language.
+          textDirection: TextDirection.ltr,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(
+                height: 30,
+                child: pin
+                    ? Align(
+                        alignment: Alignment(-1 + 2 * ((day - 0.5) / cycle), 1),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 7,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.primary,
+                                borderRadius: AppRadii.pillBorder,
+                              ),
+                              child: Text(
+                                l.iv3TodayPin,
+                                style: small.copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                            Container(
+                              width: 2,
+                              height: 6,
+                              color: AppColors.primary,
+                            ),
+                          ],
+                        ),
+                      )
+                    : null,
+              ),
+              Row(
+                children: [
+                  for (final (_, days, color) in parts)
+                    Expanded(
+                      flex: days,
+                      child: Container(
+                        height: 14,
+                        margin: const EdgeInsets.symmetric(horizontal: 1),
+                        decoration: BoxDecoration(
+                          color: color,
+                          borderRadius: BorderRadius.circular(7),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Row(
+                children: [
+                  for (var i = 0; i < parts.length; i++)
+                    Expanded(
+                      flex: parts[i].$2,
+                      child: Row(
+                        children: [
+                          // Day numbers only where there is room for them.
+                          if (i == 0 || parts[i].$2 >= 3)
+                            Text(
+                              '${parts[i].$1 + 1}',
+                              softWrap: false,
+                              overflow: TextOverflow.visible,
+                              style: small,
+                            ),
+                          if (i == parts.length - 1) ...[
+                            const Spacer(),
+                            Text('$cycle', style: small),
+                          ],
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          ),
         ),
-      ],
+      ),
     );
   }
 }
@@ -848,31 +1069,45 @@ class _PeriodLengthCard extends StatelessWidget {
 // Ranked lists with proportional bars
 // ---------------------------------------------------------------------------
 
-class _RankedCard extends StatelessWidget {
-  const _RankedCard({
-    required this.title,
-    required this.items,
-    required this.empty,
-    this.label,
-  });
+class _MostLoggedCard extends StatefulWidget {
+  const _MostLoggedCard({required this.symptoms, required this.moods});
 
-  final String title;
-  final List<MapEntry<String, int>> items;
-  final String empty;
-  final String Function(String)? label;
+  final List<MapEntry<String, int>> symptoms;
+  final List<MapEntry<String, int>> moods;
+
+  @override
+  State<_MostLoggedCard> createState() => _MostLoggedCardState();
+}
+
+class _MostLoggedCardState extends State<_MostLoggedCard> {
+  int _tab = 0; // 0 symptoms, 1 moods
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    final moods = _tab == 1;
+    final items = moods ? widget.moods : widget.symptoms;
     final top = items.isEmpty ? 1 : items.first.value;
     return LumaCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(title, style: AppText.titleSmall),
+          Row(
+            children: [
+              Expanded(child: Text(l.iv3MostLogged, style: AppText.titleSmall)),
+              _Segmented(
+                options: [l.iv3Symptoms, l.iv3Moods],
+                index: _tab,
+                onChanged: (i) => setState(() => _tab = i),
+              ),
+            ],
+          ),
           const SizedBox(height: AppSpacing.sm),
           if (items.isEmpty)
-            Text(empty, style: AppText.bodySmall)
+            Text(
+              moods ? l.insMoodsEmpty : l.insSymptomsEmpty,
+              style: AppText.bodySmall,
+            )
           else
             for (final s in items.take(5))
               Padding(
@@ -883,9 +1118,19 @@ class _RankedCard extends StatelessWidget {
                     children: [
                       Row(
                         children: [
+                          if (moods) ...[
+                            LumaIcon(
+                              moodIcons[s.key] ?? Ix.emojiHappy,
+                              size: 18,
+                              color: AppColors.primary,
+                            ),
+                            const SizedBox(width: 8),
+                          ],
                           Expanded(
                             child: Text(
-                              label?.call(s.key) ?? s.key,
+                              moods
+                                  ? moodLabel(l, s.key)
+                                  : symptomLabel(l, s.key),
                               style: AppText.body,
                             ),
                           ),
@@ -916,69 +1161,205 @@ class _RankedCard extends StatelessWidget {
 }
 
 // ---------------------------------------------------------------------------
-// Report for a doctor / Ask Petaly
+// How you feel across your cycle
 // ---------------------------------------------------------------------------
 
-class _ActionCard extends StatelessWidget {
-  const _ActionCard({
-    required this.art,
+class _ByPhaseCard extends StatelessWidget {
+  const _ByPhaseCard({required this.feelings, required this.onAsk});
+
+  final List<PhaseFeeling> feelings;
+  final VoidCallback onAsk;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final total = feelings.fold(0, (a, f) => a + f.days);
+    final ready = total >= 3;
+    return LumaCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l.iv3ByPhase, style: AppText.titleSmall),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            ready ? l.iv3ByPhaseSub : l.iv3ByPhaseEmpty,
+            style: AppText.bodySmall.copyWith(color: settingsBodyColor),
+          ),
+          if (ready) ...[
+            const SizedBox(height: AppSpacing.sm),
+            for (var i = 0; i < feelings.length; i++) ...[
+              if (i > 0) const Divider(height: 1),
+              _PhaseFeelingRow(feeling: feelings[i]),
+            ],
+            const SizedBox(height: AppSpacing.xs),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: LumaButton.text(
+                icon: Ix.sparkle,
+                label: l.iv3AskPattern,
+                onPressed: onAsk,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _PhaseFeelingRow extends StatelessWidget {
+  const _PhaseFeelingRow({required this.feeling});
+
+  final PhaseFeeling feeling;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final f = feeling;
+    final (name, color) = switch (f.group) {
+      PhaseGroup.period => (l.tdPhPeriod, AppColors.phaseMenstruation),
+      PhaseGroup.follicular => (l.tdPhFollicular, AppColors.phaseFollicular),
+      PhaseGroup.ovulation => (l.tdPhOvulation, AppColors.phaseOvulation),
+      PhaseGroup.luteal => (l.tdPhLuteal, AppColors.phaseLuteal),
+    };
+    final mood = f.mood;
+    final symptom = f.symptom;
+    final main = mood != null
+        ? moodLabel(l, mood)
+        : symptom != null
+        ? symptomLabel(l, symptom)
+        : null;
+    final sub = mood != null && symptom != null
+        ? symptomLabel(l, symptom)
+        : null;
+    final icon = mood != null
+        ? (moodIcons[mood] ?? Ix.emojiHappy)
+        : Ix.bulk('pulse');
+    return MergeSemantics(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        child: Row(
+          children: [
+            Expanded(
+              flex: 4,
+              child: Row(
+                children: [
+                  Container(
+                    width: 10,
+                    height: 10,
+                    decoration: BoxDecoration(
+                      color: color,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      name,
+                      style: AppText.labelSmall.copyWith(
+                        color: settingsTitleColor,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                color: main == null
+                    ? AppColors.hairline
+                    : Color.lerp(Colors.white, color, 0.35),
+                shape: BoxShape.circle,
+              ),
+              child: main == null
+                  ? null
+                  : LumaIcon(icon, size: 20, color: AppColors.primary),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              flex: 6,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    main ?? l.iv3NothingYet,
+                    style: main == null
+                        ? AppText.bodySmall.copyWith(color: settingsBodyColor)
+                        : AppText.body,
+                  ),
+                  if (sub != null)
+                    Text(
+                      sub,
+                      style: AppText.caption.copyWith(
+                        color: AppColors.plumSoft,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Go further: report for a doctor, Ask Petaly
+// ---------------------------------------------------------------------------
+
+class _MoreRow extends StatelessWidget {
+  const _MoreRow({
+    required this.icon,
+    required this.tint,
     required this.title,
     required this.body,
-    required this.cta,
-    required this.icon,
     required this.onTap,
     this.premium = false,
   });
 
-  /// Shows a "Premium" pill next to the title.
-  final bool premium;
-  final String art;
+  final Ix icon;
+  final Color tint;
   final String title;
   final String body;
-  final String cta;
-  final Ix icon;
   final VoidCallback onTap;
+
+  /// Shows a "Premium" pill next to the title.
+  final bool premium;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(26),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Colors.white, settingsRoseSoft],
-        ),
-        border: Border.all(color: Colors.white, width: 1.5),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x1A7A2E52),
-            blurRadius: 22,
-            offset: Offset(0, 10),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    return Semantics(
+      button: true,
+      child: LumaPressable(
+        onPressed: onTap,
+        pressedScale: 0.98,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          child: Row(
             children: [
-              LumaEmoji(art, size: 44),
+              LumaIconBadge(icon: icon, tint: tint, size: 44),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      title,
-                      style: AppText.title.copyWith(color: settingsTitleColor),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(
+                          title,
+                          style: AppText.titleSmall.copyWith(
+                            color: settingsTitleColor,
+                          ),
+                        ),
+                        if (premium) const _PremiumPill(),
+                      ],
                     ),
-                    if (premium) ...[
-                      const SizedBox(height: 4),
-                      const _PremiumPill(),
-                    ],
                     const SizedBox(height: 2),
                     Text(
                       body,
@@ -989,11 +1370,15 @@ class _ActionCard extends StatelessWidget {
                   ],
                 ),
               ),
+              const SizedBox(width: 8),
+              const LumaIcon(
+                Ix.chevronRight,
+                size: 18,
+                color: settingsBodyColor,
+              ),
             ],
           ),
-          const SizedBox(height: 14),
-          LumaButton(label: cta, icon: icon, arrow: false, onPressed: onTap),
-        ],
+        ),
       ),
     );
   }

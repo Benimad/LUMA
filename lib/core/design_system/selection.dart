@@ -492,3 +492,15 @@ class LumaChoiceCard extends StatelessWidget {
     );
   }
 }
+
+/// Icon for each stored mood value (day sheet, Insights).
+const moodIcons = <String, Ix>{
+  'calm': Ix.flower,
+  'happy': Ix.emojiHappy,
+  'energetic': Ix.flash,
+  'sad': Ix.emojiSad,
+  'irritable': Ix.emojiAngry,
+  'anxious': Ix.emojiAnxious,
+  'sensitive': Ix.heartSlash,
+  'swings': Ix.waves,
+};

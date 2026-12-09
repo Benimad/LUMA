@@ -1060,6 +1060,72 @@ class AppLocalizationsFr extends AppLocalizations {
   String get insCycleSetting => 'Durée du cycle (réglage)';
 
   @override
+  String get iv3Typical => 'Votre cycle type';
+
+  @override
+  String get iv3Cycle => 'Cycle';
+
+  @override
+  String get iv3Period => 'Règles';
+
+  @override
+  String get iv3Variation => 'Variation';
+
+  @override
+  String get iv3Glance => 'Votre cycle en un coup d\'œil';
+
+  @override
+  String get iv3GlanceNote =>
+      'D\'après votre cycle moyen. Les jours fertiles et l\'ovulation sont des estimations.';
+
+  @override
+  String get iv3ByPhase => 'Votre ressenti au fil du cycle';
+
+  @override
+  String get iv3ByPhaseSub =>
+      'L\'humeur et le symptôme que vous notez le plus dans chaque phase, d\'après vos propres données.';
+
+  @override
+  String get iv3ByPhaseEmpty =>
+      'Notez votre humeur ou vos symptômes quelques jours dans chaque phase pour voir ici votre propre tendance.';
+
+  @override
+  String get iv3NothingYet => 'Rien de noté pour l\'instant';
+
+  @override
+  String get iv3AskPattern => 'Interroger Petaly sur ma tendance';
+
+  @override
+  String get iv3AskPatternQ =>
+      'Pourquoi est-ce que je me sens différente à chaque phase de mon cycle ?';
+
+  @override
+  String get iv3MostLogged => 'Les plus notés';
+
+  @override
+  String get iv3Symptoms => 'Symptômes';
+
+  @override
+  String get iv3Moods => 'Humeurs';
+
+  @override
+  String get iv3More => 'Aller plus loin';
+
+  @override
+  String get iv3TodayPin => 'Aujourd\'hui';
+
+  @override
+  String iv3DaysUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'jours',
+      one: 'jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get lblMoodCalm => 'Calme';
 
   @override

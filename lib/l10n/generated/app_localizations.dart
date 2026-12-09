@@ -1800,6 +1800,114 @@ abstract class AppLocalizations {
   /// **'Cycle length (setting)'**
   String get insCycleSetting;
 
+  /// No description provided for @iv3Typical.
+  ///
+  /// In en, this message translates to:
+  /// **'Your typical cycle'**
+  String get iv3Typical;
+
+  /// No description provided for @iv3Cycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle'**
+  String get iv3Cycle;
+
+  /// No description provided for @iv3Period.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get iv3Period;
+
+  /// No description provided for @iv3Variation.
+  ///
+  /// In en, this message translates to:
+  /// **'Variation'**
+  String get iv3Variation;
+
+  /// No description provided for @iv3Glance.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cycle at a glance'**
+  String get iv3Glance;
+
+  /// No description provided for @iv3GlanceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'From your average cycle. Fertile days and ovulation are estimates.'**
+  String get iv3GlanceNote;
+
+  /// No description provided for @iv3ByPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'How you feel across your cycle'**
+  String get iv3ByPhase;
+
+  /// No description provided for @iv3ByPhaseSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your most logged mood and symptom in each phase, from your own logs.'**
+  String get iv3ByPhaseSub;
+
+  /// No description provided for @iv3ByPhaseEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your mood or symptoms on a few days in each phase to see your own pattern here.'**
+  String get iv3ByPhaseEmpty;
+
+  /// No description provided for @iv3NothingYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing logged yet'**
+  String get iv3NothingYet;
+
+  /// No description provided for @iv3AskPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Petaly about my pattern'**
+  String get iv3AskPattern;
+
+  /// No description provided for @iv3AskPatternQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Why do I feel different in each phase of my cycle?'**
+  String get iv3AskPatternQ;
+
+  /// No description provided for @iv3MostLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Most logged'**
+  String get iv3MostLogged;
+
+  /// No description provided for @iv3Symptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptoms'**
+  String get iv3Symptoms;
+
+  /// No description provided for @iv3Moods.
+  ///
+  /// In en, this message translates to:
+  /// **'Moods'**
+  String get iv3Moods;
+
+  /// No description provided for @iv3More.
+  ///
+  /// In en, this message translates to:
+  /// **'Go further'**
+  String get iv3More;
+
+  /// No description provided for @iv3TodayPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get iv3TodayPin;
+
+  /// No description provided for @iv3DaysUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{day} other{days}}'**
+  String iv3DaysUnit(int count);
+
   /// No description provided for @lblMoodCalm.
   ///
   /// In en, this message translates to:

@@ -1049,6 +1049,72 @@ class AppLocalizationsNb extends AppLocalizations {
   String get insCycleSetting => 'Sykluslengde (innstilling)';
 
   @override
+  String get iv3Typical => 'Din typiske syklus';
+
+  @override
+  String get iv3Cycle => 'Syklus';
+
+  @override
+  String get iv3Period => 'Mens';
+
+  @override
+  String get iv3Variation => 'Variasjon';
+
+  @override
+  String get iv3Glance => 'Syklusen din med ett blikk';
+
+  @override
+  String get iv3GlanceNote =>
+      'Ut fra gjennomsnittssyklusen din. Fruktbare dager og eggløsning er anslag.';
+
+  @override
+  String get iv3ByPhase => 'Hvordan du har det gjennom syklusen';
+
+  @override
+  String get iv3ByPhaseSub =>
+      'Humøret og symptomet du logger mest i hver fase, fra dine egne registreringer.';
+
+  @override
+  String get iv3ByPhaseEmpty =>
+      'Logg humør eller symptomer noen dager i hver fase for å se ditt eget mønster her.';
+
+  @override
+  String get iv3NothingYet => 'Ingenting logget ennå';
+
+  @override
+  String get iv3AskPattern => 'Spør Petaly om mønsteret mitt';
+
+  @override
+  String get iv3AskPatternQ =>
+      'Hvorfor føler jeg meg annerledes i hver fase av syklusen?';
+
+  @override
+  String get iv3MostLogged => 'Mest logget';
+
+  @override
+  String get iv3Symptoms => 'Symptomer';
+
+  @override
+  String get iv3Moods => 'Humør';
+
+  @override
+  String get iv3More => 'Gå videre';
+
+  @override
+  String get iv3TodayPin => 'I dag';
+
+  @override
+  String iv3DaysUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'dager',
+      one: 'dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get lblMoodCalm => 'Rolig';
 
   @override

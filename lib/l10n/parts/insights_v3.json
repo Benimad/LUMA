@@ -1,0 +1,171 @@
+{
+ "iv3Typical": {
+  "en": "Your typical cycle",
+  "fr": "Votre cycle type",
+  "es": "Tu ciclo típico",
+  "de": "Dein typischer Zyklus",
+  "it": "Il tuo ciclo tipico",
+  "nb": "Din typiske syklus",
+  "ar": "دورتكِ المعتادة"
+ },
+ "iv3Cycle": {
+  "en": "Cycle",
+  "fr": "Cycle",
+  "es": "Ciclo",
+  "de": "Zyklus",
+  "it": "Ciclo",
+  "nb": "Syklus",
+  "ar": "الدورة"
+ },
+ "iv3Period": {
+  "en": "Period",
+  "fr": "Règles",
+  "es": "Regla",
+  "de": "Periode",
+  "it": "Ciclo mestruale",
+  "nb": "Mens",
+  "ar": "الحيض"
+ },
+ "iv3Variation": {
+  "en": "Variation",
+  "fr": "Variation",
+  "es": "Variación",
+  "de": "Schwankung",
+  "it": "Variazione",
+  "nb": "Variasjon",
+  "ar": "التفاوت"
+ },
+ "iv3Glance": {
+  "en": "Your cycle at a glance",
+  "fr": "Votre cycle en un coup d'œil",
+  "es": "Tu ciclo de un vistazo",
+  "de": "Dein Zyklus auf einen Blick",
+  "it": "Il tuo ciclo in breve",
+  "nb": "Syklusen din med ett blikk",
+  "ar": "دورتكِ في لمحة"
+ },
+ "iv3GlanceNote": {
+  "en": "From your average cycle. Fertile days and ovulation are estimates.",
+  "fr": "D'après votre cycle moyen. Les jours fertiles et l'ovulation sont des estimations.",
+  "es": "Según tu ciclo medio. Los días fértiles y la ovulación son estimaciones.",
+  "de": "Nach deinem durchschnittlichen Zyklus. Fruchtbare Tage und Eisprung sind Schätzungen.",
+  "it": "In base al tuo ciclo medio. Giorni fertili e ovulazione sono stime.",
+  "nb": "Ut fra gjennomsnittssyklusen din. Fruktbare dager og eggløsning er anslag.",
+  "ar": "بحسب متوسط دورتكِ. أيام الخصوبة والإباضة تقديرات."
+ },
+ "iv3ByPhase": {
+  "en": "How you feel across your cycle",
+  "fr": "Votre ressenti au fil du cycle",
+  "es": "Cómo te sientes a lo largo del ciclo",
+  "de": "Wie du dich im Zyklus fühlst",
+  "it": "Come ti senti durante il ciclo",
+  "nb": "Hvordan du har det gjennom syklusen",
+  "ar": "كيف تشعرين خلال دورتكِ"
+ },
+ "iv3ByPhaseSub": {
+  "en": "Your most logged mood and symptom in each phase, from your own logs.",
+  "fr": "L'humeur et le symptôme que vous notez le plus dans chaque phase, d'après vos propres données.",
+  "es": "El estado de ánimo y el síntoma que más registras en cada fase, según tus propios registros.",
+  "de": "Deine häufigste Stimmung und dein häufigstes Symptom in jeder Phase, aus deinen eigenen Einträgen.",
+  "it": "L'umore e il sintomo che registri di più in ogni fase, dai tuoi dati.",
+  "nb": "Humøret og symptomet du logger mest i hver fase, fra dine egne registreringer.",
+  "ar": "المزاج والعَرَض الأكثر تسجيلاً لديكِ في كل مرحلة، من تسجيلاتكِ أنتِ."
+ },
+ "iv3ByPhaseEmpty": {
+  "en": "Log your mood or symptoms on a few days in each phase to see your own pattern here.",
+  "fr": "Notez votre humeur ou vos symptômes quelques jours dans chaque phase pour voir ici votre propre tendance.",
+  "es": "Registra tu estado de ánimo o tus síntomas algunos días en cada fase para ver aquí tu propio patrón.",
+  "de": "Trage an ein paar Tagen jeder Phase Stimmung oder Symptome ein, um hier dein eigenes Muster zu sehen.",
+  "it": "Registra umore o sintomi per qualche giorno in ogni fase per vedere qui il tuo andamento.",
+  "nb": "Logg humør eller symptomer noen dager i hver fase for å se ditt eget mønster her.",
+  "ar": "سجّلي مزاجكِ أو أعراضكِ في بضعة أيام من كل مرحلة لتري نمطكِ هنا."
+ },
+ "iv3NothingYet": {
+  "en": "Nothing logged yet",
+  "fr": "Rien de noté pour l'instant",
+  "es": "Aún no hay registros",
+  "de": "Noch nichts eingetragen",
+  "it": "Ancora nessun dato",
+  "nb": "Ingenting logget ennå",
+  "ar": "لا تسجيلات بعد"
+ },
+ "iv3AskPattern": {
+  "en": "Ask Petaly about my pattern",
+  "fr": "Interroger Petaly sur ma tendance",
+  "es": "Preguntar a Petaly sobre mi patrón",
+  "de": "Petaly nach meinem Muster fragen",
+  "it": "Chiedi a Petaly del mio andamento",
+  "nb": "Spør Petaly om mønsteret mitt",
+  "ar": "اسألي Petaly عن نمطي"
+ },
+ "iv3AskPatternQ": {
+  "en": "Why do I feel different in each phase of my cycle?",
+  "fr": "Pourquoi est-ce que je me sens différente à chaque phase de mon cycle ?",
+  "es": "¿Por qué me siento distinta en cada fase de mi ciclo?",
+  "de": "Warum fühle ich mich in jeder Zyklusphase anders?",
+  "it": "Perché mi sento diversa in ogni fase del ciclo?",
+  "nb": "Hvorfor føler jeg meg annerledes i hver fase av syklusen?",
+  "ar": "لماذا أشعر بشكل مختلف في كل مرحلة من دورتي؟"
+ },
+ "iv3MostLogged": {
+  "en": "Most logged",
+  "fr": "Les plus notés",
+  "es": "Lo más registrado",
+  "de": "Am häufigsten eingetragen",
+  "it": "I più registrati",
+  "nb": "Mest logget",
+  "ar": "الأكثر تسجيلاً"
+ },
+ "iv3Symptoms": {
+  "en": "Symptoms",
+  "fr": "Symptômes",
+  "es": "Síntomas",
+  "de": "Symptome",
+  "it": "Sintomi",
+  "nb": "Symptomer",
+  "ar": "الأعراض"
+ },
+ "iv3Moods": {
+  "en": "Moods",
+  "fr": "Humeurs",
+  "es": "Ánimo",
+  "de": "Stimmungen",
+  "it": "Umori",
+  "nb": "Humør",
+  "ar": "المزاج"
+ },
+ "iv3More": {
+  "en": "Go further",
+  "fr": "Aller plus loin",
+  "es": "Ir más allá",
+  "de": "Mehr entdecken",
+  "it": "Vai oltre",
+  "nb": "Gå videre",
+  "ar": "المزيد"
+ },
+ "iv3TodayPin": {
+  "en": "Today",
+  "fr": "Aujourd'hui",
+  "es": "Hoy",
+  "de": "Heute",
+  "it": "Oggi",
+  "nb": "I dag",
+  "ar": "اليوم"
+ },
+ "iv3DaysUnit": {
+  "en": "{count, plural, =1{day} other{days}}",
+  "fr": "{count, plural, =1{jour} other{jours}}",
+  "es": "{count, plural, =1{día} other{días}}",
+  "de": "{count, plural, =1{Tag} other{Tage}}",
+  "it": "{count, plural, =1{giorno} other{giorni}}",
+  "nb": "{count, plural, =1{dag} other{dager}}",
+  "ar": "{count, plural, zero{يوم} one{يوم} two{يومان} few{أيام} many{يوماً} other{يوم}}",
+  "@": {
+   "placeholders": {
+    "count": {
+     "type": "int"
+    }
+   }
+  }
+ }
+}

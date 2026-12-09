@@ -1081,6 +1081,75 @@ class AppLocalizationsAr extends AppLocalizations {
   String get insCycleSetting => 'طول الدورة (الإعداد)';
 
   @override
+  String get iv3Typical => 'دورتكِ المعتادة';
+
+  @override
+  String get iv3Cycle => 'الدورة';
+
+  @override
+  String get iv3Period => 'الحيض';
+
+  @override
+  String get iv3Variation => 'التفاوت';
+
+  @override
+  String get iv3Glance => 'دورتكِ في لمحة';
+
+  @override
+  String get iv3GlanceNote =>
+      'بحسب متوسط دورتكِ. أيام الخصوبة والإباضة تقديرات.';
+
+  @override
+  String get iv3ByPhase => 'كيف تشعرين خلال دورتكِ';
+
+  @override
+  String get iv3ByPhaseSub =>
+      'المزاج والعَرَض الأكثر تسجيلاً لديكِ في كل مرحلة، من تسجيلاتكِ أنتِ.';
+
+  @override
+  String get iv3ByPhaseEmpty =>
+      'سجّلي مزاجكِ أو أعراضكِ في بضعة أيام من كل مرحلة لتري نمطكِ هنا.';
+
+  @override
+  String get iv3NothingYet => 'لا تسجيلات بعد';
+
+  @override
+  String get iv3AskPattern => 'اسألي Petaly عن نمطي';
+
+  @override
+  String get iv3AskPatternQ => 'لماذا أشعر بشكل مختلف في كل مرحلة من دورتي؟';
+
+  @override
+  String get iv3MostLogged => 'الأكثر تسجيلاً';
+
+  @override
+  String get iv3Symptoms => 'الأعراض';
+
+  @override
+  String get iv3Moods => 'المزاج';
+
+  @override
+  String get iv3More => 'المزيد';
+
+  @override
+  String get iv3TodayPin => 'اليوم';
+
+  @override
+  String iv3DaysUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'يوم',
+      many: 'يوماً',
+      few: 'أيام',
+      two: 'يومان',
+      one: 'يوم',
+      zero: 'يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get lblMoodCalm => 'هادئة';
 
   @override

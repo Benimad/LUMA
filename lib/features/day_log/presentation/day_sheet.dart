@@ -342,16 +342,7 @@ class _DaySheetState extends State<DaySheet> {
     moods.keys.toList(),
     _log.moods,
     label: moodLabel,
-    icons: const {
-      'calm': Ix.flower,
-      'happy': Ix.emojiHappy,
-      'energetic': Ix.flash,
-      'sad': Ix.emojiSad,
-      'irritable': Ix.emojiAngry,
-      'anxious': Ix.emojiAnxious,
-      'sensitive': Ix.heartSlash,
-      'swings': Ix.waves,
-    },
+    icons: moodIcons,
   );
 
   Widget _testsCard() {

@@ -1037,3 +1037,21 @@ The row now tells you something about your own day instead of linking out.
 - Tap opens a two-slide story (what it means + "this is an estimate") with an Ask Petaly question. Ids `body-<key>-<phase group>`, so the unseen rose ring comes back when the phase changes.
 - Mood card header: "Saved for today" sits under the title with a small check, never beside it (French and German titles need the full width).
 - Badges (`LumaIconBadge`) draw the linear icon in plum; bulk icons read as dark blobs at 24pt.
+
+## 45. Insights v3 (2026-12-09)
+
+References (Mobbin, never Flo): Bevel's trend rows (one big number + a plain status), WHOOP's "Your typical cycle" stat strip, 5 Minute Journal and Bloom for an editorial, calm stats page. Goal: shorter, more personal, fewer big buttons.
+
+Order:
+1. **Header** like Calendar v3: eyebrow "Based on N cycles you logged" (caption, plumSoft), title "Insights" in `AppText.editorial`.
+2. **Your typical cycle** (hero LumaCard):
+   - Three equal tiles in an `IntrinsicHeight` row (Cycle / Period / Variation). Each tile: short label (caption), number in `AppText.editorial` + unit in caption ("28 days", "±2 days"), RangeMark under it, small info icon top end. Tapping a tile opens the same explanation sheet (full label as title). Variation with fewer than 3 cycles shows "—" and "Needs 3 cycles".
+   - Phase ribbon "Your cycle at a glance": one 14pt bar split by days (period rosehip, follicular apricot, fertile lilac, ovulation day iris, luteal sage), 2pt gaps, start-day numbers under each part and the last day at the end, a plum "Today" pin above the current cycle day. Time runs left to right in every language. Legend below. Caption: from your average cycle; fertile days and ovulation are estimates.
+   - Ranges note caption at the end.
+3. Empty state (fewer than 2 periods) as before.
+4. **Cycle trends** and **Your cycles** history, unchanged.
+5. **How you feel across your cycle** (new, free): one row per phase (period, follicular, ovulation window, luteal): colour dot + phase name, the most logged mood with its icon in a rose disc, and the most logged symptom under it in caption. Counted from the user's own logs, phase of each logged day worked out from the real starts. Empty until 3 logged days have a mood or symptom, then rows with no data say "Nothing logged yet". Text button "Ask Petaly about my pattern".
+6. Period length, symptom patterns (Premium), unchanged.
+7. **Most logged**: one card, segmented Symptoms | Moods, top 5 with bars (replaces two cards).
+8. Weekly report card, unchanged.
+9. **Go further**: one LumaCard with two list rows (icon badge, title, one-line body, chevron): Report for a doctor (Premium pill, opens the paywall when locked) and Ask Petaly. Replaces two tall CTA cards.

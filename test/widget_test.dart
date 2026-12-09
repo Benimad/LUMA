@@ -382,7 +382,11 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('Open calendar'), findsOneWidget);
-      expect(find.text('Period length (setting)'), findsOneWidget);
+      // The tile says "Period"; its full name is read out and shown on tap.
+      expect(
+        find.bySemanticsLabel(RegExp(r'^Period length \(setting\): ')),
+        findsOneWidget,
+      );
       expect(find.text('Your cycles'), findsNothing);
       await tester.scrollUntilVisible(
         find.text('Log your symptoms for a few days to see patterns.'),
@@ -393,11 +397,9 @@ void main() {
         find.text('Log your symptoms for a few days to see patterns.'),
         findsOneWidget,
       );
-      await tester.scrollUntilVisible(
-        find.text('Log your mood for a few days to see patterns.'),
-        120,
-        scrollable: find.byType(Scrollable).first,
-      );
+      // Symptoms and moods share one card: switch to Moods.
+      await tester.tap(find.text('Moods'));
+      await tester.pumpAndSettle();
       expect(
         find.text('Log your mood for a few days to see patterns.'),
         findsOneWidget,
@@ -450,24 +452,23 @@ void main() {
         find.text('Log 2 periods to see your cycle length.'),
         findsNothing,
       );
-      // "My cycles": the three numbers live in ONE card.
+      // "Your typical cycle": the three numbers live in ONE card.
       final summary = find.ancestor(
-        of: find.text('Average cycle length'),
+        of: find.text('Your typical cycle'),
         matching: find.byType(LumaCard),
       );
       expect(summary, findsOneWidget);
-      for (final label in ['Average period length', 'Cycle length variation']) {
+      for (final label in [
+        'Average cycle length: 30 days',
+        'Average period length: 3 days', // measured from flow logs
+        'Cycle length variation: – Needs 3 cycles',
+      ]) {
         expect(
-          find.descendant(of: summary, matching: find.text(label)),
+          find.descendant(of: summary, matching: find.bySemanticsLabel(label)),
           findsOneWidget,
           reason: label,
         );
       }
-      expect(
-        find.descendant(of: summary, matching: find.text('3 days')),
-        findsOneWidget, // measured from flow logs
-      );
-      expect(find.text('Needs 3 cycles'), findsOneWidget);
       expect(
         find.text('Your last 2 complete cycles were within the usual range.'),
         findsOneWidget,
@@ -482,20 +483,25 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('30 days'), findsAtLeastNWidgets(3));
       expect(find.text('Day 6 so far'), findsOneWidget); // the current cycle
+      final moods = find.text('Moods');
       await tester.scrollUntilVisible(
-        find.text('Most logged moods'),
+        moods,
         300,
         scrollable: find.byType(Scrollable).first,
       );
+      await Scrollable.ensureVisible(tester.element(moods), alignment: 0.5);
+      await tester.pumpAndSettle();
       expect(find.text('Cramps'), findsWidgets);
-      expect(find.text('Calm'), findsOneWidget);
-      expect(find.text('Low'), findsOneWidget); // stored as 'sad'
+      await tester.tap(moods);
+      await tester.pumpAndSettle();
+      expect(find.text('Calm'), findsWidgets);
+      expect(find.text('Low'), findsWidgets); // stored as 'sad'
       await tester.scrollUntilVisible(
-        find.text('Create report'),
+        find.text('Report for a doctor'),
         300,
         scrollable: find.byType(Scrollable).first,
       );
-      expect(find.text('Create report'), findsOneWidget);
+      expect(find.text('Report for a doctor'), findsOneWidget);
     });
   });
 

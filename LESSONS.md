@@ -48,3 +48,4 @@ One line per rule, newest at the top. Format: date - what went wrong - the rule.
 - Asset tests must check the exact path the code loads (extension included); advice_photos_test kept passing on stale .png files after the switch to .webp.
 - An SVG icon must not stretch to its parent: LumaIcon centres itself at its own size like Icon, or icons in fixed discs blow up.
 - Compare stored values with the keys they are saved under (moods are lowercase: 'energetic'), and render a logged state in the visual check; a capitalised key silently never matched.
+- Before a redesign moves a label into a tile, a toggle or a row, grep test/ for the old text and update those finders in the same change.

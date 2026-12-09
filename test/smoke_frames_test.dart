@@ -158,7 +158,7 @@ void main() {
     await Scrollable.ensureVisible(tester.element(all), alignment: 0.5);
     await frames('scroll to history');
     await tapIt(all, 'history all');
-    final report = find.text('Create report');
+    final report = find.text('Report for a doctor');
     await tester.scrollUntilVisible(
       report,
       300,

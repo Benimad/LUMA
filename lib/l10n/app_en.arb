@@ -531,6 +531,31 @@
     }
   },
   "insCycleSetting": "Cycle length (setting)",
+  "iv3Typical": "Your typical cycle",
+  "iv3Cycle": "Cycle",
+  "iv3Period": "Period",
+  "iv3Variation": "Variation",
+  "iv3Glance": "Your cycle at a glance",
+  "iv3GlanceNote": "From your average cycle. Fertile days and ovulation are estimates.",
+  "iv3ByPhase": "How you feel across your cycle",
+  "iv3ByPhaseSub": "Your most logged mood and symptom in each phase, from your own logs.",
+  "iv3ByPhaseEmpty": "Log your mood or symptoms on a few days in each phase to see your own pattern here.",
+  "iv3NothingYet": "Nothing logged yet",
+  "iv3AskPattern": "Ask Petaly about my pattern",
+  "iv3AskPatternQ": "Why do I feel different in each phase of my cycle?",
+  "iv3MostLogged": "Most logged",
+  "iv3Symptoms": "Symptoms",
+  "iv3Moods": "Moods",
+  "iv3More": "Go further",
+  "iv3TodayPin": "Today",
+  "iv3DaysUnit": "{count, plural, =1{day} other{days}}",
+  "@iv3DaysUnit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "lblMoodCalm": "Calm",
   "lblMoodHappy": "Happy",
   "lblMoodEnergetic": "Energetic",

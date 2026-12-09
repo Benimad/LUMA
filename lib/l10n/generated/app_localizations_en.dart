@@ -1047,6 +1047,72 @@ class AppLocalizationsEn extends AppLocalizations {
   String get insCycleSetting => 'Cycle length (setting)';
 
   @override
+  String get iv3Typical => 'Your typical cycle';
+
+  @override
+  String get iv3Cycle => 'Cycle';
+
+  @override
+  String get iv3Period => 'Period';
+
+  @override
+  String get iv3Variation => 'Variation';
+
+  @override
+  String get iv3Glance => 'Your cycle at a glance';
+
+  @override
+  String get iv3GlanceNote =>
+      'From your average cycle. Fertile days and ovulation are estimates.';
+
+  @override
+  String get iv3ByPhase => 'How you feel across your cycle';
+
+  @override
+  String get iv3ByPhaseSub =>
+      'Your most logged mood and symptom in each phase, from your own logs.';
+
+  @override
+  String get iv3ByPhaseEmpty =>
+      'Log your mood or symptoms on a few days in each phase to see your own pattern here.';
+
+  @override
+  String get iv3NothingYet => 'Nothing logged yet';
+
+  @override
+  String get iv3AskPattern => 'Ask Petaly about my pattern';
+
+  @override
+  String get iv3AskPatternQ =>
+      'Why do I feel different in each phase of my cycle?';
+
+  @override
+  String get iv3MostLogged => 'Most logged';
+
+  @override
+  String get iv3Symptoms => 'Symptoms';
+
+  @override
+  String get iv3Moods => 'Moods';
+
+  @override
+  String get iv3More => 'Go further';
+
+  @override
+  String get iv3TodayPin => 'Today';
+
+  @override
+  String iv3DaysUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days',
+      one: 'day',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get lblMoodCalm => 'Calm';
 
   @override
