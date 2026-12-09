@@ -11,6 +11,7 @@ export 'package:cycle_app/core/design_system/form_fields.dart';
 export 'package:cycle_app/core/design_system/glass.dart';
 export 'package:cycle_app/core/design_system/illustration.dart';
 export 'package:cycle_app/core/design_system/luma_button.dart';
+export 'package:cycle_app/core/design_system/luma_icon.dart';
 export 'package:cycle_app/core/design_system/luma_mark.dart';
 export 'package:cycle_app/core/design_system/month_calendar.dart';
 export 'package:cycle_app/core/design_system/motion.dart';

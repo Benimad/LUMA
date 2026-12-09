@@ -1014,3 +1014,14 @@ Order, top to bottom:
 5. Stats: two `LumaCard` tiles, values in Fraunces.
 6. Footer hint.
 Edit-period mode keeps its current flow (tap days, Done / Cancel) inside the month card.
+
+## 43. Icons v2: Iconsax SVG (2026-12-09)
+
+Same family as the developer's other apps (Nodo, Doxygene): Iconsax, as SVG files.
+
+- Files: `assets/icons/{linear,bold,bulk}/<name>.svg`, 24 x 24, black, tinted at draw time. Source and licence (Iconsax free, MIT) in `assets/icons/README.md`; regenerate with `tool/export_icons.py`.
+- Health icons Iconsax free lacks are drawn for Petaly on the same grid (stroke 1.5, round ends): flower, pill, test tube, baby, bandaid, walk, bed, thermometer, leaf, waves, cookie, scale, fork and knife, anxious and angry faces. Linear and bulk only; `bold` falls back to bulk.
+- Code: `LumaIcon(Ix.calendar, size:, color:)` behaves like `Icon` (IconTheme defaults, keeps its size inside a bigger box). `Ix.x.bold` for selected states, `Ix.x.bulk` for marks on soft discs (`LumaIconBadge(ix:)`). Chevrons and arrows mirror in RTL.
+- Styles: linear everywhere by default; the tab bar shows the selected tab in bold; filled drops (period) use bold.
+- Tabs: Today = home, Calendar = calendar, Insights = trend_up, Advice = book, Messages = message.
+- Migration: tab bar, Today and Calendar are on Iconsax. Other screens still use Phosphor through the `icon:` parameters; shared components take `ix:` too until the move is done, then Phosphor is removed and the credits line changes.

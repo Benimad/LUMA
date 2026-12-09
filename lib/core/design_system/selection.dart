@@ -4,6 +4,7 @@ import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/core/theme/app_theme.dart';
 import 'package:cycle_app/core/design_system/illustration.dart';
+import 'package:cycle_app/core/design_system/luma_icon.dart';
 import 'package:cycle_app/core/design_system/motion.dart';
 import 'package:cycle_app/core/design_system/pressable.dart';
 
@@ -111,14 +112,18 @@ class LumaEmoji extends StatelessWidget {
 class LumaIconBadge extends StatelessWidget {
   const LumaIconBadge({
     super.key,
-    required this.icon,
+    this.icon,
+    this.ix,
     this.tint = AppColors.peach,
     this.size = 48,
     this.square = false,
-  });
+  }) : assert(icon != null || ix != null);
 
   /// A [PhosphorIconsDuotone] icon (regular icons work too).
-  final IconData icon;
+  final IconData? icon;
+
+  /// SVG icon (Iconsax), drawn bulk; wins over [icon].
+  final Ix? ix;
   final Color tint;
   final double size;
   final bool square;
@@ -137,13 +142,15 @@ class LumaIconBadge extends StatelessWidget {
             )
           : BoxDecoration(color: tint, shape: BoxShape.circle),
       alignment: Alignment.center,
-      child: PhosphorIcon(
-        icon,
-        size: size * 0.52,
-        color: AppColors.plum,
-        duotoneSecondaryColor: AppColors.surface,
-        duotoneSecondaryOpacity: 0.9,
-      ),
+      child: ix != null
+          ? LumaIcon(ix!.bulk, size: size * 0.5, color: AppColors.plum)
+          : PhosphorIcon(
+              icon!,
+              size: size * 0.52,
+              color: AppColors.plum,
+              duotoneSecondaryColor: AppColors.surface,
+              duotoneSecondaryOpacity: 0.9,
+            ),
     );
   }
 }

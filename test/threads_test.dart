@@ -8,8 +8,9 @@ import 'package:cycle_app/domain/services/luma_threads.dart';
 import 'package:cycle_app/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'support/ix_finder.dart';
+import 'package:cycle_app/core/design_system/luma_icon.dart';
 
 final today = dateOnly(DateTime.now());
 
@@ -78,7 +79,7 @@ void main() {
     final state = await AppState.load(await PreferencesAppRepository.create());
     await tester.pumpWidget(CycleApp(state: state));
     await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(PhosphorIconsRegular.chatCircleText));
+    await tester.tap(findIx(Ix.message).last);
     await tester.pumpAndSettle();
 
     expect(find.text('From Petaly'.toUpperCase()), findsOneWidget);

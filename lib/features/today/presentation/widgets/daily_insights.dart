@@ -7,7 +7,6 @@
 import 'package:flutter/cupertino.dart' show CupertinoPageRoute;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
@@ -305,13 +304,13 @@ class _DailyInsightsState extends State<DailyInsights> {
             ),
           _LinkCard(
             label: l.todayDailyGuides,
-            icon: PhosphorIconsDuotone.bookOpen,
+            icon: Ix('book', style: IxStyle.bulk),
             tint: AppColors.peach,
             onTap: widget.onOpenAdvice,
           ),
           _LinkCard(
             label: l.todayPatterns,
-            icon: PhosphorIconsDuotone.chartLineUp,
+            icon: Ix('trend_up', style: IxStyle.bulk),
             tint: AppColors.phaseFollicular,
             onTap: widget.onOpenInsights,
           ),
@@ -413,10 +412,8 @@ class _LogCard extends StatelessWidget {
                         shape: BoxShape.circle,
                         color: AppColors.primary,
                       ),
-                      child: Icon(
-                        logged
-                            ? PhosphorIconsBold.pencilSimple
-                            : PhosphorIconsBold.plus,
+                      child: LumaIcon(
+                        logged ? Ix.edit : Ix.plus,
                         size: 18,
                         color: Colors.white,
                       ),
@@ -520,7 +517,7 @@ class _LinkCard extends StatelessWidget {
   });
 
   final String label;
-  final IconData icon;
+  final Ix icon;
   final Color tint;
   final VoidCallback onTap;
 
@@ -540,10 +537,10 @@ class _LinkCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  LumaIconBadge(icon: icon, tint: tint, size: 40, square: true),
+                  LumaIconBadge(ix: icon, tint: tint, size: 40, square: true),
                   const Spacer(),
-                  const Icon(
-                    PhosphorIconsRegular.arrowUpRight,
+                  const LumaIcon(
+                    Ix.arrowRight,
                     size: 18,
                     color: AppColors.plumSoft,
                   ),
@@ -650,7 +647,7 @@ class _StoryViewerState extends State<StoryViewer> {
                       ),
                     ),
                     LumaIconButton(
-                      icon: PhosphorIconsRegular.x,
+                      ix: Ix.close,
                       semanticLabel: l.tdStoryClose,
                       onPressed: () => Navigator.of(context).maybePop(),
                     ),
@@ -734,7 +731,7 @@ class _StoryViewerState extends State<StoryViewer> {
                     child: LumaButton(
                       label: l.tdStoryAsk,
                       arrow: false,
-                      icon: PhosphorIconsRegular.sparkle,
+                      ix: Ix.sparkle,
                       // Ask replaces the story; back returns to Today.
                       onPressed: () => Navigator.of(context).pushReplacement(
                         CupertinoPageRoute<void>(

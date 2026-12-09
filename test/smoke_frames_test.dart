@@ -17,6 +17,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:table_calendar/table_calendar.dart';
+import 'support/ix_finder.dart';
+import 'package:cycle_app/core/design_system/luma_icon.dart';
 
 final today = dateOnly(DateTime.now());
 
@@ -85,13 +87,14 @@ void main() {
       await frames('back');
     }
 
-    Future<void> tab(IconData icon, String name) =>
-        tapIt(find.byIcon(icon), 'tab $name');
+    // The tab bar is drawn last, so its icon is the last match.
+    Future<void> tab(Ix icon, String name) =>
+        tapIt(findIx(icon).last, 'tab $name');
 
     await frames('launch');
 
     // The bell: notifications centre and back.
-    await tapIt(find.byIcon(PhosphorIconsRegular.bell), 'bell');
+    await tapIt(findIx(Ix.notification), 'bell');
     await back();
 
     // Today: week days one after another, a story, the Ask bubble.
@@ -114,14 +117,11 @@ void main() {
       await tester.tapAt(const Offset(330, 450));
       await frames('story next $i');
     }
-    await tapIt(
-      find.text('Ask Petaly why'),
-      'ask',
-    );
+    await tapIt(find.text('Ask Petaly why'), 'ask');
     await back();
 
     // Calendar: tap several days in a row (the red-screen case).
-    await tab(PhosphorIconsRegular.calendarBlank, 'calendar');
+    await tab(Ix.calendar, 'calendar');
     for (final n in ['3', '5', '8', '5']) {
       await tapIt(
         find.descendant(
@@ -135,7 +135,7 @@ void main() {
     await tapIt(find.text('Month'), 'month view');
 
     // Insights: every ⓘ, the history filter, the report.
-    await tab(PhosphorIconsRegular.chartLine, 'insights');
+    await tab(Ix.trendUp, 'insights');
     for (var i = 0; i < 3; i++) {
       await tapIt(find.byIcon(PhosphorIconsRegular.info).at(i), 'info $i');
       await tapIt(find.text('Got it'), 'close info $i');
@@ -161,8 +161,8 @@ void main() {
     await back();
 
     // Advice and Messages.
-    await tab(PhosphorIconsRegular.bookOpenText, 'advice');
-    await tab(PhosphorIconsRegular.chatCircleText, 'messages');
+    await tab(Ix.book, 'advice');
+    await tab(Ix.message, 'messages');
     await tapIt(find.text('Ask Petaly'), 'open ask');
     await back();
 

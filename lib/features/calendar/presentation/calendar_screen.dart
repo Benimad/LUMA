@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' show DateFormat, toBeginningOfSentenceCase;
-import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 import 'package:cycle_app/application/app_state.dart';
@@ -79,8 +78,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
   AppLocalizations get _l => l10nOf(context);
 
   // Phosphor icons mirror themselves in RTL (matchTextDirection).
-  static const _prevIcon = PhosphorIconsRegular.caretLeft;
-  static const _nextIcon = PhosphorIconsRegular.caretRight;
+  static const _prevIcon = Ix.chevronLeft;
+  static const _nextIcon = Ix.chevronRight;
 
   _Band _band(CycleEngine e, PeriodWindow? w, DateTime day) {
     if (_s.energyMode) {
@@ -378,11 +377,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                     ),
                   ),
                   child: checked
-                      ? const Icon(
-                          PhosphorIconsBold.check,
-                          color: Colors.white,
-                          size: 12,
-                        )
+                      ? const LumaIcon(Ix.check, color: Colors.white, size: 12)
                       : null,
                 ),
               ],
@@ -470,7 +465,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
             Tooltip(
               message: _l.calPrevYear,
               child: LumaIconButton(
-                icon: _prevIcon,
+                ix: _prevIcon,
                 semanticLabel: _l.calPrevYear,
                 onPressed: year > 2020
                     ? () => setState(() => _focused = DateTime(year - 1))
@@ -487,7 +482,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
             Tooltip(
               message: _l.calNextYear,
               child: LumaIconButton(
-                icon: _nextIcon,
+                ix: _nextIcon,
                 semanticLabel: _l.calNextYear,
                 onPressed: year < last.year
                     ? () => setState(() => _focused = DateTime(year + 1))
@@ -628,33 +623,23 @@ class _CalendarScreenState extends State<CalendarScreen> {
       DayType.ovulation => l.phaseOvulation,
       _ => null,
     };
-    final entries = <(IconData, String)>[
+    final entries = <(Ix, String)>[
       if (_s.isPeriodStart(_selected))
-        (PhosphorIconsFill.drop, l.calPeriodStarted),
+        (Ix('drop', style: IxStyle.bold), l.calPeriodStarted),
       if ((log?.flow ?? 0) > 0)
-        (
-          PhosphorIconsRegular.drop,
-          l.calFlow(flowLabel(l, flowLabels[log!.flow])),
-        ),
+        (Ix.drop, l.calFlow(flowLabel(l, flowLabels[log!.flow]))),
       for (final m in log?.moods ?? const <String>{})
-        (PhosphorIconsRegular.smiley, moodLabel(l, m)),
+        (Ix.emojiHappy, moodLabel(l, m)),
       for (final s in log?.symptoms ?? const <String>{})
-        (PhosphorIconsRegular.bandaids, symptomLabel(l, s)),
+        (Ix.bandaid, symptomLabel(l, s)),
       if (log?.ovulationTest != null)
-        (
-          PhosphorIconsRegular.testTube,
-          l.calOvulationTest(testLabel(l, log!.ovulationTest!)),
-        ),
+        (Ix.testTube, l.calOvulationTest(testLabel(l, log!.ovulationTest!))),
       if (log?.pregnancyTest != null)
-        (
-          PhosphorIconsRegular.testTube,
-          l.calPregnancyTest(testLabel(l, log!.pregnancyTest!)),
-        ),
-      if ((log?.water ?? 0) > 0)
-        (PhosphorIconsRegular.drop, l.calWater(log!.water)),
+        (Ix.testTube, l.calPregnancyTest(testLabel(l, log!.pregnancyTest!))),
+      if ((log?.water ?? 0) > 0) (Ix.drop, l.calWater(log!.water)),
       if (log?.weightKg != null)
         (
-          PhosphorIconsRegular.scales,
+          Ix.scale,
           _s.imperialUnits
               ? '${kgToLb(log!.weightKg!).toStringAsFixed(1)} lb'
               : '${log!.weightKg!.toStringAsFixed(1)} kg',
@@ -716,11 +701,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
             ],
             if (estimateNote != null && phase == null) ...[
               const SizedBox(height: 10),
-              _Chip(
-                icon: PhosphorIconsRegular.sparkle,
-                label: estimateNote,
-                soft: true,
-              ),
+              _Chip(icon: Ix.sparkle, label: estimateNote, soft: true),
             ],
             const SizedBox(height: 12),
             if (entries.isEmpty && note.isEmpty)
@@ -764,7 +745,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
             Center(
               child: LumaButton.text(
                 label: l.todayEditPeriod,
-                icon: PhosphorIconsRegular.pencilSimple,
+                ix: Ix.edit,
                 onPressed: _editPeriod,
               ),
             ),
@@ -797,8 +778,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                   color: _roseSoft,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
-                  PhosphorIconsFill.drop,
+                child: const LumaIcon(
+                  Ix('drop', style: IxStyle.bold),
                   color: _rose,
                   size: 22,
                 ),
@@ -840,7 +821,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
         if (e.typeOf(d) == DayType.period) periodDays++;
       }
     }
-    Widget tile(String label, String value, IconData icon) => Expanded(
+    Widget tile(String label, String value, Ix icon) => Expanded(
       child: LumaCard(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
         child: Column(
@@ -848,7 +829,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           children: [
             Row(
               children: [
-                Icon(icon, size: 14, color: _rose),
+                LumaIcon(icon, size: 14, color: _rose),
                 const SizedBox(width: 6),
                 Flexible(
                   child: Text(
@@ -868,13 +849,13 @@ class _CalendarScreenState extends State<CalendarScreen> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          tile(_l.calStatPeriodDays, '$periodDays', PhosphorIconsFill.drop),
-          const SizedBox(width: 12),
           tile(
-            _l.calStatCycles,
-            '${e.cycleLengths.length}',
-            PhosphorIconsRegular.arrowsClockwise,
+            _l.calStatPeriodDays,
+            '$periodDays',
+            Ix('drop', style: IxStyle.bold),
           ),
+          const SizedBox(width: 12),
+          tile(_l.calStatCycles, '${e.cycleLengths.length}', Ix.refresh),
         ],
       ),
     );
@@ -907,7 +888,11 @@ class _CalendarScreenState extends State<CalendarScreen> {
             decoration: lumaFrost(radius: 20),
             child: Row(
               children: [
-                const Icon(PhosphorIconsFill.drop, color: _rose, size: 20),
+                const LumaIcon(
+                  Ix('drop', style: IxStyle.bold),
+                  color: _rose,
+                  size: 20,
+                ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -1022,7 +1007,7 @@ class _RoundNav extends StatelessWidget {
     required this.onPressed,
   });
 
-  final IconData icon;
+  final Ix icon;
   final String semanticLabel;
   final VoidCallback? onPressed;
 
@@ -1047,7 +1032,7 @@ class _RoundNav extends StatelessWidget {
               color: on ? _roseSoft : const Color(0x66F9DCE5),
               shape: BoxShape.circle,
             ),
-            child: Icon(
+            child: LumaIcon(
               icon,
               size: 18,
               color: on ? _wine : const Color(0x665A1F3D),
@@ -1063,7 +1048,7 @@ class _RoundNav extends StatelessWidget {
 class _Chip extends StatelessWidget {
   const _Chip({required this.icon, required this.label, this.soft = false});
 
-  final IconData icon;
+  final Ix icon;
   final String label;
   final bool soft;
 
@@ -1078,7 +1063,7 @@ class _Chip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 13, color: soft ? _iris : _wine),
+          LumaIcon(icon, size: 13, color: soft ? _iris : _wine),
           const SizedBox(width: 5),
           Flexible(
             child: Text(

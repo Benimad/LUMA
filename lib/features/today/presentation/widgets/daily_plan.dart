@@ -1,5 +1,3 @@
-import 'package:phosphor_icons/phosphor_icons.dart';
-
 import 'package:flutter/material.dart';
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/domain/services/cycle_engine.dart';
@@ -7,6 +5,7 @@ import 'package:cycle_app/core/theme/app_theme.dart';
 import 'package:cycle_app/core/theme/phase_copy.dart' show l10nOf;
 import 'package:cycle_app/l10n/l10n.dart' show AppLocalizations;
 import 'package:cycle_app/core/widgets/luma_widgets.dart';
+import 'package:cycle_app/core/design_system/luma_icon.dart';
 
 typedef _Idea = ({String title, String steps});
 
@@ -77,17 +76,12 @@ class DailyPlan extends StatelessWidget {
       (
         'move',
         l.todayPlanMove(state.moveMinutes),
-        PhosphorIconsRegular.personSimpleWalk,
+        Ix.walk,
         moves[index('move', moves.length)],
       ),
-      ('meal1', l.todayPlanMeal, PhosphorIconsRegular.forkKnife, meals[first]),
-      ('meal2', l.todayPlanMeal, PhosphorIconsRegular.forkKnife, meals[second]),
-      (
-        'care',
-        l.todayPlanCare,
-        PhosphorIconsRegular.flowerLotus,
-        care[index('care', care.length)],
-      ),
+      ('meal1', l.todayPlanMeal, Ix.forkKnife, meals[first]),
+      ('meal2', l.todayPlanMeal, Ix.forkKnife, meals[second]),
+      ('care', l.todayPlanCare, Ix.flower, care[index('care', care.length)]),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -128,10 +122,8 @@ class DailyPlan extends StatelessWidget {
                 if (id != 'move')
                   const Divider(height: 1, color: AppColors.hairline),
                 ListTile(
-                  leading: Icon(
-                    state.planDone(date, id)
-                        ? PhosphorIconsRegular.checkCircle
-                        : icon,
+                  leading: LumaIcon(
+                    state.planDone(date, id) ? Ix.checkCircle : icon,
                     color: state.planDone(date, id)
                         ? AppColors.success
                         : AppColors.iris,
@@ -140,7 +132,7 @@ class DailyPlan extends StatelessWidget {
                   subtitle: Text(label, style: AppText.bodySmall),
                   trailing: IconButton(
                     tooltip: l.todayPlanSwap(idea.title),
-                    icon: const Icon(PhosphorIconsRegular.arrowsHorizontal),
+                    icon: const LumaIcon(Ix.swap),
                     onPressed: () => state.swapPlan(date, id),
                   ),
                   onTap: () => showModalBottomSheet<void>(

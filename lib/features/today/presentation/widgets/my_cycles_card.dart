@@ -3,7 +3,6 @@
 // Petaly's look. Education only: the usual ranges are stated under it.
 
 import 'package:flutter/material.dart';
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
@@ -60,7 +59,7 @@ class MyCyclesCard extends StatelessWidget {
               child: LumaButton.secondary(
                 label: l.tdLogPast,
                 expand: false,
-                icon: PhosphorIconsRegular.plus,
+                ix: Ix.plus,
                 onPressed: onLogPast,
               ),
             ),
@@ -124,10 +123,10 @@ class _Row extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
+                LumaIcon(
                   normal
-                      ? PhosphorIconsFill.checkCircle
-                      : PhosphorIconsFill.info,
+                      ? Ix('check_circle', style: IxStyle.bold)
+                      : Ix('info', style: IxStyle.bold),
                   size: 18,
                   color: color,
                 ),

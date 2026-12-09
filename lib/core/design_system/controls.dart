@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:cycle_app/core/design_system/core_l10n.dart';
 import 'package:cycle_app/core/theme/app_theme.dart';
 import 'package:cycle_app/core/design_system/glass.dart';
+import 'package:cycle_app/core/design_system/luma_icon.dart';
 import 'package:cycle_app/core/design_system/pressable.dart';
 
 /// Thin rounded progress bar that glides between values.
@@ -53,12 +54,16 @@ class LumaProgressBar extends StatelessWidget {
 class LumaIconButton extends StatelessWidget {
   const LumaIconButton({
     super.key,
-    required this.icon,
+    this.icon,
+    this.ix,
     required this.semanticLabel,
     required this.onPressed,
-  });
+  }) : assert(icon != null || ix != null);
 
-  final IconData icon;
+  final IconData? icon;
+
+  /// SVG icon (Iconsax); wins over [icon] while screens move over.
+  final Ix? ix;
   final String semanticLabel;
   final VoidCallback? onPressed;
 
@@ -73,7 +78,11 @@ class LumaIconButton extends StatelessWidget {
         child: LumaGlass(
           tier: LumaGlassTier.clear,
           borderRadius: AppRadii.pillBorder,
-          child: Center(child: Icon(icon, size: 20, color: AppColors.wine)),
+          child: Center(
+            child: ix != null
+                ? LumaIcon(ix!, size: 20, color: AppColors.wine)
+                : Icon(icon, size: 20, color: AppColors.wine),
+          ),
         ),
       ),
     );

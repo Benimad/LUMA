@@ -10,8 +10,9 @@ import 'package:cycle_app/features/notifications/presentation/notifications_scre
 import 'package:cycle_app/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'support/ix_finder.dart';
+import 'package:cycle_app/core/design_system/luma_icon.dart';
 
 final today = dateOnly(DateTime.now());
 
@@ -80,7 +81,7 @@ void main() {
     expect(unreadNotifications(state, DateTime.now()), 3);
     expect(find.byTooltip('Notifications, 3 new'), findsOneWidget);
 
-    await tester.tap(find.byIcon(PhosphorIconsRegular.bell));
+    await tester.tap(findIx(Ix.notification));
     await tester.pumpAndSettle();
     expect(find.text('Notifications'), findsOneWidget);
     expect(find.text('NEW'), findsOneWidget);

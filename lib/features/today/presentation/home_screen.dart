@@ -1,5 +1,3 @@
-import 'package:phosphor_icons/phosphor_icons.dart';
-
 import 'dart:math' as math;
 import 'dart:ui' show PathMetric;
 
@@ -116,25 +114,25 @@ class HomeScreen extends StatelessWidget {
       if (state.goal != 'Follow my pregnancy')
         _Shortcut(
           primary: true,
-          icon: PhosphorIconsRegular.drop,
+          icon: Ix.drop,
           label: onPeriod ? l.todayEditPeriod : l.todayLogPeriodStart,
           action: () => onPeriod
               ? showDaySheet(context, state, e.lastStart ?? today)
               : pickPeriodStart(context, state),
         ),
       _Shortcut(
-        icon: PhosphorIconsRegular.heart,
+        icon: Ix.heart,
         label: l.todayLogFeels,
         action: () => showDaySheet(context, state, today, moodFirst: true),
       ),
       _Shortcut(
-        icon: PhosphorIconsRegular.plus,
+        icon: Ix.plus,
         label: l.todaySymptoms,
         action: () => showDaySheet(context, state, today),
       ),
       if (state.goal == 'Trying to conceive')
         _Shortcut(
-          icon: PhosphorIconsRegular.testTube,
+          icon: Ix.testTube,
           label: l.todayLogTest,
           action: () => showDaySheet(context, state, today, testFirst: true),
         ),
@@ -359,7 +357,7 @@ class _Shortcut extends StatelessWidget {
     required this.action,
     this.primary = false,
   });
-  final IconData icon;
+  final Ix icon;
   final String label;
   final VoidCallback action;
 
@@ -400,7 +398,7 @@ class _Shortcut extends StatelessWidget {
                 ),
               ],
             ),
-            child: Icon(
+            child: LumaIcon(
               icon,
               size: 24,
               color: primary ? AppColors.onStrongFill : AppColors.plum,
@@ -545,11 +543,7 @@ class _Header extends StatelessWidget {
                     excludeFromSemantics: true,
                   )
                 : name.trim().isEmpty
-                ? const Icon(
-                    PhosphorIconsRegular.user,
-                    size: 20,
-                    color: AppColors.plum,
-                  )
+                ? const LumaIcon(Ix.user, size: 20, color: AppColors.plum)
                 : Text(
                     name.trim().characters.first.toUpperCase(),
                     style: AppText.label.copyWith(color: AppColors.primary),
@@ -572,8 +566,8 @@ class _Header extends StatelessWidget {
               tier: LumaGlassTier.clear,
               borderRadius: AppRadii.pillBorder,
               child: const Center(
-                child: Icon(
-                  PhosphorIconsRegular.bell,
+                child: LumaIcon(
+                  Ix.notification,
                   size: 20,
                   color: AppColors.plum,
                 ),
@@ -610,11 +604,7 @@ class _Header extends StatelessWidget {
           tier: LumaGlassTier.clear,
           borderRadius: AppRadii.pillBorder,
           child: Center(
-            child: const Icon(
-              PhosphorIconsRegular.calendarBlank,
-              size: 20,
-              color: AppColors.plum,
-            ),
+            child: const LumaIcon(Ix.calendar, size: 20, color: AppColors.plum),
           ),
         ),
       ),
@@ -951,10 +941,7 @@ class _LinkRow extends StatelessWidget {
             child: Row(
               children: [
                 Expanded(child: Text(label, style: AppText.label)),
-                const Icon(
-                  PhosphorIconsRegular.caretRight,
-                  color: AppColors.plumSoft,
-                ),
+                const LumaIcon(Ix.chevronRight, color: AppColors.plumSoft),
               ],
             ),
           ),
@@ -1015,8 +1002,8 @@ class _PetalyNote extends StatelessWidget {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(
-                    PhosphorIconsFill.sparkle,
+                  const LumaIcon(
+                    Ix('sparkle', style: IxStyle.bold),
                     size: 16,
                     color: AppColors.primary,
                   ),
@@ -1062,7 +1049,7 @@ class _PetalyNote extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           LumaButton.secondary(
             label: phase != null ? l.tdAskWhy : p.text,
-            icon: PhosphorIconsRegular.chatCircleDots,
+            ix: Ix.message,
             onPressed: () => openAsk(context, state, p.question),
           ),
         ],
@@ -1151,11 +1138,11 @@ class _FeelCard extends StatelessWidget {
   final DateTime today;
 
   static const _choices = [
-    ('happy', PhosphorIconsRegular.smiley),
-    ('calm', PhosphorIconsRegular.smileyMeh),
-    ('sad', PhosphorIconsRegular.smileySad),
-    ('anxious', PhosphorIconsRegular.smileyNervous),
-    ('irritable', PhosphorIconsRegular.smileyAngry),
+    ('happy', Ix.emojiHappy),
+    ('calm', Ix.emojiCalm),
+    ('sad', Ix.emojiSad),
+    ('anxious', Ix.emojiAnxious),
+    ('irritable', Ix.emojiAngry),
   ];
 
   void _toggle(String key) {
@@ -1212,7 +1199,7 @@ class _MoodChoice extends StatelessWidget {
     required this.onTap,
   });
 
-  final IconData icon;
+  final Ix icon;
   final String label;
   final bool selected;
   final VoidCallback onTap;
@@ -1238,9 +1225,9 @@ class _MoodChoice extends StatelessWidget {
               shape: BoxShape.circle,
               color: selected ? AppColors.primary : AppColors.primarySoft,
             ),
-            child: Icon(
+            child: LumaIcon(
               icon,
-              size: 26,
+              size: 30,
               color: selected ? AppColors.onStrongFill : AppColors.primary,
             ),
           ),
@@ -1288,8 +1275,8 @@ class _AskPill extends StatelessWidget {
           ),
           child: Row(
             children: [
-              const Icon(
-                PhosphorIconsFill.sparkle,
+              const LumaIcon(
+                Ix('sparkle', style: IxStyle.bold),
                 size: 18,
                 color: AppColors.primary,
               ),
@@ -1309,8 +1296,8 @@ class _AskPill extends StatelessWidget {
                   shape: BoxShape.circle,
                   color: AppColors.primary,
                 ),
-                child: const Icon(
-                  PhosphorIconsBold.arrowUp,
+                child: const LumaIcon(
+                  Ix.arrowUp,
                   size: 18,
                   color: AppColors.onStrongFill,
                 ),

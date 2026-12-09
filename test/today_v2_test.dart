@@ -102,10 +102,7 @@ void main() {
         'onboarded': true,
         'starts': [dateKey(addDays(today, -5))],
       });
-      expect(
-        find.text('Ask Petaly why'),
-        findsOneWidget,
-      );
+      expect(find.text('Ask Petaly why'), findsOneWidget);
 
       final card = find.text('Symptoms to expect');
       await tester.scrollUntilVisible(

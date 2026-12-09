@@ -56,6 +56,7 @@ dependencies:
   crypto: ^3.0.8
   home_widget: ^0.10.0
   health: 13.2.1 # 13.3.2+ needs AGP 9.1 + SDK 37 (see LESSONS.md)
+  flutter_svg: ^2.5.1
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -90,6 +91,9 @@ flutter:
     # Original Petaly illustrations (design/ILLUSTRATION_BRIEF.md).
     - assets/illustrations/
     - assets/illustrations/avatars/
+    - assets/icons/linear/
+    - assets/icons/bold/
+    - assets/icons/bulk/
 
   # Bundled fonts (SIL OFL 1.1, licences in assets/fonts/*-OFL.txt). Static
   # weight instances made from the variable fonts in github.com/google/fonts.

@@ -3,11 +3,12 @@ import 'package:flutter/widgets.dart';
 import 'package:g1455/g1455.dart' as g;
 
 import 'package:cycle_app/core/design_system/glass.dart';
+import 'package:cycle_app/core/design_system/luma_icon.dart';
 import 'package:cycle_app/core/design_system/pressable.dart';
 import 'package:cycle_app/core/theme/app_theme.dart';
 
-/// One tab: outline icon, filled icon when active, and its label.
-typedef LumaTab = ({IconData icon, IconData activeIcon, String label});
+/// One tab: a line icon (bold when active) and its label.
+typedef LumaTab = ({Ix icon, String label});
 
 /// The app's bottom navigation (DESIGN.md 5 and 13): a frosted pill that
 /// floats above the blush backdrop. The active tab sits on a soft rose
@@ -58,9 +59,13 @@ class LumaTabBar extends StatelessWidget {
               for (var v = 0; v < tabs.length; v++)
                 g.GlassTabItem(
                   label: tabs[visual(v)].label,
-                  icon: visual(v) == index
-                      ? tabs[visual(v)].activeIcon
-                      : tabs[visual(v)].icon,
+                  iconBuilder: (context, look) => LumaIcon(
+                    look.selected
+                        ? tabs[visual(v)].icon.bold
+                        : tabs[visual(v)].icon,
+                    size: look.iconSize,
+                    color: look.color,
+                  ),
                 ),
             ],
           ),
@@ -126,10 +131,12 @@ class _TabItem extends StatelessWidget {
                     : const Color(0x00000000),
                 borderRadius: AppRadii.pillBorder,
               ),
-              child: Icon(
-                selected ? tab.activeIcon : tab.icon,
-                size: 21,
-                color: color,
+              child: Center(
+                child: LumaIcon(
+                  selected ? tab.icon.bold : tab.icon,
+                  size: 22,
+                  color: color,
+                ),
               ),
             ),
             const SizedBox(height: 3),

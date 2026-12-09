@@ -1,5 +1,3 @@
-import 'package:phosphor_icons/phosphor_icons.dart';
-
 import 'package:flutter/material.dart';
 
 import 'package:cycle_app/core/design_system/design_system.dart';
@@ -75,31 +73,11 @@ class _ShellState extends State<Shell> {
                       children: [
                         Expanded(child: pages[_index]),
                         _tabBar(context, [
-                          (
-                            icon: PhosphorIconsRegular.calendarCheck,
-                            activeIcon: PhosphorIconsFill.calendarCheck,
-                            label: l.shellToday,
-                          ),
-                          (
-                            icon: PhosphorIconsRegular.calendarBlank,
-                            activeIcon: PhosphorIconsFill.calendarBlank,
-                            label: l.shellCalendar,
-                          ),
-                          (
-                            icon: PhosphorIconsRegular.chartLine,
-                            activeIcon: PhosphorIconsFill.chartLine,
-                            label: l.shellInsights,
-                          ),
-                          (
-                            icon: PhosphorIconsRegular.bookOpenText,
-                            activeIcon: PhosphorIconsFill.bookOpenText,
-                            label: l.shellAdvice,
-                          ),
-                          (
-                            icon: PhosphorIconsRegular.chatCircleText,
-                            activeIcon: PhosphorIconsFill.chatCircleText,
-                            label: l.shellMessages,
-                          ),
+                          (icon: Ix.home, label: l.shellToday),
+                          (icon: Ix.calendar, label: l.shellCalendar),
+                          (icon: Ix.trendUp, label: l.shellInsights),
+                          (icon: Ix.book, label: l.shellAdvice),
+                          (icon: Ix.message, label: l.shellMessages),
                         ]),
                       ],
                     ),

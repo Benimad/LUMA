@@ -51,6 +51,7 @@ MAP = {
   'battery_low': 'battery-empty-1', 'battery_full': 'battery-full',
   'camera': 'camera', 'gallery': 'gallery', 'microphone': 'microphone-2',
   'apple': 'apple', 'google': 'google', 'ruler': 'ruler',
+  'swap': 'swap-horizontal-01',
 }
 STYLES = ['linear', 'bold', 'bulk']
 
@@ -115,6 +116,10 @@ CUSTOM = {
             ''.join(f'<path d="M2.75 {y}C4.25 {y-1.5} 5.75 {y-1.5} 7.25 {y}S10.25 {y+1.5} 11.75 {y}S14.75 {y-1.5} 16.25 {y}S19.25 {y+1.5} 20.75 {y}" {S}{FAINT if y != 12 else ""}/>' for y in (7, 12, 17))),
   'cookie': (f'<circle cx="12" cy="12" r="9.25" {S}/>' + ''.join(f'<circle cx="{x}" cy="{y}" r="1" {F}/>' for x, y in ((9, 8.5), (15, 9.5), (9.5, 14.5), (15, 15.25))),
              f'<circle cx="12" cy="12" r="10" {O}/>' + ''.join(f'<circle cx="{x}" cy="{y}" r="1.25" {F}/>' for x, y in ((9, 8.5), (15, 9.5), (9.5, 14.5), (15, 15.25)))),
+  'scale': (f'<rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5" {S}/><path d="M7.75 10.25A4.5 4.5 0 0 1 16.25 10.25Z" {S}/><path d="M12 10.25L13.25 8" {S}/>',
+            f'<rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5" {O}/><path d="M7.75 10.25A4.5 4.5 0 0 1 16.25 10.25Z" {F}/>'),
+  'fork_knife': (f'<path d="M6.75 2.75V8.25A2.25 2.25 0 0 0 11.25 8.25V2.75M9 2.75V21.25" {S}/><path d="M17.25 21.25V2.75C15.25 3.75 14 6.25 14 9.75V13.25H17.25" {S}/>',
+                 f'<path d="M17.25 2.75C15.25 3.75 14 6.25 14 9.75V13.25H17.25Z" {O}/><path d="M6.75 2.75V8.25A2.25 2.25 0 0 0 11.25 8.25V2.75M9 2.75V21.25M17.25 21.25V2.75" {S}/>'),
   'emoji_angry': (f'<path d="{face}" {S}/><path d="M7 8L10.5 9.5M17 8L13.5 9.5" {S}/><path d="M8.5 16.75C10.5 14.75 13.5 14.75 15.5 16.75" {S}/>',
                   f'<path d="{face}" {O}/><path d="M7 8L10.5 9.5M17 8L13.5 9.5" {S}/><path d="M8.5 16.75C10.5 14.75 13.5 14.75 15.5 16.75" {S}/>'),
   'emoji_anxious': (f'<path d="{face}" {S}/><path d="M7 9.25L10.5 7.75M17 9.25L13.5 7.75" {S}/><path d="M7.5 16C8.25 15 9 15 9.75 16S11.25 17 12 16S13.5 15 14.25 16S15.75 17 16.5 16" {S}/>',

@@ -9,7 +9,6 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' show DateFormat;
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
@@ -114,8 +113,8 @@ class _SymptomPatternsCardState extends State<SymptomPatternsCard> {
                           color: settingsRoseSoft,
                         ),
                         child: _symptomArt[p.symptom] == null
-                            ? const Icon(
-                                PhosphorIconsRegular.bandaids,
+                            ? const LumaIcon(
+                                Ix.bandaid,
                                 size: 20,
                                 color: AppColors.primary,
                               )
@@ -162,7 +161,7 @@ class _SymptomPatternsCardState extends State<SymptomPatternsCard> {
                   const SizedBox(height: 14),
                   LumaButton.secondary(
                     label: l.patAsk,
-                    icon: PhosphorIconsRegular.sparkle,
+                    ix: Ix.sparkle,
                     onPressed: () => openAsk(context, s, l.patQuestion(name)),
                   ),
                 ],
@@ -176,7 +175,7 @@ class _SymptomPatternsCardState extends State<SymptomPatternsCard> {
                   IconButton(
                     tooltip: l.tdStoryPrev,
                     onPressed: page > 0 ? () => _go(-1, patterns.length) : null,
-                    icon: const Icon(PhosphorIconsRegular.caretLeft, size: 18),
+                    icon: const LumaIcon(Ix.chevronLeft, size: 18),
                   ),
                   Text(
                     l.patPage(page + 1, patterns.length),
@@ -187,7 +186,7 @@ class _SymptomPatternsCardState extends State<SymptomPatternsCard> {
                     onPressed: page < patterns.length - 1
                         ? () => _go(1, patterns.length)
                         : null,
-                    icon: const Icon(PhosphorIconsRegular.caretRight, size: 18),
+                    icon: const LumaIcon(Ix.chevronRight, size: 18),
                   ),
                 ],
               ),
@@ -208,8 +207,8 @@ class _SymptomPatternsCardState extends State<SymptomPatternsCard> {
             Row(
               children: [
                 Expanded(child: Text(l.patTitle, style: AppText.titleSmall)),
-                const Icon(
-                  PhosphorIconsFill.lockSimple,
+                const LumaIcon(
+                  Ix('lock', style: IxStyle.bold),
                   size: 18,
                   color: AppColors.primary,
                 ),
@@ -236,7 +235,7 @@ class _SymptomPatternsCardState extends State<SymptomPatternsCard> {
             const SizedBox(height: 14),
             LumaButton(
               label: l.pwPatternsUnlock,
-              icon: PhosphorIconsRegular.lockSimpleOpen,
+              ix: Ix.unlock,
               arrow: false,
               onPressed: () => openPremium(context, widget.state),
             ),
@@ -257,11 +256,7 @@ class _SymptomPatternsCardState extends State<SymptomPatternsCard> {
             padding: const EdgeInsets.only(bottom: 6),
             child: Row(
               children: [
-                const Icon(
-                  PhosphorIconsBold.check,
-                  size: 16,
-                  color: settingsRose,
-                ),
+                const LumaIcon(Ix.check, size: 16, color: settingsRose),
                 const SizedBox(width: 8),
                 Expanded(child: Text(t, style: AppText.body)),
               ],
@@ -270,7 +265,7 @@ class _SymptomPatternsCardState extends State<SymptomPatternsCard> {
         const SizedBox(height: 10),
         LumaButton.secondary(
           label: l.tdLogSymptoms,
-          icon: PhosphorIconsRegular.plus,
+          ix: Ix.plus,
           onPressed: () => showDaySheet(context, widget.state, widget.today),
         ),
       ],

@@ -4,7 +4,6 @@
 
 import 'package:flutter/cupertino.dart' show CupertinoPageRoute;
 import 'package:flutter/material.dart';
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/application/app_state.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
@@ -120,8 +119,8 @@ class TodayAskBubble extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 6),
-                    const Icon(
-                      PhosphorIconsRegular.caretRight,
+                    const LumaIcon(
+                      Ix.chevronRight,
                       size: 14,
                       color: settingsRose,
                     ),

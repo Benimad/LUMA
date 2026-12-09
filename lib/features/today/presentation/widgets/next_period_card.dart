@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:g1455/g1455.dart' as g;
 import 'package:intl/intl.dart' show DateFormat;
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/core/theme/phase_copy.dart' show l10nOf;
@@ -99,8 +98,8 @@ class NextPeriodCard extends StatelessWidget {
                       color: _roseSoft,
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
-                      PhosphorIconsFill.drop,
+                    child: const LumaIcon(
+                      Ix('drop', style: IxStyle.bold),
                       size: 16,
                       color: AppColors.primary,
                     ),
@@ -170,11 +169,7 @@ class NextPeriodCard extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 4),
-                        const Icon(
-                          PhosphorIconsBold.caretRight,
-                          size: 13,
-                          color: _rose,
-                        ),
+                        const LumaIcon(Ix.chevronRight, size: 13, color: _rose),
                       ],
                     ),
                   ),
@@ -400,7 +395,7 @@ class _TimelinePainter extends CustomPainter {
 /// "How Petaly estimates", in plain words.
 Future<void> showEstimateExplainer(BuildContext context) {
   final l = l10nOf(context);
-  Widget point(IconData icon, String title, String text) => Padding(
+  Widget point(Ix icon, String title, String text) => Padding(
     padding: const EdgeInsets.only(bottom: 14),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -412,7 +407,7 @@ Future<void> showEstimateExplainer(BuildContext context) {
             color: _roseSoft,
             shape: BoxShape.circle,
           ),
-          child: Icon(icon, size: 17, color: AppColors.primary),
+          child: LumaIcon(icon, size: 17, color: AppColors.primary),
         ),
         const SizedBox(width: 12),
         Expanded(
@@ -445,26 +440,10 @@ Future<void> showEstimateExplainer(BuildContext context) {
               ),
             ),
             const SizedBox(height: 16),
-            point(
-              PhosphorIconsRegular.calendarBlank,
-              l.todayExpOwnTitle,
-              l.todayExpOwnBody,
-            ),
-            point(
-              PhosphorIconsRegular.arrowsHorizontal,
-              l.todayExpWindowTitle,
-              l.todayExpWindowBody,
-            ),
-            point(
-              PhosphorIconsRegular.chartBar,
-              l.todayExpSureTitle,
-              l.todayExpSureBody,
-            ),
-            point(
-              PhosphorIconsRegular.arrowsClockwise,
-              l.todayExpLearnTitle,
-              l.todayExpLearnBody,
-            ),
+            point(Ix.calendar, l.todayExpOwnTitle, l.todayExpOwnBody),
+            point(Ix.swap, l.todayExpWindowTitle, l.todayExpWindowBody),
+            point(Ix.chart, l.todayExpSureTitle, l.todayExpSureBody),
+            point(Ix.refresh, l.todayExpLearnTitle, l.todayExpLearnBody),
             const SizedBox(height: 4),
             Text(
               l.todayExpDisclaimer,

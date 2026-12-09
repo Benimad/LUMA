@@ -5,8 +5,9 @@ import 'package:cycle_app/features/programs/presentation/programs.dart';
 import 'package:cycle_app/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'support/ix_finder.dart';
+import 'package:cycle_app/core/design_system/luma_icon.dart';
 
 final today = dateOnly(DateTime.now());
 
@@ -48,7 +49,7 @@ void main() {
     await tester.pumpWidget(CycleApp(state: s));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byIcon(PhosphorIconsRegular.bookOpenText));
+    await tester.tap(findIx(Ix.book).last);
     await tester.pumpAndSettle();
     expect(find.text('7-day programs'), findsOneWidget);
     await tester.tap(find.text('Ease PMS naturally'));
@@ -72,7 +73,7 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byIcon(PhosphorIconsRegular.calendarCheck));
+    await tester.tap(findIx(Ix.home).last);
     await tester.pumpAndSettle();
     final card = find.byType(ProgramTodayCard);
     await tester.scrollUntilVisible(
