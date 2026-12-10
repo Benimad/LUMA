@@ -1,21 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Name card with a five-petal flower">
-  <path fill="#F8E3EA" transform="rotate(11 200 200)" d="M194 61C239 57 264 79 298 95C332 112 351 139 344 177C338 212 361 246 329 277C302 303 270 301 237 323C202 346 169 352 135 330C102 309 104 281 73 258C46 238 47 200 60 172C73 143 74 109 110 89C136 74 162 63 194 61Z"/>
-  <g transform="rotate(-10 187 210)">
-    <rect x="81" y="138" width="222" height="145" rx="24" fill="#F5AFC5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <!-- White name card with a five-petal rose -->
+  <g transform="rotate(7 405 303)">
+    <rect x="223" y="151" width="361" height="293" rx="39" fill="#FFFFFF"/>
+    <rect x="285" y="279" width="181" height="22" rx="11" fill="#5A1F3D"/>
+    <rect x="285" y="325" width="127" height="17" rx="8.5" fill="#5A1F3D"/>
+    <g transform="translate(522 218)" fill="#E07A98">
+      <ellipse cx="0" cy="-20" rx="14" ry="21"/>
+      <ellipse cx="0" cy="-20" rx="14" ry="21" transform="rotate(72)"/>
+      <ellipse cx="0" cy="-20" rx="14" ry="21" transform="rotate(144)"/>
+      <ellipse cx="0" cy="-20" rx="14" ry="21" transform="rotate(216)"/>
+      <ellipse cx="0" cy="-20" rx="14" ry="21" transform="rotate(288)"/>
+    </g>
+    <circle cx="522" cy="218" r="9" fill="#C9627F"/>
   </g>
-  <g transform="rotate(5 202 204)">
-    <rect x="97" y="123" width="222" height="145" rx="24" fill="#FFFFFF"/>
-    <path d="M125 190H190M125 215H172" fill="none" stroke="#5A1F3D" stroke-width="10" stroke-linecap="round"/>
-    <rect x="177" y="136" width="50" height="10" rx="24" fill="#F8E3EA"/>
+  <g transform="translate(-20 -34) scale(1.08)">
+    <!-- Weight on one foot, with the other foot turned outward -->
+    <path d="M109 362H224L227 411L200 555H169L172 437L127 555H97L108 468Z" fill="#5A1F3D"/>
+    <path d="M97 544H129L124 567Q122 577 109 577H68Q54 577 59 567Q64 558 97 554Z" fill="#C9627F"/>
+    <path d="M169 544H201L205 557Q229 560 229 570Q229 577 217 577H177Q168 577 168 567Z" fill="#C9627F"/>
+    <path d="M105 211C79 183 95 128 126 115C168 98 220 125 221 170C222 208 234 229 248 248C225 268 180 263 161 246C129 259 102 250 88 234Z" fill="#5A1F3D"/>
+    <path d="M133 206H173L180 248H125Z" fill="#FFD3C2"/>
+    <path d="M126 169C149 166 169 154 180 138C185 159 199 166 204 173L202 196C199 217 185 231 164 231C144 231 128 217 125 201C106 204 106 176 126 179Z" fill="#FFD3C2"/>
+    <path d="M163 210Q174 214 182 205Q184 216 174 218Q167 218 163 210Z" fill="#5A1F3D"/>
+    <!-- Waving arm -->
+    <path d="M107 264C80 256 64 229 48 194L29 144Q25 133 33 129Q39 126 45 137L46 119Q46 107 54 106Q63 106 63 118L64 139Q72 131 79 137Q83 142 78 152L69 169Q82 219 117 231Z" fill="#FFD3C2"/>
+    <path d="M188 268Q216 262 221 290L236 347Q244 354 242 366Q240 376 230 375Q217 373 214 361L189 305Z" fill="#FFD3C2"/>
+    <path d="M127 227Q149 245 177 229Q193 232 204 249L223 294L198 307L222 400Q154 414 93 395Q109 345 105 281Q89 280 75 267L100 229Z" fill="#E07A98"/>
+    <path d="M198 306L222 400Q204 404 181 406Q192 371 198 306Z" fill="#C9627F"/>
   </g>
-  <g transform="translate(274 202) rotate(14)" fill="#F5AFC5">
-    <g transform="rotate(0)"><path d="M0 -4C-10 -10 -18 -22 -18 -33A18 18 0 0 1 18 -33C18 -22 10 -10 0 -4Z"/></g>
-    <g transform="rotate(72)"><path d="M0 -4C-10 -10 -18 -22 -18 -33A18 18 0 0 1 18 -33C18 -22 10 -10 0 -4Z"/></g>
-    <g transform="rotate(144)"><path d="M0 -4C-10 -10 -18 -22 -18 -33A18 18 0 0 1 18 -33C18 -22 10 -10 0 -4Z"/></g>
-    <g transform="rotate(216)"><path d="M0 -4C-10 -10 -18 -22 -18 -33A18 18 0 0 1 18 -33C18 -22 10 -10 0 -4Z"/></g>
-    <g transform="rotate(288)"><path d="M0 -4C-10 -10 -18 -22 -18 -33A18 18 0 0 1 18 -33C18 -22 10 -10 0 -4Z"/></g>
-    <circle r="11" fill="#5A1F3D"/>
-  </g>
-  <g transform="translate(91 112) scale(1)"><path fill="#5A1F3D" d="M0 -20A29 29 0 0 1 0 20A29 29 0 0 1 0 -20Z M-20 0A29 29 0 0 1 20 0A29 29 0 0 1 -20 0Z"/></g>
-  <circle cx="311" cy="296" r="6" fill="#5A1F3D"/>
+  <path d="M274 41Q279 67 304 71Q279 77 274 101Q269 77 244 71Q269 67 274 41Z" fill="#E07A98"/>
+  <circle cx="558" cy="469" r="10" fill="#C9627F"/>
 </svg>
