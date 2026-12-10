@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Cycle orbit">
+<path fill="#E07A98" d="M0 0H1024V1024H0Z"/>
+<circle cx="505" cy="520" r="290" fill="none" stroke="#FFFAFA" stroke-width="44"/>
+<path fill="#FFFAFA" transform="translate(650 269) rotate(30)" d="M-124 0 A146 146 0 0 1 124 0 A146 146 0 0 1 -124 0Z"/>
+</svg>

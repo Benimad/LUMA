@@ -49,6 +49,7 @@ Declare these data types. For each one: Used for tracking = **No**.
 |---|---|---|---|
 | Health & Fitness › Health | The backup (optional account) stores the user's logs; the AI summary goes to our server and Google | Yes | App Functionality |
 | Sensitive Info | The backup stores sexual activity and contraception logs | Yes | App Functionality |
+| Contact Info › Name | The first name she gives in onboarding is in the backup; Google sign-in shares her name | Yes | App Functionality |
 | Contact Info › Email Address | Sign in with Apple / Google | Yes | App Functionality |
 | User Content › Other User Content | Questions to the AI assistant, and notes in the backup | Yes | App Functionality |
 | Identifiers › User ID | Account id (Supabase) and the anonymous RevenueCat id | Yes | App Functionality |
@@ -65,7 +66,12 @@ and with AI questions.
 
 - [ ] A build from this Mac is in TestFlight and was tested on a real iPhone: Apple and Google sign-in, Delete account, the assistant, buying and restoring Premium (sandbox account).
 - [ ] Both subscriptions are "Ready to Submit", with their review screenshot, and are added to this version (In-App Purchases and Subscriptions section).
-- [ ] Screenshots: 6.9" iPhone (required).
-- [ ] Age rating questionnaire: Medical/Treatment Information = "Infrequent/Mild"; no other content. Expected result: 12+ or 17+ depending on the answers.
+- [ ] Screenshots: 6.9" iPhone (required). The app is iPhone-only (TARGETED_DEVICE_FAMILY = 1), so no iPad screenshots.
+- [ ] Age rating questionnaire: Medical/Treatment Information = "Infrequent/Mild"; no other content. Apple's tiers are now 4+/9+/13+/16+/18+; our Terms say 16 or older, so answer so the result is 16+ (or 18+).
 - [ ] Availability: decide the countries. While the free Gemini key is used, leave out the EU, the UK and Switzerland (see `luma-ai-provider` memory).
-- [ ] Google Auth Platform: app published (not "Testing"), name Petaly.
+- [x] Google Auth Platform: app published (In production, 2026-12-10), External, scopes email + profile + openid only (non-sensitive, no verification needed).
+- [x] Privacy manifest `ios/Runner/PrivacyInfo.xcprivacy` (matches the App Privacy table above). Update both together.
+- [x] Sign in with Apple token revocation (5.1.1(v)): `supabase/functions/apple-revoke`, called by Delete account. Secrets set 2026-12-10 (key 9RKNFNDSP6, team 7P6TU85895); Apple accepts the client secret (a fake code returns invalid_grant). Still to try on a real iPhone: sign in with Apple, then Delete account.
+- [ ] Gemini key: the consent text and policy (2026-12-10) only say "Gemini API terms", without paid or free. On the free tier Google may use requests to improve its products; a billing-enabled key removes that.
+- [ ] Build the release from this Mac with the full env/dev.json (Codemagic only has the Supabase values: no RevenueCat key, no legal URLs, no Apple sign-in flag).
+- [x] Audit 2026-12-10 fixes: paywall opens on every tap, no "coming soon"/guessed prices, trial says it renews, Health text mentions backup, Name declared, widget privacy manifest, iPhone-only, ITSAppUsesNonExemptEncryption=false, Google hidden on iPhone without Apple, AI wait hint, no Flo references.

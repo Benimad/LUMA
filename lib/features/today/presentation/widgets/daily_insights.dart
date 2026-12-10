@@ -1,4 +1,4 @@
-// "My daily insights" (DESIGN.md 24): the Flo-style row of story cards,
+// "My daily insights" (DESIGN.md 24): the familiar row of story cards,
 // in Petaly's look. First a "Log your symptoms" card, then cards that follow
 // the phase (symptoms to expect, chance of pregnancy), then the guides and
 // patterns shortcuts. Story cards open a full-screen story; a seen story's

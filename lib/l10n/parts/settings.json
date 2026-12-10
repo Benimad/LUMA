@@ -863,13 +863,13 @@
   "ar": "مساحة أكبر لأسئلتك"
  },
  "premBenefitAiDetail": {
-  "en": "Ask as much as you like, every day",
-  "fr": "Posez autant de questions que vous voulez, chaque jour",
-  "es": "Pregunta todo lo que quieras, cada día",
-  "de": "Frag so viel du willst, jeden Tag",
-  "it": "Chiedi quanto vuoi, ogni giorno",
-  "nb": "Spør så mye du vil, hver dag",
-  "ar": "أسئلة بلا حدود، كل يوم"
+  "en": "Many more questions, every day",
+  "fr": "Beaucoup plus de questions, chaque jour",
+  "es": "Muchas más preguntas, cada día",
+  "de": "Viel mehr Fragen, jeden Tag",
+  "it": "Molte più domande, ogni giorno",
+  "nb": "Mange flere spørsmål, hver dag",
+  "ar": "أسئلة أكثر بكثير، كل يوم"
  },
  "premBenefitInsights": {
   "en": "A closer look at your patterns",
@@ -992,13 +992,13 @@
   }
  },
  "premTrialYear": {
-  "en": "{days}-day free trial, then {price}/year. Cancel anytime in Settings.",
-  "fr": "Essai gratuit de {days, plural, one{{days} jour} other{{days} jours}}, puis {price}/an. Résiliable à tout moment dans les Réglages.",
-  "es": "Prueba gratuita de {days, plural, =1{1 día} other{{days} días}}, después {price}/año. Cancela cuando quieras en Ajustes.",
-  "de": "{days, plural, =1{1 Tag} other{{days} Tage}} kostenlos testen, danach {price}/Jahr. Jederzeit in den Einstellungen kündbar.",
-  "it": "Prova gratuita di {days, plural, =1{1 giorno} other{{days} giorni}}, poi {price}/anno. Annulla quando vuoi nelle Impostazioni.",
-  "nb": "{days, plural, =1{1 dag} other{{days} dager}} gratis prøveperiode, deretter {price}/år. Avslutt når som helst i Innstillinger.",
-  "ar": "تجربة مجانية لمدة {days, plural, one{يوم واحد} two{يومين} few{{days} أيام} other{{days} يومًا}}، ثم {price}/سنة. يمكنك الإلغاء في أي وقت من الإعدادات.",
+  "en": "{days}-day free trial, then {price}/year. Cancel anytime in Settings. Renews automatically unless you cancel at least 24 hours before the trial ends.",
+  "fr": "Essai gratuit de {days, plural, one{{days} jour} other{{days} jours}}, puis {price}/an. Résiliable à tout moment dans les Réglages. Renouvellement automatique sauf résiliation au moins 24 heures avant la fin de l’essai.",
+  "es": "Prueba gratuita de {days, plural, =1{1 día} other{{days} días}}, después {price}/año. Cancela cuando quieras en Ajustes. Se renueva automáticamente salvo que canceles al menos 24 horas antes de que termine la prueba.",
+  "de": "{days, plural, =1{1 Tag} other{{days} Tage}} kostenlos testen, danach {price}/Jahr. Jederzeit in den Einstellungen kündbar. Verlängert sich automatisch, wenn du nicht mindestens 24 Stunden vor Ende des Tests kündigst.",
+  "it": "Prova gratuita di {days, plural, =1{1 giorno} other{{days} giorni}}, poi {price}/anno. Annulla quando vuoi nelle Impostazioni. Si rinnova automaticamente se non annulli almeno 24 ore prima della fine della prova.",
+  "nb": "{days, plural, =1{1 dag} other{{days} dager}} gratis prøveperiode, deretter {price}/år. Avslutt når som helst i Innstillinger. Fornyes automatisk med mindre du avslutter minst 24 timer før prøveperioden slutter.",
+  "ar": "تجربة مجانية لمدة {days, plural, one{يوم واحد} two{يومين} few{{days} أيام} other{{days} يومًا}}، ثم {price}/سنة. يمكنك الإلغاء في أي وقت من الإعدادات. يتجدد تلقائياً ما لم تلغي قبل انتهاء التجربة بـ24 ساعة على الأقل.",
   "@": {
    "placeholders": {
     "days": {
@@ -1027,13 +1027,13 @@
   }
  },
  "premTrialMonth": {
-  "en": "{days}-day free trial, then {price}/month. Cancel anytime in Settings.",
-  "fr": "Essai gratuit de {days, plural, one{{days} jour} other{{days} jours}}, puis {price}/mois. Résiliable à tout moment dans les Réglages.",
-  "es": "Prueba gratuita de {days, plural, =1{1 día} other{{days} días}}, después {price}/mes. Cancela cuando quieras en Ajustes.",
-  "de": "{days, plural, =1{1 Tag} other{{days} Tage}} kostenlos testen, danach {price}/Monat. Jederzeit in den Einstellungen kündbar.",
-  "it": "Prova gratuita di {days, plural, =1{1 giorno} other{{days} giorni}}, poi {price}/mese. Annulla quando vuoi nelle Impostazioni.",
-  "nb": "{days, plural, =1{1 dag} other{{days} dager}} gratis prøveperiode, deretter {price}/mnd.. Avslutt når som helst i Innstillinger.",
-  "ar": "تجربة مجانية لمدة {days, plural, one{يوم واحد} two{يومين} few{{days} أيام} other{{days} يومًا}}، ثم {price}/شهر. يمكنك الإلغاء في أي وقت من الإعدادات.",
+  "en": "{days}-day free trial, then {price}/month. Cancel anytime in Settings. Renews automatically unless you cancel at least 24 hours before the trial ends.",
+  "fr": "Essai gratuit de {days, plural, one{{days} jour} other{{days} jours}}, puis {price}/mois. Résiliable à tout moment dans les Réglages. Renouvellement automatique sauf résiliation au moins 24 heures avant la fin de l’essai.",
+  "es": "Prueba gratuita de {days, plural, =1{1 día} other{{days} días}}, después {price}/mes. Cancela cuando quieras en Ajustes. Se renueva automáticamente salvo que canceles al menos 24 horas antes de que termine la prueba.",
+  "de": "{days, plural, =1{1 Tag} other{{days} Tage}} kostenlos testen, danach {price}/Monat. Jederzeit in den Einstellungen kündbar. Verlängert sich automatisch, wenn du nicht mindestens 24 Stunden vor Ende des Tests kündigst.",
+  "it": "Prova gratuita di {days, plural, =1{1 giorno} other{{days} giorni}}, poi {price}/mese. Annulla quando vuoi nelle Impostazioni. Si rinnova automaticamente se non annulli almeno 24 ore prima della fine della prova.",
+  "nb": "{days, plural, =1{1 dag} other{{days} dager}} gratis prøveperiode, deretter {price}/mnd. Avslutt når som helst i Innstillinger. Fornyes automatisk med mindre du avslutter minst 24 timer før prøveperioden slutter.",
+  "ar": "تجربة مجانية لمدة {days, plural, one{يوم واحد} two{يومين} few{{days} أيام} other{{days} يومًا}}، ثم {price}/شهر. يمكنك الإلغاء في أي وقت من الإعدادات. يتجدد تلقائياً ما لم تلغي قبل انتهاء التجربة بـ24 ساعة على الأقل.",
   "@": {
    "placeholders": {
     "days": {
@@ -1078,13 +1078,13 @@
   }
  },
  "premSoon": {
-  "en": "Premium is coming soon. Purchases are not available yet.",
-  "fr": "Premium arrive bientôt. Les achats ne sont pas encore disponibles.",
-  "es": "Premium llegará pronto. Las compras aún no están disponibles.",
-  "de": "Premium kommt bald. Käufe sind noch nicht möglich.",
-  "it": "Premium arriverà presto. Gli acquisti non sono ancora disponibili.",
-  "nb": "Premium kommer snart. Kjøp er ikke tilgjengelig ennå.",
-  "ar": "Premium قادم قريبًا. الشراء غير متاح بعد."
+  "en": "Couldn’t load the plans. Check your connection and try again.",
+  "fr": "Impossible de charger les offres. Vérifiez votre connexion et réessayez.",
+  "es": "No se pudieron cargar los planes. Revisa tu conexión e inténtalo de nuevo.",
+  "de": "Die Tarife konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
+  "it": "Impossibile caricare i piani. Controlla la connessione e riprova.",
+  "nb": "Kunne ikke laste abonnementene. Sjekk tilkoblingen og prøv igjen.",
+  "ar": "تعذّر تحميل الخطط. تحقّقي من اتصالك وحاولي مجدداً."
  },
  "premActiveNote": {
   "en": "Premium is active on your account.",

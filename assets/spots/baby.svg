@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Moon and star above a cradle">
+  <path fill="#F8E3EA" transform="rotate(12 200 200)" d="M194 61C239 57 264 79 298 95C332 112 351 139 344 177C338 212 361 246 329 277C302 303 270 301 237 323C202 346 169 352 135 330C102 309 104 281 73 258C46 238 47 200 60 172C73 143 74 109 110 89C136 74 162 63 194 61Z"/>
+  <path fill="#5A1F3D" d="M199 85A55 55 0 1 0 235 170C200 174 171 146 177 117C180 103 188 92 199 85Z"/>
+  <g transform="translate(258 111) scale(1)"><path fill="#5A1F3D" d="M0 -20A29 29 0 0 1 0 20A29 29 0 0 1 0 -20Z M-20 0A29 29 0 0 1 20 0A29 29 0 0 1 -20 0Z"/></g>
+  <circle cx="287" cy="145" r="6" fill="#5A1F3D"/>
+  <path fill="#F5AFC5" d="M103 205H297A10 10 0 0 1 307 215C302 255 266 281 225 281H175C134 281 98 255 93 215A10 10 0 0 1 103 205Z"/>
+  <path d="M125 226H275" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+  <path d="M177 282L171 300M223 282L229 300M143 296C170 319 230 319 257 296" fill="none" stroke="#5A1F3D" stroke-width="10" stroke-linecap="round"/>
+</svg>

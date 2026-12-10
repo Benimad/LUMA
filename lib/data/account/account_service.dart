@@ -134,7 +134,11 @@ class SupabaseAccountService implements AccountService {
           defaultTargetPlatform == TargetPlatform.macOS);
 
   @override
-  bool get googleAvailable => Env.hasGoogle;
+  /// On iPhone, Google is offered only next to Sign in with Apple (App Review
+  /// 4.8): no Apple, no Google.
+  bool get googleAvailable =>
+      Env.hasGoogle &&
+      (defaultTargetPlatform != TargetPlatform.iOS || appleAvailable);
 
   @override
   bool get emailAvailable => Env.emailSignIn;
@@ -228,10 +232,33 @@ class SupabaseAccountService implements AccountService {
 
   @override
   Future<void> deleteAccount() => _guard(() async {
+    await _revokeApple();
     await _db.rpc<void>('delete_my_account');
     // The account is gone; drop the local session too.
     await _db.auth.signOut(scope: SignOutScope.local);
   });
+
+  /// Apple accounts: revoke the Sign in with Apple tokens before deleting
+  /// (App Review 5.1.1(v)). She confirms with Apple once more, which gives a
+  /// fresh code; the apple-revoke function trades it and revokes it.
+  /// Cancelling stops the deletion. A server problem does not: her account
+  /// and backup are still deleted.
+  Future<void> _revokeApple() async {
+    final user = _db.auth.currentUser;
+    final apple =
+        user?.appMetadata['provider'] == 'apple' ||
+        (user?.identities ?? const []).any((i) => i.provider == 'apple');
+    if (!apple) return;
+    final cred = await SignInWithApple.getAppleIDCredential(scopes: const []);
+    try {
+      await _db.functions.invoke(
+        'apple-revoke',
+        body: {'code': cred.authorizationCode},
+      );
+    } catch (_) {
+      // Logged by the function; deletion goes on.
+    }
+  }
 
   @override
   Future<RemoteBackup?> fetchBackup() => _guard(() async {

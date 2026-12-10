@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Calendar with a petal marking one day">
+  <path fill="#F8E3EA" transform="rotate(-14 200 200)" d="M194 61C239 57 264 79 298 95C332 112 351 139 344 177C338 212 361 246 329 277C302 303 270 301 237 323C202 346 169 352 135 330C102 309 104 281 73 258C46 238 47 200 60 172C73 143 74 109 110 89C136 74 162 63 194 61Z"/>
+  <rect x="92" y="112" width="216" height="189" rx="24" fill="#FFFFFF"/>
+  <path fill="#E07A98" d="M116 112H284A24 24 0 0 1 308 136V165H92V136A24 24 0 0 1 116 112Z"/>
+  <path d="M148 93V130M252 93V130" fill="none" stroke="#5A1F3D" stroke-width="10" stroke-linecap="round"/>
+  <g fill="#5A1F3D">
+    <circle cx="142" cy="202" r="8"/><circle cx="198" cy="202" r="8"/><circle cx="254" cy="202" r="8"/>
+    <circle cx="142" cy="253" r="8"/><circle cx="198" cy="253" r="8"/>
+  </g>
+  <path fill="#E07A98" transform="rotate(18 254 252)" d="M254 224A37 37 0 0 1 254 280A37 37 0 0 1 254 224Z"/>
+  <g transform="translate(322 190) scale(1)"><path fill="#5A1F3D" d="M0 -20A29 29 0 0 1 0 20A29 29 0 0 1 0 -20Z M-20 0A29 29 0 0 1 20 0A29 29 0 0 1 -20 0Z"/></g>
+  <circle cx="73" cy="255" r="6" fill="#E07A98"/>
+</svg>

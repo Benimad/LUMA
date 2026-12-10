@@ -639,7 +639,7 @@ abstract class AppLocalizations {
   /// No description provided for @askThinking.
   ///
   /// In en, this message translates to:
-  /// **'Petaly is thinking…'**
+  /// **'Petaly is thinking… this can take up to a minute.'**
   String get askThinking;
 
   /// No description provided for @askConsentTitle.
@@ -651,7 +651,7 @@ abstract class AppLocalizations {
   /// No description provided for @askConsentBody.
   ///
   /// In en, this message translates to:
-  /// **'To answer, Petaly sends your question and a summary of your logs (cycle day and phase, cycle lengths, and what you logged in the last 7 days, such as flow, symptoms, moods and habits) to an AI service run by Google. Never your name, notes, sex or weight. Petaly stores nothing. While Petaly is in testing, Google may keep requests to improve its services. Answers are education only, not medical advice.'**
+  /// **'To answer, Petaly sends your question and a summary of your logs (cycle day and phase, cycle lengths, and what you logged in the last 7 days, such as flow, symptoms, moods and habits) to an AI service run by Google. Never your name, notes, sex or weight. Petaly stores nothing. Answers are education only, not medical advice.'**
   String get askConsentBody;
 
   /// No description provided for @askConsentAgree.
@@ -1455,7 +1455,7 @@ abstract class AppLocalizations {
   /// No description provided for @hlIntro.
   ///
   /// In en, this message translates to:
-  /// **'Connect to see your sleep and steps next to your cycle, and to add your weight to your log automatically. Petaly only reads this data, and it stays on your phone.'**
+  /// **'Connect to see your sleep and steps next to your cycle, and to add your weight to your log automatically. Petaly only reads this data. It stays on your phone, unless you turn on backup in your account.'**
   String get hlIntro;
 
   /// No description provided for @hlConnect.
@@ -3507,7 +3507,7 @@ abstract class AppLocalizations {
   /// No description provided for @pwChargeBody.
   ///
   /// In en, this message translates to:
-  /// **'Your subscription starts at {rate}, unless you cancel before.'**
+  /// **'Your subscription starts at {rate} and renews automatically, unless you cancel at least 24 hours before the trial ends.'**
   String pwChargeBody(String rate);
 
   /// No description provided for @pwIncluded.
@@ -4983,7 +4983,7 @@ abstract class AppLocalizations {
   /// No description provided for @premBenefitAiDetail.
   ///
   /// In en, this message translates to:
-  /// **'Ask as much as you like, every day'**
+  /// **'Many more questions, every day'**
   String get premBenefitAiDetail;
 
   /// No description provided for @premBenefitInsights.
@@ -5055,7 +5055,7 @@ abstract class AppLocalizations {
   /// No description provided for @premTrialYear.
   ///
   /// In en, this message translates to:
-  /// **'{days}-day free trial, then {price}/year. Cancel anytime in Settings.'**
+  /// **'{days}-day free trial, then {price}/year. Cancel anytime in Settings. Renews automatically unless you cancel at least 24 hours before the trial ends.'**
   String premTrialYear(int days, String price);
 
   /// No description provided for @premRenewYear.
@@ -5067,7 +5067,7 @@ abstract class AppLocalizations {
   /// No description provided for @premTrialMonth.
   ///
   /// In en, this message translates to:
-  /// **'{days}-day free trial, then {price}/month. Cancel anytime in Settings.'**
+  /// **'{days}-day free trial, then {price}/month. Cancel anytime in Settings. Renews automatically unless you cancel at least 24 hours before the trial ends.'**
   String premTrialMonth(int days, String price);
 
   /// No description provided for @premRenewMonth.
@@ -5085,7 +5085,7 @@ abstract class AppLocalizations {
   /// No description provided for @premSoon.
   ///
   /// In en, this message translates to:
-  /// **'Premium is coming soon. Purchases are not available yet.'**
+  /// **'Couldn’t load the plans. Check your connection and try again.'**
   String get premSoon;
 
   /// No description provided for @premActiveNote.

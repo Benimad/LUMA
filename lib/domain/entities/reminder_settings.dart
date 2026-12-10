@@ -1,5 +1,5 @@
 /// Which reminders the user turned on, and when (DESIGN.md 20).
-/// Everything is off until the user turns it on (Flo pain point #7).
+/// Everything is off until the user turns it on (common pain point #7).
 /// Times are minutes after midnight, local time.
 class ReminderSettings {
   const ReminderSettings({

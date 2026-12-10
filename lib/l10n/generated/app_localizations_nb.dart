@@ -326,14 +326,14 @@ class AppLocalizationsNb extends AppLocalizations {
   String get askSend => 'Send';
 
   @override
-  String get askThinking => 'Petaly tenker…';
+  String get askThinking => 'Petaly tenker … det kan ta opptil ett minutt.';
 
   @override
   String get askConsentTitle => 'Før det første spørsmålet ditt';
 
   @override
   String get askConsentBody =>
-      'For å svare sender Petaly spørsmålet ditt og et sammendrag av registreringene dine (syklusdag og fase, sykluslengder og det du har registrert de siste 7 dagene, som blødning, symptomer, humør og vaner) til en KI-tjeneste drevet av Google. Aldri navnet, notatene, sex eller vekten din. Petaly lagrer ingenting. Mens Petaly testes, kan Google beholde forespørsler for å forbedre tjenestene sine. Svarene er kun kunnskap, ikke medisinske råd.';
+      'For å svare sender Petaly spørsmålet ditt og et sammendrag av registreringene dine (syklusdag og fase, sykluslengder og det du har registrert de siste 7 dagene, som blødning, symptomer, humør og vaner) til en KI-tjeneste drevet av Google. Aldri navnet, notatene, sex eller vekten din. Petaly lagrer ingenting. Svarene er kun kunnskap, ikke medisinske råd.';
 
   @override
   String get askConsentAgree => 'Jeg godtar';
@@ -798,7 +798,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get hlIntro =>
-      'Koble til for å se søvn og skritt ved siden av syklusen, og legge vekten inn automatisk. Petaly bare leser disse dataene, og de blir på telefonen.';
+      'Koble til for å se søvn og skritt ved siden av syklusen, og legge vekten inn automatisk. Petaly bare leser disse dataene. De blir på telefonen, med mindre du slår på sikkerhetskopi i kontoen din.';
 
   @override
   String get hlConnect => 'Koble til';
@@ -2064,7 +2064,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String pwChargeBody(String rate) {
-    return 'Abonnementet starter til $rate, med mindre du avslutter før.';
+    return 'Abonnementet starter til $rate og fornyes automatisk, med mindre du avslutter minst 24 timer før prøveperioden slutter.';
   }
 
   @override
@@ -2967,7 +2967,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get premBenefitAi => 'Mer rom for spørsmålene dine';
 
   @override
-  String get premBenefitAiDetail => 'Spør så mye du vil, hver dag';
+  String get premBenefitAiDetail => 'Mange flere spørsmål, hver dag';
 
   @override
   String get premBenefitInsights => 'Et nærmere blikk på mønstrene dine';
@@ -3018,7 +3018,7 @@ class AppLocalizationsNb extends AppLocalizations {
       other: '$days dager',
       one: '1 dag',
     );
-    return '$_temp0 gratis prøveperiode, deretter $price/år. Avslutt når som helst i Innstillinger.';
+    return '$_temp0 gratis prøveperiode, deretter $price/år. Avslutt når som helst i Innstillinger. Fornyes automatisk med mindre du avslutter minst 24 timer før prøveperioden slutter.';
   }
 
   @override
@@ -3034,7 +3034,7 @@ class AppLocalizationsNb extends AppLocalizations {
       other: '$days dager',
       one: '1 dag',
     );
-    return '$_temp0 gratis prøveperiode, deretter $price/mnd.. Avslutt når som helst i Innstillinger.';
+    return '$_temp0 gratis prøveperiode, deretter $price/mnd. Avslutt når som helst i Innstillinger. Fornyes automatisk med mindre du avslutter minst 24 timer før prøveperioden slutter.';
   }
 
   @override
@@ -3049,7 +3049,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get premSoon =>
-      'Premium kommer snart. Kjøp er ikke tilgjengelig ennå.';
+      'Kunne ikke laste abonnementene. Sjekk tilkoblingen og prøv igjen.';
 
   @override
   String get premActiveNote => 'Premium er aktivt på kontoen din.';

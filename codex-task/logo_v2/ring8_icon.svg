@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Petal ring">
+<path fill="#5A1F3D" d="M0 0H1024V1024H0Z"/>
+<g fill="#F5AFC5" opacity=".35">
+  <g transform="rotate(45 512 512)"><path d="M512 226 A106 106 0 0 1 512 395 A106 106 0 0 1 512 226Z"/></g>
+  <g transform="rotate(90 512 512)"><path d="M512 226 A106 106 0 0 1 512 395 A106 106 0 0 1 512 226Z"/></g>
+  <g transform="rotate(135 512 512)"><path d="M512 226 A106 106 0 0 1 512 395 A106 106 0 0 1 512 226Z"/></g>
+  <g transform="rotate(180 512 512)"><path d="M512 226 A106 106 0 0 1 512 395 A106 106 0 0 1 512 226Z"/></g>
+  <g transform="rotate(225 512 512)"><path d="M512 226 A106 106 0 0 1 512 395 A106 106 0 0 1 512 226Z"/></g>
+  <g transform="rotate(270 512 512)"><path d="M512 226 A106 106 0 0 1 512 395 A106 106 0 0 1 512 226Z"/></g>
+  <g transform="rotate(315 512 512)"><path d="M512 226 A106 106 0 0 1 512 395 A106 106 0 0 1 512 226Z"/></g>
+</g>
+<path fill="#F5AFC5" d="M512 194 A127 127 0 0 1 512 395 A127 127 0 0 1 512 194Z"/>
+</svg>

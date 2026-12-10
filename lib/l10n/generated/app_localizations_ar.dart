@@ -337,14 +337,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get askSend => 'إرسال';
 
   @override
-  String get askThinking => 'Petaly تفكّر…';
+  String get askThinking => 'Petaly تفكّر… قد يستغرق ذلك دقيقة.';
 
   @override
   String get askConsentTitle => 'قبل سؤالك الأول';
 
   @override
   String get askConsentBody =>
-      'للإجابة، يرسل Petaly سؤالك وملخصاً لتسجيلاتك (يوم الدورة ومرحلتها، وأطوال دوراتك، وما سجّلتِه في آخر 7 أيام مثل التدفق والأعراض والمزاج والعادات) إلى خدمة ذكاء اصطناعي تديرها Google. لا يُرسَل أبداً اسمك أو ملاحظاتك أو العلاقة الحميمة أو وزنك. لا يحفظ Petaly أي شيء. خلال مرحلة الاختبار، قد تحتفظ Google بالطلبات لتحسين خدماتها. الإجابات للتثقيف فقط وليست نصيحة طبية.';
+      'للإجابة، يرسل Petaly سؤالك وملخصاً لتسجيلاتك (يوم الدورة ومرحلتها، وأطوال دوراتك، وما سجّلتِه في آخر 7 أيام مثل التدفق والأعراض والمزاج والعادات) إلى خدمة ذكاء اصطناعي تديرها Google. لا يُرسَل أبداً اسمك أو ملاحظاتك أو العلاقة الحميمة أو وزنك. لا يحفظ Petaly أي شيء. الإجابات للتثقيف فقط وليست نصيحة طبية.';
 
   @override
   String get askConsentAgree => 'أوافق';
@@ -814,7 +814,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get hlIntro =>
-      'اربطي حسابك لرؤية نومك وخطواتك بجانب دورتك، وإضافة وزنك إلى تسجيلاتك تلقائياً. يقرأ Petaly هذه البيانات فقط، وتبقى على هاتفك.';
+      'اربطي حسابك لرؤية نومك وخطواتك بجانب دورتك، وإضافة وزنك إلى تسجيلاتك تلقائياً. يقرأ Petaly هذه البيانات فقط، وتبقى على هاتفك ما لم تفعّلي النسخ الاحتياطي في حسابك.';
 
   @override
   String get hlConnect => 'ربط';
@@ -2107,7 +2107,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String pwChargeBody(String rate) {
-    return 'يبدأ اشتراكك بسعر $rate ما لم تلغي قبل ذلك.';
+    return 'يبدأ اشتراكك بسعر $rate ويتجدد تلقائياً، ما لم تلغي قبل انتهاء التجربة بـ24 ساعة على الأقل.';
   }
 
   @override
@@ -3023,7 +3023,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get premBenefitAi => 'مساحة أكبر لأسئلتك';
 
   @override
-  String get premBenefitAiDetail => 'أسئلة بلا حدود، كل يوم';
+  String get premBenefitAiDetail => 'أسئلة أكثر بكثير، كل يوم';
 
   @override
   String get premBenefitInsights => 'نظرة أقرب إلى أنماطك';
@@ -3075,7 +3075,7 @@ class AppLocalizationsAr extends AppLocalizations {
       two: 'يومين',
       one: 'يوم واحد',
     );
-    return 'تجربة مجانية لمدة $_temp0، ثم $price/سنة. يمكنك الإلغاء في أي وقت من الإعدادات.';
+    return 'تجربة مجانية لمدة $_temp0، ثم $price/سنة. يمكنك الإلغاء في أي وقت من الإعدادات. يتجدد تلقائياً ما لم تلغي قبل انتهاء التجربة بـ24 ساعة على الأقل.';
   }
 
   @override
@@ -3093,7 +3093,7 @@ class AppLocalizationsAr extends AppLocalizations {
       two: 'يومين',
       one: 'يوم واحد',
     );
-    return 'تجربة مجانية لمدة $_temp0، ثم $price/شهر. يمكنك الإلغاء في أي وقت من الإعدادات.';
+    return 'تجربة مجانية لمدة $_temp0، ثم $price/شهر. يمكنك الإلغاء في أي وقت من الإعدادات. يتجدد تلقائياً ما لم تلغي قبل انتهاء التجربة بـ24 ساعة على الأقل.';
   }
 
   @override
@@ -3107,7 +3107,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get premSoon => 'Premium قادم قريبًا. الشراء غير متاح بعد.';
+  String get premSoon => 'تعذّر تحميل الخطط. تحقّقي من اتصالك وحاولي مجدداً.';
 
   @override
   String get premActiveNote => 'Premium مفعّل في حسابك.';

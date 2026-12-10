@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Cherry blossom petal with matching rose dot">
+<path fill="#5A1F3D" d="M0 0H1024V1024H0Z"/>
+<g transform="translate(-23 55)">
+  <path fill="#F5AFC5" transform="rotate(20 476 520)"
+    d="M476 247 Q467 239 455 222 C430 193 378 197 340 220 C283 250 272 313 292 401 C314 534 393 703 476 836 C559 703 638 534 660 401 C680 313 669 250 612 220 C574 197 522 193 497 222 Q485 239 476 247Z"/>
+  <circle fill="#F5AFC5" cx="786" cy="231" r="54"/>
+</g>
+</svg>

@@ -1,5 +1,5 @@
 // "My cycles" on Today (DESIGN.md 24): the last complete cycle and period
-// with a "Normal" / "Outside the usual range" mark, like Flo's card, in
+// with a "Normal" / "Outside the usual range" mark, like the common card, in
 // Petaly's look. Education only: the usual ranges are stated under it.
 
 import 'package:flutter/material.dart';

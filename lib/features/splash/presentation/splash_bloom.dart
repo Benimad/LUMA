@@ -5,9 +5,10 @@ import 'package:flutter/widgets.dart';
 import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/l10n/l10n.dart';
 
-/// The launch animation (design/DESIGN.md 8.0): the wash fades in, the
-/// Petaly mark turns into place while its petals open one by one, the lavender
-/// petal lifts, then the wordmark and tagline rise in.
+/// The launch animation (design/DESIGN.md 8.0.1, v2 2026-12-10). On a cream
+/// background a soft blush glow breathes in, the petal opens from its base
+/// while turning into place, the dot drops onto its spot with a little
+/// bounce, then the wordmark and tagline rise in.
 ///
 /// Calls [onCompleted] once, when the last frame is on screen. With reduce
 /// motion on, it draws the final frame and completes at once.
@@ -19,6 +20,9 @@ class SplashBloom extends StatefulWidget {
   /// Strings to show. The launch layer sits above MaterialApp, so it passes
   /// them in; when null, the nearest [Localizations] are used.
   final AppLocalizations? l10n;
+
+  /// Splash colour; the native launch screen uses the same (pubspec).
+  static const background = Color(0xFFFFF7F9);
 
   static const duration = Duration(milliseconds: _totalMs);
   static const _totalMs = 1700;
@@ -71,22 +75,33 @@ class _SplashBloomState extends State<SplashBloom>
     return AnimatedBuilder(
       animation: _c,
       builder: (context, _) {
-        final wash = _slice(0, 700, Curves.easeOut);
-        final turn = 1 - _slice(0, 1000, Curves.easeOutCubic);
-        final petals = [
-          for (var i = 0; i < LumaMark.petalCount; i++)
-            _slice(80 + 90 * i, 500 + 90 * i, Curves.easeOutBack),
-        ];
-        final lift = _slice(950, 1250, Curves.easeOutCubic);
-        final word = _slice(700, 1250, Curves.easeOutCubic);
-        final tagline = _slice(900, 1450, Curves.easeOut);
+        final glow = _slice(0, 900, Curves.easeOut);
+        final petal = _slice(120, 820, Curves.easeOutBack);
+        final turn = 1 - _slice(120, 900, Curves.easeOutCubic);
+        final dotIn = _slice(640, 900, Curves.easeOut);
+        final dotFall = 1 - _slice(640, 1180, Curves.bounceOut);
+        final word = _slice(880, 1350, Curves.easeOutCubic);
+        final tagline = _slice(1080, 1550, Curves.easeOut);
 
         return Stack(
           fit: StackFit.expand,
           children: [
-            Opacity(opacity: wash, child: const GlassWash()),
+            const ColoredBox(color: SplashBloom.background),
+            // A rose glow behind the mark.
+            Opacity(
+              opacity: glow,
+              child: const DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    center: Alignment(0, -0.22),
+                    radius: 0.75,
+                    colors: [Color(0xFFF9DCE6), SplashBloom.background],
+                  ),
+                ),
+              ),
+            ),
             Align(
-              alignment: const Alignment(0, -0.1),
+              alignment: const Alignment(0, -0.12),
               child: Semantics(
                 container: true,
                 label: l10n.onbSplashOpening,
@@ -95,20 +110,28 @@ class _SplashBloomState extends State<SplashBloom>
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Transform.rotate(
-                        angle: -40 * math.pi / 180 * turn,
-                        child: LumaMark(petals: petals, lift: lift),
+                        angle: -28 * math.pi / 180 * turn,
+                        child: LumaMark(
+                          size: 118,
+                          petal: petal,
+                          dot: dotIn,
+                          dotDrop: dotFall,
+                        ),
                       ),
-                      const SizedBox(height: AppSpacing.xl),
+                      const SizedBox(height: 26),
                       Opacity(
                         opacity: word,
                         child: Transform.translate(
                           offset: Offset(0, 14 * (1 - word)),
                           child: Text(
                             'Petaly',
-                            style: AppText.headline.copyWith(
-                              fontSize: 32,
+                            style: TextStyle(
+                              fontFamily: AppFonts.heading,
+                              fontWeight: FontWeight.w500,
+                              fontSize: 40,
                               height: 1,
-                              letterSpacing: 14 - 8 * word,
+                              letterSpacing: 3 - 3.6 * word,
+                              color: LumaMark.wine,
                             ),
                           ),
                         ),
@@ -118,7 +141,9 @@ class _SplashBloomState extends State<SplashBloom>
                         opacity: tagline,
                         child: Text(
                           l10n.onbSplashTagline,
-                          style: AppText.onGlass(AppText.bodySmall),
+                          style: AppText.bodySmall.copyWith(
+                            color: LumaMark.wine.withValues(alpha: 0.6),
+                          ),
                         ),
                       ),
                     ],

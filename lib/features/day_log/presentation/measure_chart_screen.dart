@@ -1,4 +1,4 @@
-// Weight / basal temperature chart (DESIGN.md 25): Flo's "View chart" from
+// Weight / basal temperature chart (DESIGN.md 25): the common "View chart" from
 // the daily log, in Petaly's look. Last 90 days, period days as rose bands,
 // a wine line with rose dots, and a short education note.
 

@@ -24,7 +24,7 @@ import 'package:cycle_app/features/settings/presentation/settings_pages.dart';
 import 'package:cycle_app/l10n/l10n.dart';
 
 /// Settings, opened from the avatar on Today (DESIGN.md 22). Logic from
-/// Flo's settings on Mobbin: profile header, "Your experience" mode cards,
+/// the common settings on Mobbin: profile header, "Your experience" mode cards,
 /// Premium card, grouped sections, "Your data is protected", legal links.
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key, required this.state});
@@ -439,7 +439,7 @@ class _PremiumCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    // The whole card opens Premium (like Flo); the white pill is a cue.
+    // The whole card opens Premium ; the white pill is a cue.
     return LumaPressable(
       pressedScale: 0.98,
       onPressed: () => openPremium(context, state),

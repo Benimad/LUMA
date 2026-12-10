@@ -17,7 +17,7 @@ void main() {
   }
 
   testWidgets(
-    'Settings opens Premium once and closing returns to free tracking',
+    'Settings opens Premium on every tap and closing returns to free tracking',
     (tester) async {
       tester.view.physicalSize = const Size(430, 1000);
       tester.view.devicePixelRatio = 1;
@@ -37,7 +37,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(PremiumScreen), findsNothing);
       expect(find.text('Settings'), findsOneWidget);
+      // A second tap opens it again: purchases stay reachable (3.1.1).
       await tester.tap(find.text('Petaly Premium'));
+      await tester.pumpAndSettle();
+      expect(find.byType(PremiumScreen), findsOneWidget);
+      await tester.tap(find.bySemanticsLabel('Close Premium'));
       await tester.pumpAndSettle();
       expect(find.byType(PremiumScreen), findsNothing);
       await tester.pageBack();
@@ -49,7 +53,7 @@ void main() {
   );
 
   testWidgets(
-    'shows honest planned prices, free tracking and disabled purchase',
+    'without store plans: no guessed price, a retry, free tracking, disabled purchase',
     (tester) async {
       final s = await state();
       await tester.pumpWidget(
@@ -65,18 +69,22 @@ void main() {
         find.text('Your cycle tracking stays free. Always.'),
         findsOneWidget,
       );
-      expect(find.text('\$39.99/year'), findsOneWidget);
-      await tester.scrollUntilVisible(find.text('\$7.99/month'), 200);
-      expect(find.text('\$7.99/month'), findsOneWidget);
+      // No store plans: a plain message and a retry, never a guessed price
+      // or "coming soon" (App Review 2.1 / 3.1.2).
+      expect(find.textContaining('\$39.99'), findsNothing);
+      expect(find.textContaining('coming soon'), findsNothing);
+      await tester.scrollUntilVisible(
+        find.text(
+          'Couldn’t load the plans. Check your connection and try again.',
+        ),
+        200,
+      );
+      expect(find.widgetWithText(LumaButton, 'Try again'), findsOneWidget);
       await tester.scrollUntilVisible(find.text('Continue with Premium'), 200);
       final button = tester.widget<LumaButton>(
         find.widgetWithText(LumaButton, 'Continue with Premium'),
       );
       expect(button.onPressed, isNull);
-      expect(
-        find.textContaining('7-day free trial, then \$39.99/year'),
-        findsOneWidget,
-      );
       expect(find.bySemanticsLabel('Close Premium'), findsOneWidget);
       await tester.scrollUntilVisible(find.text('Privacy'), 200);
       expect(find.text('Terms'), findsOneWidget);
@@ -104,9 +112,8 @@ void main() {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(textScaler: const TextScaler.linear(2)),
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: const TextScaler.linear(2)),
             child: child!,
           ),
           home: PremiumScreen(state: s),

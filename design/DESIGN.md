@@ -281,6 +281,23 @@ Pattern borrowed from the team's nodo app (the native screen is blank and the an
 - **Error** (data could not be read, or startup took over 15s): a glass `panel` card under the mark says "Couldn't open LUMA" / "Your entries are still saved on this phone. Try again, and if it keeps happening, restart your phone." with the primary button "Try again".
 - The mark colours are illustration colours, private to `LumaMark`: peach #F7C3B6, lavender #B89AD6, coral #EE9B93, light blush #F6BDB4, deep rose #E07F84 and coral #F0A097.
 
+### 8.0.1 Launch v2: Petaly mark on cream (2026-12-10, replaces the motion and colours above)
+
+The mark is now the app icon's: one tilted petal and a dot (`LumaMark`, drawn from `assets/brand/petaly_mark.svg`). A wine background was tried first; the owner found it too heavy and chose a light one.
+
+- **Background:**
+  - The native launch screen and the overlay are cream `#FFF7F9` (`SplashBloom.background`, `flutter_native_splash`), so there is no jump.
+  - A blush `#F9DCE6` radial glow breathes in behind the mark.
+  - The status bar icons are dark.
+- **Motion, 1.7 s:**
+  - The glow fades in over 0–900 ms.
+  - The petal grows from its base over 120–820 ms (easeOutBack) while it turns from -28° to 0° (easeOutCubic, 120–900 ms).
+  - The dot fades in over 640–900 ms and drops one dot-diameter onto its place with bounceOut (640–1180 ms).
+  - "Petaly" (Newsreader Medium 40, wine) fades and rises 14 px over 880–1350 ms while its tracking settles.
+  - The tagline (bodySmall, wine at 60 %) fades in over 1080–1550 ms.
+- **Colours:** the mark is a wine `#5A1F3D` petal with a deep rose `#E07A98` dot. `LumaMark.onWine` (rose on wine) is kept for dark surfaces.
+- Hand-off, reduce motion and the error card are unchanged.
+
 ### 8.1 Onboarding (rebuilt 2026-12-01, `lib/features/onboarding/`)
 
 Decided with the user on 2026-12-01. It follows Flo's structure (goal first, then dates, first log, then a personal result) with LUMA's own look, words and art. It leaves out the things that risk App Store review or trust: fake-urgency offers, "#1 app" claims, testimonials without a source, ad tracking, and community features.
@@ -845,6 +862,18 @@ typography and glass controls. Future dates cannot be logged.
 - A frosted pill (white 90 %, blur 20, white rim, wine shadow, radius 22) drops in under the status bar, above sheets, at most 520 wide. On the leading side is a 30 px tinted disc with a Phosphor fill icon: success = check in the success green, info = ⓘ in wine, error = warning in the error red. The label is wine, at most 3 lines.
 - It enters by sliding down with a fade (340 ms easeOutCubic; fade only with reduced motion) and leaves after 2.6 s + 0.12 s per word (6 s max), on tap, or on an upward swipe. A new toast replaces the current one. Haptics: light for success, selection for info, medium for error. It is announced as a live region.
 
+### 27.1 Compact capsule (2026-12-10)
+
+Replaces the full-width frosted pill. Mobbin references: Lyft, Alta and Replika (short top toasts).
+- A white capsule (94 %, blur 24, hairline wine rim 10 %) **hugs its text** and is centred under the status bar, at most 420 wide. Text is 15 / w600 wine, at most 2 lines.
+- Shadow: wine 12 % blur 30 y 12, plus a 6 % contact shadow at blur 3 y 1.
+- A 30 px solid disc sits on the leading side:
+  - success: rose `#F5AFC5` with a wine check (21);
+  - info: blush `#F8E3EA` with a serif wine "i";
+  - error: the error red with a serif white "!".
+  - It never shows a circle inside a circle.
+- Motion: 420 ms. It slides 28 px down and scales from 0.86 to 1 with easeOutBack (a small spring), and fades in over the first 60 %. With reduced motion it only fades. The exit, timing, haptics and live region are unchanged.
+
 ## 28. Pregnancy mode (Flo's week by week, LUMA look, 2026-12-03)
 
 - The convention is completed weeks + days ("Week 12, day 3" = 12+3), counted from the due date (day 280). The trimesters are < 14, < 28 and 28+.
@@ -1189,3 +1218,41 @@ Replaces the glossy wine of 49.2 and the frosted secondary of 49.4. Reference sh
 - Also rose: "Read" pill, selected Advice chip, the Ask send buttons (blush when empty).
 - Labels stay Newsreader (49.3).
 - Today week strip: today = rose disc with a 1.5 wine ring, period days = soft pink #F9D3DD, wine numbers (no dark fills).
+
+## 50. Confirm dialog (2026-12-10)
+
+`showLumaConfirm(context:, title:, body:, action:, cancel:, destructive:, icon:)` returns a `Future<bool>`. It is the only way to ask "are you sure?". Reference: AllTrails "Are you sure?", in Petaly colours.
+
+- The page behind blurs (8) and is tinted wine `#3A1428` at 28 %.
+- Card:
+  - centred, 28 px from the edges, at most 380 wide;
+  - radius 34, white 90 %, blur 30, white rim;
+  - wine shadow at 20 %, blur 50, y 24.
+- Content, from top to bottom:
+  - A 58 px icon disc, tinted at 12 % (trash in the error red when destructive, otherwise the given icon in wine). It springs in after the card with elasticOut.
+  - The title in Newsreader hero 26, wine, centred.
+  - The body in body style, muted, centred.
+- Buttons:
+  - **Destructive:** Cancel is the rose primary pill and the action is a red Newsreader text button under it, so a quick tap never erases anything.
+  - **Not destructive:** the action is the pill and Cancel is the wine text button.
+- Motion (380 ms): fades in and pops from 0.88 to 1 with easeOutBack. With reduced motion it only fades.
+- Dismissing: a tap outside or the back gesture means Cancel.
+- Haptics: medium when a destructive dialog opens, heavy when the destructive action is confirmed.
+- Used for: deleting all data, deleting the account, and restoring a backup.
+
+## 51. Paywall v3 (2026-12-10)
+
+The layout follows the best Mobbin paywalls: Headspace (plan toggle), 5 Minute Journal and Buddy (trial timeline on a coloured track), Monarch and Blinkist (price clarity). The colours, words and art are Petaly's. Prices and plans are unchanged.
+
+- The big illustration is gone, so the toggle, the price and the start of the timeline show on the first screen at 852 pt.
+- Order, from top to bottom:
+  - a "Petaly Premium" pill badge with `LumaMark`;
+  - the headline (Newsreader hero 31, wine);
+  - "Your cycle tracking stays free. Always.";
+  - the Yearly / Monthly segmented pill. A rose thumb slides between the two (280 ms). Yearly carries a "BEST VALUE" tag. The labels scale down for large text;
+  - the price line. The billed price is large (Newsreader 24) and "about $x/month" is small under it, as App Review 3.1.2 requires. It cross-fades and slides when the plan changes;
+  - the trial timeline: one 34 px rose track from deep rose `#E07A98` to blush that fades out, with white icons on it and Newsreader step titles. The steps are the same honest three, with no reminder promised;
+  - "What's included", with icons on blush squircle tiles.
+- The sections rise in with `StaggerIn`.
+- The bottom bar is pinned and frosted (blur 24, cream 85 %). It shows "No payment due today", the button, the small print, and Restore / Terms / Privacy.
+- With no store plans it shows the retry and no price. Without a confirmed trial, no trial is promised. Both are as before.

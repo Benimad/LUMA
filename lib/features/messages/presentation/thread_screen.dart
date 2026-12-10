@@ -1,4 +1,4 @@
-// Petaly's own conversations (DESIGN.md 30): Flo's proactive assistant
+// Petaly's own conversations (DESIGN.md 30): the common proactive assistant
 // chats, scripted and local. Bubbles appear one by one with a typing pill;
 // symptom check-ins offer quick replies (Mild / Strong / Very strong) and
 // answer each; every thread ends with "Ask Petaly more" and "Thanks".

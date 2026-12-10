@@ -1,4 +1,4 @@
-// Settings sub-pages (DESIGN.md 22), logic from Flo's settings on Mobbin:
+// Settings sub-pages (DESIGN.md 22), logic from common settings patterns on Mobbin:
 // Cycle and ovulation, Privacy & data, About, Profile (with Lifestyle).
 
 import 'package:flutter/material.dart';
@@ -244,7 +244,7 @@ class AboutScreen extends StatelessWidget {
           decoration: lumaFrost(radius: 24),
           child: Column(
             children: [
-              const RefArt('ref_logo', height: 54, motion: ArtMotion.pulse),
+              const LumaMark(size: 58),
               const SizedBox(height: 6),
               Text(
                 l.appName,

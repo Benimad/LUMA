@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Check mark on a petal rosette">
+  <path fill="#F8E3EA" transform="rotate(-9 200 200)" d="M194 61C239 57 264 79 298 95C332 112 351 139 344 177C338 212 361 246 329 277C302 303 270 301 237 323C202 346 169 352 135 330C102 309 104 281 73 258C46 238 47 200 60 172C73 143 74 109 110 89C136 74 162 63 194 61Z"/>
+  <path fill="#E07A98" d="M164 113C175 69 225 69 236 113C275 91 309 125 287 164C331 175 331 225 287 236C309 275 275 309 236 287C225 331 175 331 164 287C125 309 91 275 113 236C69 225 69 175 113 164C91 125 125 91 164 113Z"/>
+  <circle cx="200" cy="200" r="63" fill="#FFFFFF"/>
+  <path d="M174 201L192 219L227 180" fill="none" stroke="#5A1F3D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(308 98) scale(1)"><path fill="#5A1F3D" d="M0 -20A29 29 0 0 1 0 20A29 29 0 0 1 0 -20Z M-20 0A29 29 0 0 1 20 0A29 29 0 0 1 -20 0Z"/></g>
+  <circle cx="94" cy="299" r="6" fill="#5A1F3D"/>
+</svg>

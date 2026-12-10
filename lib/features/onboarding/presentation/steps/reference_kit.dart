@@ -1,3 +1,4 @@
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:g1455/g1455.dart' as g;
@@ -744,8 +745,25 @@ class RefEmojiArt extends StatelessWidget {
   /// Kept for old callers; the 3D art is no longer drawn.
   final String? illustration;
 
+  /// Flat SVG spot illustrations (codex-task/14_ONBOARDING_SPOTS.md) in
+  /// `assets/spots/<name>.svg`. A name listed here draws its spot; every
+  /// other name keeps the glyph disc below.
+  static const spots = <String>{};
+
   @override
   Widget build(BuildContext context) {
+    if (spots.contains(name)) {
+      return ExcludeSemantics(
+        child: AnimatedArt(
+          motion: motion,
+          child: SvgPicture.asset(
+            'assets/spots/$name.svg',
+            width: size,
+            height: size,
+          ),
+        ),
+      );
+    }
     final glyph = LumaEmoji.glyphs[name] ?? Ix.bulk('sparkle');
     final core = size * 0.56;
     return ExcludeSemantics(
@@ -972,9 +990,13 @@ class RefConsentRow extends StatelessWidget {
     required this.text,
     required this.value,
     required this.onChanged,
+    this.compact = false,
   });
 
   final String text;
+
+  /// Tighter spacing and type, so a page of agreements fits one screen.
+  final bool compact;
   final bool value;
   final ValueChanged<bool> onChanged;
 
@@ -991,7 +1013,7 @@ class RefConsentRow extends StatelessWidget {
             onChanged(!value);
           },
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
+            padding: EdgeInsets.symmetric(vertical: compact ? 5 : 8),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -1004,7 +1026,8 @@ class RefConsentRow extends StatelessWidget {
                   child: Text(
                     text,
                     style: RefText.body.copyWith(
-                      fontSize: 15,
+                      fontSize: compact ? 14 : 15,
+                      height: compact ? 1.3 : null,
                       color: RefColors.title,
                     ),
                   ),

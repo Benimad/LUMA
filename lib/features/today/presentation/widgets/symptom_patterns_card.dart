@@ -1,4 +1,4 @@
-// "My symptom patterns" on Today (DESIGN.md 25): Flo's pattern card in
+// "My symptom patterns" on Today (DESIGN.md 25): the common pattern card in
 // Petaly's look. One symptom at a time (swipe or ‹ ›): its art and name, a
 // plain sentence about when it comes back, a dot grid (one row per cycle,
 // period / fertile days tinted, logged days in wine) and "Ask Petaly".

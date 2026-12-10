@@ -2,124 +2,140 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
-import 'package:cycle_app/core/theme/app_theme.dart';
-import 'package:cycle_app/core/design_system/petal_geometry.dart';
-
-/// The Petaly mark: six pressed-paper petals around a small open centre, with
-/// one lavender petal lifted. Drawn in code so it stays sharp at any size and
-/// can bloom (design/DESIGN.md 8.0).
+/// The Petaly mark (v2, 2026-12-10; DESIGN.md 8.0): one tilted petal and one
+/// small dot, the same shapes as the app icon (`assets/brand/petaly_mark.svg`).
+/// Drawn in code so it stays sharp at any size and can animate.
 ///
-/// [petals] holds one grow value per petal (0 = hidden, 1 = full; values a
-/// little above 1 are fine for an overshoot). [lift] raises the lavender
-/// petal (0 to 1). The defaults draw the finished mark.
+/// [petal] grows the petal from its base (0 = hidden, 1 = full, a little above
+/// 1 is fine for an overshoot). [dot] grows the dot and [dotDrop] lifts it
+/// above its place (1 = one dot-diameter up, 0 = in place). The defaults draw
+/// the finished mark.
+///
+/// Colours: on the wine splash and icon use [LumaMark.onWine]; on light
+/// surfaces the defaults (wine petal, deep rose dot) apply.
 class LumaMark extends StatelessWidget {
   const LumaMark({
     super.key,
     this.size = 112,
-    this.petals = const [1, 1, 1, 1, 1, 1],
-    this.lift = 1,
+    this.petal = 1,
+    this.dot = 1,
+    this.dotDrop = 0,
+    this.petalColor = wine,
+    this.dotColor = deepRose,
   });
 
-  static const petalCount = 6;
+  /// Rose petal and rose dot, for the wine background.
+  const LumaMark.onWine({
+    super.key,
+    this.size = 112,
+    this.petal = 1,
+    this.dot = 1,
+    this.dotDrop = 0,
+  }) : petalColor = rose,
+       dotColor = rose;
+
+  static const wine = Color(0xFF5A1F3D);
+  static const rose = Color(0xFFF5AFC5);
+  static const deepRose = Color(0xFFE07A98);
 
   final double size;
-  final List<double> petals;
-  final double lift;
+  final double petal;
+  final double dot;
+  final double dotDrop;
+  final Color petalColor;
+  final Color dotColor;
 
   @override
-  Widget build(BuildContext context) {
-    assert(petals.length == petalCount, 'LumaMark needs $petalCount values');
-    return ExcludeSemantics(
-      child: CustomPaint(
-        size: Size.square(size),
-        painter: _MarkPainter(petals: petals, lift: lift),
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: CustomPaint(
+      size: Size.square(size),
+      painter: _MarkPainter(
+        petal: petal,
+        dot: dot,
+        dotDrop: dotDrop,
+        petalColor: petalColor,
+        dotColor: dotColor,
       ),
-    );
-  }
+    ),
+  );
 }
 
 class _MarkPainter extends CustomPainter {
-  _MarkPainter({required this.petals, required this.lift});
+  _MarkPainter({
+    required this.petal,
+    required this.dot,
+    required this.dotDrop,
+    required this.petalColor,
+    required this.dotColor,
+  });
 
-  final List<double> petals;
-  final double lift;
+  final double petal;
+  final double dot;
+  final double dotDrop;
+  final Color petalColor;
+  final Color dotColor;
 
-  // Illustration colours, private to the mark (DESIGN.md 8.0). Clockwise
-  // from the upper left; index 1 is the lifted lavender petal.
-  static const _colors = [
-    Color(0xFFF7C3B6), // peach
-    Color(0xFFB89AD6), // lavender (lifted)
-    Color(0xFFF0A097), // coral
-    Color(0xFFF6BDB4), // light blush
-    Color(0xFFE07F84), // deep rose
-    Color(0xFFEE9B93), // coral
-  ];
-  static const _lifted = 1;
+  // Geometry from petaly_mark.svg (1024 grid): a lens from (476,204) to
+  // (476,836) with arcs of radius 364, turned 20° about (476,520); a dot of
+  // radius 54 at (718,274). The group's box is about 491 × 597, centred at
+  // (526.5,518.5).
+  static const _groupCentre = Offset(526.5, 518.5);
+  static const _groupSize = 600.0;
+  static const _pivot = Offset(476, 520);
+  static const _tilt = 20 * math.pi / 180;
+  static const _dotCentre = Offset(718, 274);
+  static const _dotR = 54.0;
+
+  static final Path _lens = Path()
+    ..moveTo(476, 204)
+    ..arcToPoint(const Offset(476, 836), radius: const Radius.circular(364))
+    ..arcToPoint(const Offset(476, 204), radius: const Radius.circular(364))
+    ..close();
 
   @override
   void paint(Canvas canvas, Size size) {
-    final r = size.shortestSide / 2;
-    final centre = size.center(Offset.zero);
-    final tip = r * 0.07; // small open centre
-    final petal = petalPath(tip, r * 0.96);
+    final s = size.shortestSide / _groupSize;
+    canvas.save();
+    canvas.translate(size.width / 2, size.height / 2);
+    canvas.scale(s);
+    canvas.translate(-_groupCentre.dx, -_groupCentre.dy);
 
-    // Paint the lifted petal last so its shadow falls on its neighbours.
-    final order = [
-      for (var i = 0; i < LumaMark.petalCount; i++)
-        if (i != _lifted) i,
-      _lifted,
-    ];
-
-    for (final i in order) {
-      final grow = petals[i];
-      if (grow <= 0) continue;
-      final angle = (-120 + 60.0 * i) * math.pi / 180;
-      final isLifted = i == _lifted;
-
+    if (petal > 0) {
       canvas.save();
-      canvas.translate(centre.dx, centre.dy);
-      canvas.rotate(angle);
-      if (isLifted) canvas.translate(r * 0.05 * lift, 0);
-      // Grow from the petal's own tip, like a petal opening.
-      canvas.translate(tip, 0);
-      canvas.scale(grow);
-      canvas.translate(-tip, 0);
-
-      if (isLifted && lift > 0) {
-        canvas.drawShadow(
-          petal,
-          AppColors.plum.withValues(alpha: 0.22 * lift),
-          2 * lift,
-          false,
-        );
-      }
-
-      final alpha = grow.clamp(0.0, 1.0);
+      canvas.translate(_pivot.dx, _pivot.dy);
+      canvas.rotate(_tilt);
+      canvas.translate(-_pivot.dx, -_pivot.dy);
+      // Grow from the base (the lower point), like a petal opening.
+      const base = Offset(476, 836);
+      canvas.translate(base.dx, base.dy);
+      canvas.scale(petal);
+      canvas.translate(-base.dx, -base.dy);
       canvas.drawPath(
-        petal,
-        Paint()..color = _colors[i].withValues(alpha: alpha),
-      );
-      // A faint vein, the pressed-flower detail.
-      canvas.drawLine(
-        Offset(tip + r * 0.14, 0),
-        Offset(r * 0.78, 0),
+        _lens,
         Paint()
-          ..color = const Color(0xFFFFFFFF).withValues(alpha: 0.35 * alpha)
-          ..strokeWidth = math.max(1, r * 0.012)
-          ..strokeCap = StrokeCap.round,
+          ..isAntiAlias = true
+          ..color = petalColor.withValues(alpha: petal.clamp(0.0, 1.0)),
       );
       canvas.restore();
     }
+
+    if (dot > 0) {
+      canvas.drawCircle(
+        _dotCentre.translate(0, -_dotR * 2 * dotDrop),
+        _dotR * dot,
+        Paint()
+          ..isAntiAlias = true
+          ..color = dotColor.withValues(alpha: dot.clamp(0.0, 1.0)),
+      );
+    }
+    canvas.restore();
   }
 
   @override
   bool shouldRepaint(_MarkPainter old) =>
-      old.lift != lift || !_sameList(old.petals, petals);
-
-  static bool _sameList(List<double> x, List<double> y) {
-    for (var i = 0; i < x.length; i++) {
-      if (x[i] != y[i]) return false;
-    }
-    return true;
-  }
+      old.petal != petal ||
+      old.dot != dot ||
+      old.dotDrop != dotDrop ||
+      old.petalColor != petalColor ||
+      old.dotColor != dotColor;
 }

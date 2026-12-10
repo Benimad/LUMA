@@ -165,9 +165,9 @@
   "askSuggestCravings": "Why do I get cravings before my period?",
   "askHint": "Ask about your body or your cycle…",
   "askSend": "Send",
-  "askThinking": "Petaly is thinking…",
+  "askThinking": "Petaly is thinking… this can take up to a minute.",
   "askConsentTitle": "Before your first question",
-  "askConsentBody": "To answer, Petaly sends your question and a summary of your logs (cycle day and phase, cycle lengths, and what you logged in the last 7 days, such as flow, symptoms, moods and habits) to an AI service run by Google. Never your name, notes, sex or weight. Petaly stores nothing. While Petaly is in testing, Google may keep requests to improve its services. Answers are education only, not medical advice.",
+  "askConsentBody": "To answer, Petaly sends your question and a summary of your logs (cycle day and phase, cycle lengths, and what you logged in the last 7 days, such as flow, symptoms, moods and habits) to an AI service run by Google. Never your name, notes, sex or weight. Petaly stores nothing. Answers are education only, not medical advice.",
   "askConsentAgree": "I agree",
   "askConsentNotNow": "Not now",
   "askLimit": "You’ve used today’s free questions. Come back tomorrow.",
@@ -381,7 +381,7 @@
     }
   },
   "hlRowHint": "Sleep, steps and weight",
-  "hlIntro": "Connect to see your sleep and steps next to your cycle, and to add your weight to your log automatically. Petaly only reads this data, and it stays on your phone.",
+  "hlIntro": "Connect to see your sleep and steps next to your cycle, and to add your weight to your log automatically. Petaly only reads this data. It stays on your phone, unless you turn on backup in your account.",
   "hlConnect": "Connect",
   "hlConnected": "Connected",
   "hlDisconnect": "Disconnect",
@@ -994,7 +994,7 @@
       }
     }
   },
-  "pwChargeBody": "Your subscription starts at {rate}, unless you cancel before.",
+  "pwChargeBody": "Your subscription starts at {rate} and renews automatically, unless you cancel at least 24 hours before the trial ends.",
   "@pwChargeBody": {
     "placeholders": {
       "rate": {
@@ -1410,7 +1410,7 @@
   "premHeadline": "A little more insight,\nwith Petaly Premium",
   "premFree": "Your cycle tracking stays free. Always.",
   "premBenefitAi": "More room for your questions",
-  "premBenefitAiDetail": "Ask as much as you like, every day",
+  "premBenefitAiDetail": "Many more questions, every day",
   "premBenefitInsights": "A closer look at your patterns",
   "premBenefitInsightsDetail": "Your full cycle history and symptom patterns",
   "premBenefitReport": "Time to reflect on your week",
@@ -1443,7 +1443,7 @@
       }
     }
   },
-  "premTrialYear": "{days}-day free trial, then {price}/year. Cancel anytime in Settings.",
+  "premTrialYear": "{days}-day free trial, then {price}/year. Cancel anytime in Settings. Renews automatically unless you cancel at least 24 hours before the trial ends.",
   "@premTrialYear": {
     "placeholders": {
       "days": {
@@ -1462,7 +1462,7 @@
       }
     }
   },
-  "premTrialMonth": "{days}-day free trial, then {price}/month. Cancel anytime in Settings.",
+  "premTrialMonth": "{days}-day free trial, then {price}/month. Cancel anytime in Settings. Renews automatically unless you cancel at least 24 hours before the trial ends.",
   "@premTrialMonth": {
     "placeholders": {
       "days": {
@@ -1489,7 +1489,7 @@
       }
     }
   },
-  "premSoon": "Premium is coming soon. Purchases are not available yet.",
+  "premSoon": "Couldn’t load the plans. Check your connection and try again.",
   "premActiveNote": "Premium is active on your account.",
   "premActiveButton": "Premium active",
   "premStartTrial": "Start free trial",

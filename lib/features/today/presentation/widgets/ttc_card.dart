@@ -1,4 +1,4 @@
-// "Trying to conceive" card on Today (DESIGN.md 29): Flo's "Time for a
+// "Trying to conceive" card on Today (DESIGN.md 29): the common "Time for a
 // pregnancy test in N days" logic. It follows the cycle: window soon →
 // window open → wait for a reliable test → test now; a logged positive
 // pregnancy test offers to switch to pregnancy mode.

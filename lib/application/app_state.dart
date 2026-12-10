@@ -35,16 +35,25 @@ class AppState extends ChangeNotifier {
   /// What went wrong with the last billing action, for the UI to word.
   BillingIssue? billingIssue;
   bool _paywallShown = false;
+
+  /// Set when onboarding just finished: the Shell opens the paywall once,
+  /// right after the dashboard appears (closable, never on later launches).
+  bool welcomePaywallPending = false;
   bool _disposed = false;
   int _billingRevision = 0;
   bool get isPremium => billingStatus.isPremium;
 
-  /// Logging and other free features never call this gate.
+  /// Logging and other free features never call this gate. It only stops a
+  /// second paywall opening on top of one already showing: [releasePaywall]
+  /// runs when it closes, so every later tap opens it again (App Review
+  /// 3.1.1: the reviewer must always be able to reach the purchases).
   bool claimPaywall() {
     if (_paywallShown || isPremium) return false;
     _paywallShown = true;
     return true;
   }
+
+  void releasePaywall() => _paywallShown = false;
 
   Future<void> refreshBilling() => _billingAction(() async {
     // Refresh entitlement first: an offerings failure must not hide ownership.
@@ -436,6 +445,7 @@ class AppState extends ChangeNotifier {
             addDays(dateOnly(lastPeriod), i),
     };
     _derivePeriodStarts();
+    welcomePaywallPending = !isPremium;
     onboarded = true;
     return _commit();
   }

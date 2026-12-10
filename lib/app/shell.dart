@@ -10,6 +10,7 @@ import 'package:cycle_app/features/day_log/presentation/day_sheet.dart';
 import 'package:cycle_app/features/calendar/presentation/calendar_screen.dart';
 import 'package:cycle_app/features/today/presentation/home_screen.dart';
 import 'package:cycle_app/features/insights/presentation/insights_screen.dart';
+import 'package:cycle_app/features/premium/presentation/premium_screen.dart';
 
 /// Main tab navigation.
 class Shell extends StatefulWidget {
@@ -23,6 +24,18 @@ class Shell extends StatefulWidget {
 
 class _ShellState extends State<Shell> {
   int _index = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    // Onboarding just ended: show the offer once over the new dashboard.
+    if (widget.state.welcomePaywallPending) {
+      widget.state.welcomePaywallPending = false;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) openPremium(context, widget.state);
+      });
+    }
+  }
 
   void _select(int i) => setState(() => _index = i);
 

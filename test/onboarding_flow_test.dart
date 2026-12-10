@@ -3,6 +3,7 @@ import 'package:cycle_app/core/design_system/design_system.dart';
 import 'package:cycle_app/data/repositories/preferences_app_repository.dart';
 import 'package:cycle_app/domain/services/cycle_engine.dart';
 import 'package:cycle_app/features/onboarding/presentation/onboarding_draft.dart';
+import 'package:cycle_app/features/premium/presentation/premium_screen.dart';
 import 'package:cycle_app/features/onboarding/presentation/steps/question_screens.dart';
 import 'package:cycle_app/features/onboarding/presentation/steps/reference_kit.dart';
 import 'package:cycle_app/l10n/l10n.dart';
@@ -240,7 +241,7 @@ void main() {
     expect(card.selected, isTrue);
   });
 
-  testWidgets('finishing lands on the app with the glass tab bar', (
+  testWidgets('finishing shows the closable offer, then the app', (
     tester,
   ) async {
     await _start(tester);
@@ -251,6 +252,11 @@ void main() {
     await _tapAll(tester, ['Continue', 'Continue', 'Continue']);
     await _tapAll(tester, ['Continue', 'Continue', 'Continue']);
     await _tap(tester, 'Go to My Dashboard');
+    // The paywall opens once over the new dashboard and closes with X.
+    expect(find.byType(PremiumScreen), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel('Close Premium'));
+    await tester.pumpAndSettle();
+    expect(find.byType(PremiumScreen), findsNothing);
     expect(find.byType(LumaTabBar), findsOneWidget);
     expect(find.text('Today'), findsWidgets);
   });

@@ -179,7 +179,7 @@ Future<void> savePeriodStart(
   final savedText = diffDays(day, today) == 0
       ? l.coreSavedToday
       : l.coreSavedOn(MaterialLocalizations.of(context).formatMediumDate(day));
-  // Compare with the estimate before it changes (Flo's "Predictions
+  // Compare with the estimate before it changes (the common "Predictions
   // updated", in plain words).
   final before = state.engine;
   final estimate = before.nextWindow?.likely;

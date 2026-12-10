@@ -327,14 +327,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get askSend => 'Enviar';
 
   @override
-  String get askThinking => 'Petaly está pensando…';
+  String get askThinking =>
+      'Petaly está pensando… puede tardar hasta un minuto.';
 
   @override
   String get askConsentTitle => 'Antes de tu primera pregunta';
 
   @override
   String get askConsentBody =>
-      'Para responder, Petaly envía tu pregunta y un resumen de tus registros (día y fase del ciclo, duración de tus ciclos y lo que registraste en los últimos 7 días, como flujo, síntomas, estados de ánimo y hábitos) a un servicio de IA de Google. Nunca tu nombre, tus notas, tu actividad sexual ni tu peso. Petaly no guarda nada. Mientras Petaly está en pruebas, Google puede conservar las solicitudes para mejorar sus servicios. Las respuestas son solo informativas, no consejo médico.';
+      'Para responder, Petaly envía tu pregunta y un resumen de tus registros (día y fase del ciclo, duración de tus ciclos y lo que registraste en los últimos 7 días, como flujo, síntomas, estados de ánimo y hábitos) a un servicio de IA de Google. Nunca tu nombre, tus notas, tu actividad sexual ni tu peso. Petaly no guarda nada. Las respuestas son solo informativas, no consejo médico.';
 
   @override
   String get askConsentAgree => 'Acepto';
@@ -800,7 +801,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get hlIntro =>
-      'Conéctate para ver tu sueño y tus pasos junto a tu ciclo, y añadir tu peso a tus registros automáticamente. Petaly solo lee estos datos, que se quedan en tu teléfono.';
+      'Conéctate para ver tu sueño y tus pasos junto a tu ciclo, y añadir tu peso a tus registros automáticamente. Petaly solo lee estos datos. Se quedan en tu teléfono, salvo que actives la copia de seguridad de tu cuenta.';
 
   @override
   String get hlConnect => 'Conectar';
@@ -2070,7 +2071,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String pwChargeBody(String rate) {
-    return 'Tu suscripción empieza a $rate, salvo que canceles antes.';
+    return 'Tu suscripción empieza a $rate y se renueva automáticamente, salvo que canceles al menos 24 horas antes de que termine la prueba.';
   }
 
   @override
@@ -2988,7 +2989,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get premBenefitAi => 'Más espacio para tus preguntas';
 
   @override
-  String get premBenefitAiDetail => 'Pregunta todo lo que quieras, cada día';
+  String get premBenefitAiDetail => 'Muchas más preguntas, cada día';
 
   @override
   String get premBenefitInsights => 'Una mirada más cercana a tus patrones';
@@ -3039,7 +3040,7 @@ class AppLocalizationsEs extends AppLocalizations {
       other: '$days días',
       one: '1 día',
     );
-    return 'Prueba gratuita de $_temp0, después $price/año. Cancela cuando quieras en Ajustes.';
+    return 'Prueba gratuita de $_temp0, después $price/año. Cancela cuando quieras en Ajustes. Se renueva automáticamente salvo que canceles al menos 24 horas antes de que termine la prueba.';
   }
 
   @override
@@ -3055,7 +3056,7 @@ class AppLocalizationsEs extends AppLocalizations {
       other: '$days días',
       one: '1 día',
     );
-    return 'Prueba gratuita de $_temp0, después $price/mes. Cancela cuando quieras en Ajustes.';
+    return 'Prueba gratuita de $_temp0, después $price/mes. Cancela cuando quieras en Ajustes. Se renueva automáticamente salvo que canceles al menos 24 horas antes de que termine la prueba.';
   }
 
   @override
@@ -3070,7 +3071,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get premSoon =>
-      'Premium llegará pronto. Las compras aún no están disponibles.';
+      'No se pudieron cargar los planes. Revisa tu conexión e inténtalo de nuevo.';
 
   @override
   String get premActiveNote => 'Premium está activo en tu cuenta.';

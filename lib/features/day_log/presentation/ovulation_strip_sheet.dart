@@ -1,4 +1,4 @@
-// "Read your ovulation test" (DESIGN.md 29): Flo's strip reader in Petaly's
+// "Read your ovulation test" (DESIGN.md 29): the common strip reader in Petaly's
 // look. A drawn test strip with a fixed control line and a test line whose
 // darkness follows a slider; the result (Negative / Unclear / Positive) and
 // a plain sentence update as she slides.

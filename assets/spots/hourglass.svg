@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Hourglass with falling petal sand">
+  <path fill="#F8E3EA" transform="rotate(-11 200 200)" d="M194 61C239 57 264 79 298 95C332 112 351 139 344 177C338 212 361 246 329 277C302 303 270 301 237 323C202 346 169 352 135 330C102 309 104 281 73 258C46 238 47 200 60 172C73 143 74 109 110 89C136 74 162 63 194 61Z"/>
+  <path fill="#FFFFFF" stroke="#5A1F3D" stroke-width="10" stroke-linejoin="round" d="M130 115H270V128C270 158 247 181 218 193C211 196 211 204 218 207C247 219 270 242 270 272V285H130V272C130 242 153 219 182 207C189 204 189 196 182 193C153 181 130 158 130 128Z"/>
+  <rect x="108" y="90" width="184" height="27" rx="24" fill="#5A1F3D"/>
+  <rect x="108" y="283" width="184" height="27" rx="24" fill="#5A1F3D"/>
+  <path fill="#E07A98" d="M200 176A59 59 0 0 1 148 138A67 67 0 0 1 200 176Z M200 176A59 59 0 0 0 252 138A67 67 0 0 0 200 176Z"/>
+  <path fill="#E07A98" d="M200 221A20 20 0 0 1 200 249A20 20 0 0 1 200 221Z M158 268A63 63 0 0 1 242 268A72 72 0 0 1 158 268Z"/>
+  <circle cx="200" cy="203" r="6" fill="#E07A98"/>
+  <g transform="translate(301 166) scale(1)"><path fill="#5A1F3D" d="M0 -20A29 29 0 0 1 0 20A29 29 0 0 1 0 -20Z M-20 0A29 29 0 0 1 20 0A29 29 0 0 1 -20 0Z"/></g>
+  <circle cx="91" cy="229" r="6" fill="#5A1F3D"/>
+</svg>

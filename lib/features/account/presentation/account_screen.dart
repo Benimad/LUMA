@@ -140,18 +140,15 @@ class _AccountScreenState extends State<AccountScreen> {
     required String body,
     required String action,
     bool destructive = false,
-  }) async =>
-      await g.showGlassSheet<bool>(
-        context: context,
-        builder: (s) => _ConfirmSheet(
-          title: title,
-          body: body,
-          action: action,
-          cancel: s.l10n.accCancel,
-          destructive: destructive,
-        ),
-      ) ==
-      true;
+  }) => showLumaConfirm(
+    context: context,
+    title: title,
+    body: body,
+    action: action,
+    cancel: context.l10n.accCancel,
+    destructive: destructive,
+    icon: destructive ? null : const Ix.bold('cloud_sync'),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -498,74 +495,6 @@ class _ProviderButton extends StatelessWidget {
               ),
             ],
           ),
-        ),
-      ),
-    ),
-  );
-}
-
-class _ConfirmSheet extends StatelessWidget {
-  const _ConfirmSheet({
-    required this.title,
-    required this.body,
-    required this.action,
-    required this.cancel,
-    this.destructive = false,
-  });
-
-  final String title;
-  final String body;
-  final String action;
-  final String cancel;
-  final bool destructive;
-
-  @override
-  Widget build(BuildContext context) => Material(
-    type: MaterialType.transparency,
-    child: SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(22, 6, 22, 14),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: AppText.hero.copyWith(fontSize: 22),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              body,
-              textAlign: TextAlign.center,
-              style: AppText.body.copyWith(color: settingsBodyColor),
-            ),
-            const SizedBox(height: 18),
-            Semantics(
-              button: true,
-              label: action,
-              excludeSemantics: true,
-              child: LumaPressable(
-                pressedScale: 0.97,
-                onPressed: () => Navigator.of(context).pop(true),
-                child: Container(
-                  height: 54,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: destructive ? AppColors.error : AppColors.primary,
-                    borderRadius: AppRadii.pillBorder,
-                  ),
-                  child: Text(
-                    action,
-                    style: AppText.label.copyWith(color: Colors.white),
-                  ),
-                ),
-              ),
-            ),
-            LumaButton.text(
-              label: cancel,
-              onPressed: () => Navigator.of(context).pop(false),
-            ),
-          ],
         ),
       ),
     ),

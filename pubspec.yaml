@@ -167,12 +167,13 @@ flutter:
 # It is a plain colour on purpose: the animated Petaly mark plays in Flutter
 # (lib/features/splash/), starting on the same colour, so there is no jump.
 # Android 12 always draws an icon, so it gets a fully transparent one.
-# The colour must match AppColors.cream (#FFFAFA) in lib/theme/app_theme.dart.
+# The colour must match SplashBloom.background (#FFF7F9)
+# (DESIGN.md 8.0.1).
 flutter_native_splash:
-  color: "#FFFAFA"
+  color: "#FFF7F9"
   android_12:
     image: assets/splash/splash_empty.png
-    color: "#FFFAFA"
+    color: "#FFF7F9"
   android: true
   ios: true
   web: false
@@ -184,4 +185,6 @@ flutter_launcher_icons:
   ios: true
   remove_alpha_ios: true
   android: true
+  adaptive_icon_background: "#5A1F3D"
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
   min_sdk_android: 26

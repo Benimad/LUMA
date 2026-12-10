@@ -36,7 +36,7 @@ class WelcomeScreen extends StatelessWidget {
     return Column(
       children: [
         const SizedBox(height: 14),
-        const RefArt('ref_logo', height: 58, motion: ArtMotion.pulse),
+        const LumaMark(size: 58),
         const SizedBox(height: 6),
         StaggerIn(
           index: 1,

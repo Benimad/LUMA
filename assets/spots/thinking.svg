@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Speech bubble with three dots and a sparkle">
+  <path fill="#F8E3EA" transform="rotate(13 200 200)" d="M194 61C239 57 264 79 298 95C332 112 351 139 344 177C338 212 361 246 329 277C302 303 270 301 237 323C202 346 169 352 135 330C102 309 104 281 73 258C46 238 47 200 60 172C73 143 74 109 110 89C136 74 162 63 194 61Z"/>
+  <path fill="#F5AFC5" d="M116 135H269A24 24 0 0 1 293 159V243A24 24 0 0 1 269 267H239L211 291C205 296 199 292 199 285V267H116A24 24 0 0 1 92 243V159A24 24 0 0 1 116 135Z"/>
+  <path fill="#FFFFFF" d="M134 109H289A24 24 0 0 1 313 133V217A24 24 0 0 1 289 241H202L172 265C166 270 160 267 160 260V241H134A24 24 0 0 1 110 217V133A24 24 0 0 1 134 109Z"/>
+  <g fill="#5A1F3D">
+    <circle cx="167" cy="176" r="11"/><circle cx="211" cy="176" r="11"/><circle cx="255" cy="176" r="11"/>
+  </g>
+  <g transform="translate(301 111) scale(1)"><path fill="#5A1F3D" d="M0 -20A29 29 0 0 1 0 20A29 29 0 0 1 0 -20Z M-20 0A29 29 0 0 1 20 0A29 29 0 0 1 -20 0Z"/></g>
+  <circle cx="78" cy="143" r="6" fill="#5A1F3D"/>
+</svg>

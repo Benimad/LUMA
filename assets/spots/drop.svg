@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Eight cycle petals with one highlighted petal">
+  <path fill="#F8E3EA" transform="rotate(16 200 200)" d="M194 61C239 57 264 79 298 95C332 112 351 139 344 177C338 212 361 246 329 277C302 303 270 301 237 323C202 346 169 352 135 330C102 309 104 281 73 258C46 238 47 200 60 172C73 143 74 109 110 89C136 74 162 63 194 61Z"/>
+  <g fill="#F5AFC5">
+    <g transform="rotate(0 200 200)"><path d="M200 78A47 47 0 0 1 200 151A47 47 0 0 1 200 78Z"/></g>
+    <g transform="rotate(90 200 200)"><path d="M200 78A47 47 0 0 1 200 151A47 47 0 0 1 200 78Z"/></g>
+    <g transform="rotate(135 200 200)"><path d="M200 78A47 47 0 0 1 200 151A47 47 0 0 1 200 78Z"/></g>
+    <g transform="rotate(180 200 200)"><path d="M200 78A47 47 0 0 1 200 151A47 47 0 0 1 200 78Z"/></g>
+    <g transform="rotate(225 200 200)"><path d="M200 78A47 47 0 0 1 200 151A47 47 0 0 1 200 78Z"/></g>
+    <g transform="rotate(270 200 200)"><path d="M200 78A47 47 0 0 1 200 151A47 47 0 0 1 200 78Z"/></g>
+    <g transform="rotate(315 200 200)"><path d="M200 78A47 47 0 0 1 200 151A47 47 0 0 1 200 78Z"/></g>
+  </g>
+  <path fill="#E07A98" transform="rotate(45 200 200)" d="M200 69A59 59 0 0 1 200 151A59 59 0 0 1 200 69Z"/>
+  <circle cx="200" cy="200" r="12" fill="#FFFFFF"/>
+</svg>

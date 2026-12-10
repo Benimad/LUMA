@@ -1,4 +1,4 @@
-// Onboarding screens that branch on the answers (the logic of the Flo
+// Onboarding screens that branch on the answers (the logic of a common
 // onboarding studied on Mobbin), drawn in the v5 reference style.
 // Bodies only: the flow adds the top bar, the button, the skip link and dots.
 
@@ -48,13 +48,16 @@ class PrivacyScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     Widget fact(String emoji, String text) => Padding(
-      padding: const EdgeInsets.symmetric(vertical: 5),
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
         children: [
-          LumaEmoji(emoji, size: 26),
+          LumaEmoji(emoji, size: 22),
           const SizedBox(width: 12),
           Expanded(
-            child: Text(text, style: RefText.body.copyWith(fontSize: 14.5)),
+            child: Text(
+              text,
+              style: RefText.body.copyWith(fontSize: 14, height: 1.3),
+            ),
           ),
         ],
       ),
@@ -63,17 +66,16 @@ class PrivacyScreen extends StatelessWidget {
       children: [
         const RefEmojiArt(
           'shield',
-          size: 140,
+          size: 84,
           pink: true,
           illustration: 'art_privacy',
         ),
-        const SizedBox(height: 8),
         RefHeader(title: l.onbPrivacyTitle, subtitle: l.onbPrivacySubtitle),
-        const SizedBox(height: 18),
+        const SizedBox(height: 14),
         StaggerIn(
           index: 3,
           child: Container(
-            padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+            padding: const EdgeInsets.fromLTRB(14, 8, 14, 8),
             decoration: refCard(),
             child: Column(
               children: [
@@ -84,17 +86,19 @@ class PrivacyScreen extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 6),
         StaggerIn(
           index: 4,
           child: Column(
             children: [
               RefConsentRow(
+                compact: true,
                 text: l.onbPrivacyData,
                 value: data,
                 onChanged: onData,
               ),
               RefConsentRow(
+                compact: true,
                 text: l.onbPrivacyEstimates,
                 value: estimates,
                 onChanged: onEstimates,
@@ -110,7 +114,7 @@ class PrivacyScreen extends StatelessWidget {
               onEstimates(true);
             },
             child: Padding(
-              padding: const EdgeInsets.all(10),
+              padding: const EdgeInsets.all(6),
               child: ExcludeSemantics(
                 child: Text(
                   l.onbAcceptAll,
@@ -208,7 +212,7 @@ class _GreetScreenState extends State<GreetScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const RefArt('ref_logo', height: 70, motion: ArtMotion.pulse),
+              const LumaMark(size: 70),
               const SizedBox(height: 22),
               StaggerIn(
                 index: 1,

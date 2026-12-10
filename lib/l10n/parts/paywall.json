@@ -77,13 +77,13 @@
   }
  },
  "pwChargeBody": {
-  "en": "Your subscription starts at {rate}, unless you cancel before.",
-  "fr": "Votre abonnement démarre à {rate}, sauf si vous résiliez avant.",
-  "es": "Tu suscripción empieza a {rate}, salvo que canceles antes.",
-  "de": "Dein Abo startet zu {rate}, außer du kündigst vorher.",
-  "it": "L’abbonamento parte a {rate}, a meno che tu non annulli prima.",
-  "nb": "Abonnementet starter til {rate}, med mindre du avslutter før.",
-  "ar": "يبدأ اشتراكك بسعر {rate} ما لم تلغي قبل ذلك.",
+  "en": "Your subscription starts at {rate} and renews automatically, unless you cancel at least 24 hours before the trial ends.",
+  "fr": "Votre abonnement démarre à {rate} et se renouvelle automatiquement, sauf résiliation au moins 24 heures avant la fin de l’essai.",
+  "es": "Tu suscripción empieza a {rate} y se renueva automáticamente, salvo que canceles al menos 24 horas antes de que termine la prueba.",
+  "de": "Dein Abo startet zu {rate} und verlängert sich automatisch, außer du kündigst mindestens 24 Stunden vor Ende des Tests.",
+  "it": "L’abbonamento parte a {rate} e si rinnova automaticamente, a meno che tu non annulli almeno 24 ore prima della fine della prova.",
+  "nb": "Abonnementet starter til {rate} og fornyes automatisk, med mindre du avslutter minst 24 timer før prøveperioden slutter.",
+  "ar": "يبدأ اشتراكك بسعر {rate} ويتجدد تلقائياً، ما لم تلغي قبل انتهاء التجربة بـ24 ساعة على الأقل.",
   "@": {
    "placeholders": {
     "rate": {

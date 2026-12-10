@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Sprig with three petal leaves">
+  <path fill="#F8E3EA" transform="rotate(-17 200 200)" d="M194 61C239 57 264 79 298 95C332 112 351 139 344 177C338 212 361 246 329 277C302 303 270 301 237 323C202 346 169 352 135 330C102 309 104 281 73 258C46 238 47 200 60 172C73 143 74 109 110 89C136 74 162 63 194 61Z"/>
+  <path d="M138 306C171 276 201 224 222 161L236 119" fill="none" stroke="#5A1F3D" stroke-width="10" stroke-linecap="round"/>
+  <path fill="#E07A98" d="M222 165C213 117 230 84 267 74C280 117 258 149 222 165Z"/>
+  <path fill="#E07A98" d="M207 208C160 207 124 181 112 137C163 137 198 165 207 208Z"/>
+  <path fill="#E07A98" d="M183 251C216 203 259 189 302 202C275 246 231 262 183 251Z"/>
+  <g transform="translate(307 130) scale(1)"><path fill="#5A1F3D" d="M0 -20A29 29 0 0 1 0 20A29 29 0 0 1 0 -20Z M-20 0A29 29 0 0 1 20 0A29 29 0 0 1 -20 0Z"/></g>
+  <circle cx="99" cy="250" r="6" fill="#E07A98"/>
+</svg>

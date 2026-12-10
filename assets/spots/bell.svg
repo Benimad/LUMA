@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Bell with a petal clapper and two sparkles">
+  <path fill="#F8E3EA" transform="rotate(-12 200 200)" d="M194 61C239 57 264 79 298 95C332 112 351 139 344 177C338 212 361 246 329 277C302 303 270 301 237 323C202 346 169 352 135 330C102 309 104 281 73 258C46 238 47 200 60 172C73 143 74 109 110 89C136 74 162 63 194 61Z"/>
+  <path d="M200 108V93" fill="none" stroke="#5A1F3D" stroke-width="10" stroke-linecap="round"/>
+  <path fill="#F5AFC5" d="M200 104C244 104 268 133 268 177V205C268 219 273 228 286 239C297 249 290 266 276 266H124C110 266 103 249 114 239C127 228 132 219 132 205V177C132 133 156 104 200 104Z"/>
+  <path d="M119 253H281" fill="none" stroke="#5A1F3D" stroke-width="10" stroke-linecap="round"/>
+  <path fill="#5A1F3D" d="M200 271A28 28 0 0 1 200 315A28 28 0 0 1 200 271Z"/>
+  <g transform="translate(301 146) scale(1)"><path fill="#5A1F3D" d="M0 -20A29 29 0 0 1 0 20A29 29 0 0 1 0 -20Z M-20 0A29 29 0 0 1 20 0A29 29 0 0 1 -20 0Z"/></g>
+  <g transform="translate(98 201) scale(1)"><path fill="#5A1F3D" d="M0 -20A29 29 0 0 1 0 20A29 29 0 0 1 0 -20Z M-20 0A29 29 0 0 1 20 0A29 29 0 0 1 -20 0Z"/></g>
+</svg>

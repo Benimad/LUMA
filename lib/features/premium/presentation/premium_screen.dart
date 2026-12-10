@@ -1,3 +1,5 @@
+import 'dart:ui' show ImageFilter;
+
 import 'package:flutter/cupertino.dart' show CupertinoPageRoute;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -22,9 +24,13 @@ String billingIssueText(AppLocalizations l, BillingIssue issue) =>
 
 Future<void> openPremium(BuildContext context, AppState state) async {
   if (!state.claimPaywall()) return;
-  await Navigator.of(
-    context,
-  ).push(CupertinoPageRoute<void>(builder: (_) => PremiumScreen(state: state)));
+  try {
+    await Navigator.of(context).push(
+      CupertinoPageRoute<void>(builder: (_) => PremiumScreen(state: state)),
+    );
+  } finally {
+    state.releasePaywall();
+  }
 }
 
 /// Opens only configured HTTPS destinations; missing legal pages are explained.
@@ -102,7 +108,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
               top: 40,
               left: 0,
               right: 0,
-              child: FlowerDecor('petals_scatter', opacity: 0.55),
+              child: FlowerDecor('petals_scatter', opacity: 0.35),
             ),
             SafeArea(
               child: Center(
@@ -126,89 +132,139 @@ class _PremiumScreenState extends State<PremiumScreen> {
                       ),
                       Expanded(
                         child: SingleChildScrollView(
-                          padding: const EdgeInsets.fromLTRB(24, 0, 24, 20),
+                          padding: const EdgeInsets.fromLTRB(22, 0, 22, 20),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              const Center(
-                                child: LumaScene('premium', height: 210),
-                              ),
-                              const SizedBox(height: 6),
-                              Text(
-                                state.isPremium
-                                    ? l.premHeadlineActive
-                                    : trial
-                                    ? l.pwHeadlineTrial(selected.trialDays)
-                                    : l.premHeadline,
-                                style: AppText.headline,
-                                textAlign: TextAlign.center,
-                              ),
-                              const SizedBox(height: 10),
-                              Text(
-                                l.premFree,
-                                style: AppText.bodySmall,
-                                textAlign: TextAlign.center,
-                              ),
-                              const SizedBox(height: 24),
-                              if (trial && !state.isPremium) ...[
-                                _TrialTimeline(plan: selected),
-                                const SizedBox(height: 26),
-                              ],
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 10),
-                                child: Text(
-                                  l.pwIncluded,
-                                  style: AppText.label.copyWith(
-                                    color: AppColors.wine,
-                                  ),
+                              StaggerIn(
+                                child: Column(
+                                  children: [
+                                    const _PremiumBadge(),
+                                    const SizedBox(height: 14),
+                                    Text(
+                                      state.isPremium
+                                          ? l.premHeadlineActive
+                                          : trial
+                                          ? l.pwHeadlineTrial(
+                                              selected.trialDays,
+                                            )
+                                          : l.premHeadline,
+                                      style: AppText.hero.copyWith(
+                                        fontSize: 31,
+                                        height: 1.12,
+                                        color: AppColors.wine,
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                    const SizedBox(height: 8),
+                                    Text(
+                                      l.premFree,
+                                      style: AppText.bodySmall,
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ],
                                 ),
                               ),
-                              DecoratedBox(
-                                decoration: lumaFrost(radius: 24),
-                                child: Padding(
-                                  padding: const EdgeInsets.all(18),
+                              const SizedBox(height: 20),
+                              // No store plans (offline, sandbox hiccup): say
+                              // so plainly with a retry, never a guessed price
+                              // (App Review 2.1 / 3.1.2).
+                              if (plans.isEmpty && !widget.state.isPremium) ...[
+                                Text(
+                                  l.premSoon,
+                                  style: AppText.bodySmall,
+                                  textAlign: TextAlign.center,
+                                ),
+                                const SizedBox(height: 12),
+                                LumaButton.secondary(
+                                  label: l.onbSplashTryAgain,
+                                  icon: Ix.refresh,
+                                  loading: widget.state.billingBusy,
+                                  onPressed: widget.state.refreshBilling,
+                                ),
+                                const SizedBox(height: 20),
+                              ],
+                              if (plans.isNotEmpty) ...[
+                                StaggerIn(
+                                  index: 1,
                                   child: Column(
                                     children: [
-                                      _Benefit(
-                                        icon: Ix.message,
-                                        title: l.premBenefitAi,
-                                        detail: l.premBenefitAiDetail,
-                                      ),
-                                      const SizedBox(height: 16),
-                                      _Benefit(
-                                        icon: Ix.trendUp,
-                                        title: l.premBenefitInsights,
-                                        detail: l.premBenefitInsightsDetail,
-                                      ),
-                                      const SizedBox(height: 16),
-                                      _Benefit(
-                                        icon: Ix.journal,
-                                        title: l.premBenefitReport,
-                                        detail: l.premBenefitReportDetail,
-                                      ),
+                                      if (plans.any((p) => p.annual) &&
+                                          plans.any((p) => !p.annual))
+                                        _PlanToggle(
+                                          annual: annual,
+                                          onChanged: (v) {
+                                            HapticFeedback.selectionClick();
+                                            setState(() => annual = v);
+                                          },
+                                        ),
+                                      if (selected != null) ...[
+                                        const SizedBox(height: 14),
+                                        _PriceLine(plan: selected),
+                                      ],
                                     ],
                                   ),
                                 ),
-                              ),
-                              const SizedBox(height: 22),
-                              if (plans.isEmpty) ...[
-                                Text(l.premPlannedUsd, style: AppText.caption),
-                                const SizedBox(height: 8),
+                                const SizedBox(height: 20),
                               ],
-                              for (final yearly in [true, false]) ...[
-                                _PlanChoice(
-                                  annual: yearly,
-                                  selected: annual == yearly,
-                                  plan: plans
-                                      .where((p) => p.annual == yearly)
-                                      .firstOrNull,
-                                  onTap: () {
-                                    HapticFeedback.selectionClick();
-                                    setState(() => annual = yearly);
-                                  },
+                              if (trial && !state.isPremium) ...[
+                                StaggerIn(
+                                  index: 2,
+                                  child: _TrialTimeline(plan: selected),
                                 ),
-                                const SizedBox(height: 12),
+                                const SizedBox(height: 24),
                               ],
+                              StaggerIn(
+                                index: 3,
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.only(
+                                        left: 4,
+                                        bottom: 10,
+                                      ),
+                                      child: Text(
+                                        l.pwIncluded,
+                                        style: AppText.titleSmall.copyWith(
+                                          fontSize: 20,
+                                          color: AppColors.wine,
+                                        ),
+                                      ),
+                                    ),
+                                    DecoratedBox(
+                                      decoration: lumaFrost(radius: 24),
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(16),
+                                        child: Column(
+                                          children: [
+                                            _Benefit(
+                                              icon: Ix.message,
+                                              title: l.premBenefitAi,
+                                              detail: l.premBenefitAiDetail,
+                                            ),
+                                            const SizedBox(height: 14),
+                                            _Benefit(
+                                              icon: Ix.trendUp,
+                                              title: l.premBenefitInsights,
+                                              detail:
+                                                  l.premBenefitInsightsDetail,
+                                            ),
+                                            const SizedBox(height: 14),
+                                            _Benefit(
+                                              icon: Ix.journal,
+                                              title: l.premBenefitReport,
+                                              detail: l.premBenefitReportDetail,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(height: 12),
                               if (!pinned) bar,
                             ],
                           ),
@@ -255,7 +311,7 @@ class _BottomBar extends StatelessWidget {
               : l.premTrialMonth(plan.trialDays, plan.price))
         : plan != null
         ? (annual ? l.premRenewYear(plan.price) : l.premRenewMonth(plan.price))
-        : l.premPlannedOffer(_plannedYearly);
+        : '';
     final content = Padding(
       padding: EdgeInsets.fromLTRB(pinned ? 24 : 0, 14, pinned ? 24 : 0, 8),
       child: Column(
@@ -272,15 +328,6 @@ class _BottomBar extends StatelessWidget {
                   style: AppText.bodySmall,
                   textAlign: TextAlign.center,
                 ),
-              ),
-            ),
-          if (!available && !state.isPremium)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Text(
-                l.premSoon,
-                style: AppText.bodySmall,
-                textAlign: TextAlign.center,
               ),
             ),
           if (state.isPremium)
@@ -326,7 +373,8 @@ class _BottomBar extends StatelessWidget {
                 : null,
           ),
           const SizedBox(height: 8),
-          Text(terms, style: AppText.caption, textAlign: TextAlign.center),
+          if (terms.isNotEmpty)
+            Text(terms, style: AppText.caption, textAlign: TextAlign.center),
           Wrap(
             alignment: WrapAlignment.center,
             spacing: 18,
@@ -364,19 +412,17 @@ class _BottomBar extends StatelessWidget {
       ),
     );
     if (!pinned) return content;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: const Color(0xF2FFF8FA),
-        border: Border(top: BorderSide(color: AppColors.hairline)),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x147A2E52),
-            blurRadius: 24,
-            offset: Offset(0, -8),
+    return ClipRect(
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+        child: DecoratedBox(
+          decoration: const BoxDecoration(
+            color: Color(0xD9FFF8FA),
+            border: Border(top: BorderSide(color: Color(0x145A1F3D))),
           ),
-        ],
+          child: content,
+        ),
       ),
-      child: content,
     );
   }
 }
@@ -410,11 +456,6 @@ class _SmallLink extends StatelessWidget {
   );
 }
 
-/// Planned prices shown before the store has plans (never translated).
-const _plannedYearly = '\$39.99';
-const _plannedMonthly = '\$7.99';
-const _plannedMonthlyEquivalent = '\$3.33';
-
 /// "How your free trial works", as an honest timeline: today, any time (the
 /// user can cancel), and the day the subscription starts. Petaly sends no
 /// trial reminder, so none is promised.
@@ -442,10 +483,12 @@ class _TrialTimeline extends StatelessWidget {
         body: l.pwChargeBody(rate),
       ),
     ];
+    // One continuous rose track: deep at "today", fading by the last step.
+    const track = [Color(0xFFE07A98), Color(0xFFF5AFC5), Color(0xFFF8E3EA)];
     return DecoratedBox(
-      decoration: lumaFrost(radius: 24),
+      decoration: lumaFrost(radius: 26),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(18, 20, 18, 6),
+        padding: const EdgeInsets.fromLTRB(16, 16, 18, 8),
         child: Column(
           children: [
             for (var i = 0; i < steps.length; i++)
@@ -453,44 +496,39 @@ class _TrialTimeline extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    SizedBox(
-                      width: 36,
-                      child: Column(
-                        children: [
-                          Container(
-                            width: 36,
-                            height: 36,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: i == 0
-                                  ? AppColors.primary
-                                  : AppColors.primarySoft,
-                            ),
-                            child: LumaIcon(
-                              steps[i].icon,
-                              size: 18,
-                              color: i == 0 ? Colors.white : AppColors.primary,
-                            ),
-                          ),
-                          if (i < steps.length - 1)
-                            Expanded(
-                              child: Container(
-                                width: 2,
-                                margin: const EdgeInsets.symmetric(vertical: 4),
-                                decoration: BoxDecoration(
-                                  color: AppColors.primarySoft,
-                                  borderRadius: BorderRadius.circular(1),
-                                ),
-                              ),
-                            ),
-                        ],
+                    Container(
+                      width: 34,
+                      alignment: Alignment.topCenter,
+                      padding: const EdgeInsets.only(top: 6),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            track[i],
+                            i < steps.length - 1
+                                ? track[i + 1]
+                                : track[i].withValues(alpha: 0),
+                          ],
+                        ),
+                        borderRadius: BorderRadius.vertical(
+                          top: Radius.circular(i == 0 ? 17 : 0),
+                        ),
+                      ),
+                      child: LumaIcon(
+                        steps[i].icon,
+                        size: 18,
+                        color: i == steps.length - 1
+                            ? AppColors.wine
+                            : Colors.white,
                       ),
                     ),
                     const SizedBox(width: 14),
                     Expanded(
                       child: Padding(
                         padding: EdgeInsets.only(
-                          bottom: i < steps.length - 1 ? 18 : 14,
+                          top: 4,
+                          bottom: i < steps.length - 1 ? 18 : 12,
                         ),
                         child: MergeSemantics(
                           child: Column(
@@ -498,7 +536,8 @@ class _TrialTimeline extends StatelessWidget {
                             children: [
                               Text(
                                 steps[i].title,
-                                style: AppText.label.copyWith(
+                                style: AppText.titleSmall.copyWith(
+                                  fontSize: 18,
                                   color: AppColors.wine,
                                 ),
                               ),
@@ -531,7 +570,18 @@ class _Benefit extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Row(
     children: [
-      LumaIcon(icon, color: AppColors.primary, size: 24),
+      Container(
+        width: 40,
+        height: 40,
+        alignment: Alignment.center,
+        decoration: ShapeDecoration(
+          color: const Color(0xFFF8E3EA),
+          shape: RoundedSuperellipseBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+        ),
+        child: LumaIcon(icon, color: AppColors.wine, size: 21),
+      ),
       const SizedBox(width: 14),
       Expanded(
         child: Column(
@@ -547,103 +597,180 @@ class _Benefit extends StatelessWidget {
   );
 }
 
-class _PlanChoice extends StatelessWidget {
-  const _PlanChoice({
-    required this.annual,
-    required this.selected,
-    required this.plan,
-    required this.onTap,
-  });
+/// "Petaly Premium" in a small pill with the mark, above the headline.
+class _PremiumBadge extends StatelessWidget {
+  const _PremiumBadge();
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsetsDirectional.fromSTEB(10, 6, 14, 6),
+    decoration: ShapeDecoration(
+      color: Colors.white.withValues(alpha: 0.8),
+      shape: const StadiumBorder(
+        side: BorderSide(color: Color(0x1F5A1F3D), width: 0.5),
+      ),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const LumaMark(size: 20),
+        const SizedBox(width: 6),
+        Flexible(
+          child: Text(
+            context.l10n.premTitle,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppText.labelSmall.copyWith(
+              color: AppColors.wine,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+/// Yearly / Monthly as one segmented pill; a rose thumb slides to the choice.
+class _PlanToggle extends StatelessWidget {
+  const _PlanToggle({required this.annual, required this.onChanged});
   final bool annual;
-  final bool selected;
-  final BillingPlan? plan;
-  final VoidCallback onTap;
+  final ValueChanged<bool> onChanged;
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final price = plan?.price ?? (annual ? _plannedYearly : _plannedMonthly);
-    return Semantics(
-      selected: selected,
-      button: true,
-      child: LumaPressable(
-        onPressed: onTap,
-        child: Container(
-          padding: const EdgeInsets.all(18),
-          decoration: ShapeDecoration(
-            color: lumaFrost().color,
-            shadows: lumaFrost().shadows,
-            shape: RoundedSuperellipseBorder(
-              borderRadius: BorderRadius.circular(22),
-              side: BorderSide(
-                color: selected ? AppColors.primary : AppColors.hairline,
-                width: selected ? 2 : 1,
-              ),
-            ),
-          ),
-          child: Row(
-            children: [
-              LumaIcon(
-                selected ? Ix.bold('check_circle') : Ix.record,
-                color: selected ? AppColors.primary : AppColors.outline,
-                size: 24,
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+    Widget side(bool yearly) {
+      final on = annual == yearly;
+      return Expanded(
+        child: Semantics(
+          button: true,
+          selected: on,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => onChanged(yearly),
+            child: SizedBox(
+              height: 46,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    Wrap(
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      spacing: 8,
-                      runSpacing: 4,
-                      children: [
-                        Text(
-                          annual ? l.premYearly : l.premMonthly,
-                          style: AppText.label,
-                        ),
-                        if (annual)
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 3,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.primary,
-                              borderRadius: BorderRadius.circular(99),
-                            ),
-                            child: Text(
-                              l.pwBestValue.toUpperCase(),
-                              style: AppText.labelSmall.copyWith(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w800,
-                                letterSpacing: 0.5,
-                                fontSize: 10,
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                    if (plan == null)
-                      Text(l.premPlannedTag, style: AppText.caption),
                     Text(
-                      annual ? l.premPerYear(price) : l.premPerMonth(price),
-                      style: AppText.body,
+                      yearly ? l.premYearly : l.premMonthly,
+                      maxLines: 1,
+                      style: AppText.chip.copyWith(color: AppColors.wine),
                     ),
-                    // A store plan without a monthly figure shows none.
-                    if (annual &&
-                        (plan == null || plan!.monthlyEquivalent != null))
-                      Text(
-                        l.premAboutMonthly(
-                          plan?.monthlyEquivalent ?? _plannedMonthlyEquivalent,
+                    if (yearly) ...[
+                      const SizedBox(width: 6),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 7,
+                          vertical: 3,
                         ),
-                        style: AppText.caption,
+                        decoration: BoxDecoration(
+                          color: on ? Colors.white : AppColors.wine,
+                          borderRadius: BorderRadius.circular(99),
+                        ),
+                        child: Text(
+                          l.pwBestValue.toUpperCase(),
+                          style: AppText.labelSmall.copyWith(
+                            color: on ? AppColors.wine : Colors.white,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 0.4,
+                            fontSize: 9.5,
+                            height: 1.1,
+                          ),
+                        ),
                       ),
+                    ],
                   ],
                 ),
               ),
-            ],
+            ),
           ),
         ),
+      );
+    }
+
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: ShapeDecoration(
+        color: Colors.white.withValues(alpha: 0.75),
+        shape: const StadiumBorder(
+          side: BorderSide(color: Color(0x1A5A1F3D), width: 0.5),
+        ),
+      ),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: AnimatedAlign(
+              duration: const Duration(milliseconds: 280),
+              curve: Curves.easeOutCubic,
+              alignment: annual
+                  ? AlignmentDirectional.centerStart
+                  : AlignmentDirectional.centerEnd,
+              child: const FractionallySizedBox(
+                widthFactor: 0.5,
+                heightFactor: 1,
+                child: DecoratedBox(
+                  decoration: ShapeDecoration(
+                    color: Color(0xFFF5AFC5),
+                    shape: StadiumBorder(),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Row(children: [side(true), side(false)]),
+        ],
+      ),
+    );
+  }
+}
+
+/// The billed price, large, and the monthly figure under it, smaller
+/// (App Review 3.1.2: the billed amount is the most prominent).
+class _PriceLine extends StatelessWidget {
+  const _PriceLine({required this.plan});
+  final BillingPlan plan;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final billed = plan.annual
+        ? l.premPerYear(plan.price)
+        : l.premPerMonth(plan.price);
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 220),
+      transitionBuilder: (child, a) => FadeTransition(
+        opacity: a,
+        child: SlideTransition(
+          position: Tween(
+            begin: const Offset(0, 0.15),
+            end: Offset.zero,
+          ).animate(a),
+          child: child,
+        ),
+      ),
+      child: Column(
+        key: ValueKey(plan.id),
+        children: [
+          Text(
+            billed,
+            style: AppText.titleSmall.copyWith(
+              fontSize: 24,
+              color: AppColors.wine,
+            ),
+            textAlign: TextAlign.center,
+          ),
+          if (plan.annual && plan.monthlyEquivalent != null)
+            Text(
+              l.premAboutMonthly(plan.monthlyEquivalent!),
+              style: AppText.caption,
+              textAlign: TextAlign.center,
+            ),
+        ],
       ),
     );
   }

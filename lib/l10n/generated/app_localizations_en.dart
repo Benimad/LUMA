@@ -325,14 +325,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get askSend => 'Send';
 
   @override
-  String get askThinking => 'Petaly is thinking…';
+  String get askThinking => 'Petaly is thinking… this can take up to a minute.';
 
   @override
   String get askConsentTitle => 'Before your first question';
 
   @override
   String get askConsentBody =>
-      'To answer, Petaly sends your question and a summary of your logs (cycle day and phase, cycle lengths, and what you logged in the last 7 days, such as flow, symptoms, moods and habits) to an AI service run by Google. Never your name, notes, sex or weight. Petaly stores nothing. While Petaly is in testing, Google may keep requests to improve its services. Answers are education only, not medical advice.';
+      'To answer, Petaly sends your question and a summary of your logs (cycle day and phase, cycle lengths, and what you logged in the last 7 days, such as flow, symptoms, moods and habits) to an AI service run by Google. Never your name, notes, sex or weight. Petaly stores nothing. Answers are education only, not medical advice.';
 
   @override
   String get askConsentAgree => 'I agree';
@@ -796,7 +796,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hlIntro =>
-      'Connect to see your sleep and steps next to your cycle, and to add your weight to your log automatically. Petaly only reads this data, and it stays on your phone.';
+      'Connect to see your sleep and steps next to your cycle, and to add your weight to your log automatically. Petaly only reads this data. It stays on your phone, unless you turn on backup in your account.';
 
   @override
   String get hlConnect => 'Connect';
@@ -2060,7 +2060,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String pwChargeBody(String rate) {
-    return 'Your subscription starts at $rate, unless you cancel before.';
+    return 'Your subscription starts at $rate and renews automatically, unless you cancel at least 24 hours before the trial ends.';
   }
 
   @override
@@ -2963,7 +2963,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get premBenefitAi => 'More room for your questions';
 
   @override
-  String get premBenefitAiDetail => 'Ask as much as you like, every day';
+  String get premBenefitAiDetail => 'Many more questions, every day';
 
   @override
   String get premBenefitInsights => 'A closer look at your patterns';
@@ -3008,7 +3008,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String premTrialYear(int days, String price) {
-    return '$days-day free trial, then $price/year. Cancel anytime in Settings.';
+    return '$days-day free trial, then $price/year. Cancel anytime in Settings. Renews automatically unless you cancel at least 24 hours before the trial ends.';
   }
 
   @override
@@ -3018,7 +3018,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String premTrialMonth(int days, String price) {
-    return '$days-day free trial, then $price/month. Cancel anytime in Settings.';
+    return '$days-day free trial, then $price/month. Cancel anytime in Settings. Renews automatically unless you cancel at least 24 hours before the trial ends.';
   }
 
   @override
@@ -3033,7 +3033,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get premSoon =>
-      'Premium is coming soon. Purchases are not available yet.';
+      'Couldn’t load the plans. Check your connection and try again.';
 
   @override
   String get premActiveNote => 'Premium is active on your account.';

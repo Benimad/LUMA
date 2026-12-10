@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import 'package:cycle_app/core/design_system/design_system.dart';
@@ -137,37 +138,41 @@ class _LaunchGateState<T> extends State<LaunchGate<T>>
           // Blocks taps on the app underneath while the layer is visible.
           Listener(
             behavior: HitTestBehavior.opaque,
-            child: FadeTransition(
-              opacity: CurvedAnimation(parent: _fade, curve: Curves.easeOut),
-              child: Directionality(
-                textDirection: l10n.localeName == 'ar'
-                    ? TextDirection.rtl
-                    : TextDirection.ltr,
-                child: DefaultTextStyle(
-                  style: AppText.body,
-                  child: ColoredBox(
-                    color: AppColors.cream,
-                    child: Stack(
-                      fit: StackFit.expand,
-                      children: [
-                        SplashBloom(
-                          l10n: l10n,
-                          onCompleted: () {
-                            _bloomDone = true;
-                            _maybeReveal();
-                          },
-                        ),
-                        if (_error != null)
-                          Align(
-                            alignment: const Alignment(0, 0.82),
-                            child: _LaunchErrorCard(
-                              l10n: l10n,
-                              error: _error!,
-                              retrying: _retrying,
-                              onRetry: _retry,
-                            ),
+            // Dark status bar icons on the light splash.
+            child: AnnotatedRegion<SystemUiOverlayStyle>(
+              value: SystemUiOverlayStyle.dark,
+              child: FadeTransition(
+                opacity: CurvedAnimation(parent: _fade, curve: Curves.easeOut),
+                child: Directionality(
+                  textDirection: l10n.localeName == 'ar'
+                      ? TextDirection.rtl
+                      : TextDirection.ltr,
+                  child: DefaultTextStyle(
+                    style: AppText.body,
+                    child: ColoredBox(
+                      color: SplashBloom.background,
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          SplashBloom(
+                            l10n: l10n,
+                            onCompleted: () {
+                              _bloomDone = true;
+                              _maybeReveal();
+                            },
                           ),
-                      ],
+                          if (_error != null)
+                            Align(
+                              alignment: const Alignment(0, 0.82),
+                              child: _LaunchErrorCard(
+                                l10n: l10n,
+                                error: _error!,
+                                retrying: _retrying,
+                                onRetry: _retry,
+                              ),
+                            ),
+                        ],
+                      ),
                     ),
                   ),
                 ),

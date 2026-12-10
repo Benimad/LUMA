@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Name card with a five-petal flower">
+  <path fill="#F8E3EA" transform="rotate(11 200 200)" d="M194 61C239 57 264 79 298 95C332 112 351 139 344 177C338 212 361 246 329 277C302 303 270 301 237 323C202 346 169 352 135 330C102 309 104 281 73 258C46 238 47 200 60 172C73 143 74 109 110 89C136 74 162 63 194 61Z"/>
+  <g transform="rotate(-10 187 210)">
+    <rect x="81" y="138" width="222" height="145" rx="24" fill="#F5AFC5"/>
+  </g>
+  <g transform="rotate(5 202 204)">
+    <rect x="97" y="123" width="222" height="145" rx="24" fill="#FFFFFF"/>
+    <path d="M125 190H190M125 215H172" fill="none" stroke="#5A1F3D" stroke-width="10" stroke-linecap="round"/>
+    <rect x="177" y="136" width="50" height="10" rx="24" fill="#F8E3EA"/>
+  </g>
+  <g transform="translate(274 202) rotate(14)" fill="#F5AFC5">
+    <g transform="rotate(0)"><path d="M0 -4C-10 -10 -18 -22 -18 -33A18 18 0 0 1 18 -33C18 -22 10 -10 0 -4Z"/></g>
+    <g transform="rotate(72)"><path d="M0 -4C-10 -10 -18 -22 -18 -33A18 18 0 0 1 18 -33C18 -22 10 -10 0 -4Z"/></g>
+    <g transform="rotate(144)"><path d="M0 -4C-10 -10 -18 -22 -18 -33A18 18 0 0 1 18 -33C18 -22 10 -10 0 -4Z"/></g>
+    <g transform="rotate(216)"><path d="M0 -4C-10 -10 -18 -22 -18 -33A18 18 0 0 1 18 -33C18 -22 10 -10 0 -4Z"/></g>
+    <g transform="rotate(288)"><path d="M0 -4C-10 -10 -18 -22 -18 -33A18 18 0 0 1 18 -33C18 -22 10 -10 0 -4Z"/></g>
+    <circle r="11" fill="#5A1F3D"/>
+  </g>
+  <g transform="translate(91 112) scale(1)"><path fill="#5A1F3D" d="M0 -20A29 29 0 0 1 0 20A29 29 0 0 1 0 -20Z M-20 0A29 29 0 0 1 20 0A29 29 0 0 1 -20 0Z"/></g>
+  <circle cx="311" cy="296" r="6" fill="#5A1F3D"/>
+</svg>

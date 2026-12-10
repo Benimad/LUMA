@@ -172,7 +172,7 @@ enum Confidence {
   high,
 }
 
-/// The next period as a window instead of one day (Flo pain point: wrong
+/// The next period as a window instead of one day (common pain point: wrong
 /// single dates for irregular cycles, design/FLO_PAIN_POINTS.md #6).
 class PeriodWindow {
   const PeriodWindow({

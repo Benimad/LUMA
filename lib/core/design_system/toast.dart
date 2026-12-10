@@ -1,7 +1,8 @@
-// Petaly toast (DESIGN.md 27): the app's one way to confirm or warn, instead
-// of Material snackbars. A frosted pill drops in under the status bar,
-// above sheets, with a coloured icon (success / info / error); it leaves
-// after a few seconds, on tap, or when swiped up. One at a time.
+// Petaly toast (DESIGN.md 27, 27.1): the app's one way to confirm or warn,
+// instead of Material snackbars. A compact white capsule that hugs its text
+// drops in under the status bar with a small spring, above sheets, with a
+// solid icon disc (success / info / error); it leaves after a few seconds,
+// on tap, or when swiped up. One at a time.
 
 import 'dart:async';
 import 'dart:ui' show ImageFilter;
@@ -87,7 +88,7 @@ class _Toast extends StatefulWidget {
 class _ToastState extends State<_Toast> with SingleTickerProviderStateMixin {
   late final _c = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 340),
+    duration: const Duration(milliseconds: 420),
     reverseDuration: const Duration(milliseconds: 220),
   );
   Timer? _hold;
@@ -122,39 +123,68 @@ class _ToastState extends State<_Toast> with SingleTickerProviderStateMixin {
     super.dispose();
   }
 
-  ({Ix icon, Color color}) get _style => switch (widget.kind) {
+  /// Disc fill and the mark inside it, per kind (DESIGN.md 27.1). Info and
+  /// error use a serif "i" / "!" so the disc never holds a second circle.
+  ({Color disc, Widget mark}) get _style => switch (widget.kind) {
     ToastKind.success => (
-      icon: Ix.bold('check_circle'),
-      color: AppColors.success,
+      disc: const Color(0xFFF5AFC5),
+      mark: const LumaIcon(Ix.bold('check'), size: 21, color: _ink),
     ),
-    ToastKind.info => (icon: Ix.bold('info'), color: AppColors.primary),
-    ToastKind.error => (icon: Ix.bold('warning'), color: AppColors.error),
+    ToastKind.info => (disc: const Color(0xFFF8E3EA), mark: _letter('i', _ink)),
+    ToastKind.error => (
+      disc: AppColors.error,
+      mark: _letter('!', Colors.white),
+    ),
   };
+
+  static Widget _letter(String t, Color c) => Text(
+    t,
+    style: AppText.titleSmall.copyWith(
+      fontSize: 19,
+      height: 1,
+      fontWeight: FontWeight.w600,
+      color: c,
+      decoration: TextDecoration.none,
+    ),
+  );
+
+  static const _ink = Color(0xFF5A1F3D);
 
   @override
   Widget build(BuildContext context) {
     final mq = MediaQuery.of(context);
     final still = mq.disableAnimations;
-    final curve = CurvedAnimation(
+    final enter = CurvedAnimation(
       parent: _c,
-      curve: Curves.easeOutCubic,
+      curve: still ? Curves.linear : Curves.easeOutBack,
       reverseCurve: Curves.easeInCubic,
+    );
+    final fade = CurvedAnimation(
+      parent: _c,
+      curve: const Interval(0, 0.6, curve: Curves.easeOut),
+      reverseCurve: Curves.easeIn,
     );
     final style = _style;
     return Positioned(
-      top: mq.padding.top + 8,
-      left: 16,
-      right: 16,
-      child: Center(
+      top: mq.padding.top + 6,
+      left: 20,
+      right: 20,
+      child: Align(
+        alignment: Alignment.topCenter,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 520),
+          constraints: const BoxConstraints(maxWidth: 420),
           child: FadeTransition(
-            opacity: curve,
-            child: SlideTransition(
-              position: Tween(
-                begin: Offset(0, still ? 0 : -0.6),
-                end: Offset.zero,
-              ).animate(curve),
+            opacity: fade,
+            child: AnimatedBuilder(
+              animation: enter,
+              builder: (_, child) => Transform.translate(
+                offset: Offset(0, still ? 0 : (1 - enter.value) * -28),
+                child: Transform.scale(
+                  scale: still ? 1 : 0.86 + 0.14 * enter.value,
+                  alignment: Alignment.topCenter,
+                  child: child,
+                ),
+              ),
               child: GestureDetector(
                 onTap: _leave,
                 onVerticalDragEnd: (d) {
@@ -165,60 +195,70 @@ class _ToastState extends State<_Toast> with SingleTickerProviderStateMixin {
                   container: true,
                   label: widget.message,
                   excludeSemantics: true,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(22),
-                    child: BackdropFilter(
-                      filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-                      child: Container(
-                        padding: const EdgeInsetsDirectional.fromSTEB(
-                          12,
-                          12,
-                          16,
-                          12,
+                  child: DecoratedBox(
+                    decoration: const ShapeDecoration(
+                      shape: StadiumBorder(),
+                      shadows: [
+                        BoxShadow(
+                          color: Color(0x1F5A1F3D),
+                          blurRadius: 30,
+                          offset: Offset(0, 12),
                         ),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.9),
-                          borderRadius: BorderRadius.circular(22),
-                          border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.9),
+                        BoxShadow(
+                          color: Color(0x0F5A1F3D),
+                          blurRadius: 3,
+                          offset: Offset(0, 1),
+                        ),
+                      ],
+                    ),
+                    child: ClipPath(
+                      clipper: const ShapeBorderClipper(shape: StadiumBorder()),
+                      child: BackdropFilter(
+                        filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+                        child: Container(
+                          padding: const EdgeInsetsDirectional.fromSTEB(
+                            7,
+                            7,
+                            18,
+                            7,
                           ),
-                          boxShadow: const [
-                            BoxShadow(
-                              color: Color(0x267A2E52),
-                              blurRadius: 24,
-                              offset: Offset(0, 10),
-                            ),
-                          ],
-                        ),
-                        child: Row(
-                          children: [
-                            Container(
-                              width: 30,
-                              height: 30,
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: style.color.withValues(alpha: 0.12),
-                              ),
-                              child: LumaIcon(
-                                style.icon,
-                                size: 18,
-                                color: style.color,
+                          decoration: ShapeDecoration(
+                            color: Colors.white.withValues(alpha: 0.94),
+                            shape: const StadiumBorder(
+                              side: BorderSide(
+                                color: Color(0x1A5A1F3D),
+                                width: 0.5,
                               ),
                             ),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Text(
-                                widget.message,
-                                maxLines: 3,
-                                overflow: TextOverflow.ellipsis,
-                                style: AppText.label.copyWith(
-                                  color: const Color(0xFF5A1F3D),
-                                  decoration: TextDecoration.none,
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                width: 30,
+                                height: 30,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: style.disc,
+                                ),
+                                child: style.mark,
+                              ),
+                              const SizedBox(width: 10),
+                              Flexible(
+                                child: Text(
+                                  widget.message,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppText.labelSmall.copyWith(
+                                    color: _ink,
+                                    fontWeight: FontWeight.w600,
+                                    decoration: TextDecoration.none,
+                                  ),
                                 ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                     ),

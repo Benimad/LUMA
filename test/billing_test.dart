@@ -106,18 +106,18 @@ void main() {
     },
   );
 
-  test(
-    'paywall is claimed once and never prevents free daily logging',
-    () async {
-      final state = await stateWith(FakeBillingService());
-      expect(state.claimPaywall(), isTrue);
-      expect(state.claimPaywall(), isFalse);
-      final day = DateTime(2026, 12, 1);
-      await state.saveLog(day, DayLog()..note = 'A calm day');
-      expect(state.logFor(day)?.note, 'A calm day');
-      expect(state.isPremium, isFalse);
-    },
-  );
+  test('paywall opens once at a time, again after closing, and never blocks logging', () async {
+    final state = await stateWith(FakeBillingService());
+    expect(state.claimPaywall(), isTrue);
+    expect(state.claimPaywall(), isFalse);
+    // Closed: the next tap opens it again (App Review 3.1.1).
+    state.releasePaywall();
+    expect(state.claimPaywall(), isTrue);
+    final day = DateTime(2026, 12, 1);
+    await state.saveLog(day, DayLog()..note = 'A calm day');
+    expect(state.logFor(day)?.note, 'A calm day');
+    expect(state.isPremium, isFalse);
+  });
 
   test('unconfigured production service cannot fake a purchase', () async {
     const service = UnavailableBillingService();

@@ -129,7 +129,7 @@ abstract final class AppColors {
   // scaffold, launch screen
   static Color get cream => AppPalette.current.cream;
 
-  /// Fill of an unselected answer tile (Flo-like soft blush grey).
+  /// Fill of an unselected answer tile (soft blush grey).
   static Color get tile => AppPalette.current.tile;
   // tonal fill, selected nav pill, time chip
   static Color get peach => AppPalette.current.peach;
