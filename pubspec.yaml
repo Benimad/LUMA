@@ -90,6 +90,8 @@ flutter:
     # Original Petaly illustrations (design/ILLUSTRATION_BRIEF.md).
     - assets/illustrations/
     - assets/illustrations/avatars/
+    # Pink flower decorations (codex-task/11_FLOWER_DECOR_PROMPTS.md).
+    - assets/decor/
     - assets/icons/linear/
     - assets/icons/bold/
     - assets/icons/bulk/

@@ -97,6 +97,13 @@ class _PremiumScreenState extends State<PremiumScreen> {
         body: Stack(
           children: [
             const Positioned.fill(child: BlushBackground()),
+            // DESIGN.md 49: a few loose petals over the wash.
+            const Positioned(
+              top: 40,
+              left: 0,
+              right: 0,
+              child: FlowerDecor('petals_scatter', opacity: 0.55),
+            ),
             SafeArea(
               child: Center(
                 child: ConstrainedBox(
@@ -291,7 +298,7 @@ class _BottomBar extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const LumaIcon(
+                  LumaIcon(
                     Ix.bold('check_circle'),
                     size: 16,
                     color: AppColors.success,
@@ -360,7 +367,7 @@ class _BottomBar extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: const Color(0xF2FFF8FA),
-        border: const Border(top: BorderSide(color: AppColors.hairline)),
+        border: Border(top: BorderSide(color: AppColors.hairline)),
         boxShadow: const [
           BoxShadow(
             color: Color(0x147A2E52),

@@ -336,7 +336,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get askConsentBody =>
-      'Für die Antwort sendet Petaly deine Frage und eine Zusammenfassung deiner Einträge (Zyklustag und Phase, Zykluslängen und was du in den letzten 7 Tagen eingetragen hast, etwa Blutung, Symptome, Stimmungen und Gewohnheiten) an einen KI-Dienst von Google. Nie deinen Namen, deine Notizen, Sex oder dein Gewicht. Nichts wird gespeichert. Die Antworten dienen nur der Information und sind keine medizinische Beratung.';
+      'Für die Antwort sendet Petaly deine Frage und eine Zusammenfassung deiner Einträge (Zyklustag und Phase, Zykluslängen und was du in den letzten 7 Tagen eingetragen hast, etwa Blutung, Symptome, Stimmungen und Gewohnheiten) an einen KI-Dienst von Google. Nie deinen Namen, deine Notizen, Sex oder dein Gewicht. Petaly speichert nichts. Während der Testphase kann Google Anfragen behalten, um seine Dienste zu verbessern. Die Antworten dienen nur der Information und sind keine medizinische Beratung.';
 
   @override
   String get askConsentAgree => 'Einverstanden';
@@ -3364,6 +3364,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String svAvatarPortrait(int n) {
     return 'Porträt $n';
   }
+
+  @override
+  String get svAiConsent => 'KI-Assistent';
+
+  @override
+  String get svAiConsentOn =>
+      'An: Deine Frage und eine Zusammenfassung deiner Einträge gehen an Google, wenn du fragst';
+
+  @override
+  String get svAiConsentOff =>
+      'Aus: Es wird nichts gesendet. Petaly fragt dich vor deiner nächsten Frage erneut';
 
   @override
   String get shellToday => 'Heute';

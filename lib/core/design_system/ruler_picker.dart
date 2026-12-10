@@ -119,7 +119,7 @@ class _LumaRulerPickerState extends State<LumaRulerPicker> {
             0,
             AppSpacing.lg,
           ),
-          decoration: const ShapeDecoration(
+          decoration: ShapeDecoration(
             color: AppColors.surface,
             shape: RoundedSuperellipseBorder(
               borderRadius: BorderRadius.all(Radius.circular(28)),
@@ -189,7 +189,7 @@ class _LumaRulerPickerState extends State<LumaRulerPicker> {
                           child: Container(
                             width: 3,
                             height: 40,
-                            decoration: const BoxDecoration(
+                            decoration: BoxDecoration(
                               color: AppColors.primary,
                               borderRadius: AppRadii.pillBorder,
                             ),

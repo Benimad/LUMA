@@ -382,8 +382,9 @@
     // `twitter`, `x`, `slack_oidc`, `spotify`, `workos`, `zoom`.
     "external": {
       "apple": {
-        "enabled": false,
-        "client_id": "",
+        // Native Sign in with Apple only: the bundle id is enough, no secret.
+        "enabled": true,
+        "client_id": "com.petaly.cycle.tracker",
         // DO NOT commit your OAuth provider secret to git. Use environment variable substitution instead:
         "secret": "env(SUPABASE_AUTH_EXTERNAL_APPLE_SECRET)",
         // Overrides the default auth callback URL derived from auth.external_url.
@@ -394,6 +395,18 @@
         // If enabled, the nonce check will be skipped. Required for local sign in with Google auth.
         "skip_nonce_check": false,
         // If enabled, it will allow the user to successfully authenticate when the provider does not return an email address.
+        "email_optional": false
+      },
+      "google": {
+        // Native Google sign-in: the Web client (with its secret, from the
+        // shell env only) and the iOS client. iOS tokens carry a nonce the
+        // app can't pass on, so the nonce check is skipped.
+        "enabled": true,
+        "client_id": "283852187427-pe30oo240ftgbcrc3huat6jkh6bgtfib.apps.googleusercontent.com,283852187427-373j724f0s2u41bom9t8e6pojr3vba7h.apps.googleusercontent.com",
+        "secret": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)",
+        "redirect_uri": "",
+        "url": "",
+        "skip_nonce_check": true,
         "email_optional": false
       }
     },

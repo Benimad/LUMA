@@ -84,6 +84,16 @@
 					<string>petaly</string>
 				</array>
 			</dict>
+			<dict>
+				<key>CFBundleTypeRole</key>
+				<string>Editor</string>
+				<key>CFBundleURLName</key>
+				<string>google-sign-in</string>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>com.googleusercontent.apps.283852187427-373j724f0s2u41bom9t8e6pojr3vba7h</string>
+				</array>
+			</dict>
 		</array>
 	</dict>
 </plist>

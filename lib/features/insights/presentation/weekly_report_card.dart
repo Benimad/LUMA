@@ -144,7 +144,7 @@ class _WeeklyReportCardState extends State<WeeklyReportCard> {
                   vertical: 4,
                 ),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
+                  gradient: LinearGradient(
                     colors: [AppColors.primary, settingsRose],
                   ),
                   borderRadius: AppRadii.pillBorder,
@@ -171,7 +171,9 @@ class _WeeklyReportCardState extends State<WeeklyReportCard> {
               style: AppText.caption.copyWith(color: settingsBodyColor),
             ),
             const SizedBox(height: 6),
-            SelectableText(_text!, style: AppText.body.copyWith(height: 1.5)),
+            SelectionArea(
+              child: Text(_text!, style: AppText.body.copyWith(height: 1.5)),
+            ),
             const SizedBox(height: 8),
             Text(l.wrNote, style: AppText.caption),
             if (!_busy)

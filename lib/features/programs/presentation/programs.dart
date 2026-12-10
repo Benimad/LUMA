@@ -135,7 +135,10 @@ class _ProgramTile extends StatelessWidget {
                   children: [
                     Text(
                       p.name,
-                      style: AppText.label.copyWith(color: settingsTitleColor),
+                      style: AppText.titleSmall.copyWith(
+                        fontSize: 18,
+                        color: settingsTitleColor,
+                      ),
                     ),
                     const SizedBox(height: 2),
                     Text(

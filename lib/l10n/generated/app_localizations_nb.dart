@@ -333,7 +333,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get askConsentBody =>
-      'For å svare sender Petaly spørsmålet ditt og et sammendrag av registreringene dine (syklusdag og fase, sykluslengder og det du har registrert de siste 7 dagene, som blødning, symptomer, humør og vaner) til en KI-tjeneste drevet av Google. Aldri navnet, notatene, sex eller vekten din. Ingenting lagres. Svarene er kun kunnskap, ikke medisinske råd.';
+      'For å svare sender Petaly spørsmålet ditt og et sammendrag av registreringene dine (syklusdag og fase, sykluslengder og det du har registrert de siste 7 dagene, som blødning, symptomer, humør og vaner) til en KI-tjeneste drevet av Google. Aldri navnet, notatene, sex eller vekten din. Petaly lagrer ingenting. Mens Petaly testes, kan Google beholde forespørsler for å forbedre tjenestene sine. Svarene er kun kunnskap, ikke medisinske råd.';
 
   @override
   String get askConsentAgree => 'Jeg godtar';
@@ -3340,6 +3340,17 @@ class AppLocalizationsNb extends AppLocalizations {
   String svAvatarPortrait(int n) {
     return 'Portrett $n';
   }
+
+  @override
+  String get svAiConsent => 'KI-assistent';
+
+  @override
+  String get svAiConsentOn =>
+      'På: spørsmålet ditt og et sammendrag av registreringene dine sendes til Google når du spør';
+
+  @override
+  String get svAiConsentOff =>
+      'Av: ingenting sendes. Petaly spør igjen før neste spørsmål';
 
   @override
   String get shellToday => 'I dag';

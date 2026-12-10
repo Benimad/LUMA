@@ -7,6 +7,7 @@ import 'package:cycle_app/domain/entities/day_log.dart';
 import 'package:cycle_app/domain/services/ask_context.dart';
 import 'package:cycle_app/domain/services/cycle_engine.dart';
 import 'package:cycle_app/features/messages/presentation/ask_screen.dart';
+import 'package:cycle_app/features/settings/presentation/settings_pages.dart';
 import 'package:cycle_app/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:g1455/g1455.dart' as g;
@@ -14,6 +15,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:cycle_app/core/design_system/luma_icon.dart';
+
 import 'support/ix_finder.dart';
 
 class FakeAsk implements AskService {
@@ -27,6 +29,7 @@ class FakeAsk implements AskService {
         })
       >[];
   Object? throwThis;
+  String? answer;
 
   @override
   Future<String> ask({
@@ -42,7 +45,7 @@ class FakeAsk implements AskService {
       history: history.length,
     ));
     if (throwThis != null) throw throwThis!;
-    return 'Answer to: $question';
+    return answer ?? 'Answer to: $question';
   }
 
   @override
@@ -237,6 +240,33 @@ void main() {
       expect(find.text('Answer to: Et demain ?'), findsOneWidget);
     });
 
+    testWidgets('a long answer opens at its first line and can scroll', (
+      tester,
+    ) async {
+      final state = await loadState({'aiConsent': true});
+      final lines = [for (var i = 1; i <= 40; i++) 'Line $i of the answer.'];
+      final fake = FakeAsk()..answer = lines.join('\n');
+      await pumpAsk(tester, state, fake);
+
+      await tester.tap(find.text('Why am I so tired?'));
+      await tester.pumpAndSettle();
+      final answer = find.textContaining('Line 1 of the answer.');
+      expect(answer, findsOneWidget);
+      // Opens at the start of the answer, not at its end.
+      expect(tester.getTopLeft(answer).dy, lessThan(300));
+
+      // A drag on the answer itself scrolls the list (SelectableText
+      // swallowed it).
+      final list = tester.state<ScrollableState>(find.byType(Scrollable).first);
+      final before = list.position.pixels;
+      await tester.dragFrom(
+        tester.getTopLeft(answer) + const Offset(60, 80),
+        const Offset(0, -300),
+      );
+      await tester.pumpAndSettle();
+      expect(list.position.pixels, greaterThan(before));
+    });
+
     testWidgets('errors are shown in plain words and not counted', (
       tester,
     ) async {
@@ -281,5 +311,31 @@ void main() {
         findsOneWidget,
       );
     });
+  });
+
+  testWidgets('AI consent can be turned off in Privacy & data', (tester) async {
+    final state = await loadState({'aiConsent': true});
+    tester.view.physicalSize = const Size(430, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        builder: (context, child) => g.GlassHost(child: child!),
+        home: PrivacySettingsScreen(state: state),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('go to Google'), findsOneWidget);
+    await tester.tap(find.byType(g.GlassSwitch).first);
+    await tester.pumpAndSettle();
+    expect(state.aiConsent, isFalse);
+    expect(find.textContaining('nothing is sent'), findsOneWidget);
   });
 }

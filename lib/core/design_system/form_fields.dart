@@ -12,15 +12,16 @@ import 'package:cycle_app/core/theme/app_theme.dart';
 import 'package:cycle_app/core/design_system/luma_icon.dart';
 
 /// Frosted white surface used by onboarding fields (DESIGN.md 13).
+/// v6 (DESIGN.md 48.1): the frosted look becomes the one card style, a
+/// solid surface with the soft card shadow, so it reads on the calm
+/// background and in dark mode.
 ShapeDecoration lumaFrost({double radius = 22}) => ShapeDecoration(
-  color: const Color(0xCCFFFFFF),
+  color: AppShadows.frostFill,
   shape: RoundedSuperellipseBorder(
     borderRadius: BorderRadius.all(Radius.circular(radius)),
-    side: const BorderSide(color: Color(0xE6FFFFFF)),
+    side: const BorderSide(color: AppShadows.frostRim),
   ),
-  shadows: const [
-    BoxShadow(color: Color(0x147A2E52), blurRadius: 24, offset: Offset(0, 10)),
-  ],
+  shadows: AppShadows.card,
 );
 
 /// A date shown in a frosted pill (calendar icon, date, chevron). Tapping it
@@ -104,7 +105,7 @@ class LumaDateField extends StatelessWidget {
           height: 58,
           child: Row(
             children: [
-              const LumaIcon(Ix.calendar, size: 22, color: AppColors.wine),
+              LumaIcon(Ix.calendar, size: 22, color: AppColors.wine),
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Text(

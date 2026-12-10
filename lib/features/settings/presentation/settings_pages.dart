@@ -185,6 +185,20 @@ class PrivacySettingsScreen extends StatelessWidget {
                 onTap: () => exportMyData(rowContext, state),
               ),
             ),
+            ListenableBuilder(
+              listenable: state,
+              builder: (context, _) => SettingsRow(
+                icon: Ix.sparkle,
+                title: l.svAiConsent,
+                subtitle: state.aiConsent ? l.svAiConsentOn : l.svAiConsentOff,
+                trailing: g.GlassSwitch(
+                  value: state.aiConsent,
+                  activeColor: settingsRose,
+                  semanticLabel: l.svAiConsent,
+                  onChanged: state.setAiConsent,
+                ),
+              ),
+            ),
             SettingsRow(
               icon: Ix.trash,
               title: l.setDeleteAll,

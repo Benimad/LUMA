@@ -2,15 +2,30 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
 
+import 'package:cycle_app/core/design_system/flower_decor.dart';
+
 /// The onboarding backdrop (DESIGN.md 13): a blush gradient with large,
 /// soft organic shapes, like petals seen through paper. Static, cached.
+///
+/// With [flowers], the pink corner branches (DESIGN.md 49) sit on top of the
+/// wash, once their files exist (see FlowerCorners).
 class BlushBackground extends StatelessWidget {
-  const BlushBackground({super.key});
+  const BlushBackground({super.key, this.flowers = true});
+
+  final bool flowers;
 
   @override
   Widget build(BuildContext context) {
-    return const RepaintBoundary(
+    const wash = RepaintBoundary(
       child: CustomPaint(painter: _BlushPainter(), child: SizedBox.expand()),
+    );
+    if (!flowers) return wash;
+    return const Stack(
+      fit: StackFit.expand,
+      children: [
+        wash,
+        RepaintBoundary(child: FlowerCorners()),
+      ],
     );
   }
 }

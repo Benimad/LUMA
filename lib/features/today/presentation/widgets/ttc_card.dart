@@ -117,7 +117,7 @@ class TtcCard extends StatelessWidget {
             const SizedBox(height: 12),
             Row(
               children: [
-                const LumaIcon(Ix.testTube, size: 16, color: AppColors.primary),
+                LumaIcon(Ix.testTube, size: 16, color: AppColors.primary),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(

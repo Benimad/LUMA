@@ -371,5 +371,32 @@
     }
    }
   }
+ },
+ "svAiConsent": {
+  "en": "AI assistant",
+  "fr": "Assistant IA",
+  "es": "Asistente de IA",
+  "de": "KI-Assistent",
+  "it": "Assistente IA",
+  "nb": "KI-assistent",
+  "ar": "المساعد الذكي"
+ },
+ "svAiConsentOn": {
+  "en": "On: your question and a summary of your logs go to Google when you ask",
+  "fr": "Activé : votre question et un résumé de vos données sont envoyés à Google quand vous posez une question",
+  "es": "Activado: tu pregunta y un resumen de tus registros se envían a Google cuando preguntas",
+  "de": "An: Deine Frage und eine Zusammenfassung deiner Einträge gehen an Google, wenn du fragst",
+  "it": "Attivo: la tua domanda e un riepilogo dei tuoi dati vanno a Google quando chiedi",
+  "nb": "På: spørsmålet ditt og et sammendrag av registreringene dine sendes til Google når du spør",
+  "ar": "مفعّل: يُرسَل سؤالك وملخص تسجيلاتك إلى Google عندما تسألين"
+ },
+ "svAiConsentOff": {
+  "en": "Off: nothing is sent. Petaly asks again before your next question",
+  "fr": "Désactivé : rien n’est envoyé. Petaly vous redemandera avant votre prochaine question",
+  "es": "Desactivado: no se envía nada. Petaly te preguntará antes de tu próxima pregunta",
+  "de": "Aus: Es wird nichts gesendet. Petaly fragt dich vor deiner nächsten Frage erneut",
+  "it": "Disattivo: non viene inviato nulla. Petaly te lo chiederà prima della prossima domanda",
+  "nb": "Av: ingenting sendes. Petaly spør igjen før neste spørsmål",
+  "ar": "متوقف: لا يُرسَل شيء. سيسألك Petaly من جديد قبل سؤالك التالي"
  }
 }

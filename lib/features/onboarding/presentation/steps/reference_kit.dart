@@ -27,14 +27,14 @@ abstract final class RefText {
     color: RefColors.title,
   );
   static const body = TextStyle(
-    fontFamily: AppFonts.body,
+    fontFamily: AppFonts.brand,
     fontSize: 16.5,
     height: 1.42,
     fontWeight: FontWeight.w400,
     color: RefColors.body,
   );
   static const label = TextStyle(
-    fontFamily: AppFonts.body,
+    fontFamily: AppFonts.brand,
     fontSize: 15.5,
     height: 1.25,
     fontWeight: FontWeight.w500,
@@ -496,9 +496,8 @@ class RefStepper extends StatelessWidget {
         Container(
           height: 104,
           padding: const EdgeInsets.symmetric(horizontal: 18),
-          decoration: refCard(
-            radius: 22,
-          ).copyWith(color: const Color(0x80FCEFF3)),
+          decoration: refCard(radius: 22)
+              .copyWith(color: const Color(0x80FCEFF3)),
           child: Row(
             children: [
               _round(

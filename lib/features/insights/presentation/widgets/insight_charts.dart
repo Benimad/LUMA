@@ -88,7 +88,7 @@ class PremiumPill extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
     decoration: BoxDecoration(
-      gradient: const LinearGradient(colors: [AppColors.primary, settingsRose]),
+      gradient: LinearGradient(colors: [AppColors.primary, settingsRose]),
       borderRadius: AppRadii.pillBorder,
     ),
     child: Text(
@@ -305,7 +305,7 @@ class MoodCurveCard extends StatelessWidget {
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            const SizedBox(
+                            SizedBox(
                               width: 24,
                               child: Column(
                                 mainAxisAlignment:
@@ -588,7 +588,7 @@ class FeelingStripsCard extends StatelessWidget {
                 height: 8,
                 decoration: BoxDecoration(
                   borderRadius: AppRadii.pillBorder,
-                  gradient: const LinearGradient(
+                  gradient: LinearGradient(
                     colors: [Color(0xFFF3C6D4), AppColors.primary],
                   ),
                 ),

@@ -127,9 +127,14 @@ void main() {
     final state = await load();
     final today = dateOnly(DateTime.now());
     await tester.pumpWidget(host(CalendarScreen(state: state)));
+    // v6 text is larger (iOS sizes): scroll the button into view first.
+    await tester.ensureVisible(find.text('Edit period'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Edit period'));
     await tester.pumpAndSettle();
     final day = find.byKey(ValueKey('period-edit-${dateKey(today)}'));
+    await tester.ensureVisible(day);
+    await tester.pumpAndSettle();
     await tester.tap(day);
     await tester.pumpAndSettle();
     expect(state.periodDays, isEmpty);
@@ -139,7 +144,11 @@ void main() {
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
     expect(state.periodDays, isEmpty);
+    await tester.ensureVisible(find.text('Edit period'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Edit period'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(day);
     await tester.pumpAndSettle();
     await tester.tap(day);
     await tester.tap(find.text('Done'));

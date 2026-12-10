@@ -1097,3 +1097,95 @@ Segmented controls: blush-grey track, white thumb with a soft shadow.
 Screen headers: overline (capitals) above an editorial title, left aligned (Today greeting, Calendar, Insights, Advice, Messages where they have one).
 
 Motion: unchanged timings; selection radios scale in with easeOutBack; press feedback on every tappable.
+
+## 48. Style v6: "native calm" (2026-12-09, decided with the user)
+
+Goal: the quality iOS users expect from a premium app. Petaly keeps its identity (wine, blush, petal ring, Newsreader, the 3D pink art); everything around it becomes calmer and more native. Decisions by the user: calm background with pink accents, SF Pro + Newsreader, dark mode that follows the iPhone, foundation first then screen by screen.
+
+### 48.1 Colour: calm surfaces, colour only where it means something
+- Background: warm off-white `#FAF7F7` (light) on every tab, no blush wash or gradient behind content. The wash stays only on onboarding, the splash and the paywall (moments, not daily screens).
+- Cards: white, radius 22 (continuous), no border, one soft shadow (wine 5 %, blur 24, y 8, spread -6). One style everywhere.
+- Colour is reserved for: cycle data (phase colours, period days, the ring), the one primary button of a screen, selected states, and illustrations. Chips, secondary buttons and segmented tracks use neutral fills (`tile`), not pink.
+- At most one tinted "highlight" card per screen (`primarySoft`).
+
+### 48.2 Dark mode (follows the system setting)
+- Background `#151014` (deep plum black), cards `#221A20`, raised `#2C2229`, separators `#3A2E36`.
+- Text: primary `#F6EEF2`, secondary `#BDAEB8`, muted `#9C8C97` (all ≥ 4.5:1 on cards).
+- Wine becomes a lighter rose-wine for text and icons (`#E79BBB`); the primary button keeps a wine fill `#9A3D67` with white text (≥ 4.5:1).
+- Phase fills keep their hue, slightly deeper and less bright; on-fill text colours are checked per fill.
+- Illustrations keep their own background tile so they never float on black.
+- Every colour comes from `AppColors`; no `Color(0x…)`, `Colors.white` or `Colors.black` in screens.
+
+### 48.3 Type: SF Pro for reading, Newsreader for moments
+- Body, labels, buttons, lists, captions: the system font (SF Pro on iPhone, Roboto on Android), so Dynamic Type and the native feel work as users expect.
+- Newsreader stays for: screen large titles, the greeting, the big numbers (cycle day, stats, dates in cards) and card titles.
+- Sizes follow iOS text styles: body 17, callout 16, subhead 15, footnote 13, caption 12; large title 34.
+
+### 48.4 Navigation and structure (screen pass)
+- Every tab: an iOS large title (Newsreader 34) that collapses into a small centred title in a translucent bar while scrolling.
+- The floating "Ask Petaly" bar lives on Today only, inside the page flow, never covering content.
+- Today gets shorter: ring + status + primary action, then at most 4 cards.
+- Sheets: iOS detents with a grabber; haptics on selection and on saving.
+
+### 48.5 Order of work
+1. Colour and text tokens become switchable (no visual change). 2. Light v6 tokens, cards, SF Pro. 3. Dark palette, every hard-coded colour moved into `AppColors`. 4. Screens: Today, Calendar, Insights, Advice, Messages, day log, Ask, Settings, onboarding. Screenshots in light and dark after each step.
+
+## 49. Style v7: back to pink (2026-12-09)
+
+The owner rejected the calm off-white of §48 and reconfirmed the pink mockups
+as the source of truth. §48 keeps only its code structure (AppPalette getters,
+SF Pro body on iOS); its colours and flat cards are replaced by this section.
+
+- Background: `BlushBackground` (pink gradient with soft blobs) behind every
+  main screen, including the tab shell.
+- Cards (`LumaCard`, `lumaFrost`): frosted white `AppShadows.frostFill`
+  (0xD9FFFFFF), white rim `frostRim` (0xE6FFFFFF), soft pink glow
+  (0x147A2E52, blur 24, y 10).
+- Cream 0xFFFFFAFA, tile 0xFFF7F0F2.
+- Flowers: pink flowering branches in the screen corners (`FlowerCorners`,
+  part of `BlushBackground`; chat screens pass `flowers: false`), plus
+  `FlowerDecor('<name>')` for card sprigs, bouquet, lotus and dividers. Files
+  in `assets/decor/`, prompts in `codex-task/11_FLOWER_DECOR_PROMPTS.md`.
+  A flower shows only once its name is in `LumaDecor.available`.
+
+### 49.1 Where each flower goes (2026-12-10)
+
+- `corner_top_right`, `corner_bottom_left`: `BlushBackground` (all main screens, not chat).
+- `card_sprig`: `LumaCard(sprig:)` on Today's Next period card and Insights' Your typical cycle.
+- `card_sprig_small`: Petaly's note on Today.
+- `lotus`: the selected-day card on Calendar.
+- `single_bloom`: the Today link rows (Cycle history).
+- `bouquet`: Advice empty states (replaces the icon).
+- `petals_scatter`: Premium screen, over the wash.
+- `branch_divider` (`FlowerDivider`): end of Insights, Settings footer.
+
+At most one card sprig per screen region; never on chat bubbles or inputs.
+
+### 49.2 Premium buttons (2026-12-10)
+
+- Primary `LumaButton`: glossy wine pill (gradient #9C4A73 → #7A2E52 → #65203F), thin white rim at 20%, top sheen (`LumaGloss.sheen`), wine + rose glow (`LumaGloss.wineGlow`). Label: `AppText.button` (Newsreader, see 49.3).
+- Secondary: pearl pill (`LumaGloss.pearl`, white → #FCEEF3), white rim, pink glow, wine label.
+- Today action discs: the day's action is a glossy wine disc; the others are pearl discs with a 1.5 white rim, pink glow and a wine icon.
+
+### 49.3 Buttons and chips in Newsreader (owner decision, 2026-12-10)
+
+The owner compared SF Pro and Newsreader side by side and chose Newsreader for every button and chip, so a screen reads in the same voice as its dates and titles.
+- `AppText.button`: Newsreader 500, 19, even leading (LumaButton primary and secondary).
+- `AppText.chip`: Newsreader 500, 16.5 (LumaButton.text, LogChip at 16, ChoiceChip theme, AdviceChip at 15.5).
+- Today plan rows keep `AppText.titleSmall` (Newsreader).
+- Sentences, explanations and captions stay in SF Pro (`AppText.body`) for reading.
+
+### 49.4 Owner changes (2026-12-10)
+
+- Corner flowers stay on the background (owner asked to keep them; the request was about button colour).
+- Secondary `LumaButton` looks like the Ask suggestions: frosted fill, white rim, card shadow, corners 18, icon in a rose circle (`LumaGloss.roseSoft`), wine label (#5A1F3D) in Newsreader. The primary button stays glossy wine so the main action stands out.
+
+### 49.5 Flat pink buttons (owner decision, 2026-12-10)
+
+Replaces the glossy wine of 49.2 and the frosted secondary of 49.4. Reference shown by the owner: clean modern flat pills (AllTrails "Back / Apply"), in Petaly's pinks, nothing dark.
+- Primary: flat `LumaGloss.rose` #F5AFC5, wine ink `LumaGloss.ink` #5A1F3D, stadium, no shadow, no gloss.
+- Secondary: flat `LumaGloss.blush` #F8E3EA, wine ink.
+- Today action discs: rose for the day's action, blush for the others, wine icons.
+- Also rose: "Read" pill, selected Advice chip, the Ask send buttons (blush when empty).
+- Labels stay Newsreader (49.3).
+- Today week strip: today = rose disc with a 1.5 wine ring, period days = soft pink #F9D3DD, wine numbers (no dark fills).

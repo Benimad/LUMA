@@ -205,6 +205,8 @@ class InsightsScreen extends StatelessWidget {
             ],
           ),
         ),
+        const SizedBox(height: AppSpacing.md),
+        const FlowerDivider(),
       ],
     );
   }
@@ -280,6 +282,8 @@ class _TypicalCycleCard extends StatelessWidget {
     final periodOk = period >= usualPeriod.min && period <= usualPeriod.max;
     final v = variation;
     return LumaCard(
+      sprig: 'card_sprig',
+      sprigWidth: 130,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -959,7 +963,7 @@ class _Segmented extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.all(3),
-    decoration: const BoxDecoration(
+    decoration: BoxDecoration(
       color: AppColors.tile,
       borderRadius: AppRadii.pillBorder,
     ),
@@ -1049,7 +1053,7 @@ class _PeriodLengthCard extends StatelessWidget {
                           width: box.maxWidth * math.min(p.days, 10) / 10,
                           decoration: BoxDecoration(
                             borderRadius: AppRadii.pillBorder,
-                            gradient: const LinearGradient(
+                            gradient: LinearGradient(
                               colors: [
                                 AppColors.phaseMenstruation,
                                 settingsRose,

@@ -166,7 +166,7 @@ class _AdviceScreenState extends State<AdviceScreen> {
       padding: const EdgeInsetsDirectional.only(start: 16, end: 6),
       child: Row(
         children: [
-          const LumaIcon(Ix.search, size: 20, color: AppColors.plumSoft),
+          LumaIcon(Ix.search, size: 20, color: AppColors.plumSoft),
           const SizedBox(width: AppSpacing.sm + 2),
           Expanded(
             child: TextField(
@@ -192,7 +192,7 @@ class _AdviceScreenState extends State<AdviceScreen> {
             LumaPressable(
               onPressed: _clearSearch,
               semanticLabel: _l.advClearSearch,
-              child: const SizedBox.square(
+              child: SizedBox.square(
                 dimension: 40,
                 child: LumaIcon(
                   Ix.bold('close_circle'),

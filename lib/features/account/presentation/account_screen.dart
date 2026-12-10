@@ -193,7 +193,7 @@ class _AccountScreenState extends State<AccountScreen> {
           icon: Ix.google,
           onTap: () => _run(s.signInWithGoogle),
         ),
-      if (social)
+      if (social && s.emailAvailable)
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 10),
           child: Row(
@@ -207,7 +207,7 @@ class _AccountScreenState extends State<AccountScreen> {
             ],
           ),
         ),
-      if (_sentTo == null) ...[
+      if (s.emailAvailable && _sentTo == null) ...[
         Container(
           padding: const EdgeInsetsDirectional.fromSTEB(18, 4, 12, 4),
           decoration: lumaFrost(radius: 22),
@@ -246,7 +246,7 @@ class _AccountScreenState extends State<AccountScreen> {
           loading: _busy,
           onPressed: _busy ? null : _sendLink,
         ),
-      ] else
+      ] else if (s.emailAvailable)
         Container(
           padding: const EdgeInsets.all(18),
           decoration: lumaFrost(radius: 22),

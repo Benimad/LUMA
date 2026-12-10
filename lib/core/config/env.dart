@@ -28,6 +28,10 @@ abstract final class Env {
   /// Supabase (Auth → Providers) with the app's bundle id.
   static const appleSignIn = bool.fromEnvironment('APPLE_SIGN_IN');
 
+  /// Email link sign-in: turn on once Supabase sends mail through a custom
+  /// SMTP server (the built-in sender only reaches the project team).
+  static const emailSignIn = bool.fromEnvironment('EMAIL_SIGN_IN');
+
   /// Google sign-in: the iOS and Web OAuth client ids from Google Cloud
   /// (the Web one is also set in Supabase → Auth → Providers → Google).
   static const googleIosClientId = String.fromEnvironment(

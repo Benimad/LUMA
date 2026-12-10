@@ -235,7 +235,7 @@ class _SectionBlock extends StatelessWidget {
                         top: 10,
                         end: 12,
                       ),
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         color: AppColors.rose,
                         shape: BoxShape.circle,
                       ),
@@ -260,7 +260,7 @@ class _DoctorNote extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.cardPadding),
-      decoration: const ShapeDecoration(
+      decoration: ShapeDecoration(
         color: AppColors.primarySoft,
         shape: RoundedSuperellipseBorder(
           borderRadius: AppRadii.cardBorder,
@@ -270,7 +270,7 @@ class _DoctorNote extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const LumaIconBadge(
+          LumaIconBadge(
             icon: Ix.bulk('hospital'),
             tint: AppColors.surface,
             size: 44,
@@ -318,7 +318,7 @@ class _Sources extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.sm),
         Container(
-          decoration: const ShapeDecoration(
+          decoration: ShapeDecoration(
             color: Color(0xCCFFFFFF),
             shape: RoundedSuperellipseBorder(
               borderRadius: AppRadii.tileBorder,
@@ -333,17 +333,13 @@ class _Sources extends StatelessWidget {
             children: [
               for (final (i, s) in sources.indexed) ...[
                 if (i > 0)
-                  const Divider(
-                    height: 1,
-                    thickness: 1,
-                    color: AppColors.hairline,
-                  ),
+                  Divider(height: 1, thickness: 1, color: AppColors.hairline),
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Padding(
+                      Padding(
                         padding: EdgeInsets.only(top: 1),
                         child: LumaIcon(
                           Ix.book,

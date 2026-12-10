@@ -216,7 +216,7 @@ const _phaseEmoji = {
   Phase.luteal: 'moon',
 };
 
-const _phaseTint = {
+final _phaseTint = {
   Phase.menstruation: AppColors.phaseMenstruation,
   Phase.follicular: AppColors.phaseFollicular,
   Phase.fertile: AppColors.phaseFertile,
@@ -445,7 +445,7 @@ ShapeDecoration _cardShape({
   gradient: gradient,
   shape: RoundedSuperellipseBorder(
     borderRadius: const BorderRadius.all(Radius.circular(22)),
-    side: side ?? const BorderSide(color: AppColors.hairline),
+    side: side ?? BorderSide(color: AppColors.hairline),
   ),
   shadows: const [
     BoxShadow(color: Color(0x0F2E2530), blurRadius: 16, offset: Offset(0, 6)),
@@ -522,7 +522,7 @@ class _LogCard extends StatelessWidget {
                     child: Container(
                       width: 36,
                       height: 36,
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: AppColors.primary,
                       ),
@@ -694,7 +694,7 @@ class _BodyCard extends StatelessWidget {
                       ),
                       const Spacer(),
                       if (story.fromLog)
-                        const LumaIcon(
+                        LumaIcon(
                           Ix.checkCircle,
                           size: 16,
                           color: AppColors.primary,
@@ -782,11 +782,7 @@ class _LinkCard extends StatelessWidget {
                 children: [
                   LumaIconBadge(icon: icon, tint: tint, size: 40, square: true),
                   const Spacer(),
-                  const LumaIcon(
-                    Ix.arrowRight,
-                    size: 18,
-                    color: AppColors.plumSoft,
-                  ),
+                  LumaIcon(Ix.arrowRight, size: 18, color: AppColors.plumSoft),
                 ],
               ),
               const Spacer(),

@@ -54,6 +54,9 @@ class _AskScreenState extends State<AskScreen> {
   final _input = TextEditingController();
   final _scroll = ScrollController();
   final _messages = <AskMessage>[];
+
+  /// The newest answer, so the list can show its first line (not its end).
+  final _answerKey = GlobalKey();
   bool _busy = false;
   AskError? _error;
 
@@ -83,6 +86,20 @@ class _AskScreenState extends State<AskScreen> {
       if (!_scroll.hasClients) return;
       _scroll.animateTo(
         _scroll.position.maxScrollExtent,
+        duration: const Duration(milliseconds: 280),
+        curve: Curves.easeOutCubic,
+      );
+    });
+  }
+
+  /// Scrolls so the new answer starts at the top: she reads it from its
+  /// first line, then scrolls down.
+  void _toAnswerStart() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final c = _answerKey.currentContext;
+      if (c == null || !c.mounted) return;
+      Scrollable.ensureVisible(
+        c,
         duration: const Duration(milliseconds: 280),
         curve: Curves.easeOutCubic,
       );
@@ -124,12 +141,13 @@ class _AskScreenState extends State<AskScreen> {
       );
       if (!mounted) return;
       setState(() => _messages.add(AskMessage(fromUser: false, text: answer)));
+      _toAnswerStart();
       await _s.recordAsk();
     } on AskException catch (e) {
       if (mounted) setState(() => _error = e.error);
+      if (mounted) _toBottom();
     } finally {
       if (mounted) setState(() => _busy = false);
-      _toBottom();
     }
   }
 
@@ -151,22 +169,32 @@ class _AskScreenState extends State<AskScreen> {
         body: Stack(
           fit: StackFit.expand,
           children: [
-            const BlushBackground(),
+            const BlushBackground(flowers: false),
             SafeArea(
               child: Column(
                 children: [
                   _header(l),
                   Expanded(
-                    child: ListView(
-                      controller: _scroll,
-                      padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-                      children: [
-                        if (_messages.isEmpty && !_busy) _empty(l),
-                        for (final m in _messages) _Bubble(message: m),
-                        if (_busy) const _Thinking(),
-                        if (_error != null)
-                          _Note(text: askErrorText(l, _error!), error: true),
-                      ],
+                    // SelectionArea keeps answers copyable without stealing
+                    // the vertical drag (SelectableText did: no scrolling).
+                    child: SelectionArea(
+                      child: ListView(
+                        controller: _scroll,
+                        padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+                        children: [
+                          if (_messages.isEmpty && !_busy) _empty(l),
+                          for (final (i, m) in _messages.indexed)
+                            _Bubble(
+                              key: i == _messages.length - 1 && !m.fromUser
+                                  ? _answerKey
+                                  : null,
+                              message: m,
+                            ),
+                          if (_busy) const _Thinking(),
+                          if (_error != null)
+                            _Note(text: askErrorText(l, _error!), error: true),
+                        ],
+                      ),
                     ),
                   ),
                   _footer(l),
@@ -321,15 +349,15 @@ class _AskScreenState extends State<AskScreen> {
                       height: 44,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: canSend
-                            ? AppColors.primary
-                            : AppColors.primary.withValues(alpha: 0.25),
+                        color: canSend ? LumaGloss.rose : LumaGloss.blush,
                       ),
                       // Points "up": no mirroring needed in RTL.
-                      child: const LumaIcon(
+                      child: LumaIcon(
                         Ix.arrowUp,
                         size: 20,
-                        color: Colors.white,
+                        color: canSend
+                            ? LumaGloss.ink
+                            : LumaGloss.ink.withValues(alpha: 0.35),
                       ),
                     ),
                   ),
@@ -408,7 +436,7 @@ class AskSuggestion extends StatelessWidget {
                   shape: BoxShape.circle,
                   color: settingsRoseSoft,
                 ),
-                child: const LumaIcon(
+                child: LumaIcon(
                   Ix.bold('sparkle'),
                   size: 14,
                   color: AppColors.primary,
@@ -430,7 +458,7 @@ class AskSuggestion extends StatelessWidget {
 }
 
 class _Bubble extends StatelessWidget {
-  const _Bubble({required this.message});
+  const _Bubble({super.key, required this.message});
 
   final AskMessage message;
 
@@ -482,7 +510,7 @@ class _Bubble extends StatelessWidget {
                         ),
                       ],
                     ),
-              child: SelectableText(
+              child: Text(
                 message.text,
                 style: AppText.body.copyWith(
                   color: mine ? Colors.white : AppColors.plum,

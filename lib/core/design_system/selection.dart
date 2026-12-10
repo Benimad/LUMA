@@ -100,14 +100,18 @@ class LumaIconBadge extends StatelessWidget {
   const LumaIconBadge({
     super.key,
     required this.icon,
-    this.tint = AppColors.peach,
+    Color? tint,
     this.size = 48,
     this.square = false,
-  });
+  })
+    // Named parameters cannot be private, so the default lives in a getter.
+    // ignore: prefer_initializing_formals
+    : _tint = tint;
 
   /// Drawn as a line icon (bulk reads too heavy on the pastel tile).
   final Ix icon;
-  final Color tint;
+  final Color? _tint;
+  Color get tint => _tint ?? AppColors.peach;
   final double size;
   final bool square;
 
@@ -138,7 +142,7 @@ class _Check extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const fill = AppColors.primary;
+    final fill = AppColors.primary;
     return AnimatedContainer(
       duration: LumaMotion.select,
       curve: Curves.easeOut,
@@ -177,9 +181,12 @@ class LumaChoiceTile extends StatelessWidget {
     this.detail,
     this.emoji,
     this.icon,
-    this.tint = AppColors.peach,
+    Color? tint,
     this.multi = false,
-  });
+  })
+    // Named parameters cannot be private, so the default lives in a getter.
+    // ignore: prefer_initializing_formals
+    : _tint = tint;
 
   final String label;
   final String? subtitle;
@@ -188,7 +195,8 @@ class LumaChoiceTile extends StatelessWidget {
   /// A `LumaEmoji` glyph key. Wins over [icon].
   final String? emoji;
   final Ix? icon;
-  final Color tint;
+  final Color? _tint;
+  Color get tint => _tint ?? AppColors.peach;
   final bool selected;
   final bool multi;
   final VoidCallback onTap;
@@ -197,8 +205,8 @@ class LumaChoiceTile extends StatelessWidget {
   Widget build(BuildContext context) {
     // v5 (DESIGN.md 47): the tile stays white; selection is a wine border
     // and a filled radio (single) or check (multi) on the end.
-    const fg = AppColors.plum;
-    const fgSoft = AppColors.plumMuted;
+    final fg = AppColors.plum;
+    final fgSoft = AppColors.plumMuted;
     final leading = emoji != null
         ? LumaEmoji(emoji!, size: 34)
         : icon != null
@@ -312,11 +320,14 @@ class LumaChoiceCard extends StatelessWidget {
     this.emoji,
     this.icon,
     this.subtitle,
-    this.tint = AppColors.peach,
+    Color? tint,
     this.multi = false,
     this.compact = false,
     this.illustration,
-  });
+  })
+    // Named parameters cannot be private, so the default lives in a getter.
+    // ignore: prefer_initializing_formals
+    : _tint = tint;
 
   /// Original illustration that replaces [emoji] once its PNG exists.
   final String? illustration;
@@ -325,7 +336,8 @@ class LumaChoiceCard extends StatelessWidget {
   final String? subtitle;
   final String? emoji;
   final Ix? icon;
-  final Color tint;
+  final Color? _tint;
+  Color get tint => _tint ?? AppColors.peach;
   final bool selected;
   final bool multi;
   final bool compact;

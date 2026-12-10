@@ -299,7 +299,7 @@ class _DaySheetState extends State<DaySheet> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             for (var d = 0; d < i; d++)
-                              const LumaIcon(
+                              LumaIcon(
                                 Ix.bold('drop'),
                                 size: 11,
                                 color: AppColors.phaseMenstruation,
@@ -604,7 +604,7 @@ class _DaySheetState extends State<DaySheet> {
     if (ocShown.isEmpty && otherShown.isEmpty) {
       return const SizedBox.shrink();
     }
-    const caption = TextStyle(
+    final caption = TextStyle(
       fontFamily: AppFonts.body,
       fontSize: 13,
       color: Color(0xFF654A5A),
@@ -987,7 +987,7 @@ class _DaySheetState extends State<DaySheet> {
                                   ),
                                   child: Text(
                                     l.logEdit,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontFamily: AppFonts.body,
                                       fontWeight: FontWeight.w700,
                                       fontSize: 15,

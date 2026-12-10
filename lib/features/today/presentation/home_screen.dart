@@ -373,36 +373,17 @@ class _Shortcut extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          // DESIGN.md 49.5: flat discs, rose for the day's action and
+          // blush for the others, wine icons. No gloss, no glow.
           Container(
             width: 58,
             height: 58,
+            alignment: Alignment.center,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              gradient: primary
-                  ? const LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [Color(0xFF8B3A62), Color(0xFF6A2045)],
-                    )
-                  : null,
-              color: primary ? null : AppColors.surface,
-              border: primary ? null : Border.all(color: AppColors.hairline),
-              boxShadow: [
-                BoxShadow(
-                  color: primary
-                      ? const Color(0x407A2E52)
-                      : const Color(0x0F2E2530),
-                  blurRadius: 16,
-                  spreadRadius: -4,
-                  offset: const Offset(0, 8),
-                ),
-              ],
+              color: primary ? LumaGloss.rose : LumaGloss.blush,
             ),
-            child: LumaIcon(
-              icon,
-              size: 24,
-              color: primary ? AppColors.onStrongFill : AppColors.plum,
-            ),
+            child: LumaIcon(icon, size: 24, color: LumaGloss.ink),
           ),
           const SizedBox(height: AppSpacing.sm),
           // A gap between neighbours so long labels (fr, de) never touch.
@@ -554,7 +535,7 @@ class _Header extends StatelessWidget {
                     excludeFromSemantics: true,
                   )
                 : name.trim().isEmpty
-                ? const LumaIcon(Ix.user, size: 20, color: AppColors.plum)
+                ? LumaIcon(Ix.user, size: 20, color: AppColors.plum)
                 : Text(
                     name.trim().characters.first.toUpperCase(),
                     style: AppText.label.copyWith(color: AppColors.primary),
@@ -576,7 +557,7 @@ class _Header extends StatelessWidget {
             child: LumaGlass(
               tier: LumaGlassTier.clear,
               borderRadius: AppRadii.pillBorder,
-              child: const Center(
+              child: Center(
                 child: LumaIcon(
                   Ix.notification,
                   size: 20,
@@ -615,7 +596,7 @@ class _Header extends StatelessWidget {
           tier: LumaGlassTier.clear,
           borderRadius: AppRadii.pillBorder,
           child: Center(
-            child: const LumaIcon(Ix.calendar, size: 20, color: AppColors.plum),
+            child: LumaIcon(Ix.calendar, size: 20, color: AppColors.plum),
           ),
         ),
       ),
@@ -706,9 +687,17 @@ class _WeekCell extends StatelessWidget {
     final style = AppPhase.forDay(type);
     // Today is a filled wine disc (design/mockups/today_home.png); the
     // phase of today stays in the semantics label and the cycle card.
-    final numberColor = isToday
-        ? Colors.white
+    // DESIGN.md 49.5: light and flat like the buttons. Today is a rose disc
+    // with a wine ring; period days a soft pink disc; both with wine ink.
+    final period = type == DayType.period && !isToday;
+    final numberColor = isToday || period
+        ? LumaGloss.ink
         : style?.onFill ?? AppColors.plum;
+    final fill = isToday
+        ? LumaGloss.rose
+        : period
+        ? const Color(0xFFF9D3DD)
+        : style?.fill;
     final l = l10nOf(context);
     final label = [
       DateFormat.MMMMEEEEd().format(day),
@@ -746,15 +735,9 @@ class _WeekCell extends StatelessWidget {
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: isToday ? AppColors.primary : style?.fill,
-                      boxShadow: isToday
-                          ? const [
-                              BoxShadow(
-                                color: Color(0x407A2E52),
-                                blurRadius: 10,
-                                offset: Offset(0, 4),
-                              ),
-                            ]
+                      color: fill,
+                      border: isToday
+                          ? Border.all(color: LumaGloss.ink, width: 1.5)
                           : null,
                     ),
                     child: Text(
@@ -766,10 +749,7 @@ class _WeekCell extends StatelessWidget {
               ),
               const SizedBox(height: 3),
               if (hasLog)
-                const CircleAvatar(
-                  radius: 2,
-                  backgroundColor: AppColors.plumSoft,
-                ),
+                CircleAvatar(radius: 2, backgroundColor: AppColors.plumSoft),
             ],
           ),
         ),
@@ -877,6 +857,8 @@ class _EstimateCard extends StatelessWidget {
     final l = l10nOf(context);
     final f = DateFormat.MMMd();
     return LumaCard(
+      sprig: 'card_sprig',
+      sprigWidth: 130,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -951,8 +933,12 @@ class _LinkRow extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.card),
             child: Row(
               children: [
+                if (LumaDecor.has('single_bloom')) ...[
+                  LumaDecor.image('single_bloom', width: 26),
+                  const SizedBox(width: AppSpacing.sm),
+                ],
                 Expanded(child: Text(label, style: AppText.label)),
-                const LumaIcon(Ix.chevronRight, color: AppColors.plumSoft),
+                LumaIcon(Ix.chevronRight, color: AppColors.plumSoft),
               ],
             ),
           ),
@@ -999,6 +985,8 @@ class _PetalyNote extends StatelessWidget {
     final l = l10nOf(context);
     final p = askPromptFor(l, state, today: today, periodDay: periodDay);
     return LumaCard(
+      sprig: 'card_sprig_small',
+      sprigWidth: 84,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -1013,7 +1001,7 @@ class _PetalyNote extends StatelessWidget {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const LumaIcon(
+                  LumaIcon(
                     Ix('sparkle', style: IxStyle.bold),
                     size: 16,
                     color: AppColors.primary,
@@ -1113,9 +1101,8 @@ class _PhaseTrack extends StatelessWidget {
                     height: p == current ? 8 : 6,
                     decoration: BoxDecoration(
                       borderRadius: AppRadii.pillBorder,
-                      color: AppPhase.of(
-                        p,
-                      ).fill.withValues(alpha: p == current ? 1 : 0.35),
+                      color: AppPhase.of(p).fill
+                          .withValues(alpha: p == current ? 1 : 0.35),
                     ),
                   ),
                   const SizedBox(height: 6),
@@ -1177,11 +1164,7 @@ class _FeelCard extends StatelessWidget {
             const SizedBox(height: 2),
             Row(
               children: [
-                const LumaIcon(
-                  Ix.checkCircle,
-                  size: 14,
-                  color: AppColors.primary,
-                ),
+                LumaIcon(Ix.checkCircle, size: 14, color: AppColors.primary),
                 const SizedBox(width: 4),
                 Text(
                   l.tdFeelSaved,
@@ -1295,7 +1278,7 @@ class _AskPill extends StatelessWidget {
           ),
           child: Row(
             children: [
-              const LumaIcon(
+              LumaIcon(
                 Ix('sparkle', style: IxStyle.bold),
                 size: 18,
                 color: AppColors.primary,
@@ -1314,12 +1297,12 @@ class _AskPill extends StatelessWidget {
                 height: 40,
                 decoration: const BoxDecoration(
                   shape: BoxShape.circle,
-                  color: AppColors.primary,
+                  color: LumaGloss.rose,
                 ),
                 child: const LumaIcon(
                   Ix.arrowUp,
                   size: 18,
-                  color: AppColors.onStrongFill,
+                  color: LumaGloss.ink,
                 ),
               ),
             ],

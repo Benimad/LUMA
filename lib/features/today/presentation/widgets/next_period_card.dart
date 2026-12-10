@@ -98,7 +98,7 @@ class NextPeriodCard extends StatelessWidget {
                       color: _roseSoft,
                       shape: BoxShape.circle,
                     ),
-                    child: const LumaIcon(
+                    child: LumaIcon(
                       Ix('drop', style: IxStyle.bold),
                       size: 16,
                       color: AppColors.primary,

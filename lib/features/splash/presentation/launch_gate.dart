@@ -131,7 +131,7 @@ class _LaunchGateState<T> extends State<LaunchGate<T>>
       textDirection: TextDirection.ltr,
       fit: StackFit.expand,
       children: [
-        const ColoredBox(color: AppColors.cream),
+        ColoredBox(color: AppColors.cream),
         ?_app,
         if (!_overlayGone)
           // Blocks taps on the app underneath while the layer is visible.
@@ -210,7 +210,7 @@ class _LaunchErrorCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  const LumaIcon(Ix.warning, size: 20, color: AppColors.error),
+                  LumaIcon(Ix.warning, size: 20, color: AppColors.error),
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(
                     child: Text(

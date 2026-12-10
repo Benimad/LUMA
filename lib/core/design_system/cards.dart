@@ -16,7 +16,7 @@ class LumaTipCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.cardPadding),
-      decoration: const ShapeDecoration(
+      decoration: ShapeDecoration(
         color: AppColors.plum,
         shape: RoundedSuperellipseBorder(
           borderRadius: BorderRadius.all(Radius.circular(22)),
@@ -34,7 +34,7 @@ class LumaTipCard extends StatelessWidget {
                 borderRadius: BorderRadius.all(Radius.circular(12)),
               ),
             ),
-            child: const LumaIcon(
+            child: LumaIcon(
               Ix.sparkle,
               size: 20,
               color: AppColors.phaseFertile,
@@ -86,7 +86,7 @@ class LumaPlanCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const ShapeDecoration(
+      decoration: ShapeDecoration(
         color: AppColors.surface,
         shape: RoundedSuperellipseBorder(
           borderRadius: BorderRadius.all(Radius.circular(24)),
@@ -98,7 +98,7 @@ class LumaPlanCard extends StatelessWidget {
           Container(
             height: 3,
             margin: const EdgeInsets.symmetric(horizontal: 24),
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppColors.primary,
               borderRadius: BorderRadius.vertical(bottom: Radius.circular(3)),
             ),
@@ -113,7 +113,7 @@ class LumaPlanCard extends StatelessWidget {
                     horizontal: 10,
                     vertical: 4,
                   ),
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: AppColors.primarySoft,
                     borderRadius: AppRadii.pillBorder,
                   ),
@@ -127,7 +127,7 @@ class LumaPlanCard extends StatelessWidget {
           ),
           for (var i = 0; i < rows.length; i++) ...[
             if (i > 0)
-              const Padding(
+              Padding(
                 padding: EdgeInsetsDirectional.only(start: 20),
                 child: SizedBox(
                   height: 1,

@@ -651,7 +651,7 @@ abstract class AppLocalizations {
   /// No description provided for @askConsentBody.
   ///
   /// In en, this message translates to:
-  /// **'To answer, Petaly sends your question and a summary of your logs (cycle day and phase, cycle lengths, and what you logged in the last 7 days, such as flow, symptoms, moods and habits) to an AI service run by Google. Never your name, notes, sex or weight. Nothing is stored. Answers are education only, not medical advice.'**
+  /// **'To answer, Petaly sends your question and a summary of your logs (cycle day and phase, cycle lengths, and what you logged in the last 7 days, such as flow, symptoms, moods and habits) to an AI service run by Google. Never your name, notes, sex or weight. Petaly stores nothing. While Petaly is in testing, Google may keep requests to improve its services. Answers are education only, not medical advice.'**
   String get askConsentBody;
 
   /// No description provided for @askConsentAgree.
@@ -5543,6 +5543,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Portrait {n}'**
   String svAvatarPortrait(int n);
+
+  /// No description provided for @svAiConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'AI assistant'**
+  String get svAiConsent;
+
+  /// No description provided for @svAiConsentOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On: your question and a summary of your logs go to Google when you ask'**
+  String get svAiConsentOn;
+
+  /// No description provided for @svAiConsentOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off: nothing is sent. Petaly asks again before your next question'**
+  String get svAiConsentOff;
 
   /// No description provided for @shellToday.
   ///

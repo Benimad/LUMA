@@ -68,9 +68,9 @@ class PreferencesAppRepository implements AppRepository {
         jsonDecode(_preferences.getString('reminders') ?? '{}')
             as Map<String, dynamic>,
       ),
-      plans:
-          jsonDecode(_preferences.getString('plans') ?? '{}')
-              as Map<String, dynamic>,
+      plans: jsonDecode(
+        _preferences.getString('plans') ?? '{}',
+      ) as Map<String, dynamic>,
       logs: decodedLogs.map(
         (key, value) =>
             MapEntry(key, _decodeLog(Map<String, dynamic>.from(value as Map))),

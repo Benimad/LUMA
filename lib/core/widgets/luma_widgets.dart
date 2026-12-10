@@ -19,37 +19,50 @@ class LumaCard extends StatelessWidget {
     required this.child,
     this.highlighted = false,
     this.padding = const EdgeInsets.all(AppSpacing.card),
+    this.sprig,
+    this.sprigWidth = 120,
   });
 
   final Widget child;
   final bool highlighted;
   final EdgeInsetsGeometry padding;
 
+  /// A flower decoration (LumaDecor name) tucked in the top-right corner,
+  /// behind the content (DESIGN.md 49).
+  final String? sprig;
+  final double sprigWidth;
+
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
-      decoration: const ShapeDecoration(
-        shape: RoundedSuperellipseBorder(borderRadius: AppRadii.cardBorder),
-        // v5 (DESIGN.md 47): one soft wide shadow, no hairline.
-        shadows: [
-          BoxShadow(
-            color: Color(0x0F6A2045),
-            blurRadius: 30,
-            spreadRadius: -4,
-            offset: Offset(0, 10),
-          ),
-        ],
+      decoration: ShapeDecoration(
+        shape: const RoundedSuperellipseBorder(
+          borderRadius: AppRadii.cardBorder,
+        ),
+        // DESIGN.md 49: frosted card, white rim, soft pink glow.
+        shadows: AppShadows.card,
       ),
       child: Material(
-        color: highlighted ? AppColors.primarySoft : AppColors.surface,
+        color: highlighted ? AppColors.primarySoft : AppShadows.frostFill,
         shape: RoundedSuperellipseBorder(
           borderRadius: AppRadii.cardBorder,
-          side: highlighted
-              ? const BorderSide(color: Color(0x33B4485F))
-              : BorderSide.none,
+          side: BorderSide(
+            color: highlighted ? const Color(0x33B4485F) : AppShadows.frostRim,
+          ),
         ),
         clipBehavior: Clip.antiAlias,
-        child: Padding(padding: padding, child: child),
+        child: sprig == null
+            ? Padding(padding: padding, child: child)
+            : Stack(
+                children: [
+                  PositionedDirectional(
+                    top: -4,
+                    end: -4,
+                    child: FlowerDecor(sprig!, width: sprigWidth, opacity: 0.9),
+                  ),
+                  Padding(padding: padding, child: child),
+                ],
+              ),
       ),
     );
   }

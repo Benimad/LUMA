@@ -19,7 +19,7 @@ import 'package:cycle_app/l10n/l10n.dart'
 // lilac disc, today a wine ring, the chosen day a wine disc. Shapes differ
 // per type, so nothing relies on colour alone.
 
-const _wine = AppColors.primary;
+Color get _wine => AppColors.primary;
 const _title = Color(0xFF5A1F3D);
 const _body = Color(0xFF654A5A);
 const _rose = Color(0xFFE07A98);
@@ -228,7 +228,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
     return Container(
       width: 148,
       padding: const EdgeInsets.all(3),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.tile,
         borderRadius: AppRadii.pillBorder,
       ),
@@ -261,7 +261,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                     TextSpan(text: month),
                     TextSpan(
                       text: ' $year',
-                      style: const TextStyle(color: AppColors.plumSoft),
+                      style: TextStyle(color: AppColors.plumSoft),
                     ),
                   ],
                 ),
@@ -668,6 +668,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
       ),
       child: LumaCard(
         key: ValueKey(_selected),
+        sprig: 'lotus',
+        sprigWidth: 76,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -1229,9 +1231,8 @@ class _BandPainter extends CustomPainter {
         c,
         18,
         Paint()
-          ..shader = const RadialGradient(
-            colors: [Color(0xFFB394DB), _iris],
-          ).createShader(Rect.fromCircle(center: c, radius: 18)),
+          ..shader = const RadialGradient(colors: [Color(0xFFB394DB), _iris])
+              .createShader(Rect.fromCircle(center: c, radius: 18)),
       );
       return;
     }

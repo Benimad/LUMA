@@ -69,12 +69,13 @@ class LumaButton extends StatelessWidget {
     final isText = variant == LumaButtonVariant.text;
     final isPrimary = variant == LumaButtonVariant.primary;
     final fg = switch (variant) {
-      LumaButtonVariant.primary => AppColors.onStrongFill,
-      LumaButtonVariant.secondary => AppColors.plum,
+      LumaButtonVariant.primary => LumaGloss.ink,
+      LumaButtonVariant.secondary => LumaGloss.ink,
       LumaButtonVariant.text =>
         onPressed == null ? AppColors.plumSoft : AppColors.primary,
     };
-    final style = AppText.label.copyWith(color: fg, fontSize: isText ? 15 : 16);
+    // Newsreader like the dates and titles (DESIGN.md 49.3).
+    final style = (isText ? AppText.chip : AppText.button).copyWith(color: fg);
 
     final content = Row(
       mainAxisSize: MainAxisSize.min,
@@ -100,24 +101,15 @@ class LumaButton extends StatelessWidget {
       ],
     );
 
+    // DESIGN.md 49.5: flat, clean pills in Petaly's pinks (no gloss, no
+    // shadow, no dark fill), like the clean modern apps the owner showed.
     final decoration = switch (variant) {
-      // v5 (DESIGN.md 47): flat wine pill, barely-there shadow.
-      LumaButtonVariant.primary => ShapeDecoration(
-        color: AppColors.primary,
-        shadows: onPressed == null
-            ? const []
-            : const [
-                BoxShadow(
-                  color: Color(0x297A2E52),
-                  blurRadius: 16,
-                  spreadRadius: -6,
-                  offset: Offset(0, 6),
-                ),
-              ],
-        shape: const StadiumBorder(),
+      LumaButtonVariant.primary => const ShapeDecoration(
+        color: LumaGloss.rose,
+        shape: StadiumBorder(),
       ),
       LumaButtonVariant.secondary => const ShapeDecoration(
-        color: AppColors.tile,
+        color: LumaGloss.blush,
         shape: StadiumBorder(),
       ),
       LumaButtonVariant.text => const ShapeDecoration(shape: StadiumBorder()),
@@ -130,24 +122,28 @@ class LumaButton extends StatelessWidget {
       ),
       child: DecoratedBox(
         decoration: decoration,
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: isText ? AppSpacing.md : AppSpacing.xl,
-            vertical: AppSpacing.md,
-          ),
-          child: Center(
-            widthFactor: expand ? null : 1,
-            heightFactor: 1,
-            child: loading
-                ? Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      // Invisible label keeps the button's width.
-                      Opacity(opacity: 0, child: content),
-                      CupertinoActivityIndicator(color: fg, radius: 9),
-                    ],
-                  )
-                : content,
+        position: DecorationPosition.background,
+        child: DecoratedBox(
+          decoration: const BoxDecoration(),
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: isText ? AppSpacing.md : AppSpacing.xl,
+              vertical: AppSpacing.md,
+            ),
+            child: Center(
+              widthFactor: expand ? null : 1,
+              heightFactor: 1,
+              child: loading
+                  ? Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        // Invisible label keeps the button's width.
+                        Opacity(opacity: 0, child: content),
+                        CupertinoActivityIndicator(color: fg, radius: 9),
+                      ],
+                    )
+                  : content,
+            ),
           ),
         ),
       ),
@@ -163,4 +159,40 @@ class LumaButton extends StatelessWidget {
       child: button,
     );
   }
+}
+
+/// Shared "premium" finish for buttons and action discs (DESIGN.md 49.2):
+/// a wine glow, a pink glow, a pearl fill and a top sheen.
+abstract final class LumaGloss {
+  static const wineGlow = [
+    BoxShadow(color: Color(0x557A2E52), blurRadius: 18, offset: Offset(0, 8)),
+    BoxShadow(color: Color(0x33F2A7BE), blurRadius: 28, offset: Offset(0, 12)),
+  ];
+
+  static const pinkGlow = [
+    BoxShadow(color: Color(0x2EC2577F), blurRadius: 18, offset: Offset(0, 8)),
+  ];
+
+  /// Icon circle of secondary buttons and Ask suggestions.
+  static const roseSoft = Color(0xFFF9DCE5);
+
+  /// Flat button fills (DESIGN.md 49.5): rose for the main action, blush for
+  /// the others, both with wine ink.
+  static const rose = Color(0xFFF5AFC5);
+  static const blush = Color(0xFFF8E3EA);
+  static const ink = Color(0xFF5A1F3D);
+
+  /// White to blush, for light buttons and discs.
+  static const pearl = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0xFFFFFFFF), Color(0xFFFCEEF3)],
+  );
+
+  /// Soft light on the top half, like glass catching a window.
+  static const sheen = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.center,
+    colors: [Color(0x38FFFFFF), Color(0x00FFFFFF)],
+  );
 }

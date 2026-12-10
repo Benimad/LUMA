@@ -7,6 +7,8 @@
 //   AI_BASE_URL  (optional, default
 //                 https://generativelanguage.googleapis.com/v1beta/openai)
 //   AI_MODEL     (optional, default gemma-4-26b-a4b-it)
+//   AI_FALLBACK_MODEL (optional, default gemini-flash-lite-latest: answers
+//                 in a few seconds when Gemma is busy or slow)
 // Gemma 4 always thinks before it answers (<thought>…</thought>, cannot be
 // turned off), so the token budget and timeouts leave room for that and the
 // thought is removed before the answer goes back to the app.
@@ -357,10 +359,13 @@ export default {
         "",
       );
     const model = Deno.env.get("AI_MODEL") ?? "gemma-4-26b-a4b-it";
+    // Faster model used when the main one is busy, slow or returns nothing.
+    const fallback = Deno.env.get("AI_FALLBACK_MODEL") ??
+      "gemini-flash-lite-latest";
 
     // Stay under the Edge Function's 150 s limit, retries included.
     const deadline = Date.now() + 135_000;
-    const call = () =>
+    const call = (m: string, limitMs: number) =>
       fetch(`${baseUrl}/chat/completions`, {
         method: "POST",
         headers: {
@@ -369,7 +374,7 @@ export default {
           "Accept": "application/json",
         },
         body: JSON.stringify({
-          model,
+          model: m,
           temperature: 0.4,
           top_p: 0.9,
           // Room for the model's hidden thinking plus a short answer.
@@ -388,7 +393,8 @@ export default {
               },
               {
                 role: "user",
-                content: "Write my weekly report.",
+                content:
+                  "Write my weekly report: 3 short paragraphs, about 120 words.",
               },
             ]
             : [
@@ -403,51 +409,63 @@ export default {
             ],
         }),
         signal: AbortSignal.timeout(
-          Math.max(
-            5_000,
-            Math.min(weekly ? 110_000 : 80_000, deadline - Date.now()),
-          ),
+          Math.max(5_000, Math.min(limitMs, deadline - Date.now())),
         ),
       });
-    // Gemini's free tier often answers 503 "high demand", or is very slow
-    // for a moment: try again while there is time for a full answer.
-    let res: Response | null = null;
-    let timedOut = false;
-    for (let attempt = 0; attempt < 3; attempt++) {
-      if (attempt > 0) {
-        if (deadline - Date.now() < 35_000) break;
-        await new Promise((r) => setTimeout(r, 1500 * attempt));
-      }
-      try {
-        res = await call();
-        timedOut = false;
-      } catch {
-        timedOut = true;
-        continue;
-      }
-      if (res.status !== 503 && res.status !== 500) break;
-    }
-    if (timedOut) return json({ error: "timeout" }, 504);
-    if (!res) return json({ error: "provider" }, 502);
-    if (res.status === 429 || res.status === 503) {
-      return json({ error: "busy" }, 429);
-    }
-    if (!res.ok) {
-      console.error("provider", res.status, (await res.text()).slice(0, 300));
-      return json({ error: "provider" }, 502);
-    }
-
-    const data = await res.json().catch(() => null);
     // Some models think out loud (<think>, Gemma's <thought>): keep only the
     // final answer. Strip before trimming the length, or a long thought
     // would cut the answer away. An unclosed thought (out of tokens) means
     // there is no answer.
-    const raw = String(data?.choices?.[0]?.message?.content ?? "")
-      .replace(/<(think|thought)>[\s\S]*?<\/\1>/g, "")
-      .replace(/<(think|thought)>[\s\S]*$/, "");
-    const answer = plain(raw).slice(0, 4000).trim();
+    const extract = (data: unknown): string => {
+      const d = data as { choices?: { message?: { content?: unknown } }[] };
+      const raw = String(d?.choices?.[0]?.message?.content ?? "")
+        .replace(/<(think|thought)>[\s\S]*?<\/\1>/g, "")
+        .replace(/<(think|thought)>[\s\S]*$/, "");
+      return plain(raw).slice(0, 4000).trim();
+    };
+
+    // Gemini's free tier often answers 503 "high demand" or is very slow.
+    // Gemma gets a time limit; when it is busy, slow or returns nothing,
+    // the faster fallback model answers (twice at most).
+    const plan: [string, number][] = [
+      [model, weekly ? 75_000 : 50_000],
+      [fallback, 35_000],
+      [fallback, 35_000],
+    ];
+    let answer = "";
+    let lastStatus = 0;
+    for (const [i, [m, limitMs]] of plan.entries()) {
+      if (i > 0 && deadline - Date.now() < 15_000) break;
+      if (i === 2) await new Promise((r) => setTimeout(r, 2000));
+      let res: Response;
+      try {
+        res = await call(m, limitMs);
+      } catch {
+        lastStatus = 504;
+        continue;
+      }
+      lastStatus = res.status;
+      if (!res.ok) {
+        if (![429, 500, 503].includes(res.status)) {
+          console.error(
+            "provider",
+            m,
+            res.status,
+            (await res.text()).slice(0, 300),
+          );
+        }
+        continue;
+      }
+      const data = await res.json().catch(() => null);
+      answer = extract(data);
+      if (answer) break;
+      console.error("empty answer", m, data?.choices?.[0]?.finish_reason);
+    }
     if (!answer) {
-      console.error("empty answer", data?.choices?.[0]?.finish_reason);
+      if (lastStatus === 504) return json({ error: "timeout" }, 504);
+      if ([429, 500, 503].includes(lastStatus)) {
+        return json({ error: "busy" }, 429);
+      }
       return json({ error: "provider" }, 502);
     }
     return json({ answer });

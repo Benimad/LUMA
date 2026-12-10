@@ -8,5 +8,6 @@
   "PREMIUM_SALES_ENABLED": "false",
   "APPLE_SIGN_IN": "false",
   "GOOGLE_IOS_CLIENT_ID": "",
-  "GOOGLE_WEB_CLIENT_ID": ""
+  "GOOGLE_WEB_CLIENT_ID": "",
+  "EMAIL_SIGN_IN": "false"
 }

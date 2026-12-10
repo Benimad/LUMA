@@ -160,13 +160,7 @@ class LogChip extends StatelessWidget {
                       label,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppText.label.copyWith(
-                        fontSize: 14,
-                        color: _title,
-                        fontWeight: selected
-                            ? FontWeight.w600
-                            : FontWeight.w500,
-                      ),
+                      style: AppText.chip.copyWith(fontSize: 16, color: _title),
                     ),
                   ),
                 ],
@@ -811,9 +805,9 @@ class _LayoutEditorState extends State<_LayoutEditor> {
                 ),
                 LumaButton.text(
                   label: l.logResetDefault,
-                  onPressed: () => Navigator.of(
-                    context,
-                  ).pop((widget.titles.keys.toList(), <String>{})),
+                  onPressed: () =>
+                      Navigator.of(context)
+                          .pop((widget.titles.keys.toList(), <String>{})),
                 ),
               ],
             ),

@@ -43,7 +43,7 @@ ShapeDecoration _whiteCard(double radius) => ShapeDecoration(
   color: AppColors.surface,
   shape: RoundedSuperellipseBorder(
     borderRadius: BorderRadius.all(Radius.circular(radius)),
-    side: const BorderSide(color: AppColors.hairline),
+    side: BorderSide(color: AppColors.hairline),
   ),
   shadows: _cardShadow,
 );
@@ -175,8 +175,9 @@ class FeaturedArticleCard extends StatelessWidget {
                       Container(
                         height: 34,
                         padding: const EdgeInsets.symmetric(horizontal: 16),
+                        // DESIGN.md 49.5: flat rose pill, wine ink.
                         decoration: const ShapeDecoration(
-                          color: AppColors.primary,
+                          color: LumaGloss.rose,
                           shape: StadiumBorder(),
                         ),
                         child: Row(
@@ -184,16 +185,16 @@ class FeaturedArticleCard extends StatelessWidget {
                           children: [
                             Text(
                               context.l10n.advRead,
-                              style: AppText.labelSmall.copyWith(
-                                color: AppColors.onStrongFill,
-                                fontWeight: FontWeight.w600,
+                              style: AppText.chip.copyWith(
+                                fontSize: 15.5,
+                                color: LumaGloss.ink,
                               ),
                             ),
                             const SizedBox(width: 6),
-                            LumaIcon(
+                            const LumaIcon(
                               Ix.arrowRight,
                               size: 14,
-                              color: AppColors.onStrongFill,
+                              color: LumaGloss.ink,
                             ),
                           ],
                         ),
@@ -335,7 +336,7 @@ class ArticleRow extends StatelessWidget {
                 children: [
                   Text(
                     article.title,
-                    style: AppText.label.copyWith(fontSize: 15),
+                    style: AppText.titleSmall.copyWith(fontSize: 17),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -383,7 +384,7 @@ class AdviceChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = selected ? AppColors.onStrongFill : AppColors.plum;
+    final fg = selected ? LumaGloss.ink : AppColors.plum;
     return Semantics(
       selected: selected,
       child: LumaPressable(
@@ -398,10 +399,10 @@ class AdviceChip extends StatelessWidget {
             0,
           ),
           decoration: ShapeDecoration(
-            color: selected ? AppColors.primary : const Color(0xCCFFFFFF),
+            color: selected ? LumaGloss.rose : const Color(0xCCFFFFFF),
             shape: StadiumBorder(
               side: BorderSide(
-                color: selected ? AppColors.primary : AppColors.hairline,
+                color: selected ? LumaGloss.rose : AppColors.hairline,
               ),
             ),
           ),
@@ -412,7 +413,10 @@ class AdviceChip extends StatelessWidget {
                 LumaIcon(icon!, size: 18, color: fg),
                 const SizedBox(width: 6),
               ],
-              Text(label, style: AppText.labelSmall.copyWith(color: fg)),
+              Text(
+                label,
+                style: AppText.chip.copyWith(fontSize: 15.5, color: fg),
+              ),
             ],
           ),
         ),
@@ -473,7 +477,7 @@ class EducationNote extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Padding(
+        Padding(
           padding: EdgeInsets.only(top: 1),
           child: LumaIcon(Ix.info, size: 16, color: AppColors.plumSoft),
         ),
@@ -512,7 +516,10 @@ class AdviceEmptyState extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.xl),
       child: Column(
         children: [
-          LumaIcon(icon, size: 48, color: AppColors.primary),
+          if (LumaDecor.has('bouquet'))
+            LumaDecor.image('bouquet', width: 120)
+          else
+            LumaIcon(icon, size: 48, color: AppColors.primary),
           const SizedBox(height: AppSpacing.lg),
           Text(
             title,

@@ -99,7 +99,7 @@ class _Segment extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            const ColoredBox(color: AppColors.hairline),
+            ColoredBox(color: AppColors.hairline),
             TweenAnimationBuilder<double>(
               tween: Tween(end: value),
               duration: const Duration(milliseconds: 450),
@@ -107,7 +107,7 @@ class _Segment extends StatelessWidget {
               builder: (context, v, _) => FractionallySizedBox(
                 alignment: AlignmentDirectional.centerStart,
                 widthFactor: v,
-                child: const DecoratedBox(
+                child: DecoratedBox(
                   decoration: BoxDecoration(
                     color: AppColors.primary,
                     borderRadius: AppRadii.pillBorder,

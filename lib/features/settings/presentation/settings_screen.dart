@@ -31,9 +31,9 @@ class SettingsScreen extends StatelessWidget {
 
   final AppState state;
 
-  void _push(BuildContext context, Widget page) => Navigator.of(
-    context,
-  ).push(CupertinoPageRoute<void>(builder: (_) => page));
+  void _push(BuildContext context, Widget page) =>
+      Navigator.of(context)
+          .push(CupertinoPageRoute<void>(builder: (_) => page));
 
   static const _modes = [
     (Goals.track, 'settings_cycle'),
@@ -418,7 +418,7 @@ class SettingsScreen extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 6),
+            const FlowerDivider(),
             Text(
               l.setFooter(appVersion),
               textAlign: TextAlign.center,

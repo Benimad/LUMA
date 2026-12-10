@@ -344,7 +344,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get askConsentBody =>
-      'للإجابة، يرسل Petaly سؤالك وملخصاً لتسجيلاتك (يوم الدورة ومرحلتها، وأطوال دوراتك، وما سجّلتِه في آخر 7 أيام مثل التدفق والأعراض والمزاج والعادات) إلى خدمة ذكاء اصطناعي تديرها Google. لا يُرسَل أبداً اسمك أو ملاحظاتك أو العلاقة الحميمة أو وزنك. لا يُحفظ أي شيء. الإجابات للتثقيف فقط وليست نصيحة طبية.';
+      'للإجابة، يرسل Petaly سؤالك وملخصاً لتسجيلاتك (يوم الدورة ومرحلتها، وأطوال دوراتك، وما سجّلتِه في آخر 7 أيام مثل التدفق والأعراض والمزاج والعادات) إلى خدمة ذكاء اصطناعي تديرها Google. لا يُرسَل أبداً اسمك أو ملاحظاتك أو العلاقة الحميمة أو وزنك. لا يحفظ Petaly أي شيء. خلال مرحلة الاختبار، قد تحتفظ Google بالطلبات لتحسين خدماتها. الإجابات للتثقيف فقط وليست نصيحة طبية.';
 
   @override
   String get askConsentAgree => 'أوافق';
@@ -3407,6 +3407,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String svAvatarPortrait(int n) {
     return 'صورة $n';
   }
+
+  @override
+  String get svAiConsent => 'المساعد الذكي';
+
+  @override
+  String get svAiConsentOn =>
+      'مفعّل: يُرسَل سؤالك وملخص تسجيلاتك إلى Google عندما تسألين';
+
+  @override
+  String get svAiConsentOff =>
+      'متوقف: لا يُرسَل شيء. سيسألك Petaly من جديد قبل سؤالك التالي';
 
   @override
   String get shellToday => 'اليوم';

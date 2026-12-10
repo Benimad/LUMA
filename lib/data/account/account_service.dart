@@ -49,6 +49,10 @@ abstract class AccountService {
   bool get appleAvailable;
   bool get googleAvailable;
 
+  /// Email link sign-in: hidden until a custom SMTP sender is set up
+  /// (Supabase's built-in sender only mails the project team).
+  bool get emailAvailable;
+
   AccountUser? get current;
 
   /// Fires when someone signs in or out (also after the email link).
@@ -82,6 +86,8 @@ class UnavailableAccountService implements AccountService {
   bool get appleAvailable => false;
   @override
   bool get googleAvailable => false;
+  @override
+  bool get emailAvailable => false;
   @override
   AccountUser? get current => null;
   @override
@@ -129,6 +135,9 @@ class SupabaseAccountService implements AccountService {
 
   @override
   bool get googleAvailable => Env.hasGoogle;
+
+  @override
+  bool get emailAvailable => Env.emailSignIn;
 
   @override
   AccountUser? get current => _user(_db.auth.currentUser);

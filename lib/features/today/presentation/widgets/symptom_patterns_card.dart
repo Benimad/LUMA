@@ -113,7 +113,7 @@ class _SymptomPatternsCardState extends State<SymptomPatternsCard> {
                           color: settingsRoseSoft,
                         ),
                         child: _symptomArt[p.symptom] == null
-                            ? const LumaIcon(
+                            ? LumaIcon(
                                 Ix.bandaid,
                                 size: 20,
                                 color: AppColors.primary,
@@ -207,7 +207,7 @@ class _SymptomPatternsCardState extends State<SymptomPatternsCard> {
             Row(
               children: [
                 Expanded(child: Text(l.patTitle, style: AppText.titleSmall)),
-                const LumaIcon(
+                LumaIcon(
                   Ix('lock', style: IxStyle.bold),
                   size: 18,
                   color: AppColors.primary,

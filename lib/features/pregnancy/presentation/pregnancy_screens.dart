@@ -386,7 +386,7 @@ class _RingPainter extends CustomPainter {
         ..style = PaintingStyle.stroke
         ..strokeWidth = 8
         ..strokeCap = StrokeCap.round
-        ..shader = const SweepGradient(
+        ..shader = SweepGradient(
           colors: [settingsRose, AppColors.primary, settingsRose],
         ).createShader(r),
     );
@@ -551,7 +551,7 @@ class _PregnancyWeekScreenState extends State<PregnancyWeekScreen> {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const LumaIcon(Ix.bold('call'), size: 22, color: AppColors.error),
+              LumaIcon(Ix.bold('call'), size: 22, color: AppColors.error),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(

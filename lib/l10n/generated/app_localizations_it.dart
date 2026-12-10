@@ -334,7 +334,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get askConsentBody =>
-      'Per rispondere, Petaly invia la tua domanda e un riepilogo dei tuoi dati (giorno e fase del ciclo, durata dei cicli e ciò che hai registrato negli ultimi 7 giorni, come flusso, sintomi, umore e abitudini) a un servizio di IA gestito da Google. Mai il tuo nome, le tue note, i rapporti o il peso. Non viene salvato nulla. Le risposte sono solo informative, non un consiglio medico.';
+      'Per rispondere, Petaly invia la tua domanda e un riepilogo dei tuoi dati (giorno e fase del ciclo, durata dei cicli e ciò che hai registrato negli ultimi 7 giorni, come flusso, sintomi, umore e abitudini) a un servizio di IA gestito da Google. Mai il tuo nome, le tue note, i rapporti o il peso. Petaly non salva nulla. Durante la fase di test, Google può conservare le richieste per migliorare i suoi servizi. Le risposte sono solo informative, non un consiglio medico.';
 
   @override
   String get askConsentAgree => 'Accetto';
@@ -3363,6 +3363,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String svAvatarPortrait(int n) {
     return 'Ritratto $n';
   }
+
+  @override
+  String get svAiConsent => 'Assistente IA';
+
+  @override
+  String get svAiConsentOn =>
+      'Attivo: la tua domanda e un riepilogo dei tuoi dati vanno a Google quando chiedi';
+
+  @override
+  String get svAiConsentOff =>
+      'Disattivo: non viene inviato nulla. Petaly te lo chiederà prima della prossima domanda';
 
   @override
   String get shellToday => 'Oggi';

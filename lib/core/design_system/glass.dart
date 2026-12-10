@@ -171,10 +171,14 @@ class LumaGlass extends StatelessWidget {
 /// pastel blobs. The top-right blob follows the cycle phase.
 /// Painted once and cached; it never animates by itself.
 class GlassWash extends StatelessWidget {
-  const GlassWash({super.key, this.phase, this.base = AppColors.cream});
+  const GlassWash({super.key, this.phase, Color? base})
+    // Named parameters cannot be private, so the default lives in a getter.
+    // ignore: prefer_initializing_formals
+    : _base = base;
 
   final Phase? phase;
-  final Color base;
+  final Color? _base;
+  Color get base => _base ?? AppColors.cream;
 
   @override
   Widget build(BuildContext context) {

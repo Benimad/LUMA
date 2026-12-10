@@ -234,7 +234,7 @@ class _ThreadScreenState extends State<ThreadScreen> {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          const BlushBackground(),
+          const BlushBackground(flowers: false),
           SafeArea(
             child: Column(
               children: [
@@ -243,9 +243,8 @@ class _ThreadScreenState extends State<ThreadScreen> {
                   child: Row(
                     children: [
                       Tooltip(
-                        message: MaterialLocalizations.of(
-                          context,
-                        ).backButtonTooltip,
+                        message: MaterialLocalizations.of(context)
+                            .backButtonTooltip,
                         child: LumaIconButton(
                           icon: Ix.chevronLeft,
                           semanticLabel: l.commonBack,

@@ -167,7 +167,7 @@
   "askSend": "Send",
   "askThinking": "Petaly is thinking…",
   "askConsentTitle": "Before your first question",
-  "askConsentBody": "To answer, Petaly sends your question and a summary of your logs (cycle day and phase, cycle lengths, and what you logged in the last 7 days, such as flow, symptoms, moods and habits) to an AI service run by Google. Never your name, notes, sex or weight. Nothing is stored. Answers are education only, not medical advice.",
+  "askConsentBody": "To answer, Petaly sends your question and a summary of your logs (cycle day and phase, cycle lengths, and what you logged in the last 7 days, such as flow, symptoms, moods and habits) to an AI service run by Google. Never your name, notes, sex or weight. Petaly stores nothing. While Petaly is in testing, Google may keep requests to improve its services. Answers are education only, not medical advice.",
   "askConsentAgree": "I agree",
   "askConsentNotNow": "Not now",
   "askLimit": "You’ve used today’s free questions. Come back tomorrow.",
@@ -1659,6 +1659,9 @@
       }
     }
   },
+  "svAiConsent": "AI assistant",
+  "svAiConsentOn": "On: your question and a summary of your logs go to Google when you ask",
+  "svAiConsentOff": "Off: nothing is sent. Petaly asks again before your next question",
   "shellToday": "Today",
   "shellCalendar": "Calendar",
   "shellInsights": "Insights",

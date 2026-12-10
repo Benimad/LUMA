@@ -332,7 +332,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get askConsentBody =>
-      'To answer, Petaly sends your question and a summary of your logs (cycle day and phase, cycle lengths, and what you logged in the last 7 days, such as flow, symptoms, moods and habits) to an AI service run by Google. Never your name, notes, sex or weight. Nothing is stored. Answers are education only, not medical advice.';
+      'To answer, Petaly sends your question and a summary of your logs (cycle day and phase, cycle lengths, and what you logged in the last 7 days, such as flow, symptoms, moods and habits) to an AI service run by Google. Never your name, notes, sex or weight. Petaly stores nothing. While Petaly is in testing, Google may keep requests to improve its services. Answers are education only, not medical advice.';
 
   @override
   String get askConsentAgree => 'I agree';
@@ -3325,6 +3325,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String svAvatarPortrait(int n) {
     return 'Portrait $n';
   }
+
+  @override
+  String get svAiConsent => 'AI assistant';
+
+  @override
+  String get svAiConsentOn =>
+      'On: your question and a summary of your logs go to Google when you ask';
+
+  @override
+  String get svAiConsentOff =>
+      'Off: nothing is sent. Petaly asks again before your next question';
 
   @override
   String get shellToday => 'Today';

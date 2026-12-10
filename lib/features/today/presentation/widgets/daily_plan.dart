@@ -118,8 +118,7 @@ class DailyPlan extends StatelessWidget {
           child: Column(
             children: [
               for (final (id, label, icon, idea) in rows) ...[
-                if (id != 'move')
-                  const Divider(height: 1, color: AppColors.hairline),
+                if (id != 'move') Divider(height: 1, color: AppColors.hairline),
                 ListTile(
                   leading: LumaIcon(
                     state.planDone(date, id) ? Ix.checkCircle : icon,

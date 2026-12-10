@@ -25,7 +25,7 @@ class LumaProgressBar extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              const ColoredBox(color: AppColors.hairline),
+              ColoredBox(color: AppColors.hairline),
               TweenAnimationBuilder<double>(
                 tween: Tween(end: value.clamp(0.0, 1.0)),
                 duration: const Duration(milliseconds: 420),
@@ -33,7 +33,7 @@ class LumaProgressBar extends StatelessWidget {
                 builder: (context, v, _) => FractionallySizedBox(
                   alignment: AlignmentDirectional.centerStart,
                   widthFactor: v,
-                  child: const DecoratedBox(
+                  child: DecoratedBox(
                     decoration: BoxDecoration(
                       color: AppColors.primary,
                       borderRadius: AppRadii.pillBorder,
@@ -72,7 +72,7 @@ class LumaIconButton extends StatelessWidget {
       child: Container(
         width: 44,
         height: 44,
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: AppColors.surface,
           shape: BoxShape.circle,
           boxShadow: [
@@ -167,7 +167,7 @@ class _LumaNumberWheelState extends State<LumaNumberWheel> {
               Container(
                 height: 52,
                 margin: const EdgeInsets.symmetric(horizontal: AppSpacing.xxl),
-                decoration: const ShapeDecoration(
+                decoration: ShapeDecoration(
                   color: AppColors.peach,
                   shape: RoundedSuperellipseBorder(
                     borderRadius: BorderRadius.all(

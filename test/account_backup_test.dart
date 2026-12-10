@@ -38,6 +38,8 @@ class FakeAccount implements AccountService {
   @override
   bool get googleAvailable => false;
   @override
+  bool get emailAvailable => true;
+  @override
   AccountUser? get current => user;
   @override
   Stream<AccountUser?> get changes => _changes.stream;
@@ -95,9 +97,8 @@ Future<(AppState, SharedPreferences)> load(Map<String, Object> prefs) async {
 
 void main() {
   test('every saved key is backed up (except the device-only ones)', () {
-    final source = File(
-      'lib/data/repositories/preferences_app_repository.dart',
-    ).readAsStringSync();
+    final source = File('lib/data/repositories/preferences_app_repository.dart')
+        .readAsStringSync();
     final keys = RegExp(
       r"_preferences\s*\.\s*(?:set|get|remove)\w*\(\s*'(\w+)'",
     ).allMatches(source).map((m) => m.group(1)!).toSet();

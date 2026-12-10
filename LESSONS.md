@@ -51,3 +51,4 @@ One line per rule, newest at the top. Format: date - what went wrong - the rule.
 - Before a redesign moves a label into a tile, a toggle or a row, grep test/ for the old text and update those finders in the same change.
 - When a style change writes labels in capitals (overlines), update every test finder that matched the old casing in the same change.
 - Gemma 4 (ask function): put rules, app guide and her data in ONE short system message; split system messages get ignored and long rule lists make it think until max_tokens with no answer.
+- Never put SelectableText inside a scrolling list: it takes the vertical drag, so a long AI answer can't be scrolled. Use Text inside one SelectionArea, and open a new answer at its first line.
