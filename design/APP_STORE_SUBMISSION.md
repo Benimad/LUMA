@@ -65,7 +65,7 @@ and with AI questions.
 ## Before pressing "Submit for Review"
 
 - [ ] A build from this Mac is in TestFlight and was tested on a real iPhone: Apple and Google sign-in, Delete account, the assistant, buying and restoring Premium (sandbox account).
-- [ ] Both subscriptions are "Ready to Submit", with their review screenshot, and are added to this version (In-App Purchases and Subscriptions section).
+- [ ] Both subscriptions are "Ready to Submit" (done 2026-12-10: en-US + fr-FR, paywall review screenshot, 7-day trial everywhere). Still to do: add them to this version (In-App Purchases and Subscriptions section) when the build is submitted.
 - [ ] Screenshots: 6.9" iPhone (required). The app is iPhone-only (TARGETED_DEVICE_FAMILY = 1), so no iPad screenshots.
 - [ ] Age rating questionnaire: Medical/Treatment Information = "Infrequent/Mild"; no other content. Apple's tiers are now 4+/9+/13+/16+/18+; our Terms say 16 or older, so answer so the result is 16+ (or 18+).
 - [ ] Availability: decide the countries. While the free Gemini key is used, leave out the EU, the UK and Switzerland (see `luma-ai-provider` memory).

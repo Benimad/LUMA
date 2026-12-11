@@ -53,3 +53,4 @@ One line per rule, newest at the top. Format: date - what went wrong - the rule.
 - Gemma 4 (ask function): put rules, app guide and her data in ONE short system message; split system messages get ignored and long rule lists make it think until max_tokens with no answer.
 - Never put SelectableText inside a scrolling list: it takes the vertical drag, so a long AI answer can't be scrolled. Use Text inside one SelectionArea, and open a new answer at its first line.
 - A once-per-launch gate on the paywall hid every Premium button after the first close: release such gates when the screen closes, and test the second tap.
+- Tests that pick a calendar day must scroll only vertically (ensureVisible also pages the month view and breaks on some weekdays).

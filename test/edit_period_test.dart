@@ -55,28 +55,25 @@ void main() {
     },
   );
 
-  test(
-    'toggle gap merges ranges; removing first day moves start and engine honors exact length',
-    () async {
-      final state = await load();
-      await state.replacePeriodDays({a, c});
-      expect(state.periodStarts, [a, c]);
-      await state.replacePeriodDays({a, b, c});
-      expect(state.periodStarts, [a]);
-      await state.replacePeriodDays({b, c});
-      expect(state.periodStarts, [b]);
-      expect(state.engine.typeOf(a), isNot(DayType.period));
-      expect(state.engine.typeOf(c), DayType.period);
-      expect(state.engine.typeOf(addDays(c, 1)), isNot(DayType.period));
-      await state.replacePeriodDays({});
-      final restored = await AppState.load(
-        await PreferencesAppRepository.create(),
-      );
-      addTearDown(restored.dispose);
-      expect(restored.periodDays, isEmpty);
-      expect(restored.periodStarts, isEmpty);
-    },
-  );
+  test('toggle gap merges ranges; removing first day moves start and engine honors exact length', () async {
+    final state = await load();
+    await state.replacePeriodDays({a, c});
+    expect(state.periodStarts, [a, c]);
+    await state.replacePeriodDays({a, b, c});
+    expect(state.periodStarts, [a]);
+    await state.replacePeriodDays({b, c});
+    expect(state.periodStarts, [b]);
+    expect(state.engine.typeOf(a), isNot(DayType.period));
+    expect(state.engine.typeOf(c), DayType.period);
+    expect(state.engine.typeOf(addDays(c, 1)), isNot(DayType.period));
+    await state.replacePeriodDays({});
+    final restored = await AppState.load(
+      await PreferencesAppRepository.create(),
+    );
+    addTearDown(restored.dispose);
+    expect(restored.periodDays, isEmpty);
+    expect(restored.periodStarts, isEmpty);
+  });
 
   test(
     'editing retains intensity and clears only flow for removed dates',
@@ -133,8 +130,7 @@ void main() {
     await tester.tap(find.text('Edit period'));
     await tester.pumpAndSettle();
     final day = find.byKey(ValueKey('period-edit-${dateKey(today)}'));
-    await tester.ensureVisible(day);
-    await tester.pumpAndSettle();
+    await showVertically(tester, day);
     await tester.tap(day);
     await tester.pumpAndSettle();
     expect(state.periodDays, isEmpty);
@@ -148,8 +144,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Edit period'));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(day);
-    await tester.pumpAndSettle();
+    await showVertically(tester, day);
     await tester.tap(day);
     await tester.tap(find.text('Done'));
     await tester.pumpAndSettle();
@@ -176,4 +171,18 @@ void main() {
     expect(state.periodDays, {a, b, c});
     expect(state.logFor(b)?.moods, contains('calm'));
   });
+}
+
+/// Scrolls only the page (vertical), never the month pager: a plain
+/// ensureVisible also pages the calendar sideways on some weekdays.
+Future<void> showVertically(WidgetTester tester, Finder finder) async {
+  final context = tester.element(finder);
+  final scrollable = Scrollable.maybeOf(context, axis: Axis.vertical);
+  if (scrollable != null) {
+    await scrollable.position.ensureVisible(
+      context.findRenderObject()!,
+      alignment: 0.5,
+    );
+  }
+  await tester.pumpAndSettle();
 }
