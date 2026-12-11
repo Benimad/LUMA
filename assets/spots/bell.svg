@@ -1,9 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Bell with a petal clapper and two sparkles">
-  <path fill="#F8E3EA" transform="rotate(-12 200 200)" d="M194 61C239 57 264 79 298 95C332 112 351 139 344 177C338 212 361 246 329 277C302 303 270 301 237 323C202 346 169 352 135 330C102 309 104 281 73 258C46 238 47 200 60 172C73 143 74 109 110 89C136 74 162 63 194 61Z"/>
-  <path d="M200 108V93" fill="none" stroke="#5A1F3D" stroke-width="10" stroke-linecap="round"/>
-  <path fill="#F5AFC5" d="M200 104C244 104 268 133 268 177V205C268 219 273 228 286 239C297 249 290 266 276 266H124C110 266 103 249 114 239C127 228 132 219 132 205V177C132 133 156 104 200 104Z"/>
-  <path d="M119 253H281" fill="none" stroke="#5A1F3D" stroke-width="10" stroke-linecap="round"/>
-  <path fill="#5A1F3D" d="M200 271A28 28 0 0 1 200 315A28 28 0 0 1 200 271Z"/>
-  <g transform="translate(301 146) scale(1)"><path fill="#5A1F3D" d="M0 -20A29 29 0 0 1 0 20A29 29 0 0 1 0 -20Z M-20 0A29 29 0 0 1 20 0A29 29 0 0 1 -20 0Z"/></g>
-  <g transform="translate(98 201) scale(1)"><path fill="#5A1F3D" d="M0 -20A29 29 0 0 1 0 20A29 29 0 0 1 0 -20Z M-20 0A29 29 0 0 1 20 0A29 29 0 0 1 -20 0Z"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <!-- Oversized notification bell above the phone -->
+  <circle cx="410" cy="64" r="26" fill="#5A1F3D"/>
+  <ellipse cx="410" cy="308" rx="43" ry="37" fill="#5A1F3D"/>
+  <path d="M274 266C300 246 302 221 306 171C310 108 346 68 410 68C474 68 511 110 515 172C518 223 521 247 547 266Q564 283 545 296H275Q257 283 274 266Z" fill="#E07A98"/>
+  <path d="M274 266C300 246 302 221 306 171C310 108 346 68 410 68C365 100 351 142 348 195Q346 260 315 296H275Q257 283 274 266Z" fill="#C9627F"/>
+  <circle cx="531" cy="96" r="32" fill="#FFFFFF"/>
+  <circle cx="531" cy="96" r="23" fill="#C9627F"/>
+  <!-- Woman glances toward the screen -->
+  <path d="M108 371H241Q258 396 250 440L220 550H185L192 448L145 550H109L120 450Z" fill="#C9627F"/>
+  <path d="M109 538H146L142 559Q139 574 125 574H82Q70 574 74 565Q80 554 105 552Z" fill="#5A1F3D"/>
+  <path d="M185 538H220L221 552Q244 553 246 565Q247 575 233 575H197Q184 575 184 560Z" fill="#5A1F3D"/>
+  <path d="M92 199C78 148 111 116 157 114C206 111 228 148 221 194C215 242 241 273 227 295C215 314 180 308 167 289C149 316 102 304 93 276C84 251 108 227 92 199Z" fill="#5A1F3D"/>
+  <path d="M132 181Q169 179 191 139Q195 159 215 176L223 198L213 205Q215 229 188 236L189 265H152L150 227Q135 219 134 203Q120 201 122 190Q123 183 132 181Z" fill="#FFD3C2"/>
+  <path d="M146 239Q164 255 191 242Q219 251 226 277L252 385Q177 407 105 385L114 330L91 321L107 269Q119 248 146 239Z" fill="#F5AFC5"/>
+  <path d="M114 328L147 333L144 423Q143 438 131 438Q119 437 116 423Z" fill="#FFD3C2"/>
+  <!-- Phone angled toward the bell, hand in front -->
+  <g transform="rotate(15 315 367)">
+    <rect x="278" y="304" width="74" height="125" rx="17" fill="#5A1F3D"/>
+    <rect x="289" y="316" width="52" height="100" rx="10" fill="#FFFFFF"/>
+    <circle cx="315" cy="366" r="17" fill="#F5AFC5"/>
+    <path d="M311 367L315 371L322 362Q325 359 327 362Q328 364 326 367L318 377Q315 380 312 377L307 371Q305 368 308 366Z" fill="#5A1F3D"/>
+  </g>
+  <path d="M197 286L233 281L263 347L285 351Q294 345 305 349Q314 355 308 363Q303 376 285 378L250 375Q235 373 226 360Z" fill="#FFD3C2"/>
+  <path d="M199 255Q221 258 230 284L239 307L206 321Q184 295 184 284Q183 264 199 255Z" fill="#F5AFC5"/>
+  <path d="M45 67Q51 88 72 94Q51 100 45 121Q39 100 18 94Q39 88 45 67Z" fill="#E07A98"/>
+  <circle cx="566" cy="336" r="10" fill="#C9627F"/>
 </svg>

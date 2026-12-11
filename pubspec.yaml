@@ -92,6 +92,7 @@ flutter:
     - assets/illustrations/avatars/
     # Pink flower decorations (codex-task/11_FLOWER_DECOR_PROMPTS.md).
     - assets/decor/
+    - assets/spots/
     - assets/icons/linear/
     - assets/icons/bold/
     - assets/icons/bulk/

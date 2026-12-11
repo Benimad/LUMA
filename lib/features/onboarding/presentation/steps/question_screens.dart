@@ -66,10 +66,11 @@ class PrivacyScreen extends StatelessWidget {
       children: [
         const RefEmojiArt(
           'shield',
-          size: 84,
+          size: 116,
           pink: true,
           illustration: 'art_privacy',
         ),
+        const SizedBox(height: 10),
         RefHeader(title: l.onbPrivacyTitle, subtitle: l.onbPrivacySubtitle),
         const SizedBox(height: 14),
         StaggerIn(

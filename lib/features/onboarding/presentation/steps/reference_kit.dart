@@ -748,7 +748,19 @@ class RefEmojiArt extends StatelessWidget {
   /// Flat SVG spot illustrations (codex-task/14_ONBOARDING_SPOTS.md) in
   /// `assets/spots/<name>.svg`. A name listed here draws its spot; every
   /// other name keeps the glyph disc below.
-  static const spots = <String>{};
+  static const spots = <String>{
+    'baby',
+    'bell',
+    'calendar',
+    'check',
+    'drop',
+    'herb',
+    'hibiscus',
+    'hourglass',
+    'shield',
+    'thinking',
+    'tulip',
+  };
 
   @override
   Widget build(BuildContext context) {
