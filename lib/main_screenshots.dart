@@ -7,7 +7,7 @@
 //
 // The simulator can read the Mac's files, so the app follows commands
 // written to SHOT_CMD (default below): a first line with a new number, then
-// `tap <text>`, `scroll <pixels>` or `back`.
+// `tap <text>`, `at <x> <y>` (logical points), `scroll <pixels>` or `back`.
 import 'dart:async';
 import 'dart:io';
 import 'dart:math';
@@ -80,6 +80,12 @@ void _listenForCommands() {
         final size = _screenSize();
         final from = Offset(size.width / 2, size.height * 0.6);
         await _drag(from, from.translate(0, -dy));
+      case 'at':
+        final xy = arg.split(' ').map(double.tryParse).toList();
+        if (xy.length == 2 && xy[0] != null && xy[1] != null) {
+          final at = Offset(xy[0]!, xy[1]!);
+          await _drag(at, at);
+        }
       case 'back':
         _navigators().lastOrNull?.maybePop();
     }

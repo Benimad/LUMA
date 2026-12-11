@@ -753,6 +753,7 @@ class RefEmojiArt extends StatelessWidget {
     'bell',
     'calendar',
     'check',
+    'days',
     'drop',
     'herb',
     'hibiscus',

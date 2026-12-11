@@ -212,7 +212,7 @@ class GoalsScreen extends StatelessWidget {
     );
     return _StepBody(
       children: [
-        const RefArt('ref_leaves', height: 96),
+        const RefArt('ref_leaves', height: 140),
         const SizedBox(height: 10),
         RefHeader(title: l.onbGoalsTitle, subtitle: l.onbGoalsSubtitle),
         const SizedBox(height: 22),

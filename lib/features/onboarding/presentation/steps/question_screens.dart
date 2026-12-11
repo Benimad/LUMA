@@ -360,7 +360,7 @@ class PeriodLengthScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return QuestionBody(
       children: [
-        const RefEmojiArt('drop', size: 160, illustration: 'art_period_length'),
+        const RefEmojiArt('days', size: 160, illustration: 'art_period_length'),
         const SizedBox(height: 12),
         RefHeader(
           title: context.l10n.onbPeriodLengthTitle,

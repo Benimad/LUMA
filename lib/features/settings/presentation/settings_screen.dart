@@ -424,6 +424,8 @@ class SettingsScreen extends StatelessWidget {
               textAlign: TextAlign.center,
               style: AppText.caption.copyWith(color: settingsBodyColor),
             ),
+            // Room for the corner flower, so it never sits on the footer.
+            const SizedBox(height: 72),
           ],
         );
       },
