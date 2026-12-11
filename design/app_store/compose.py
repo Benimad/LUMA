@@ -19,7 +19,7 @@ NAMES = ("01_today", "02_ai_answer", "03_calendar", "04_insights",
 COPY = {
     "en": [
         ("Know what your\nbody is doing today", "Cycle day, phase and next period at a glance", "today"),
-        ('"Why do I feel\nlike this?"', "Ask Petaly. Answers from your own logs", "Why"),
+        ('“Why do I feel\nlike this?”', "Ask Petaly. Answers from your own logs", "Why"),
         ("Plan around your\nnext period", "Period and fertile days, estimated for you", "next period"),
         ("Your cycle, finally\nmaking sense", "Patterns from your own logs", "making sense"),
         ("Your moods have\na rhythm", "See which phase brings which feeling", "rhythm"),
@@ -27,13 +27,13 @@ COPY = {
         ("Feel better in\nevery phase", "Short reads and 7-day programs", "every phase"),
     ],
     "fr": [
-        ("Comprends ton\ncorps aujourd'hui", "Jour du cycle, phase et prochaines règles\nd'un coup d'œil", "aujourd'hui"),
-        ("« Pourquoi je me\nsens comme ça ? »", "Demande à Petaly. Réponses tirées de tes notes", "Pourquoi"),
-        ("Anticipe tes\nprochaines règles", "Règles et jours fertiles estimés pour toi", "prochaines règles"),
-        ("Ton cycle,\nenfin clair", "Les tendances de tes propres notes", "clair"),
-        ("Tes humeurs ont\nun rythme", "Vois quelle phase amène quelle émotion", "rythme"),
-        ("Note ta journée en\nquelques secondes", "Flux, humeurs, symptômes et plus", "secondes"),
-        ("Sens-toi mieux à\nchaque phase", "Lectures courtes et programmes de 7 jours", "chaque phase"),
+        ("Comprenez votre\ncorps aujourd'hui", "Jour du cycle, phase et prochaines règles\nd'un coup d'œil", "aujourd'hui"),
+        ("« Pourquoi je me\nsens comme ça ? »", "Demandez à Petaly. Réponses tirées de vos notes", "Pourquoi"),
+        ("Anticipez vos\nprochaines règles", "Règles et jours fertiles estimés pour vous", "prochaines règles"),
+        ("Votre cycle,\nenfin clair", "Les tendances de vos propres notes", "clair"),
+        ("Vos humeurs ont\nun rythme", "Voyez quelle phase amène quelle émotion", "rythme"),
+        ("Notez votre journée\nen quelques secondes", "Flux, humeurs, symptômes et plus", "secondes"),
+        ("Sentez-vous mieux\nà chaque phase", "Lectures courtes et programmes de 7 jours", "chaque phase"),
     ],
 }
 

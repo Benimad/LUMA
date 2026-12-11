@@ -26,7 +26,15 @@ import 'package:cycle_app/features/splash/presentation/launch_gate.dart';
 
 export 'package:cycle_app/app/app.dart';
 
-void main() {
+void main() => runPetaly();
+
+/// Starts the app. [billingOverride] replaces RevenueCat (screenshot build
+/// only, `lib/main_screenshots.dart`); [beforeLoad] runs before the saved
+/// data is read.
+void runPetaly({
+  BillingService? billingOverride,
+  Future<void> Function()? beforeLoad,
+}) {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(
     LaunchGate<AppState>(
@@ -36,13 +44,17 @@ void main() {
           AskService.instance = const SupabaseAskService();
           AccountService.instance = SupabaseAccountService();
         }
-        BillingService billing = const UnavailableBillingService();
-        try {
-          billing = await RevenueCatBillingService.create().timeout(
-            const Duration(seconds: 8),
-          );
-        } catch (_) {
-          // Store configuration/network failure never prevents local tracking.
+        await beforeLoad?.call();
+        BillingService billing =
+            billingOverride ?? const UnavailableBillingService();
+        if (billingOverride == null) {
+          try {
+            billing = await RevenueCatBillingService.create().timeout(
+              const Duration(seconds: 8),
+            );
+          } catch (_) {
+            // Store configuration/network failure never prevents tracking.
+          }
         }
         final state = await AppState.load(
           await PreferencesAppRepository.create(),
